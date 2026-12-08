@@ -1,0 +1,68 @@
+---
+import * as Shell from '@blueprint/ui/shell';
+import { PortalNav } from '@/components/PortalNav';
+// ArchaeologyChat deleted for this initiative: no archaeology substrate is
+// wired (ADR-0001 local-first, no Worker), and film-room's operator surface
+// is the review queue, not the portal.
+import { portalConfig } from '@/lib/portal-config';
+import '@/styles/global.css';
+
+const PROJECT_NAME = 'Cutting Board';
+// Mirrors blueprint.yml `initiative.description` verbatim — that file owns this
+// string, and the stamper substitutes it here. It describes the INITIATIVE, not
+// the product: the volleyball scope is locked by the pilot profile
+// (solo-media-operator, a volleyball club subcontractor), so narrowing is
+// correct here even though the product itself is not sport-specific. The
+// product's own positioning lives on the landing surface (BetaKitLayout), which
+// carries "The prep station between your camera and your editor".
+const PROJECT_TAGLINE = 'Local, independent sports-video analysis for owned volleyball content';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+const fullTitle = title === PROJECT_NAME ? title : `${title} — ${PROJECT_NAME}`;
+const config = portalConfig();
+const repoUrl = config.repoUrl;
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    <Shell.Root>
+      <Shell.Header>
+        <PortalNav client:load currentPath={currentPath} />
+      </Shell.Header>
+      <Shell.Main>
+        <slot />
+      </Shell.Main>
+      <Shell.Footer>
+        <div class="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+          <p>
+            <span class="font-heading font-semibold text-foreground">{PROJECT_NAME}</span>{PROJECT_TAGLINE && <span> · {PROJECT_TAGLINE}</span>}
+          </p>
+          {repoUrl && (
+            <p class="font-mono text-[11px] uppercase tracking-wide text-contrast-400">
+              <a href={repoUrl} target="_blank" rel="noreferrer" class="hover:text-brand">github ↗</a>
+            </p>
+          )}
+        </div>
+      </Shell.Footer>
+    </Shell.Root>
+  </body>
+</html>

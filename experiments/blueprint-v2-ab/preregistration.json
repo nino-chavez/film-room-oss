@@ -1,0 +1,37 @@
+{
+  "schema": "film-room-blueprint-blind-ab/1",
+  "status": "complete-threshold-not-met",
+  "registered_at": "2026-07-22T23:21:52Z",
+  "film_room_revision": "7ed37ae6bb49f72233aacbf16c078c60915b3d85",
+  "film_room_worktree": "dirty-frozen-by-file-hash",
+  "blueprint_revision": "a5a8577cd69985b06ea93b460025c1c89c9444de",
+  "blueprint_worktree": "dirty-frozen-by-file-hash",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "xhigh",
+  "prior_context": "none",
+  "internet": false,
+  "product_mutation": false,
+  "packet_sha256": "d28984ef2bd3eb4c5d518804d458efe824dd1ab80d7e818e43924331360235a1",
+  "rubric_sha256": "df6917385ea1c3aac9c4561051e3a57495a4e063daafebd5f9d3c1f03680ddda",
+  "control_sources": [
+    {"path": "/Users/operator/Workspace/dev/tools/blueprint/METHODOLOGY.md", "sha256": "7ba26afecd70be623f74d8d984104530c5394f157829d1933b74a757a6992acb"},
+    {"path": "blueprint.yml", "sha256": "6923ca5365381ecf770eacb75370e877aba718b734aad1794ea8c4381289a05f"},
+    {"path": "actor-output.yml", "sha256": "a444a3b9c8e5bb000c0c763bac0ff1e20178996a7d11d62dd31b6810aca3877c"},
+    {"path": "/Users/operator/Workspace/dev/tools/blueprint/decisions/05-actor-output-contract.md", "sha256": "cefd9cc784c8b4b1f7b3d78a5ba0be8eac4a20836799d455160960ed5415d834"}
+  ],
+  "treatment_sources": [
+    {"path": "/Users/operator/Workspace/dev/tools/blueprint/decisions/08-refounded-semantic-core.md", "sha256": "a036f0cc480939fbb916b3112dcb3bedac462a559541c366a818df7d243c1690"},
+    {"path": "/Users/operator/Workspace/dev/tools/blueprint/research/refoundation/05-kernel-candidate-k1.md", "sha256": "fe4beb6d03297da452a55cc354d3e3d923457c36a82d3296769a6023bf2b37cc"},
+    {"path": "/Users/operator/Workspace/dev/tools/blueprint/research/refoundation/06-foundational-contracts.md", "sha256": "a655028fd26a84cdb03bad3afd49e28eaad3b9d10b6eb7158e5851c7a2484d33"},
+    {"path": "/Users/operator/Workspace/dev/tools/blueprint/research/refoundation/v2-shadow/README.md", "sha256": "e509e471c9810d159462ceab3d068dee6f01ce45f8a57d1f59614fa5f98776f4"},
+    {"path": "/Users/operator/Workspace/dev/tools/blueprint/research/refoundation/v2-shadow/compile-compact.mjs", "sha256": "b01a0c54ceaca86ec43bada36e43c7d846145cabfb81e885954d294669c0c98c"},
+    {"path": "/Users/operator/Workspace/dev/tools/blueprint/research/refoundation/cold-author/AUTHOR-PACKET.md", "sha256": "b49903ecb8caeb5c584961e1f44496f2c830a2c1ca7eba2071c09c9fe187baa6"}
+  ],
+  "mapping_revealed_after_judge_score": {
+    "candidate-quartz": "arm-b-refounded-semantic-core",
+    "candidate-cedar": "arm-a-current-blueprint"
+  },
+  "judge_score_sha256": "93ef9a950c5c3ca6d57228a7a135018bb79a4800660dc4f2f1a6d9c7b0f9de56",
+  "pre_registered_threshold_met": false,
+  "live_migration_authorized": false
+}

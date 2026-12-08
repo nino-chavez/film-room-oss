@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Film Room — Desktop Settings Prototype</title>
+    <link rel="stylesheet" href="../../packages/design-tokens/css/desktop.css">
+    <link rel="stylesheet" href="./styles.css?rev=20260727-settings-v1">
+  </head>
+  <body>
+    <a class="skip-link" href="#settings-content">Skip to Settings</a>
+
+    <div class="app-shell">
+      <header class="titlebar" aria-label="Film Room Settings toolbar">
+        <div class="titlebar-leading">
+          <a class="return-button" id="header-return" href="../desktop-ingest/">
+            <span aria-hidden="true">‹</span>
+            <span id="header-return-label">Return to Film Room</span>
+          </a>
+          <span class="titlebar-divider" aria-hidden="true"></span>
+          <span class="product-mark" aria-hidden="true">CB</span>
+          <span class="section-name">Settings</span>
+        </div>
+
+        <div class="titlebar-status">
+          <span>This Mac</span>
+        </div>
+
+        <div class="titlebar-actions">
+          <span class="local-context">Stored locally</span>
+          <button class="quiet-button" id="open-keys" type="button">
+            <kbd>?</kbd> Keys
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace" id="settings-workspace">
+        <section class="task-strip" aria-labelledby="settings-job">
+          <div>
+            <p class="eyebrow" id="task-eyebrow">Settings · This Mac</p>
+            <h1 id="settings-job">Configure local folders and output identity</h1>
+          </div>
+          <p class="task-consequence" id="task-consequence">
+            These choices affect future local preparation and outputs. Existing
+            source footage, Review decisions, and generated files stay unchanged.
+          </p>
+        </section>
+
+        <section class="settings-frame" aria-label="Film Room settings">
+          <nav class="settings-nav" aria-labelledby="settings-sections-title">
+            <header class="nav-header">
+              <h2 id="settings-sections-title">This Mac</h2>
+              <span id="overall-state">Ready</span>
+            </header>
+
+            <div class="nav-items">
+              <button class="nav-item" type="button" data-section="storage">
+                <span>
+                  <strong>Storage &amp; media</strong>
+                  <small>Folders and camera filenames</small>
+                </span>
+                <span class="nav-state" id="storage-nav-state">Ready</span>
+              </button>
+              <button class="nav-item" type="button" data-section="identity">
+                <span>
+                  <strong>Delivery identity</strong>
+                  <small>Optional marks for branded output</small>
+                </span>
+                <span class="nav-state" id="identity-nav-state">Not set</span>
+              </button>
+              <button class="nav-item" type="button" data-section="machine">
+                <span>
+                  <strong>Machine check</strong>
+                  <small>Local tools and reachable folders</small>
+                </span>
+                <span class="nav-state" id="machine-nav-state">7 ready</span>
+              </button>
+            </div>
+
+            <div class="context-return" id="context-return">
+              <p class="eyebrow">Return context</p>
+              <strong id="preserved-context-title">Film Room</strong>
+              <p id="preserved-context-copy">Your current workspace remains available.</p>
+            </div>
+          </nav>
+
+          <section class="settings-content" id="settings-content" tabindex="-1">
+            <div id="section-content"></div>
+          </section>
+        </section>
+
+        <section class="trust-line" aria-label="Settings ownership boundaries">
+          <span>Paths and identity stay on this Mac</span>
+          <span>Sources are never moved by saving Settings</span>
+          <span>Existing outputs do not change</span>
+          <span>Backup and data removal remain in Help</span>
+        </section>
+      </main>
+
+      <footer class="status-bar">
+        <p id="status-message" role="status" aria-live="polite">
+          Settings loaded. Choose a section or move through fields with Tab.
+        </p>
+        <label class="prototype-switcher">
+          <span>Prototype state</span>
+          <select id="scenario-select" aria-label="Choose prototype state">
+            <option value="configured">Configured</option>
+            <option value="first-run">First run</option>
+            <option value="ingest">Return to Add footage</option>
+            <option value="deliver">Return to Deliver</option>
+            <option value="machine-issue">Machine issue</option>
+            <option value="save-failure">Save failure</option>
+            <option value="picker-failure">Picker failure</option>
+          </select>
+        </label>
+      </footer>
+    </div>
+
+    <dialog class="keys-dialog" id="keys-dialog" aria-labelledby="keys-title">
+      <header class="dialog-header">
+        <div>
+          <p class="eyebrow">Keyboard reference</p>
+          <h2 id="keys-title">Settings controls</h2>
+        </div>
+        <button class="icon-button" id="close-keys" type="button"
+          aria-label="Close keyboard reference">×</button>
+      </header>
+      <div class="key-grid">
+        <div><kbd>Tab</kbd><span>Move through sections, fields, and actions</span></div>
+        <div><kbd>⇧Tab</kbd><span>Move backward</span></div>
+        <div><kbd>⌘S</kbd><span>Save the current Settings values</span></div>
+        <div><kbd>⌘,</kbd><span>Open Settings from the native Film Room menu</span></div>
+        <div><kbd>Esc</kbd><span>Close this reference or a disclosure</span></div>
+        <div><kbd>?</kbd><span>Open this reference</span></div>
+      </div>
+      <p class="dialog-boundary">
+        Text fields keep standard editing, copy, paste, selection, and undo
+        behavior. Saving Settings never starts preparation or output work.
+      </p>
+    </dialog>
+
+    <script src="./app.js?rev=20260727-settings-v1"></script>
+  </body>
+</html>

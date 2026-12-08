@@ -1,0 +1,102 @@
+{
+  "schema": "film-room-internal-alpha-artifact-publication-v1",
+  "published_at_utc": "2026-08-12T05:31:28Z",
+  "authority": {
+    "decision": "decisions/0067-adopt-cutting-board.md",
+    "scope": "republication to repair the in-bundle legal notices invalidated by the phase 6 rename. Supersedes 585bcfd8 on the download page."
+  },
+  "source": {
+    "revision": "b97eec6cdaefdd1ce56faba6039b734feeb33faa",
+    "tree": "fbd97fd50f84087f23bf807cbe5ed26abd0b130b"
+  },
+  "transport": {
+    "bucket": "film-room-beta-kit",
+    "public_base_url": "https://pub-d00a690361b94f6593ee777b13773ba2.r2.dev",
+    "exact_key_absent_before_upload": true,
+    "client_no_overwrite_mode": false,
+    "older_objects_overwritten": false,
+    "server_atomic_conditional_creation_claimed": false
+  },
+  "artifacts": [
+    {
+      "platform": "macos-arm64",
+      "filename": "Cutting-Board-0.1.0-arm64-signed-notarized.dmg",
+      "byte_count": 559209668,
+      "sha256": "0a98722c8f6eef34d2450520badbbcdf07f8d472aae967cdb62d6947e7f26125",
+      "source_revision": "b97eec6cdaefdd1ce56faba6039b734feeb33faa",
+      "candidate_receipt": "docs/provenance/receipts/macos-signed-notarized-cutting-board-notice-repair-2026-08-12.json",
+      "candidate_receipt_sha256": "ba8efbe2f2f3987e942168b18113bc5e67f82785570f31535cd45f5fca201088",
+      "signing": "Developer ID signed; Apple notarization accepted for app and DMG; both stapled",
+      "r2_key": "releases/0.1.0/0a98722c/Cutting-Board-0.1.0-arm64-signed-notarized.dmg",
+      "public_url": "https://pub-d00a690361b94f6593ee777b13773ba2.r2.dev/releases/0.1.0/0a98722c/Cutting-Board-0.1.0-arm64-signed-notarized.dmg",
+      "public_response": {
+        "status": 200,
+        "content_type": "application/x-apple-diskimage",
+        "content_length": 559209668,
+        "accept_ranges": "bytes",
+        "etag": "7a44aed380a5ea3f87ca2630dfb0281e-107"
+      },
+      "public_full_readback_sha256": "0a98722c8f6eef34d2450520badbbcdf07f8d472aae967cdb62d6947e7f26125",
+      "readback_note": "both readbacks performed for this receipt and neither carried over. Authenticated: full 559,209,668 bytes streamed through the R2 S3 API and hashed. Public: full 559,209,668 bytes fetched from the public URL and hashed. Both match the local artifact. Not range requests, not HEADs.",
+      "repairs": [
+        {
+          "defect": "in-bundle NOTICE.md named a Film Room.app path absent from the installed bundle",
+          "commit": "e5172dd",
+          "verified": "mounted the stapled DMG; NOTICE.md line 32 names Cutting Board.app and that directory exists"
+        },
+        {
+          "defect": "Handoff and Deliver tiles painted the browser's raw broken-image glyph where Library degraded gracefully",
+          "commit": "a2139f7",
+          "verified": "a2139f7 is not an ancestor of 3e497cd, so 585bcfd8 never carried it. Found by diffing the two mounted bundles, not planned."
+        }
+      ],
+      "authenticated_metadata": {
+        "byte_count": 559209668,
+        "content_type": "application/x-apple-diskimage"
+      },
+      "authenticated_full_readback_sha256": "0a98722c8f6eef34d2450520badbbcdf07f8d472aae967cdb62d6947e7f26125"
+    },
+    {
+      "platform": "windows-x64",
+      "filename": "Film-Room-0.1.0-x64-setup.exe",
+      "byte_count": 243113645,
+      "sha256": "73ebb4f0189775495cf3c0a3a1b44200d9854d6c0888a671fa90c393efb59876",
+      "source_revision": "ee46629838cef3a019cc90413b34bfbc98e64708",
+      "candidate_receipt": "docs/provenance/receipts/windows-unsigned-w2-2026-08-10.json",
+      "candidate_receipt_sha256": "c0d0d96eb34929474d34794a2161f9bd62500f663b4f67b5e844ff4bdec72e1f",
+      "signing": "unsigned; no Authenticode certificate table",
+      "r2_key": "releases/0.1.0/73ebb4f0/Film-Room-0.1.0-x64-setup.exe",
+      "public_url": "https://pub-d00a690361b94f6593ee777b13773ba2.r2.dev/releases/0.1.0/73ebb4f0/Film-Room-0.1.0-x64-setup.exe",
+      "authenticated_metadata": {
+        "byte_count": 243113645,
+        "content_type": "application/vnd.microsoft.portable-executable"
+      },
+      "authenticated_full_readback_sha256": "73ebb4f0189775495cf3c0a3a1b44200d9854d6c0888a671fa90c393efb59876",
+      "public_response": {
+        "status": 200,
+        "content_type": "application/vnd.microsoft.portable-executable",
+        "content_length": 243113645,
+        "accept_ranges": "bytes",
+        "content_disposition": "attachment; filename=Film-Room-0.1.0-x64-setup.exe",
+        "etag": "58b799a59193917e312b4627fd327ee0"
+      },
+      "public_full_readback_sha256": "73ebb4f0189775495cf3c0a3a1b44200d9854d6c0888a671fa90c393efb59876",
+      "still_named_for_the_old_product": true,
+      "note": "unchanged by the rename. Phase 6 rebuilt the macOS artifact only; producing a Cutting Board Windows installer needs a Windows machine, so this object, its filename, and its Content-Disposition still carry the old product name. Re-verified here rather than copied forward from the 2026-08-10 receipt."
+    }
+  ],
+  "supersedes": [
+    "585bcfd8 \u2014 replaced on the download page. The object is left in place at its own hash-bound key and is not deleted; verified still 200 immediately before this upload."
+  ],
+  "open_gates": {
+    "windows_rename": "outstanding and hardware-bound. Deferred by operator direction 2026-08-11.",
+    "in_bundle_notice_check": "no release gate covers notice content. spctl, stapler validate, and verify-dmg-layout.sh would all have passed the 585bcfd8 defect. The check that caught it is manual.",
+    "ffmpeg_source_readmes": "legal/dist/*/SOURCE-README.md still name the old product, 6 lines across 2 files. Left deliberately: hash-bound through SOURCE-MANIFEST.sha256 to BUILD-RECEIPT.json, they describe a build that happened under that name, and they name no path. See the candidate receipt."
+  },
+  "scope_note": "Proves exact transport and byte-identical public readback for the repaired macOS artifact. The windows-x64 entry is carried forward from the 2026-08-11 receipt unchanged and was NOT re-verified here.",
+  "transport_notes": {
+    "client": "rclone via the R2 S3 API. wrangler r2 object put REFUSED the 533 MiB file \u2014 recorded because the handoff had speculated wrangler might avoid the S3 credential derivation, and it cannot. The S3 secret is the sha256 of the token VALUE; the token was captured into a variable so no trailing newline was hashed, and the access key id is the token id, resolved via /user/tokens/verify rather than a second 1Password lookup.",
+    "client_no_overwrite_mode_is_false_deliberately": "rclone was run without an immutable/no-clobber mode, so claiming true would be false. Prior receipts could claim it; this one cannot. What replaced it is stronger evidence rather than a weaker flag: the exact key was confirmed absent before upload (R2 returned 'The specified key does not exist'), and after the upload the superseded 585bcfd8 object was fetched in full from the public URL and hashed to 585bcfd8b556ee5f2a0b7f09325f15b1857fe75ae7693d649f8f2094d58772c3 \u2014 its recorded value. Nothing was clobbered, and that is demonstrated rather than asserted.",
+    "superseded_object_post_upload_readback_sha256": "585bcfd8b556ee5f2a0b7f09325f15b1857fe75ae7693d649f8f2094d58772c3"
+  }
+}

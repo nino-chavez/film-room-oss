@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://filmroom.local/schemas/vision-dataset-authorization-v1.json",
+  "title": "Film Room Vision dataset authorization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "authorization_id",
+    "dataset_id",
+    "asserted_by",
+    "asserted_at",
+    "scopes",
+    "evidence_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "authorization_id": {
+      "type": "string",
+      "pattern": "^auth-[a-z0-9-]+$"
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asserted_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asserted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scopes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_analysis",
+        "human_annotation",
+        "model_training",
+        "validation_test_evaluation",
+        "third_party_transfer",
+        "derived_weight_distribution"
+      ],
+      "properties": {
+        "local_analysis": {
+          "$ref": "#/$defs/scope"
+        },
+        "human_annotation": {
+          "$ref": "#/$defs/scope"
+        },
+        "model_training": {
+          "$ref": "#/$defs/scope"
+        },
+        "validation_test_evaluation": {
+          "$ref": "#/$defs/scope"
+        },
+        "third_party_transfer": {
+          "$ref": "#/$defs/scope"
+        },
+        "derived_weight_distribution": {
+          "$ref": "#/$defs/scope"
+        }
+      }
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "scope": {
+      "enum": [
+        "allowed",
+        "denied",
+        "undecided"
+      ]
+    }
+  }
+}

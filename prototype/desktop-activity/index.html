@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Film Room — Desktop Activity Prototype</title>
+    <link rel="stylesheet" href="../../packages/design-tokens/css/desktop.css">
+    <link rel="stylesheet" href="./styles.css?rev=20260727-activity-v1">
+  </head>
+  <body>
+    <a class="skip-link" href="#job-list">Skip to background work</a>
+
+    <div class="app-shell">
+      <header class="titlebar" aria-label="Film Room application toolbar">
+        <div class="titlebar-leading">
+          <span class="product-mark" aria-hidden="true">CB</span>
+          <span class="section-name">Activity</span>
+          <span class="titlebar-divider" aria-hidden="true"></span>
+          <span class="scope-name">All events</span>
+        </div>
+
+        <div class="titlebar-status" id="titlebar-status" aria-live="polite"></div>
+
+        <div class="titlebar-actions">
+          <span class="local-context">Local job record</span>
+          <button class="quiet-button" id="open-keys" type="button">
+            <kbd>?</kbd> Keys
+          </button>
+          <button class="quiet-button" id="close-activity" type="button">
+            Close Activity <kbd>Esc</kbd>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace" id="activity-workspace">
+        <section class="task-strip" aria-labelledby="activity-job">
+          <div>
+            <p class="eyebrow">Background work · durable local history</p>
+            <h1 id="activity-job">See what is working and what needs you</h1>
+          </div>
+          <p class="task-consequence">
+            Jobs continue when you leave. Their originating screen also keeps
+            the current progress or recovery action.
+          </p>
+        </section>
+
+        <section class="activity-layout" aria-label="Background work and history">
+          <nav class="scope-rail" aria-labelledby="scope-title">
+            <header class="rail-header">
+              <h2 id="scope-title">Show</h2>
+              <span id="job-count">0 records</span>
+            </header>
+
+            <div class="scope-groups" id="scope-groups">
+              <div class="scope-group">
+                <p>State</p>
+                <button class="scope-button" type="button" data-filter="all">
+                  <span>Recent activity</span><span data-count-for="all"></span>
+                </button>
+                <button class="scope-button" type="button" data-filter="active">
+                  <span>Active</span><span data-count-for="active"></span>
+                </button>
+                <button class="scope-button" type="button" data-filter="attention">
+                  <span>Needs attention</span><span data-count-for="attention"></span>
+                </button>
+                <button class="scope-button" type="button" data-filter="history">
+                  <span>Recent history</span><span data-count-for="history"></span>
+                </button>
+              </div>
+
+              <div class="scope-group event-scopes">
+                <p>Event</p>
+                <button class="scope-button" type="button" data-event="">
+                  <span>All events</span>
+                </button>
+                <button class="scope-button" type="button" data-event="jpo">
+                  <span>Jalapeño Open 2026</span>
+                </button>
+                <button class="scope-button" type="button" data-event="mens">
+                  <span>Men's Grass Tournament</span>
+                </button>
+                <button class="scope-button" type="button" data-event="audit">
+                  <span>Audit Event</span>
+                </button>
+                <button class="scope-button" type="button" data-event="blocked">
+                  <span>Blocked Event</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="rail-boundary">
+              Start work from Ingest, Deliver, or Handoff. Activity records and
+              recovers it; Activity does not invent a second launch surface.
+            </p>
+          </nav>
+
+          <section class="records-panel" aria-labelledby="records-title">
+            <header class="records-header">
+              <div>
+                <p class="eyebrow" id="records-eyebrow">All events</p>
+                <h2 id="records-title" tabindex="-1">Recent activity</h2>
+              </div>
+              <label class="search-field" for="activity-search">
+                <span aria-hidden="true">⌕</span>
+                <input
+                  id="activity-search"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Search jobs, events, or files"
+                  aria-label="Search jobs, events, or files"
+                >
+                <kbd>⌘F</kbd>
+              </label>
+            </header>
+
+            <div
+              class="job-list"
+              id="job-list"
+              role="listbox"
+              aria-label="Activity records"
+            ></div>
+
+            <div class="empty-state" id="empty-state" hidden></div>
+          </section>
+
+          <aside class="detail-panel" id="detail-panel" aria-labelledby="detail-title">
+            <header class="detail-header">
+              <div>
+                <p class="eyebrow">Selected record</p>
+                <h2 id="detail-title" tabindex="-1">Choose background work</h2>
+              </div>
+              <span class="detail-time" id="detail-time"></span>
+            </header>
+
+            <div id="job-detail"></div>
+          </aside>
+        </section>
+
+        <section class="trust-line" aria-label="Activity ownership boundaries">
+          <span>Queued and running are active</span>
+          <span>Retry creates a new record</span>
+          <span>Completed work stays preserved</span>
+          <span>Editorial decisions stay in Review</span>
+        </section>
+      </main>
+
+      <section class="origin-surface" id="origin-surface" hidden aria-label="Collapsed Activity example">
+        <div>
+          <p class="eyebrow">Deliver · Jalapeño Open 2026</p>
+          <h1>Reviewed clips</h1>
+          <p>
+            Activity is collapsed. The current job remains visible here and in
+            the strip below.
+          </p>
+        </div>
+      </section>
+
+      <button
+        class="activity-strip"
+        id="activity-strip"
+        type="button"
+        aria-controls="activity-workspace"
+        aria-expanded="true"
+      ></button>
+
+      <footer class="status-bar">
+        <p id="status-message" role="status" aria-live="polite"></p>
+        <label class="prototype-switcher">
+          <span>Prototype state</span>
+          <select id="scenario-select" aria-label="Choose prototype state">
+            <option value="mixed">Mixed work</option>
+            <option value="running">Running</option>
+            <option value="queued">Queued</option>
+            <option value="attention">Needs attention</option>
+            <option value="idle">Idle history</option>
+            <option value="empty">No history</option>
+          </select>
+        </label>
+      </footer>
+    </div>
+
+    <dialog class="keys-dialog" id="keys-dialog" aria-labelledby="keys-title">
+      <header class="dialog-header">
+        <div>
+          <p class="eyebrow">Keyboard reference</p>
+          <h2 id="keys-title">Activity controls</h2>
+        </div>
+        <button class="icon-button" id="close-keys" type="button" aria-label="Close keyboard reference">×</button>
+      </header>
+      <div class="key-grid">
+        <div><kbd>↑</kbd><kbd>↓</kbd><span>Move through records</span></div>
+        <div><kbd>Space</kbd><span>Show or hide the selected log</span></div>
+        <div><kbd>↵</kbd><span>Focus the selected record's originating screen</span></div>
+        <div><kbd>⌘F</kbd><span>Search Activity history</span></div>
+        <div><kbd>Esc</kbd><span>Close a disclosure, then Activity</span></div>
+        <div><kbd>?</kbd><span>Open this reference</span></div>
+      </div>
+      <p class="dialog-boundary">
+        Cancel and retry have no single-key shortcut. They require focus on the
+        named button and show their consequence before the state changes.
+      </p>
+    </dialog>
+
+    <script src="./app.js?rev=20260727-activity-v1"></script>
+  </body>
+</html>

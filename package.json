@@ -1,0 +1,53 @@
+{
+  "name": "film-room-workspace",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/portal",
+    "build": "npm run build -w apps/portal",
+    "typecheck": "npm run typecheck -w apps/portal",
+    "copy:check": "node tools/lib/encounter-audit.mjs --root=. --strict",
+    "manifest:check": "BP=\"${BLUEPRINT_HOME:-$HOME/Workspace/dev/tools/blueprint}\"; node \"${BP/#\\~/$HOME}/template/tools/lib/actor-output.mjs\" actor-output.yml --root .",
+    "manifest:gate": "BP=\"${BLUEPRINT_HOME:-$HOME/Workspace/dev/tools/blueprint}\"; node \"${BP/#\\~/$HOME}/template/tools/lib/actor-output.mjs\" actor-output.yml --root . --gate",
+    "derive": "BP=\"${BLUEPRINT_HOME:-$HOME/Workspace/dev/tools/blueprint}\"; node \"${BP/#\\~/$HOME}/template/tools/lib/account-derive.mjs\" --root .",
+    "index": "npm run derive && python3 pipeline/operator_index.py",
+    "sync:docs": "mkdir -p apps/portal/public/reports && cp data/reports/decision-aid.html apps/portal/public/scope.html && find data/reports -maxdepth 1 -name '*.html' ! -name 'decision-aid.html' -exec cp {} apps/portal/public/reports/ \\;",
+    "deploy:portal": "npm run sync:docs && npm run build && npm run copy:check && npm run lint:portal && npm run walk:portal && npx wrangler pages deploy apps/portal/dist --project-name=film-room-portal --branch private-beta-kit --commit-dirty=true",
+    "lint:package": "BP=\"${BLUEPRINT_HOME:-$HOME/Workspace/dev/tools/blueprint}\"; node \"${BP/#\\~/$HOME}/template/tools/lib/recipient-safety.mjs\" lint --root . --output event-delivery-report --package data/reports",
+    "lint:portal": "BP=\"${BLUEPRINT_HOME:-$HOME/Workspace/dev/tools/blueprint}\"; node \"${BP/#\\~/$HOME}/template/tools/lib/recipient-safety.mjs\" lint --root . --output provenance-portal --package apps/portal/dist",
+    "walk:portal": "BP=\"${BLUEPRINT_HOME:-$HOME/Workspace/dev/tools/blueprint}\"; node \"${BP/#\\~/$HOME}/template/tools/lib/portal-derive.mjs\" --root . --check apps/portal/dist",
+    "attest:package": "BP=\"${BLUEPRINT_HOME:-$HOME/Workspace/dev/tools/blueprint}\"; node \"${BP/#\\~/$HOME}/template/tools/lib/recipient-safety.mjs\" attest --root . --output event-delivery-report --package data/reports --by",
+    "launch:contract": "python3 scripts/validate-launch-contract.py",
+    "release:stage": "python3 apps/shell/scripts/stage-release.py",
+    "release:build": "bash apps/shell/scripts/build-release.sh",
+    "release:check": "bash scripts/release-check.sh all",
+    "vision:v2:check": "bash scripts/vision-v2-check.sh",
+    "vision:review:test": "npm test --workspace @film-room/vision-review-worker",
+    "vision:review:check": "npm run check --workspace @film-room/vision-review-worker",
+    "vision:v2:dfine-smoke": "python3 pipeline/vision/smoke_dfine_n_v2.py",
+    "vision:v2:dfine-env": "bash scripts/vision-dfine-smoke-env.sh",
+    "vision:v2:dfine-coreml-probe": "python3 pipeline/vision/probe_dfine_n_coreml_v2.py",
+    "vision:v2:dfine-coreml-env": "bash scripts/vision-dfine-coreml-probe-env.sh",
+    "vision:v2:yolox-coreml-probe": "python3 pipeline/vision/probe_yolox_tiny_coreml_v2.py",
+    "vision:v2:yolox-coreml-env": "bash scripts/vision-yolox-coreml-probe-env.sh",
+    "vision:v2:yolox-local-backward": "python3 pipeline/vision/probe_yolox_tiny_local_backward_v2.py",
+    "vision:v2:yolox-mps-model-port": "python3 pipeline/vision/probe_yolox_tiny_mps_model_port_v2.py",
+    "vision:v2:yolox-mps-assignment-loss-port": "python3 pipeline/vision/probe_yolox_tiny_mps_assignment_loss_port_v2.py",
+    "vision:v2:yolox-mps-trainer-loop": "python3 pipeline/vision/probe_yolox_tiny_mps_trainer_loop_v2.py",
+    "vision:v2:yolox-synthetic-coco-trainer": "python3 pipeline/vision/probe_yolox_tiny_synthetic_coco_trainer_v2.py",
+    "vision:v2:yolox-safe-checkpoint-recovery": "python3 pipeline/vision/probe_yolox_tiny_safe_checkpoint_recovery_v2.py",
+    "vision:v2:yolox-lifecycle-transitions": "python3 pipeline/vision/probe_yolox_tiny_lifecycle_transitions_v2.py",
+    "vision:v2:yolox-ema-recovery": "python3 pipeline/vision/probe_yolox_tiny_ema_recovery_v2.py",
+    "vision:v2:yolox-evaluator-conformance": "python3 pipeline/vision/probe_yolox_tiny_evaluator_conformance_v2.py",
+    "vision:v2:yolox-pretraining-freeze-check": "python3 tests/test_vision_yolox_pretraining_freeze_v2.py",
+    "vision:v2:yolox-training-environment-check": "python3 tests/test_vision_yolox_training_environment_v2.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@tauri-apps/cli": "2.11.2"
+  },
+  "license": "AGPL-3.0-only"
+}

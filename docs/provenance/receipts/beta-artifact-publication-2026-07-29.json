@@ -1,0 +1,109 @@
+{
+  "schema": "film-room-beta-artifact-publication-v1",
+  "captured_at_utc": "2026-07-29T14:21:24Z",
+  "authority": {
+    "decision": "decisions/0055-unsigned-cross-platform-beta-test-distribution.md",
+    "distribution_scope": "exact unsigned public-with-link test artifacts",
+    "signing_authorized": false
+  },
+  "storage": {
+    "provider": "Cloudflare R2",
+    "bucket": "film-room-beta-kit",
+    "public_base_url": "https://pub-d00a690361b94f6593ee777b13773ba2.r2.dev",
+    "credential_material_recorded": false
+  },
+  "publication_contract": {
+    "authenticated_exact_key_absent_before_upload": true,
+    "public_exact_url_returned_404_before_upload": true,
+    "client_immutable_mode": true,
+    "older_objects_overwritten": false,
+    "server_atomic_conditional_creation_claimed": false,
+    "full_authenticated_readback_required": true,
+    "full_public_readback_required": true
+  },
+  "artifacts": [
+    {
+      "platform": "macos-arm64",
+      "source_revision": "310b7be6650e4eb6bc402cf11a2e03ce0b438a5c",
+      "candidate_receipt": "docs/provenance/receipts/macos-unsigned-beta-test-2026-07-29.json",
+      "candidate_receipt_sha256": "a1ab10a88577ed0cffe2bf251efd0f1596cab7b9022e1e3ea77d3954abf41217",
+      "filename": "Film-Room-0.1.0-arm64-unsigned.dmg",
+      "byte_count": 576186680,
+      "sha256": "be4c58a8c6e15df75ec20242ad65ceee2ecd448a7f20015732f29cd2e571402e",
+      "object_key": "releases/0.1.0/be4c58a8/Film-Room-0.1.0-arm64-unsigned.dmg",
+      "public_url": "https://pub-d00a690361b94f6593ee777b13773ba2.r2.dev/releases/0.1.0/be4c58a8/Film-Room-0.1.0-arm64-unsigned.dmg",
+      "object_created_at_utc": "2026-07-29T14:20:47Z",
+      "authenticated_metadata": {
+        "byte_count": 576186680,
+        "content_type": "application/x-apple-diskimage",
+        "storage_tier": "STANDARD"
+      },
+      "authenticated_full_readback": {
+        "completed": true,
+        "sha256": "be4c58a8c6e15df75ec20242ad65ceee2ecd448a7f20015732f29cd2e571402e"
+      },
+      "public_full_readback": {
+        "completed": true,
+        "sha256": "be4c58a8c6e15df75ec20242ad65ceee2ecd448a7f20015732f29cd2e571402e"
+      },
+      "public_head": {
+        "status": 200,
+        "content_type": "application/x-apple-diskimage",
+        "content_length": 576186680,
+        "accept_ranges": "bytes",
+        "last_modified": "Wed, 29 Jul 2026 14:20:47 GMT",
+        "etag": "\"38cf220efc7673c368e11aefa412a9dd-9\"",
+        "etag_is_content_hash": false
+      }
+    },
+    {
+      "platform": "windows-x64",
+      "source_revision": "ff79e4b7d9f9c6fefe516ad2a30fe79e8c6c1fca",
+      "candidate_receipt": "docs/provenance/receipts/windows-unsigned-w2-2026-07-29.json",
+      "candidate_receipt_sha256": "69bd5ea2e864e64f71255c14cf05f8e7b8385a6fac8e1d2d1835f1d8eecdfe6a",
+      "filename": "Film-Room-0.1.0-x64-unsigned-setup.exe",
+      "byte_count": 243150747,
+      "sha256": "82bf84f2015903b6abb8723086e0e6ea0a2d8bf903161aaf1eaf53f9c9999280",
+      "object_key": "releases/0.1.0/82bf84f2/Film-Room-0.1.0-x64-unsigned-setup.exe",
+      "public_url": "https://pub-d00a690361b94f6593ee777b13773ba2.r2.dev/releases/0.1.0/82bf84f2/Film-Room-0.1.0-x64-unsigned-setup.exe",
+      "object_created_at_utc": "2026-07-29T14:20:52Z",
+      "authenticated_metadata": {
+        "byte_count": 243150747,
+        "content_type": "application/vnd.microsoft.portable-executable",
+        "storage_tier": "STANDARD"
+      },
+      "authenticated_full_readback": {
+        "completed": true,
+        "sha256": "82bf84f2015903b6abb8723086e0e6ea0a2d8bf903161aaf1eaf53f9c9999280"
+      },
+      "public_full_readback": {
+        "completed": true,
+        "sha256": "82bf84f2015903b6abb8723086e0e6ea0a2d8bf903161aaf1eaf53f9c9999280"
+      },
+      "public_head": {
+        "status": 200,
+        "content_type": "application/vnd.microsoft.portable-executable",
+        "content_length": 243150747,
+        "accept_ranges": "bytes",
+        "last_modified": "Wed, 29 Jul 2026 14:20:52 GMT",
+        "etag": "\"7b51dbb5523ee082fb1fa6dc9361549c-4\"",
+        "etag_is_content_hash": false
+      }
+    }
+  ],
+  "claims": {
+    "exact_public_transport_available": true,
+    "native_macos_install_proven": false,
+    "native_windows_execution_proven": false,
+    "support_or_compatibility_proven": false,
+    "signed_or_notarized": false,
+    "same_revision_cross_platform": false,
+    "beta_ready": false,
+    "release_ready": false
+  },
+  "private_data": {
+    "private_footage_accessed_or_uploaded": false,
+    "vision_data_or_annotations_accessed_or_uploaded": false,
+    "production_analysis_accessed_or_uploaded": false
+  }
+}

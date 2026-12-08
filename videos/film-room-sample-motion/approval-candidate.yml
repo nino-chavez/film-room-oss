@@ -1,0 +1,88 @@
+candidate:
+  composition_id: film-room-sample-motion
+  status: rendered-and-verified
+  render_allowed: true
+  approved_by: workspace-owner-via-chat
+  approved_at: 2026-07-22T22:45:38Z
+  rendered_at: 2026-07-22T22:47:12Z
+  final_asset_sha256: c0022c6c059643f9982c22f8ee5067b3f302edf6881546fb4ae43e02eda124f2
+  final_asset: pipeline/sample/film-room-sample.mp4
+  duration_seconds: 6
+  fps: 30
+  canvas: 1920x1080
+  audio: none
+  privacy: synthetic-no-people-logos-teams-sponsors-or-third-party-media
+  product_job: review-pause-decide-handoff
+
+source_hashes:
+  videos/film-room-sample-motion/BRIEF.md: 2a51236dd598d58c6854dcbd80d16984fe62cf8caf88e6ffa973d2498f9ee19b
+  videos/film-room-sample-motion/shot-plan.json: 8be3f061baf43a39147049e7fc15be3c1ed5f1f8c12a3db2b62b83afa75a0888
+  videos/film-room-sample-motion/index.html: 6fb8cc402238df74781353960156a7ff5891716a4a9f76b957b93bdd11d5722d
+  videos/film-room-sample-motion/index.motion.json: 5f8f858f442e164b8c88d0fdd680e9d55b2f0b29f248862c3934506f66ed3560
+  videos/film-room-sample-motion/package.json: 85e99c0a4fe37d6189e8ef070c5ff03f73a70e6a7bddb2c1b3e48003ec5ec033
+
+proof_frames:
+  - at_seconds: 0.5
+    role: review
+    path: videos/film-room-sample-motion/snapshots/frame-00-at-0.5s.png
+    sha256: a7deb1a76fc9c9b8ce6f851448eb0f2788b9585fbe06b3b5f323fca5836e8660
+    width: 1920
+    height: 1080
+  - at_seconds: 2.4
+    role: pause
+    path: videos/film-room-sample-motion/snapshots/frame-01-at-2.4s.png
+    sha256: b469b4e4bd4db4ec5675ccfaa33d843826a54b4e3385d8cd1ffc5f1c71916eda
+    width: 1920
+    height: 1080
+  - at_seconds: 3.6
+    role: decide
+    path: videos/film-room-sample-motion/snapshots/frame-02-at-3.6s.png
+    sha256: e2f71e49efe83279679935974fa563822ad502475cfcca841d0df7f8f13c4494
+    width: 1920
+    height: 1080
+  - at_seconds: 5.4
+    role: handoff
+    path: videos/film-room-sample-motion/snapshots/frame-03-at-5.4s.png
+    sha256: 20c450d3a4a09e9437d9d656252a44da91678c502baa4fa384b815307f4d3866
+    width: 1920
+    height: 1080
+
+validation:
+  command: npm run check -- --json
+  hyperframes_version: 0.7.68
+  checked_at: 2026-07-22
+  expected_result: pass
+  required_errors: 0
+  required_runtime_errors: 0
+  required_contrast_failures: 0
+  required_motion_assertions: 9
+  accepted_warning:
+    code: timeline_track_too_dense
+    rationale: >-
+      The four mutually exclusive beats form one six-second, single-path teaching
+      unit. Splitting them into sub-compositions would add indirection without
+      improving the review or render contract.
+  source_hash_amendments:
+    - file: videos/film-room-sample-motion/package.json
+      from: ebf19db5fd737788b9b7d01c6aadf5846c98cd0ec8712c259d7a9b88ddb71576
+      to: 85e99c0a4fe37d6189e8ef070c5ff03f73a70e6a7bddb2c1b3e48003ec5ec033
+      commit: 01250e1
+      amended_at: 2026-08-11
+      reason: >-
+        Commit 01250e1 added "license": "AGPL-3.0-only" to all seven package.json
+        files as gate 4 of Decision 0065, and did not re-record this hash. The
+        addition is package metadata; it is not read by the composition, the
+        check, or the render. The approved render is unchanged and still hashes
+        to final_asset_sha256, which is the evidence that re-recording here does
+        not launder a content change. The four proof frames are unchanged.
+  studio_source_note: >-
+    Before approval, Studio assigned stable data-hf-id attributes and normalized
+    HTML formatting. The workspace owner approved that live preview. The source
+    hash above is the exact Studio-normalized file used for the approved render;
+    rendered-frame inspection confirmed no visual drift from the proof frames.
+
+approval_questions:
+  - Should this exact animation become Film Room's built-in practice clip?
+  - Do the words, colors, sports imagery, pacing, tone, and visual style feel right?
+  - Does review, pause, decide, and handoff describe the lesson we want to teach?
+  - May this exact candidate be rendered as a silent six-second MP4 and added to the installer?

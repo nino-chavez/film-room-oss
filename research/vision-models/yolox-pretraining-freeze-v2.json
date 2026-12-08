@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "freeze_policy_id": "film-room-yolox-pretraining-freeze/2",
+  "recorded_at": "2026-07-29",
+  "evidence_kind": "non-private-yolox-pretraining-freeze-policy-not-training-authorization",
+  "authority": {
+    "decision": {
+      "id": "0056",
+      "path": "decisions/0056-yolox-tiny-pretraining-freeze.md",
+      "sha256": "fc89b0c441ecd5a96e87692df0a82c46b179ca0be274551581e31375fcdbe168"
+    },
+    "parent_decision": {
+      "id": "0050",
+      "path": "decisions/0050-film-room-vision-and-windows-rebaseline.md",
+      "sha256": "d584d146c6b3a341aa7c084234aaacca7387bd4767e9041c2c4a4ec767aea9af"
+    },
+    "human_calibration_gate": "open",
+    "private_annotation_gate": "open",
+    "validation_evaluation_authorization": "undecided",
+    "locked_test_state": "closed"
+  },
+  "candidate_provenance": {
+    "candidate_id": "yolox-tiny",
+    "source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+    "source_git_tree_sha1": "af8a2d5d05d6989497f1eae2b4d4290eccbcc1db",
+    "source_archive_sha256": "103b59b2d679f2ab829e7f7bf348242c400efa925a4adb262cbf3dd375c4ec0c",
+    "source_file_content_map_sha256": "3692b6e72bcd24d1f2751369919d1a7b8e140d57157c0d25085c29c8f27c1931",
+    "source_license_observation": "Apache-2.0 license file observed and hash-bound; no checkpoint, training-data, derived-weight, or distribution-rights conclusion",
+    "source_registry": {
+      "path": "research/vision-models/candidate-sources-v2.json",
+      "sha256": "c581d36b21d4c935c2fc72245d8d0bacacd164907b476d0e3ce048bc24721af0"
+    },
+    "source_provenance": {
+      "path": "research/vision-models/yolox-source-provenance-v2.json",
+      "sha256": "c238274add6dd1b0f9fd0853935af68f9da699be878cffcd650ad3855787941d"
+    },
+    "mechanism_index": {
+      "path": "research/vision-models/yolox-training-mechanism-index-v2.json",
+      "sha256": "423677ede7923561111d87061af62b595ac0665436159cca075a5a2cfe8ad02b",
+      "evidence_revision": "a2644bcd64fd3972ac759abc68a331ea00dc5519"
+    },
+    "safe_checkpoint_receipt": {
+      "path": "research/vision-models/yolox-safe-checkpoint-recovery-v2.json",
+      "sha256": "53c30f5a85dc8fc76066fa83e8a722603941c8d7da4d7fc94ca8a0f85501db26"
+    },
+    "safe_checkpoint_implementation": {
+      "path": "pipeline/vision/safe_checkpoint_v2.py",
+      "sha256": "27c9e402a62f2f89dc35e42a2da0b323bb1c9dfbac01035583314643d4336c28",
+      "format": "film-room-safe-trainer-checkpoint-v1",
+      "native_publication_scope": "Darwin-and-Linux-no-replace-only-Windows-unproven"
+    },
+    "evaluator_receipt": {
+      "path": "research/vision-models/yolox-evaluator-conformance-v2.json",
+      "sha256": "ece9096441ea0ff289a23e90d9552c03f2c3a087b8bbe195c191fd64f8ec7b16"
+    },
+    "score_policy": {
+      "path": "research/vision-models/score-policy-v2.json",
+      "sha256": "51eb6658dd5c7b7686eb661f5a6f47962593b652d1173f4e3ad42c076bf7827a"
+    },
+    "mechanism_evidence_patch_order": [
+      {
+        "path": "research/vision-models/patches/yolox-mps-grid-device-v2.patch",
+        "sha256": "2d09fb7c6cd07fc532aa561ca11aed505965d673e60cd4bd5abbcb755e0f59dc"
+      },
+      {
+        "path": "research/vision-models/patches/yolox-mps-assignment-loss-types-v2.patch",
+        "sha256": "ea42d9744a62231ec760e70f0f0fabc1a2e4f75b259cf51bad870651c33d1ec5"
+      },
+      {
+        "path": "research/vision-models/patches/yolox-mps-single-device-trainer-v2.patch",
+        "sha256": "980746e0eea405d5593fa7bb9a828f0aec3ce3ce62bdedfb3917a4f57d7a3a86"
+      },
+      {
+        "path": "research/vision-models/patches/yolox-synthetic-coco-trainer-observers-v2.patch",
+        "sha256": "89400d287f2ad454918780d38098a72ed56381386d4260d4fe34d06db2866d66"
+      },
+      {
+        "path": "research/vision-models/patches/yolox-safe-checkpoint-resume-v2.patch",
+        "sha256": "42e3b71a1f58911e8c3af90d00aba43fb29cd2189a47c3ec3a8f5bfcec8a7fe6"
+      },
+      {
+        "path": "research/vision-models/patches/yolox-synthetic-lifecycle-transitions-v2.patch",
+        "sha256": "0c2edaec7335d22206bbc759f9c505aaa98d34a0796ba9f6e937f30c79c89e6a"
+      },
+      {
+        "path": "research/vision-models/patches/yolox-ema-checkpoint-recovery-v2.patch",
+        "sha256": "0edc2ad8bf6aa9ba19d72d9fbeda3c62b426c3aea9ce7baf186be9f9081c80a4"
+      },
+      {
+        "path": "research/vision-models/patches/yolox-generated-evaluator-conformance-v2.patch",
+        "sha256": "6deb5c5081c0a6592c1d68f84d63a5d04a62ffb0d79529f489086b624fa22385"
+      }
+    ],
+    "mechanism_patch_scope": "generated-mechanism-evidence-only-not-real-training-source",
+    "candidate_eligible": false,
+    "candidate_selected": false,
+    "model_quality_measured": false
+  },
+  "starting_checkpoint": {
+    "mode": "unresolved-forbidden",
+    "path": null,
+    "sha256": null,
+    "accepted": false,
+    "pretrained_weight_loading_allowed": false,
+    "random_initialization_decision": "open"
+  },
+  "environment": {
+    "status": "purpose-specific-lock-frozen-not-installed-or-training-authorized",
+    "python": "3.12.11",
+    "platform": "aarch64-apple-darwin",
+    "device": "mps",
+    "mps_cpu_fallback_allowed": false,
+    "network_access_allowed": false,
+    "third_party_logging_allowed": false,
+    "input": {
+      "path": "research/vision-models/environments/yolox-training.in",
+      "sha256": "5f89b7d8b78abd5916797ecd925aae831f75fecd525017ad2f499be6a30195a6"
+    },
+    "lock": {
+      "path": "research/vision-models/environments/yolox-training.lock",
+      "sha256": "acdce200765681441bdab17ea87d8dcd0b76d990bea417588c6de0121ed6058c"
+    },
+    "runtime_distribution_verification_required": true
+  },
+  "configuration_boundary": {
+    "architecture": {
+      "depth": 0.33,
+      "width": 0.375,
+      "input_size": [
+        416,
+        416
+      ],
+      "test_size": [
+        416,
+        416
+      ],
+      "class_count": 2,
+      "coco_category_ids": {
+        "person": 1,
+        "volleyball": 2
+      },
+      "loader_internal_labels": {
+        "person": 0,
+        "volleyball": 1
+      },
+      "mixup": false,
+      "mosaic_scale": [
+        0.5,
+        1.5
+      ]
+    },
+    "required_exact_fields": [
+      "batch_size",
+      "max_epochs",
+      "warmup_epochs",
+      "no_augmentation_epochs",
+      "data_workers",
+      "optimizer",
+      "scheduler",
+      "ema",
+      "amp",
+      "cache",
+      "distributed",
+      "random_resize",
+      "checkpoint_cadence"
+    ],
+    "safe_recovery_boundary": "single-process-zero-worker-epoch-boundary-only",
+    "numeric_configuration_status": "externally-supplied-before-pretraining-receipt"
+  },
+  "search_budget": {
+    "fixed_run_seeds": [
+      1103,
+      2203,
+      3301,
+      4409,
+      5501
+    ],
+    "trial_count": 5,
+    "hyperparameter_search_allowed": false,
+    "retry_outside_budget_allowed": false,
+    "maximum_wall_clock_seconds_per_run": null,
+    "maximum_total_wall_clock_seconds": null,
+    "maximum_checkpoint_bytes_per_run": null,
+    "maximum_output_bytes_total": null,
+    "on_exceed": "abort-no-retry",
+    "status": "numeric-budget-open"
+  },
+  "product_runtime_budget": {
+    "representative_event_alias": null,
+    "maximum_packaged_wall_clock_seconds": null,
+    "maximum_peak_memory_bytes": null,
+    "maximum_native_model_bytes": null,
+    "maximum_package_increase_bytes": null,
+    "status": "human-product-budget-open"
+  },
+  "training_input_boundary": {
+    "candidate_id": "yolox-tiny",
+    "required_detector_arm_receipt": "DETECTOR-ARM-BOUNDARY.json",
+    "required_expected_receipt_sha256": true,
+    "included_splits": [
+      "train",
+      "validation"
+    ],
+    "test_split_included": false,
+    "crowd_or_ignore_policy": "exclude-entire-image",
+    "tracked_private_export_allowed": false,
+    "materialized_export_present": false
+  },
+  "model_export_boundary": {
+    "safe_local_checkpoint_allowed_after_separate_training_authority": true,
+    "onnx_export_allowed": false,
+    "coreml_export_allowed": false,
+    "windows_runtime_export_allowed": false,
+    "public_weight_export_allowed": false,
+    "third_party_transfer_allowed": false,
+    "derived_weight_distribution_allowed": false,
+    "production_package_integration_allowed": false
+  },
+  "gate_ledger": {
+    "pretraining_freeze_receipt_emitted": false,
+    "real_training_authorized_by_this_policy": false,
+    "real_training_performed": false,
+    "validation_evaluation_authorized": false,
+    "locked_test_opened": false,
+    "checkpoint_accepted": false,
+    "candidate_eligible": false,
+    "candidate_selected": false,
+    "model_quality_demonstrated": false,
+    "derived_weight_distribution_allowed": false,
+    "production_cutover_eligible": false
+  }
+}

@@ -1,0 +1,198 @@
+# prescription.yml — midstream Stage 2 (decisions/0007 re-declaration, 2026-07-21)
+#
+# What changes to make film-room installable by a second operator, why, against
+# what evidence. Scope is the standalone-app blast radius (ADR-0003 shape b,
+# operator fork decision 2026-07-21: skip WTP, build the distributable, App
+# Store considered). Ordered by impact descending. Items already landed by the
+# strangler slices are kept IN the prescription with their commits — this file
+# was written after the work began (the stamp was overdue); recording them here
+# is what makes the record match the encounter.
+#
+# Evidence base (Stage 0/1, already on disk):
+#   research/current-state/portability-audit.md   — 17 items / 5 files + plist,
+#     plus "Encountered evidence — cold walk #1" (issue #1: 19 min clone-to-pass,
+#     3 interventions, all install-time)
+#   tests/golden/                                  — same-outcome contract
+#   research/current-state/club-one-director-interest.md — second-person trigger record
+
+items:
+  - what: "Self-contained app bundle: Tauri shell supervising serve.py with vendored CPython 3.12 + pinned pip stack + static GPL ffmpeg/ffprobe (libvidstab) + torch/ultralytics + YOLO weights"
+    why: "Every cold-walk wall was install-time environment (python floor, ffmpeg-without-vidstab), none pipeline logic — bundling the runtime deletes the whole failure class; jobs spawn via sys.executable so the vendored interpreter propagates unaided"
+    impact: high
+    evidence: "research/current-state/portability-audit.md § Encountered evidence (findings 1,3); apps/shell/scripts/fetch-vendor.sh (pins + capability gate); landed 0f2e99f + 85d2d75 + 9289175, golden check PASSED through the vendored stack"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/shell/get-the-tool-running-on]
+
+  - what: "First-run doctor/wizard: UI surface that probes capability (ffmpeg filters, storage mount resolves via DB, brand assets) and collects operator.json + brand-assets.json values"
+    why: "Presence-vs-capability is the audit's master finding — python present/wrong version, mount present/wrong account, ffmpeg present/wrong build; a new user gets UI configuration, not a python script (operator's own bar)"
+    impact: high
+    evidence: "research/current-state/portability-audit.md § Encountered evidence (all 3 findings); tools/bootstrap_golden.sh doctor probes are the engineer-facing prototype of each check. LANDED 2026-07-21 (commit 9559f10, verified on disk 2026-07-21 night): pipeline/setup.html + GET /api/doctor + POST /api/setup/{operator,brand}. Seven capability checks, not presence checks — ffmpeg (probed for the vidstab/colortemperature FILTERS, not the binary), ffprobe, footage archive (path resolves on THIS machine), finished-work folder, camera file pattern, brand marks, library count — plus the slow analysis-engine probe on its own endpoint (imports torch in a child so 'no GPU' and 'stack broken' stay different fixes). _first_run() serves the setup surface only when nothing is configured AND nothing is ingested; /setup stays reachable for edits after. The brand step copies marks into the app (I-2) and grades unconfigured / named-but-missing / corrupt apart. Recorded late: this item read OPEN in the prescription for a day after it shipped — the record-vs-encounter gap this initiative is named around, caught by auditing items against disk"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/shell/get-the-tool-running-on]
+
+  - what: "Developer ID signing + notarization + DMG; GPL ffmpeg shipped as arms-length exec'd sidecar with source offer"
+    why: "The sellable artifact (shape b, Wideframe comp) — unsigned bundles do not distribute; MAS is blocked until the stabilizer swap so v1 is direct DMG"
+    impact: high
+    evidence: "decisions/0003-output-layer-shape.md decision 3 (native = packaging decision, Wideframe comp) + decisions/0007 § licensing wall (GPL/MAS rationale); vid.stab README requires --enable-gpl (verified at source 2026-07-21); ad-hoc deep codesign over 195 nested Mach-Os verified strict as the dress rehearsal. SUPERSEDED 2026-07-21 evening: the app now carries a real Developer ID Application signature (Abelino Chavez, Team 34VZ63G58M; hardened runtime, flags 0x10000 — verified with codesign -dv against the built bundle 2026-07-21 night), apps/shell/scripts/sign-notarize.sh is the committed chain, and notarization submission c4c45530 has been In Progress in Apple's queue since 2026-07-21T23:07Z. First submission from a new team can sit for hours to days (Apple DTS: 'in-depth analysis', team-level, usually clears in a day or two). NOT YET DONE: the stapled app, the DMG, and the final spctl assessment — the chain runs unattended and completes them when Apple answers. T+7 checkpoint clock started at account approval, 2026-07-21. BUNDLE TRIMMED 2026-07-21 night (~301M, 23%, taking the app from 1.3G to about 1.0G — applies at the NEXT build; the in-flight artifact is untouched because its signature is already with Apple). Two sources, two places: apps/shell/scripts/fetch-vendor.sh now prunes polars+_polars_runtime (193M, an ultralytics dependency imported lazily inside result-summary helpers this pipeline never calls), pip (11M — the shipped stack is fixed at vendor-build), and torch/include (61M of C++ headers for compiling extensions nothing here compiles); its gate was widened from 'import PIL, yaml' to the whole shipped stack, which is what catches a prune that went one directory too far. apps/shell/scripts/slim-bundle.sh (new, called as sign-notarize step 0, before signing because it changes bundle contents) restores bin/python and bin/python3 to symlinks — they ARE symlinks in the vendor dir and Tauri's resource copier dereferences them, shipping an 18M interpreter three times — and strips stale __pycache__ from the copied pipeline/, keeping the vendored stdlib's (a real startup cache for code we don't edit). Every prune was verified by moving it aside and re-running the real extractor over a proxy to byte-identical output, not by reading dependency metadata; matplotlib, fontTools, sympy and networkx were each tried and each failed with an ImportError, so they stay"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/shell/get-the-tool-running-on]
+
+  - what: "Windows-portable app code (ADR-0010 W1): analyze.sh/proxies.sh replaced by pipeline/analyze.py (no runtime bash on any platform), POSIX-only job control behind a platform seam (killpg | taskkill /T), file-manager reveal and workbench link fallback per platform, shell resolves python.exe and joins PATH per platform"
+    why: "First confirmed Windows design partner (ADR-0010: Dell XPS, 2026-07-24); the five shipped macOS-bound call sites were the entire app-code port surface — everything else is toolchain (W2) — and landing them first keeps macOS byte-identical while unblocking Windows packaging"
+    impact: high
+    evidence: "decisions/0010-windows-port-scope.md (scope, W1-W4 sequencing); portability-audit item 18 (jobs.py:363,406,415 — the sweep's one missed shipped breaker); landed 6d00227: pytest 6/6, smoke 10/10, release staging PASS with analyze.py, cargo check clean, bash-vs-python A/B parity on the sample corpus including the failure mode"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/shell/get-the-tool-running-on]
+
+  - what: "Operator config seam: machine-specific values (archive_mount_base, workbench_dest, raw_globs) in gitignored config/operator.json with committed example; use-time fixable failures, never import-time"
+    why: "Hardcoded mount/dest/globs were the largest coupling cluster in the audit; use-time failure keeps the console bootable on an unconfigured machine so the wizard has somewhere to run"
+    impact: medium
+    evidence: "research/current-state/portability-audit.md items 3/5/8 (workbench dest, Drive mount base + folder grammar, raw globs — the numbers config/operator.example.json's own _comment records); landed edbf2e3 + f2bdc59, rig-verified cold-encounter on issue #2 (failure messages judged actionable, example fillable without source)"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/shell/get-the-tool-running-on]
+
+  - what: "Device selection seam: hardcoded mps replaced by pick_device() (FILMROOM_DEVICE override -> mps probe -> cpu fallback)"
+    why: "Extraction must degrade on machines without Apple-Silicon mps instead of crashing; the env override mirrors FILMROOM_DB and makes the path testable"
+    impact: medium
+    evidence: "research/current-state/portability-audit.md item 13; landed f5aca5e; tools/smoke_extract.py is the capability probe — the extractor golden gate (baselined outputs) is still open"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/shell/get-the-tool-running-on]
+
+  - what: "CUT class: picks-seed demoted to --picks opt-in; launchd plist + Safari-Add-to-Dock retired by the shell supervising serve.py itself; gallery publishing (photography-repo shell-out + letspepper album grammar, audit items 4/6) CUT from the distributable — the pilot install keeps its working integration, the shipped app excludes it until a pluggable publish-destination seam has a second operator needing it"
+    why: "Event-specific and machine-specific launch ceremony must not ship; the shell owns the server lifecycle so the operator never touches launchctl. The gallery path runs npx tsx against a personal repo with that repo's credentials (jobs.py:37,239,250) — a personal integration no second install can satisfy; CUT is the audit's own predicted disposition for shape b"
+    impact: medium
+    evidence: "research/current-state/portability-audit.md items 1/7/9/12 (ceremony) + items 4/6 §A/§B (gallery: 'SEAM (pluggable publish destinations) or CUT for v1', 'same fate as item 4'); picks opt-in landed edbf2e3; plist retirement demonstrated by the shell lifecycle (spawn -> window -> quit -> child dead)"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/shell/get-the-tool-running-on]
+
+  # North-star adjudication 2026-07-21 (decisions/0008 + memo in
+  # research/commercial/2026-07-21-north-star/): this item is promoted to FIRST
+  # feature build after the signing items (W1) — all three SWOT lenses and all
+  # three candidates ranked it fastest payback. Builds against decisions/0009
+  # (interchange contract).
+  - what: "Clip-map interchange export: film-room emits its adjudicated substrate as the letspepper clip-map CSV (adopt their 25-column schema, don't invent one) so editorial handoff starts from decided truth"
+    why: "The deferral trigger ('parked behind real editing demand') fired 2026-07-21: the letspepper Footage Desk re-reviewed the same 138 jpo clips from scratch — a full duplicate review pass paid in labor — because film-room's 116 keeps/12 picks with rationales were unreachable from that context; direction of truth is substrate -> CSV, imports back are unconfirmed-hint class (the hint-class principle from output-layer-design.md's caption section / blueprint.yml — ADR-0005 itself does not state it)"
+    impact: medium
+    evidence: "letspepper jpo-review/jpo-clip-map.csv (the schema: identity/match-facts/edit-marks/tone/rights columns) + review-seed.json ('visual judgments, not match facts') vs tests/golden/jpo/substrate.json (the same clips, already adjudicated); clip-mapper/index.html Import button is the consumer. LANDED 2026-07-21: pipeline/export_clipmap.py + /api/export/clipmap + Handoff button; consumer-verified with the clip-mapper's own module (recordsFromCsv 138/138, CLIP_COLUMNS exact match, createEditPlans clean — remaining blockers are desk-side human facts by design); golden check passed after the slice"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/deliver/make-outputs-from-what-i]
+
+  # ---- North-star items (decisions/0008, memo deltas 1-11; waves W1/W2/W3
+  # ---- sequence AFTER the signing critical path, never preempting it) ----
+
+  - what: "Editorial role field in the substrate: operator-assigned role tag per pick at review time (hero/support/fast-open/reaction/character-beat), grouped in console, emitted in the clip-map export (W1)"
+    why: "The letspepper run hand-authored this exact taxonomy per event (EDITORIAL-STARTERS.md) because the schema has no concept of it; recording the judgment at review time stops it evaporating; explicitly not ML ordering — the ranker experiment already failed at coin-flip AUC. Acceptance: must not measurably slow the proven 234-clips-in-a-sitting review rate, else the field moves to the pick pass only"
+    impact: medium
+    evidence: "letspepper review-seed.json suggestedRole vocabulary (2026-07-21-letspepper-workflow-encounter.md §4, 15 values, partial list acknowledged); coverage map 'Editorial planning' row: absent-unexamined; output-layer-design.md AUC 0.546/0.552. LANDED 2026-07-21: editorial_roles table (append-only latest-wins; open vocabulary in taxonomy.py EDITORIAL_ROLES, API-validated, no CHECK by design) + e-then-letter chord in the review loop (per-card update, no redraw) + asset_cue column in the clip-map export; golden check passed after the slice. The review-rate acceptance stays open until measured at the next tournament (ADR-0008 adjudication 4)"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/review/decide-the-corpus-fast-with]
+
+  - what: "Rights fields at review time: per-clip footage_credit + rights_status captured in the review pass, stamped into the clip-map export and delivery report; club-level defaults in club profile (W1; amends the former deferred rights-layer item — the full ledger with proof attachments stays trigger-gated per ADR-0008 trigger 4)"
+    why: "The original deferral reason ('serves a distributed-second-operator job') is correct for the full ledger, wrong for the two fields — a multi-club operator republishing other shooters' footage is the current persona; the consumer is the interchange export, not a second operator"
+    impact: medium
+    evidence: "2026-07-21-letspepper-workflow-encounter.md §1 step 7 ('a required field, not a required proof'); FLICKDAY MEDIA mixed-provenance credit rules (creator-editor-lane §1); schema.sql zero rights fields (grep-confirmed). LANDED 2026-07-21: clip_rights table (closed enum, CHECK + taxonomy drift-checked) + w-confirm/override chord + club-profile rights_defaults + one-command backfill (filmroom.py backfill-rights, jpo seeded 138/138) + delivery-report rights line + export via RIGHTS_STATUS_EXPORT (substrate provenance -> consumer clearance enum; discovered constraint recorded as ADR-0009 clause 2 amendment); consumer-verified with the clip-mapper's own module (owned passes their READY_RIGHTS gate, unknown correctly held); golden check passed after the slice"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/review/can-this-be-published-whose]
+
+  - what: "Queue-worth pass: freshness window per approved deliverable; lapsed items resurface in console for a one-key keep/retire/rework decision with recorded rationale, append-only like all substrate decisions; queue health in the delivery report (W2)"
+    why: "Gates measure compliance, not worth — 74 past-due letspepper reels passed every mechanical gate unjudged; a flag and a review list, never an ML worth-scorer (three-domain convergence: judgment stays human); sits fully inside ADR-0005 — nothing posts"
+    impact: medium
+    evidence: "2026-07-21-letspepper-workflow-encounter.md §3 (74/82 past-due, count computed in-session); creator-editor-lane §3 (sharpest cross-incumbent gap); swot-synthesis Opportunity 3 (the structural-moat finding). LANDED 2026-07-21: worth_reviews table (append-only latest-wins; retire's reason enforced by schema CHECK, not UI convention) + pipeline/queue_worth.py + GET/POST /api/worth + a keyboard list on the Deliver surface (s still-worth-it / w rework / x retire, j-k moves, thumbnail per row because a worth pass over labels alone is a rubber stamp) + 'Still to publish' section in the event and season reports. DESIGN NOTE in the module docstring, as the feature plan asked: the plan's unit was 'approved caption + rendered artifact', but there are ZERO caption rows in any DB (dev, fixture, the real 526-clip library), so the unit is the DECIDED CLIP with its destination from the decision already made in review (pick->social, keep->album); the queue is DERIVED from decisions + delivery jobs, never stored, so it cannot rot the way a registry nobody writes to would; the clock runs on FOOTAGE AGE, re-armed by each human look, because what decays is the moment, not the time since the decision. Exercised on real data with no fabrication: 43 lapsed mens-grass picks (shot 2026-06-07, no reel ever rendered) against 116 fresh jpo items. Fix-as-discovered: decision_aid.py counted jpo's DRY-RUN album_publish as a delivery while report.py excluded it — both now call one shared filmroom.done_jobs, so the two club-facing documents cannot disagree about whether an event went out"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/deliver/is-this-queued-item-still]
+
+  - what: "Season rollup report extending pipeline/report.py: events covered, clips reviewed, highlights delivered, median turnaround, queue hygiene, album links — the renewal artifact (W2, must exist before the Club One WTP conversation)"
+    why: "The annual platform fee needs visible value at renewal; the substrate already holds every number, so this is the cheapest delta on the board; also the reference story for club #2"
+    impact: medium
+    evidence: "club-pricing-notes.md Findings 6/9 (carried); pipeline/report.py per-event report shipped; turnaround metric verified fixed (memory turnaround-metric-bug.md, both call sites). LANDED 2026-07-21: report.py --season all|YYYY|YYYY-YYYY — per-event rollup reusing gather()'s queries (median turnaround over real deliveries only, dry runs excluded so no album link for the dry-run publish; club-facing event titles from the recorded delivery_report --title; album links from album_publish album_key + club-profile gallery_url_base, grammar verified at source in the letspepper [album] route which resolves a bare key); rights aggregate rides rights_line; undated events excluded from year filters with a CLI note, never silently; shared _page_css so the two club pages cannot drift; render eyeballed via browse-tool. Queue-hygiene section landed with F14 the same night: a 'Still to publish' line aggregated across the season's events, naming the unreviewed footage the queue deliberately cannot speak for (event-03's 234) rather than omitting it"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/deliver/show-the-seasons-value-at]
+
+  - what: "Golden interchange baseline + brand-kit seam generalization: full-event export snapshot with contract-vs-informational diff rules under tests/golden/, and config/brand-assets.json + club-profile.json generalized from one implicit club to N named clubs (W2; the test half of decisions/0009)"
+    why: "The export is a versioned public contract the moment a second consumer exists; the render chain must resolve brand per club before it grows — the watermark-reel.png near-loss showed the seam is one restructure from breaking"
+    impact: medium
+    evidence: "decisions/0009 clauses 6-7; tests/golden/ render baseline as the proven shape; watermark-reel.png restored untracked from 7e786af^ (commercialization-sequencing.md); swot-synthesis Weakness 7. BASELINE HALF LANDED 2026-07-21: tests/golden/jpo/interchange-baseline.json (full-event CSV + edit plan at contract 1.1) checked by capture_golden.py per interchange-rules.yml — contract diffs fail, informational report, version bump demands deliberate --layer interchange recapture; gate behaviors adversarially verified (identity-column fill, timecode shift, decision flip all fail; prose edits note); the three-layer check is one command. Brand-kit/club-profile seam (I-2) LANDED 2026-07-21 RE-SCOPED: the spec's N-club registry (config/clubs.json, an event-to-club column, a per-club wizard step) was NOT built — no second club exists in the substrate, the config, or a scheduled conversation, and ADR-0008 already gates second-club machinery on club #2 converting (self-serve tier, full rights ledger, trigger 4). A one-entry registry with a NULL club column on every row is the same speculative-registry pattern F14 rejected on evidence. What DID land is the half with present force: pipeline/club.py names the two marks by ROLE (the vertical watermark is the CLUB's co-brand, the horizontal bug is the OPERATOR's own wordmark — that distinction is the whole generalization club #2 needs), and the marks are now VENDORED into the app's config dir instead of referenced by absolute path into the letspepper and flickdaymedia repos. That fragility was real and present: the files move, one was already nearly lost, every render hash-pins them into its manifest, and a bundled .app on a second machine could never resolve a path into a sibling checkout at all. Filenames preserved on copy so manifest keys and hashes are byte-identical (proved by a green golden gate). The setup wizard now COPIES chosen files in (all-or-nothing, so a bad second path leaves no orphan) rather than remembering where they were; the doctor reports both marks by role. Fix-as-discovered: the TRACKED brand-assets.example.json shipped one operator's absolute machine paths — replaced with the vendored form. Registry deferred to club #2 in the ADR-0008 trigger style (armed as trigger 4b). Second fix-as-discovered, found by running the two golden-blind paths: captions.py CRASHED with ValueError whenever the club profile was absent AND config lived outside the repo — i.e. exactly the packaged app, whose CONFIG_DIR is app-data, on exactly the install that most needs the note (first run, nothing configured). Also collapsed four hand-rolled readers of club-profile.json into filmroom.club_profile()"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/deliver/make-outputs-from-what-i]
+
+  - what: "FCPXML/EDL timeline export with apex/play-end markers; vendor-agnostic formats only (W3, after the CSV export has been consumed on one real event)"
+    why: "Hand-edit handoff is a first-class hub output; CSV serves the desk, FCPXML/EDL serves the NLE; vendor-specific formats require a named paying customer (decisions/0009 treadmill budget; PAFACA exposure keeps CapCut project files off the table)"
+    impact: medium
+    evidence: "output-layer-design.md build item 5 (parked behind real editing demand — trigger fired at the Jalapeño Open); Wideframe .prproj precedent (creator-editor-lane §4, carried); swot-synthesis Threat 4"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/deliver/make-outputs-from-what-i]
+
+  - what: "Deterministic pre-filter cascade before YOLO: whistle audio / scoreboard OCR / motion-boundary gate so sampled-frame inference runs only on candidate windows (W3, volume-gated: before club #2's season doubles ingest volume, or the first overnight ingest that isn't done by morning — whichever first)"
+    why: "Two funded competitors (Athenascope, Powder) died on inference cost; every survivor runs cheap-gate-then-expensive-confirm; owned hardware softens the bill, not the lesson — at multi-club volume, overnight ingest on one Mac becomes the calendar's hidden bottleneck"
+    impact: medium
+    evidence: "analogous-shapes Domains 2-3 + cross-domain synthesis; swot-synthesis adjudication C3 (baseline honestly stated: SAMPLE_STRIDE=3 over 720p proxies, no content-aware gate); ADR-0008 trigger 7"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/jobs/new-event-in-is-it]
+
+  - what: "Sony XML sidecar ingest: parse the camera's NonRealTimeMeta sidecars (CreationDate, timecode, body, lens, capture fps) during ingest into per-clip capture metadata (W2; un-deferred by decisions/0008 delta 8 — the interchange export gives every exported row provenance for free)"
+    why: "The sidecars ship in the same card dump film-room already ingests and are read by nobody in the pipeline — capture timestamps give block/court grouping for free, body/lens enrich render provenance; the Footage Desk demonstrated the value on this exact corpus"
+    impact: low
+    evidence: "~/Workspace/create/import/video/jpo/*M01.XML (138 files, verified 2026-07-21: CreationDate/LtcChangeTable/Device/Lens present); pipeline has zero camera-XML references (grepped); sources table has no capture timestamp column. LANDED 2026-07-21: pipeline/sony_sidecar.py (stdlib ElementTree, matched by LOCAL tag name because the namespace carries a firmware-versioned schema string) + five nullable sources columns + ingest hook + `filmroom.py backfill-capture --event --from <card>` + two Library facets (capture hour, lens) + capture provenance in the render manifest and the edit plan. DISCOVERED CONSTRAINT: the operator's archive copy is filtered to C*.MP4, so the sidecars never reach the path sources.path points at — capture facts must be read at ingest from the card, or backfilled from the card dump later, which is why the backfill command exists rather than a re-ingest. Acceptance met on real data: 138/138 jpo sources filled, idempotent on rerun (0 refilled), pointing it at the wrong event fills nothing and names both mismatched sides. Two refusals recorded in the module: the LTC start timecode is stored RAW as JSON (BCD packing plus the card's own halfStep flag at 119.88p makes a decode a guess dressed as a fact) and a missing sidecar is never an error. Deviation from the spec's 'four nullable columns': FIVE shipped — the spec's own next sentence requires storing the raw timecode, which needs a column of its own rather than a parse-me-later mini-format wedged into another field. CSV contract untouched (25 columns, header byte-identical) — capture facts ride the edit plan, which is film-room's own shape; interchange baseline recaptured with the three fields classified informational. CONTRACT BUMPED 1.1->1.2 (additive): the edit plan is versioned by the same constant and the 1.1 entry set the precedent that edit-plan field additions bump it — a consumer reading only the CSV sees nothing new. The interchange gate cannot catch a missed bump (recapturing the baseline makes the version check pass by construction), so the call was made from the docstring's own history block, not from a green gate"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/jobs/new-event-in-is-it, solo-media-operator/library/all-bounce-kills-that-one]
+
+  - what: "Caption copy gate: deterministic blocked-phrase lint on caption drafts with approved/draft status; blocklist seeded from letspepper copy-audit, extended as human judgments are discovered (W1, tiny)"
+    why: "The hub's interchange discipline has no gate on the caption output it already ships; a bad phrase under a client's brand is publish-time risk at near-zero build cost (~80 lines, the letspepper lint-copy.mjs shape)"
+    impact: low
+    evidence: "letspepper lint-copy.mjs (deterministic, ~80 lines); 2026-07-21-letspepper-workflow-encounter.md §2/§5 copy-gate findings. LANDED 2026-07-21: pipeline/copy_gate.py + config/copy-blocklist.txt (seeded from the COPY-AUDIT judgments + lint-copy.mjs hard blocks, letspepper-brand-internal phrases not carried) + captions.status/status_note migration + approve flow in serve/console (blocked phrase cannot reach approved without a recorded override rationale — verified by API test: 409 without, recorded with; text edit resets approval, no-op save keeps it); export gates caption_action on approved-and-clean-or-overridden, post-approval blocklist growth demotes loudly (WARNING names clips); contract bumped 1.0->1.1 (additive, ADR-0009 clause 1) covering the F11-F13 fills; consumer re-verified (138/138, approved rows clean at their copy gate); golden green"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/deliver/make-outputs-from-what-i]
+
+  - what: "Policy freshness ledger: platform-policy claims stored as dated snapshots with re-check thresholds; console surfaces 'this guidance is N months old — re-check'; nothing auto-updates (W2, tiny; also the Wideframe/Hylytr watch mechanism per ADR-0008 trigger 6)"
+    why: "One claim was found nearly two years stale on the 2026-07-21 refresh with no re-check mechanism; flagging staleness composes with 'don't automate judgment'"
+    impact: low
+    evidence: "research/platform-publishing/2026-07-21-platform-policy-refresh.md (Trial Reels claim ~2 years stale); coverage map 'Platform strategy' row; swot-synthesis Weakness 8, Threat 3. LANDED 2026-07-21: research/platform-publishing/policy-ledger.yml (11 dated claims — the five refresh items, the four ADR-0005 destination gates, and the Wideframe/Hylytr watch at a 3-month cadence per ADR-0008 trigger 6) + pipeline/policy_ledger.py (calendar-month age, no day-of-month rollover; missing/malformed ledger surfaces as a visible error, never silence) + GET /api/policy + a footer on the Deliver surface, chosen over the doctor panel because doctor renders only on the setup page a working operator rarely opens. One claim was carried without an inline URL (the YouTube private-until-audited lock); the support.google.com page stating it was fetched in-session 2026-07-21 rather than citing it from memory. Fresh, stale, and missing-file states all verified in the running console; the packaged app bundles the single ledger file by name (tauri.conf.json), never the research/ tree — that bundling is unverified until the next app rebuild"
+    monetization_side: operator
+    serves_jtbd: none-deferred
+    serves_jtbd_reason: "Ships as a governance item without a recorded JTBD, deliberately (memo delta 7 discipline: no persona job is 'keep policy claims fresh', and inventing one to satisfy the gate would be vanity traceability). Justified by the stale-claim evidence above; WARN-class accepted."
+
+  - what: "MAS stabilizer swap: replace libvidstab with a Vision/VideoToolbox stabilizer to unblock Mac App Store distribution"
+    why: "vid.stab requires --enable-gpl, GPL build cannot ship via MAS (VLC precedent); direct DMG does not need it, so this gates channel expansion, not v1"
+    impact: low
+    deferred: true
+    evidence: "vid.stab README + ffmpeg legal page (verified at source 2026-07-21, session record in decisions/0007)"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/shell/get-the-tool-running-on]
+
+  # ── D-series (ADR-0010, docs/content/desktop-experience-plan.md) ──────────
+
+  - what: "D0 — desktop design pass recorded and adjudicated: ADR-0010 (trigger fired 2026-07-20), G0 decision sheet (QA into Review as third mode, native titlebar, selections wired), honest-state fixes (loud decision-POST failure + no advance on loss, library rows no longer fabricate 'analyze · done' history, boot failure named instead of blank, var(--fg) defined, NUL byte de-literalized)"
+    why: "The design-pass promotion trigger (second-person use, tool-ux-design.md:110) fired at the Club One demo with neither a recorded run nor a recorded skip; the state fixes are U5/delta-4 violations whose correct behavior the recorded contracts already specify"
+    impact: medium
+    evidence: "research/current-state/club-one-director-interest.md (trigger event, 2026-07-20); decisions/0010-desktop-design-pass.md. LANDED 2026-07-21: ADR + desktop-experience-plan.md + four state fixes in app.html; smoke 10/10 green"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/review/decide-the-corpus-fast-with]
+
+  - what: "D1 — design system by 2-3 competing directions at /design on live APIs; on G1 pick: dark scheme + codegen in packages/design-tokens, pipeline/ui.css component layer (type scale, spacing/radius scales, btn/card/chip/input/toast + rationale-input, :focus-visible + reduced-motion floor)"
+    why: "16 button recipes, 11 font sizes, 9 radii and no component definitions fail the audience bar a paying club director now judges; competing developed candidates are the design-divergence carve-out's requirement, not hesitation"
+    impact: high
+    evidence: "app.html component sprawl inventory (desktop-gap workflow, 2026-07-21); packages/design-tokens README's promised-but-unbuilt codegen; DESIGN.md rule 1 binds candidates to the existing dark idiom"
+    monetization_side: operator
+    serves_jtbd: none-deferred
+    serves_jtbd_reason: "Visual-system infrastructure serving every surface at once; no single persona job owns 'the buttons agree with each other'. Justified by the audience rule (Club One demo) — inventing a job would be vanity traceability."
+
+  - what: "D2 — apply the system to app.html/setup.html; screen-state contract per destination (empty/loading/error/partial + narrow-window); QA refiled into Review as third mode; selections table + save-as-selection wired; keyboard cheat-sheet promoted from mock; onkeydown property -> guarded listener; terminology-linter pass"
+    why: "The restyle is the demo-critical surface; the state contract kills the blank-page class; QA refile and selections execute G0 adjudications 1 and 3"
+    impact: high
+    evidence: "ADR-0010 G0 sheet; state-gap inventory per view (desktop-gap workflow, 2026-07-21); grammar delta 3 (selection primitive) and DESIGN.md invariant 4's CTA-lint promise"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/review/decide-the-corpus-fast-with, solo-media-operator/library/all-bounce-kills-that-one]
+
+  - what: "D3 — native shell: tauri-plugin-dialog pickers behind remote-origin capability + withGlobalTauri, Finder drag-and-drop onto path fields, core tauri::menu (File/View ⌘1-5/Window/Help with About + rebuilt Edit predefineds), app icon (.icns via tauri icon + bundle.icon), launch-failure message box, tauri-plugin-window-state + min_inner_size"
+    why: "Typing a CloudStorage path from memory is where a non-technical buyer quits; set_menu without rebuilt predefineds kills ⌘C/V; the default Tauri dock icon is the first thing a demo audience sees; a panicked launch with no window reads as 'the app does nothing'"
+    impact: high
+    evidence: "Tauri 2 APIs verified via context7 2026-07-21 (dialog plugin, menu builders, DragDropEvent, window-state; remote-origin capability gotcha; no entitlement/notarization impact); apps/shell/src-tauri currently zero plugins, no bundle.icon, panic-on-error setup"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/shell/get-the-tool-running-on]
+
+  - what: "D4 — owned video transport styled by the D1 system: J/K/L shuttle, arrow frame-step, click-scrub, moment-loop indicator; QA trim's J/K/L+I/O gets the same chrome; browser controls attribute removed"
+    why: "The player is the product's core surface and currently ships browser chrome offering Download and PiP; the media-tool teardown's transport grammar (delta 7) is the operator's daily muscle memory"
+    impact: medium
+    evidence: "research/competitive/analogous-media-production-tools.md deltas 5/7; two <video controls> sites in app.html. Gate: encounter walk BEFORE any event build; tournament rate as acceptance with the predeclared attribution protocol (role chord falls back first per ADR-0008 adj. 4)"
+    monetization_side: operator
+    serves_jtbd: [solo-media-operator/review/decide-the-corpus-fast-with]

@@ -1,0 +1,223 @@
+# actor-output.yml — film-room's LIVE actor-output manifest (Blueprint decisions/05, wave 89).
+# Promoted from the ratified specimen ($BLUEPRINT_HOME/research/portal-ia-rederivation/specimens/film-room.yml).
+# Validate: npm run manifest:check (lint) · npm run manifest:gate (readiness)
+# This repo is private, so paths are named directly — no de-naming indirection needed here.
+# Readiness is derived from the current manifest and named evidence. Do not infer
+# it from this header, `.blueprint/stage-state.json`, or the presence of generated
+# recovery files.
+
+initiative: film-room
+
+account:
+  decisions: decisions/                      # current authority is indexed by docs/product-baseline.md
+  research: research/                        # competitive, current-state, platform-publishing
+  state: data/filmroom.db                    # the substrate; derived, rebuildable
+  demand: research/current-state/club-one-director-interest.md
+
+actors:
+  - id: maintainer                           # operator wearing both hats; one actor, two outcomes
+    kind: human
+    evidence: { status: intrinsic }
+    outcomes:
+      - id: recover-context
+        success:
+          statement: resume work after weeks away without re-deriving state
+          proof:
+            target: { method: observed-human, signal: operator resumes and reaches "what's next" without re-derivation }
+            interim: { method: cold-agent, signal: a context-free session reaches "what's next" from the brief alone }
+      - id: run-next-event
+        success:
+          statement: deliver the next event end to end from the console, no terminal
+          proof:
+            target: { method: observed-human, signal: event cleared with no /classic fallback (ADR-0004 trigger) }
+      # Added 2026-07-21 (ADR-0006 ratification). The operator's reason for keeping the
+      # hub is "me, and anyone I want to explain the initiative to" — a LIVE, operator-led
+      # walkthrough, not an anonymous read. That job was unmodelled: recover-context is
+      # already served locally by operator-index, so without this outcome the deployed hub
+      # is a redundant copy of a local file. This is what makes it non-redundant.
+      - id: explain-initiative
+        success:
+          statement: walk a guest through the initiative from one link and have them leave understanding what it is and why it is built this way
+          proof:
+            target: { method: observed-human, signal: a guest walked through the hub can say back what the initiative is without the operator re-explaining from scratch }
+  - id: next-agent
+    kind: agent
+    evidence: { status: intrinsic }
+    outcomes:
+      - id: bootstrap
+        success:
+          statement: boot with canonical state + decisions, no re-derivation
+          proof:
+            target: { method: cold-agent, signal: agent cites current state without reading raw substrate }
+  # WITHDRAWN 2026-07-21 — actor `build-evaluator` (assumed; an anonymous public viewer judging
+  # the build "from provenance alone, without repo or product access") and its `assess-build`
+  # outcome. Removed, not retired: actors carry no lifecycle status, only evidence status.
+  # The operator's 2026-07-21 answer FALSIFIED this actor rather than supplying it — the
+  # viewer he keeps the hub for is himself (full access = maintainer, intrinsic) plus guests
+  # he walks through personally (present and prompted — the opposite of provenance-only).
+  # No one is pursuing an anonymous evaluator, so its outcome could never have gone green.
+  # ADR-0006 is its disposition-record; re-add it only if chasing public reviewers becomes real.
+  - id: club-director                        # Club One — commercial counterparty
+    kind: human
+    evidence: { status: observed, source: research/current-state/club-one-director-interest.md }
+    outcomes:
+      - id: verify-event-value
+        success:
+          statement: understands and accepts what was delivered for the event
+          proof:
+            target: { method: observed-human, signal: delivery accepted without a clarification round-trip }
+      # Added 2026-07-20. The actor was declared; this OUTCOME was missing — the
+      # director was modelled only as a recipient of delivered value, never as a
+      # participant in scope. The gap surfaced when a scope conversation was
+      # imminent and no output served it: the portal serves build-evaluator, the
+      # delivery report answers "what did I get", and the research is internal.
+      - id: decide-scope
+        success:
+          statement: can make an informed scope call — what the tool covers, what it does not, and which choices are theirs
+          proof:
+            target: { method: observed-human, signal: director makes or defers a scope decision citing the aid rather than needing the internal research }
+
+outputs:
+  - id: console
+    type: live-surface
+    serves: [maintainer.run-next-event]
+    status: ready                            # live today, launchd-supervised, 127.0.0.1:8765
+    renderer: local-app
+    clearance: internal
+    assurance: { freshness: live, smoke: 10 specs }
+  - id: event-runbook
+    type: runbook
+    serves: [maintainer.run-next-event]
+    status: ready
+    artifact: docs/event-day-runbook.md
+    renderer: markdown
+    clearance: internal
+  - id: distribution-runbook
+    type: runbook
+    serves: [maintainer.run-next-event, maintainer.recover-context]
+    status: ready
+    artifact: docs/distribution-runbook.md
+    renderer: markdown
+    clearance: internal
+  - id: product-baseline
+    type: orientation-brief
+    serves: [maintainer.recover-context, next-agent.bootstrap]
+    status: ready
+    artifact: docs/product-baseline.md
+    renderer: markdown
+    clearance: internal
+  - id: recovery-brief
+    type: recovery-brief
+    serves: [maintainer.recover-context]
+    status: draft                            # regenerated 2026-09-25 at db86fadc; draft until the operator reviews it
+    artifact: derived/recovery-brief.md
+    renderer: derived-markdown
+    clearance: internal
+    assurance: { freshness: per-session }
+  - id: boot-packet
+    type: agent-boot-packet
+    serves: [next-agent.bootstrap]
+    status: draft                            # regenerated 2026-09-25 at db86fadc; draft until the operator reviews it
+    artifact: derived/boot-packet.json
+    renderer: derived-json
+    clearance: internal
+    assurance:
+      freshness: per-session
+      receipts:
+        - grade: cold-agent                  # the outcome's declared target proof — executed
+          observer: context-free probe agent (separate session)
+          at: 2026-07-20
+          result: pass
+          evidence: single permitted Read of the packet — cited the gate verdict / all four actors / the six-output ledger / both pendings verbatim with zero substrate access; correctly derived "close the two human receipts" as the next move. Named gaps are substance not state (ADR bodies + db contents are indexed, not inlined — by design; the packet says where they live)
+  - id: operator-index                         # one internal place to see the whole library at a glance
+    type: operator-dashboard                   # the maintainer has intrinsic clearance over everything;
+    serves: [maintainer.recover-context]       #   "operators steer" starts with the operator SEEING it all
+    status: draft                              # regenerated 2026-09-25 at db86fadc; draft until the operator reviews it
+    artifact: derived/operator-index.html
+    renderer: derived-html
+    clearance: internal                        # LINKS the recipient-safe steer/receive packages but is itself
+                                               #   never handed over; carries no recipient content, only links
+  - id: provenance-portal
+    type: harness-views
+    serves: [maintainer.recover-context, maintainer.explain-initiative]
+    status: issued                           # film-room-portal.pages.dev — the operator's UNLISTED hub
+                                             #   (noindex + robots-disallow), not a public showcase.
+                                             #   ADR-0006 (accepted 2026-07-21): KEPT and re-actored. The
+                                             #   assumed public build-evaluator is withdrawn; this serves the
+                                             #   operator — recovering context, and explaining the initiative
+                                             #   to a guest from one link
+    artifact: apps/portal
+    renderer: astro-static
+    clearance: internal                      # unlisted hub for the operator + a small trusted group; the
+                                             #   unguessable URL is the access control at this scale, not auth
+    views:                                   # reader-job pages (Blueprint step 7); nav + walk derive from these
+      - { path: /try, label: The console, presents: console }
+      - { path: /operate, label: Running it, presents: event-runbook }
+      - { path: /strategy, label: Decisions, presents: decisions }
+      - { path: /build, label: Under the hood, presents: decisions }
+    projection:
+      mode: allowlist
+      sources: [decisions-summaries, console-record, playbooks, scope-aid, delivery-report]
+      forbidden: [pricing, negotiation]      # club-identity + player frames are INTENTIONAL here (the club's
+                                             #   own docs); commercial strategy still never lands on the hub
+      as_of: per-deploy
+    assurance:
+      leakage_lint: required                 # npm run lint:portal — still guards pricing/negotiation leakage
+      issuance: human                        # operator deploys; sequence is build → lint → deploy
+      destination: unlisted-pages            # noindex + robots-disallow; share the URL directly, don't broadcast
+      human_validation: pending              # now honestly clearable: the receipt is the operator resuming
+                                             #   from the hub, or one recorded walkthrough of a guest. It was
+                                             #   unclearable by construction while it waited on an anonymous
+                                             #   viewer nobody was pursuing. Redeploying still does not clear it
+      receipts:
+        - grade: simulated-walk              # executed against the built dist. Kept as the record of a real
+                                             #   check; it was the declared interim proof for the withdrawn
+                                             #   build-evaluator.assess-build, and neither maintainer outcome
+                                             #   declares an interim, so it no longer stands in for one
+          observer: claude (agent session)
+          at: 2026-07-20
+          result: pass
+          evidence: cold walk of the built dist — front door to all four pages; each populated (2 surfaces / 10 playbooks / 5 decision entries / 8 seam+ADR cards); no dead end or empty state; leakage lint clean on 10 files and proven executable against a seeded leak
+  - id: scope-decision-aid
+    type: steering-packet                    # a steering-packet in substance: it invites the director to
+                                             #   make a live scope call, not merely receive delivered value
+    serves: [club-director.decide-scope]
+    status: issued                           # generated 2026-07-20; not yet handed over
+    artifact: data/reports/decision-aid.html
+    renderer: local-html                     # pipeline/decision_aid.py
+    clearance: recipient-safe                # steering ≠ clearance — a counterparty steering scope gets
+                                             #   their facts, their decisions, named omissions (convention)
+    asks:                                    # explicit contribution requested, per open decision
+      - make or defer the scope call
+      - correct our attach-rate and content-mix numbers with your real ones
+    authority: scope, workflow, rights and purchasing facts are yours; internal pricing posture and build priorities are not
+    capture: feedback/                       # where the director's contribution lands; must resolve on disk
+    projection:
+      mode: allowlist
+      sources: [event-substrate]             # capability totals + turnaround; substrate facts only
+      forbidden: [research/, pricing, negotiation, competitor-analysis, player-frames]
+      omissions: [cost and effort are deliberately absent — resolved live at the meeting]
+      as_of: on-generate
+    assurance:
+      leakage_lint: required
+      issuance: human                        # operator hands it over
+      destination: private-handoff           # forwardable inside the club: carries NO player frames,
+                                             #   unlike event-delivery-report
+      human_validation: pending
+  - id: event-delivery-report
+    type: issued-package
+    serves: [club-director.verify-event-value]
+    status: issued                           # events delivered; report is the ONLY club-facing artifact
+    artifact: data/reports
+    renderer: local-html                     # pipeline/report.py; embeds player frames
+    clearance: recipient-safe
+    projection:
+      mode: allowlist
+      sources: [event-substrate]             # coverage, turnaround, picks — substrate facts only
+      forbidden: [research/, decisions/, pricing, negotiation]
+      as_of: per-event
+    assurance:
+      leakage_lint: required
+      issuance: human                        # operator hands it over; never posted (gitignored)
+      destination: private-handoff
+      human_validation: pending

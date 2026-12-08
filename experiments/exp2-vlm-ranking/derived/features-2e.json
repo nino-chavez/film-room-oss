@@ -1,0 +1,884 @@
+[
+  {
+    "clip": "C1893",
+    "n_frames_sampled": 115,
+    "duration_s": 11.5,
+    "play_end_s": 10.8,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      2.5,
+      2.6,
+      2.7,
+      2.8,
+      2.9,
+      3.0,
+      3.1,
+      6.3,
+      6.4,
+      8.7,
+      10.4,
+      10.5
+    ],
+    "post_window_s": [
+      8.6,
+      11.4
+    ],
+    "post_fallback_last25pct": true,
+    "mean_persons_per_frame": 2.57,
+    "features": {
+      "subject_size_at_apex": 0.04583,
+      "subject_isolation": 1.172,
+      "ball_area_px": 4514.0,
+      "ball_conf": 0.795,
+      "ball_frames_near_apex": 37,
+      "bg_edge_density": 0.0272,
+      "celebration_energy": 0.483,
+      "group_convergence": 0.0965
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.02,
+        "iso": 0.295,
+        "ball": 0.468,
+        "clean": 0.207,
+        "celeb": 0.805,
+        "conv": 1.0
+      },
+      "beauty": 0.248,
+      "story": 0.903,
+      "final": 0.903,
+      "arm": "story",
+      "rank": 1,
+      "beauty_rank": 13,
+      "story_rank": 1
+    },
+    "fitted_n3": {
+      "beauty": 0.232,
+      "story": 0.903,
+      "final": 0.903,
+      "arm": "story",
+      "rank": 1,
+      "beauty_rank": 13,
+      "story_rank": 1
+    }
+  },
+  {
+    "clip": "C1921",
+    "n_frames_sampled": 206,
+    "duration_s": 20.6,
+    "play_end_s": 18.2,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      4.6,
+      4.7,
+      4.8,
+      4.9,
+      5.0,
+      5.1,
+      7.0,
+      8.6,
+      8.7,
+      8.8,
+      12.0,
+      12.1,
+      12.2,
+      12.3,
+      12.4,
+      12.5,
+      15.1,
+      15.2,
+      15.3
+    ],
+    "post_window_s": [
+      18.8,
+      20.5
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 2.46,
+    "features": {
+      "subject_size_at_apex": 0.07797,
+      "subject_isolation": 1.289,
+      "ball_area_px": 6471.0,
+      "ball_conf": 0.887,
+      "ball_frames_near_apex": 49,
+      "bg_edge_density": 0.0175,
+      "celebration_energy": 0.556,
+      "group_convergence": 0.0575
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.218,
+        "iso": 0.344,
+        "ball": 0.628,
+        "clean": 0.554,
+        "celeb": 0.927,
+        "conv": 0.769
+      },
+      "beauty": 0.436,
+      "story": 0.848,
+      "final": 0.848,
+      "arm": "story",
+      "rank": 2,
+      "beauty_rank": 8,
+      "story_rank": 2
+    },
+    "fitted_n3": {
+      "beauty": 0.467,
+      "story": 0.848,
+      "final": 0.848,
+      "arm": "story",
+      "rank": 3,
+      "beauty_rank": 8,
+      "story_rank": 2
+    }
+  },
+  {
+    "clip": "C1898",
+    "n_frames_sampled": 60,
+    "duration_s": 6.0,
+    "play_end_s": 5.0,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      1.0,
+      1.1,
+      1.3,
+      1.4,
+      2.3,
+      2.4
+    ],
+    "post_window_s": [
+      4.5,
+      5.9
+    ],
+    "post_fallback_last25pct": true,
+    "mean_persons_per_frame": 4.95,
+    "features": {
+      "subject_size_at_apex": 0.0915,
+      "subject_isolation": 0.964,
+      "ball_area_px": 2364.0,
+      "ball_conf": 0.887,
+      "ball_frames_near_apex": 25,
+      "bg_edge_density": 0.0259,
+      "celebration_energy": 0.6,
+      "group_convergence": 0.0095
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.301,
+        "iso": 0.208,
+        "ball": 0.244,
+        "clean": 0.254,
+        "celeb": 1.0,
+        "conv": 0.484
+      },
+      "beauty": 0.252,
+      "story": 0.742,
+      "final": 0.742,
+      "arm": "story",
+      "rank": 3,
+      "beauty_rank": 12,
+      "story_rank": 3
+    },
+    "fitted_n3": {
+      "beauty": 0.266,
+      "story": 0.742,
+      "final": 0.742,
+      "arm": "story",
+      "rank": 4,
+      "beauty_rank": 12,
+      "story_rank": 3
+    }
+  },
+  {
+    "clip": "C1927",
+    "n_frames_sampled": 115,
+    "duration_s": 11.5,
+    "play_end_s": 9.1,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      3.0,
+      3.7,
+      3.8,
+      3.9,
+      4.0,
+      8.0,
+      8.1,
+      8.2,
+      8.3,
+      8.4
+    ],
+    "post_window_s": [
+      9.7,
+      11.4
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 2.15,
+    "features": {
+      "subject_size_at_apex": 0.18763,
+      "subject_isolation": 0.617,
+      "ball_area_px": 12389.0,
+      "ball_conf": 0.758,
+      "ball_frames_near_apex": 23,
+      "bg_edge_density": 0.0112,
+      "celebration_energy": 0.056,
+      "group_convergence": -0.0534
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.893,
+        "iso": 0.063,
+        "ball": 1.0,
+        "clean": 0.779,
+        "celeb": 0.093,
+        "conv": 0.11
+      },
+      "beauty": 0.684,
+      "story": 0.102,
+      "final": 0.684,
+      "arm": "beauty",
+      "rank": 4,
+      "beauty_rank": 1,
+      "story_rank": 11
+    },
+    "fitted_n3": {
+      "beauty": 0.89,
+      "story": 0.102,
+      "final": 0.89,
+      "arm": "beauty",
+      "rank": 2,
+      "beauty_rank": 1,
+      "story_rank": 11
+    }
+  },
+  {
+    "clip": "C1979",
+    "n_frames_sampled": 140,
+    "duration_s": 14.0,
+    "play_end_s": 10.5,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      5.1,
+      5.2,
+      5.3,
+      5.4,
+      5.5,
+      5.6,
+      6.0,
+      6.1,
+      8.7,
+      10.1,
+      10.2,
+      10.7
+    ],
+    "post_window_s": [
+      11.1,
+      13.9
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 2.26,
+    "features": {
+      "subject_size_at_apex": 0.1306,
+      "subject_isolation": 1.344,
+      "ball_area_px": 6720.0,
+      "ball_conf": 0.707,
+      "ball_frames_near_apex": 29,
+      "bg_edge_density": 0.005,
+      "celebration_energy": 0.0,
+      "group_convergence": -0.0589
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.542,
+        "iso": 0.367,
+        "ball": 0.646,
+        "clean": 1.0,
+        "celeb": 0.0,
+        "conv": 0.078
+      },
+      "beauty": 0.639,
+      "story": 0.039,
+      "final": 0.639,
+      "arm": "beauty",
+      "rank": 5,
+      "beauty_rank": 2,
+      "story_rank": 12
+    },
+    "fitted_n3": {
+      "beauty": 0.729,
+      "story": 0.039,
+      "final": 0.729,
+      "arm": "beauty",
+      "rank": 5,
+      "beauty_rank": 2,
+      "story_rank": 12
+    }
+  },
+  {
+    "clip": "C1870",
+    "n_frames_sampled": 60,
+    "duration_s": 6.0,
+    "play_end_s": 1.4,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      0.0,
+      0.1
+    ],
+    "post_window_s": [
+      2.0,
+      5.9
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 5.7,
+    "features": {
+      "subject_size_at_apex": 0.04251,
+      "subject_isolation": 0.466,
+      "ball_area_px": 803.0,
+      "ball_conf": 0.81,
+      "ball_frames_near_apex": 3,
+      "bg_edge_density": 0.033,
+      "celebration_energy": 0.25,
+      "group_convergence": 0.0603
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.0,
+        "iso": 0.0,
+        "ball": 0.0,
+        "clean": 0.0,
+        "celeb": 0.417,
+        "conv": 0.785
+      },
+      "beauty": 0.0,
+      "story": 0.601,
+      "final": 0.601,
+      "arm": "story",
+      "rank": 6,
+      "beauty_rank": 14,
+      "story_rank": 4
+    },
+    "fitted_n3": {
+      "beauty": 0.0,
+      "story": 0.601,
+      "final": 0.601,
+      "arm": "story",
+      "rank": 9,
+      "beauty_rank": 14,
+      "story_rank": 4
+    }
+  },
+  {
+    "clip": "C1943",
+    "n_frames_sampled": 80,
+    "duration_s": 8.0,
+    "play_end_s": 5.7,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      1.6,
+      1.8,
+      2.1,
+      2.2,
+      2.3,
+      2.4,
+      2.5
+    ],
+    "post_window_s": [
+      6.3,
+      7.9
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 2.7,
+    "features": {
+      "subject_size_at_apex": 0.05646,
+      "subject_isolation": 2.858,
+      "ball_area_px": 7776.0,
+      "ball_conf": 0.942,
+      "ball_frames_near_apex": 20,
+      "bg_edge_density": 0.0165,
+      "celebration_energy": 0.0,
+      "group_convergence": -0.0639
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.086,
+        "iso": 1.0,
+        "ball": 0.721,
+        "clean": 0.589,
+        "celeb": 0.0,
+        "conv": 0.048
+      },
+      "beauty": 0.599,
+      "story": 0.024,
+      "final": 0.599,
+      "arm": "beauty",
+      "rank": 7,
+      "beauty_rank": 3,
+      "story_rank": 13
+    },
+    "fitted_n3": {
+      "beauty": 0.465,
+      "story": 0.024,
+      "final": 0.465,
+      "arm": "beauty",
+      "rank": 13,
+      "beauty_rank": 9,
+      "story_rank": 13
+    }
+  },
+  {
+    "clip": "C1964",
+    "n_frames_sampled": 145,
+    "duration_s": 14.5,
+    "play_end_s": 9.7,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      0.0,
+      0.1,
+      0.2,
+      0.8,
+      5.1,
+      5.2,
+      6.8,
+      7.4,
+      7.5,
+      8.8,
+      9.7,
+      9.8
+    ],
+    "post_window_s": [
+      10.3,
+      14.4
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 3.25,
+    "features": {
+      "subject_size_at_apex": 0.12531,
+      "subject_isolation": 0.543,
+      "ball_area_px": 8043.0,
+      "ball_conf": 0.938,
+      "ball_frames_near_apex": 45,
+      "bg_edge_density": 0.0088,
+      "celebration_energy": 0.143,
+      "group_convergence": 0.0782
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.509,
+        "iso": 0.032,
+        "ball": 0.739,
+        "clean": 0.864,
+        "celeb": 0.238,
+        "conv": 0.891
+      },
+      "beauty": 0.536,
+      "story": 0.565,
+      "final": 0.565,
+      "arm": "story",
+      "rank": 8,
+      "beauty_rank": 5,
+      "story_rank": 5
+    },
+    "fitted_n3": {
+      "beauty": 0.704,
+      "story": 0.565,
+      "final": 0.704,
+      "arm": "beauty",
+      "rank": 6,
+      "beauty_rank": 3,
+      "story_rank": 5
+    }
+  },
+  {
+    "clip": "C1973",
+    "n_frames_sampled": 140,
+    "duration_s": 14.0,
+    "play_end_s": 12.2,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      4.8,
+      4.9,
+      5.0,
+      5.1,
+      5.2,
+      5.5,
+      5.6,
+      5.7,
+      7.9,
+      8.0,
+      8.1,
+      9.2,
+      9.3
+    ],
+    "post_window_s": [
+      12.8,
+      13.9
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 2.24,
+    "features": {
+      "subject_size_at_apex": 0.14939,
+      "subject_isolation": 0.889,
+      "ball_area_px": 6120.0,
+      "ball_conf": 0.917,
+      "ball_frames_near_apex": 38,
+      "bg_edge_density": 0.0119,
+      "celebration_energy": 0.0,
+      "group_convergence": 0.0402
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.657,
+        "iso": 0.177,
+        "ball": 0.601,
+        "clean": 0.754,
+        "celeb": 0.0,
+        "conv": 0.666
+      },
+      "beauty": 0.547,
+      "story": 0.333,
+      "final": 0.547,
+      "arm": "beauty",
+      "rank": 9,
+      "beauty_rank": 4,
+      "story_rank": 9
+    },
+    "fitted_n3": {
+      "beauty": 0.671,
+      "story": 0.333,
+      "final": 0.671,
+      "arm": "beauty",
+      "rank": 7,
+      "beauty_rank": 4,
+      "story_rank": 9
+    }
+  },
+  {
+    "clip": "C1913",
+    "n_frames_sampled": 100,
+    "duration_s": 10.0,
+    "play_end_s": 7.5,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      6.4,
+      6.5,
+      6.6,
+      6.7,
+      7.0,
+      7.4,
+      7.5,
+      7.8,
+      7.9
+    ],
+    "post_window_s": [
+      8.1,
+      9.9
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 2.95,
+    "features": {
+      "subject_size_at_apex": 0.20508,
+      "subject_isolation": 0.721,
+      "ball_area_px": 5248.0,
+      "ball_conf": 0.414,
+      "ball_frames_near_apex": 15,
+      "bg_edge_density": 0.0247,
+      "celebration_energy": 0.0,
+      "group_convergence": 0.0943
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 1.0,
+        "iso": 0.107,
+        "ball": 0.532,
+        "clean": 0.296,
+        "celeb": 0.0,
+        "conv": 0.987
+      },
+      "beauty": 0.484,
+      "story": 0.493,
+      "final": 0.493,
+      "arm": "story",
+      "rank": 10,
+      "beauty_rank": 6,
+      "story_rank": 6
+    },
+    "fitted_n3": {
+      "beauty": 0.609,
+      "story": 0.493,
+      "final": 0.609,
+      "arm": "beauty",
+      "rank": 8,
+      "beauty_rank": 5,
+      "story_rank": 6
+    }
+  },
+  {
+    "clip": "C1935",
+    "n_frames_sampled": 155,
+    "duration_s": 15.5,
+    "play_end_s": 13.9,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      2.4,
+      2.5,
+      2.6,
+      2.7,
+      2.8,
+      3.0,
+      3.3,
+      9.9,
+      10.0,
+      10.1,
+      10.5,
+      10.6,
+      10.7,
+      13.2,
+      13.3
+    ],
+    "post_window_s": [
+      14.5,
+      15.4
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 2.99,
+    "features": {
+      "subject_size_at_apex": 0.09812,
+      "subject_isolation": 1.113,
+      "ball_area_px": 4425.0,
+      "ball_conf": 0.922,
+      "ball_frames_near_apex": 45,
+      "bg_edge_density": 0.0172,
+      "celebration_energy": 0.0,
+      "group_convergence": 0.0934
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.342,
+        "iso": 0.27,
+        "ball": 0.46,
+        "clean": 0.564,
+        "celeb": 0.0,
+        "conv": 0.982
+      },
+      "beauty": 0.409,
+      "story": 0.491,
+      "final": 0.491,
+      "arm": "story",
+      "rank": 11,
+      "beauty_rank": 10,
+      "story_rank": 7
+    },
+    "fitted_n3": {
+      "beauty": 0.456,
+      "story": 0.491,
+      "final": 0.491,
+      "arm": "story",
+      "rank": 12,
+      "beauty_rank": 10,
+      "story_rank": 7
+    }
+  },
+  {
+    "clip": "C1918",
+    "n_frames_sampled": 266,
+    "duration_s": 26.6,
+    "play_end_s": 21.8,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      6.7,
+      6.8,
+      6.9,
+      7.1,
+      7.2,
+      7.3,
+      7.4,
+      8.1,
+      8.2,
+      8.4,
+      11.6,
+      14.3,
+      14.4,
+      14.5,
+      15.8,
+      16.3,
+      16.4,
+      16.5,
+      19.2,
+      19.3,
+      20.0,
+      20.1,
+      20.2
+    ],
+    "post_window_s": [
+      22.4,
+      26.5
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 3.1,
+    "features": {
+      "subject_size_at_apex": 0.14965,
+      "subject_isolation": 0.876,
+      "ball_area_px": 5151.0,
+      "ball_conf": 0.919,
+      "ball_frames_near_apex": 74,
+      "bg_edge_density": 0.0167,
+      "celebration_energy": 0.405,
+      "group_convergence": -0.072
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.659,
+        "iso": 0.171,
+        "ball": 0.523,
+        "clean": 0.582,
+        "celeb": 0.675,
+        "conv": 0.0
+      },
+      "beauty": 0.484,
+      "story": 0.338,
+      "final": 0.484,
+      "arm": "beauty",
+      "rank": 12,
+      "beauty_rank": 7,
+      "story_rank": 8
+    },
+    "fitted_n3": {
+      "beauty": 0.588,
+      "story": 0.338,
+      "final": 0.588,
+      "arm": "beauty",
+      "rank": 10,
+      "beauty_rank": 6,
+      "story_rank": 8
+    }
+  },
+  {
+    "clip": "C1955",
+    "n_frames_sampled": 160,
+    "duration_s": 16.0,
+    "play_end_s": 12.7,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      2.1,
+      2.2,
+      2.3,
+      2.4,
+      3.3,
+      3.4,
+      5.2,
+      5.9,
+      6.0,
+      6.3,
+      6.4,
+      6.5,
+      10.7,
+      10.8
+    ],
+    "post_window_s": [
+      13.3,
+      15.9
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 2.58,
+    "features": {
+      "subject_size_at_apex": 0.08677,
+      "subject_isolation": 0.937,
+      "ball_area_px": 3488.0,
+      "ball_conf": 0.896,
+      "ball_frames_near_apex": 39,
+      "bg_edge_density": 0.0078,
+      "celebration_energy": 0.0,
+      "group_convergence": -0.0653
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.272,
+        "iso": 0.197,
+        "ball": 0.37,
+        "clean": 0.9,
+        "celeb": 0.0,
+        "conv": 0.04
+      },
+      "beauty": 0.435,
+      "story": 0.02,
+      "final": 0.435,
+      "arm": "beauty",
+      "rank": 13,
+      "beauty_rank": 9,
+      "story_rank": 14
+    },
+    "fitted_n3": {
+      "beauty": 0.514,
+      "story": 0.02,
+      "final": 0.514,
+      "arm": "beauty",
+      "rank": 11,
+      "beauty_rank": 7,
+      "story_rank": 14
+    }
+  },
+  {
+    "clip": "C1911",
+    "n_frames_sampled": 150,
+    "duration_s": 15.0,
+    "play_end_s": 12.9,
+    "play_end_method": "airborne_ball",
+    "apex_times_s": [
+      5.0,
+      5.1,
+      5.2,
+      5.3,
+      7.9,
+      9.3,
+      9.4,
+      9.5,
+      9.8,
+      9.9,
+      10.0,
+      11.5,
+      11.6,
+      11.7
+    ],
+    "post_window_s": [
+      13.5,
+      14.9
+    ],
+    "post_fallback_last25pct": false,
+    "mean_persons_per_frame": 2.71,
+    "features": {
+      "subject_size_at_apex": 0.08715,
+      "subject_isolation": 0.613,
+      "ball_area_px": 6182.0,
+      "ball_conf": 0.909,
+      "ball_frames_near_apex": 42,
+      "bg_edge_density": 0.0255,
+      "celebration_energy": 0.0,
+      "group_convergence": 0.0
+    },
+    "equal_weights": {
+      "norm": {
+        "size": 0.275,
+        "iso": 0.061,
+        "ball": 0.606,
+        "clean": 0.268,
+        "celeb": 0.0,
+        "conv": 0.427
+      },
+      "beauty": 0.303,
+      "story": 0.214,
+      "final": 0.303,
+      "arm": "beauty",
+      "rank": 14,
+      "beauty_rank": 11,
+      "story_rank": 10
+    },
+    "fitted_n3": {
+      "beauty": 0.383,
+      "story": 0.214,
+      "final": 0.383,
+      "arm": "beauty",
+      "rank": 14,
+      "beauty_rank": 11,
+      "story_rank": 10
+    }
+  }
+]

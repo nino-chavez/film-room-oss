@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">CUTTING BOARD — Order attention. Keep editorial judgment with the operator.</title>
+  <desc id="desc">A local media workflow from ingest through delivery. The current repository baseline is a private beta candidate with release gates still open.</desc>
+  <defs>
+    <linearGradient id="warmth" x2="1" y2="1">
+      <stop stop-color="#FF6A3D" stop-opacity=".16"/>
+      <stop offset=".55" stop-color="#0A101B" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0v32" fill="none" stroke="#fff" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="420" rx="18" fill="#0A101B"/>
+  <rect width="1200" height="420" rx="18" fill="url(#warmth)"/>
+  <rect width="1200" height="420" rx="18" fill="url(#grid)"/>
+  <path d="M0 8Q0 0 8 0h1184q8 0 8 8v4H0z" fill="#FF6A3D"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+    <text x="64" y="69" fill="#FF6A3D" font-size="13" font-weight="700" letter-spacing="2.2">THE PREP STATION BEFORE THE EDIT</text>
+    <text x="64" y="125" fill="#F6F3EA" font-size="45" font-weight="800" letter-spacing="-1">CUTTING BOARD</text>
+    <text x="64" y="165" fill="#CCD4DE" font-size="20">Order attention. Keep editorial judgment with the operator.</text>
+    <g>
+      <rect x="64" y="230" width="230" height="72" rx="10" fill="#FF6A3D" fill-opacity=".18" stroke="#FF6A3D" stroke-opacity=".9"/>
+      <text x="82" y="258" fill="#FF6A3D" font-size="12" font-weight="700" letter-spacing="1.5">01</text>
+      <text x="82" y="283" fill="#F6F3EA" font-size="16" font-weight="700" letter-spacing=".8">INGEST</text>
+      <path d="M302 266h23m-5-5 6 5-6 5" fill="none" stroke="#FF6A3D" stroke-width="2"/>
+    </g>
+    <g>
+      <rect x="334" y="230" width="230" height="72" rx="10" fill="#FF6A3D" fill-opacity=".06" stroke="#FF6A3D" stroke-opacity=".32"/>
+      <text x="352" y="258" fill="#FF6A3D" font-size="12" font-weight="700" letter-spacing="1.5">02</text>
+      <text x="352" y="283" fill="#F6F3EA" font-size="16" font-weight="700" letter-spacing=".8">REVIEW</text>
+      <path d="M572 266h23m-5-5 6 5-6 5" fill="none" stroke="#FF6A3D" stroke-width="2"/>
+    </g>
+    <g>
+      <rect x="604" y="230" width="230" height="72" rx="10" fill="#FF6A3D" fill-opacity=".06" stroke="#FF6A3D" stroke-opacity=".32"/>
+      <text x="622" y="258" fill="#FF6A3D" font-size="12" font-weight="700" letter-spacing="1.5">03</text>
+      <text x="622" y="283" fill="#F6F3EA" font-size="16" font-weight="700" letter-spacing=".8">INSPECT</text>
+      <path d="M842 266h23m-5-5 6 5-6 5" fill="none" stroke="#FF6A3D" stroke-width="2"/>
+    </g>
+    <g>
+      <rect x="874" y="230" width="230" height="72" rx="10" fill="#FF6A3D" fill-opacity=".06" stroke="#FF6A3D" stroke-opacity=".32"/>
+      <text x="892" y="258" fill="#FF6A3D" font-size="12" font-weight="700" letter-spacing="1.5">04</text>
+      <text x="892" y="283" fill="#F6F3EA" font-size="16" font-weight="700" letter-spacing=".8">DELIVER</text>
+    </g>
+    <text x="64" y="344" fill="#9DA9B8" font-size="14">local media · nondestructive decisions · provenance-bound output</text>
+  </g>
+  <rect x="64" y="364" width="1072" height="32" rx="7" fill="#000" fill-opacity=".32" stroke="#fff" stroke-opacity=".08"/>
+  <circle cx="82" cy="380" r="4" fill="#FF6A3D"/>
+  <text x="96" y="385" fill="#E7EBF0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">Private beta candidate; native release gates remain</text>
+</svg>

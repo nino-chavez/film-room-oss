@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Film Room — Direct Review Grid</title>
+    <link rel="stylesheet" href="./styles.css?rev=20260727-timeline-trim-v2">
+  </head>
+  <body data-inspect-open="false">
+    <a class="skip-link" href="#review-board">Skip to review clips</a>
+
+    <div class="app-shell">
+      <header class="titlebar" aria-label="Desktop Review toolbar">
+        <div class="titlebar-leading">
+          <span class="product-mark" aria-hidden="true">CB</span>
+          <span class="section-name">Review</span>
+          <span class="titlebar-divider" aria-hidden="true"></span>
+          <label class="event-field">
+            <span>Event</span>
+            <select id="event-select" aria-label="Current event"></select>
+          </label>
+        </div>
+
+        <div class="progress-cluster" aria-label="Current event progress">
+          <progress id="review-progress" value="0" max="1"></progress>
+          <span id="progress-label">0 of 0 reviewed</span>
+          <span class="remaining-label" id="remaining-label">0 left</span>
+        </div>
+      </header>
+
+      <section class="task-strip" aria-label="Current review task">
+        <div class="current-context">
+          <span class="eyebrow" id="selected-position">Clip 1 of 1</span>
+          <strong id="selected-clip">Clip</strong>
+          <span class="decision-state" id="selected-decision">Undecided</span>
+        </div>
+        <p id="task-instruction">
+          Play and decide here. Add an optional rationale, or Inspect for frame-accurate trim and color.
+        </p>
+        <div class="task-keys" aria-label="Primary keyboard controls">
+          <span class="key-playback"><kbd>Space</kbd> Play</span>
+          <span class="key-decision"><kbd>P</kbd> Keep</span>
+          <span class="key-decision"><kbd>H</kbd> Highlight</span>
+          <span class="key-decision"><kbd>X</kbd> Reject</span>
+          <span class="key-rationale"><kbd>T</kbd> Rationale</span>
+          <button type="button" class="text-button" id="open-keys"><kbd>?</kbd> All keys</button>
+        </div>
+      </section>
+
+      <main class="review-board" id="review-board" tabindex="-1">
+        <div class="board-heading">
+          <div>
+            <h1>Clips</h1>
+            <span id="board-order-description">Suggested order · decisions remain yours</span>
+          </div>
+          <div class="board-controls" aria-label="Review organization">
+            <label>
+              <span id="order-control-label">Order</span>
+              <select id="order-select" aria-label="Review order">
+                <option value="suggested">Suggested</option>
+                <option value="capture">Capture</option>
+              </select>
+            </label>
+            <label>
+              <span>Group</span>
+              <select id="group-select" aria-label="Group review clips">
+                <option value="none">None</option>
+                <option value="capture">Capture blocks</option>
+                <option value="match">Match marks</option>
+              </select>
+            </label>
+            <span class="board-guidance">Enter opens Inspect</span>
+          </div>
+        </div>
+        <div
+          class="clip-grid"
+          id="clip-grid"
+          role="grid"
+          aria-label="Direct review clips in suggested order"
+        ></div>
+      </main>
+
+      <footer class="status-bar">
+        <span class="save-indicator" aria-hidden="true"></span>
+        <p id="status-message" role="status" aria-live="polite">
+          Ready. Review and decide directly in the grid.
+        </p>
+        <span class="status-hint">
+          <kbd>N</kbd> next undecided
+          <span aria-hidden="true">·</span>
+          <kbd>U</kbd> clear
+          <span aria-hidden="true">·</span>
+          <kbd>⌘Z</kbd>/<kbd>Ctrl Z</kbd> undo
+        </span>
+      </footer>
+    </div>
+
+    <dialog class="inspect-dialog" id="inspect-dialog" aria-labelledby="inspect-title">
+      <div class="inspect-shell">
+        <header class="inspect-header">
+          <button class="back-button" id="close-inspect" type="button">
+            <span aria-hidden="true">‹</span> Review <kbd>Esc</kbd>
+          </button>
+          <div class="inspect-title">
+            <span class="eyebrow">Inspect details · stays open as you move</span>
+            <h1 id="inspect-title">Clip</h1>
+          </div>
+          <div class="inspect-header-actions">
+            <div class="inspect-clip-navigation" role="group" aria-label="Move between clips">
+              <button id="inspect-previous" type="button" aria-label="Previous clip">
+                <kbd>↑</kbd><span>Previous</span>
+              </button>
+              <button id="inspect-next" type="button" aria-label="Next clip">
+                <span>Next</span><kbd>↓</kbd>
+              </button>
+            </div>
+            <div class="inspect-progress">
+              <span id="inspect-position">1 of 1</span>
+              <span id="inspect-event">Event</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="inspect-workspace">
+          <aside class="nearby-panel" aria-label="Nearby clips">
+            <header>
+              <strong>Nearby</strong>
+              <span>Same Review order</span>
+            </header>
+            <div class="nearby-list" id="nearby-list"></div>
+          </aside>
+
+          <section class="inspect-media-column" aria-label="Selected clip media">
+            <div class="inspect-video-frame" id="inspect-video-frame">
+              <video
+                id="inspect-video"
+                muted
+                playsinline
+                preload="metadata"
+                aria-label="Clip selected for inspection"
+              ></video>
+              <button
+                class="play-overlay"
+                id="inspect-play"
+                type="button"
+                aria-label="Play inspected clip"
+              >
+                <span aria-hidden="true">▶</span>
+              </button>
+            </div>
+
+            <div
+              class="playback-timeline"
+              id="inspect-timeline"
+              role="group"
+              aria-label="Playback timeline and trim"
+              data-trimmed="false"
+            >
+              <div class="timeline-track" aria-hidden="true">
+                <span class="timeline-trim-range"></span>
+                <span class="trim-marker trim-marker-in"><span>I</span></span>
+                <span class="trim-marker trim-marker-out"><span>O</span></span>
+              </div>
+              <input
+                class="scrubber"
+                id="inspect-scrubber"
+                type="range"
+                min="0"
+                max="100"
+                step="0.01"
+                value="0"
+                aria-label="Clip playhead"
+                aria-describedby="trim-summary"
+              >
+            </div>
+
+            <div class="transport" role="group" aria-label="Playback controls">
+              <button type="button" data-transport="reverse" aria-label="Reverse shuttle">
+                <kbd>J</kbd><span aria-hidden="true">◀</span>
+              </button>
+              <button type="button" data-transport="stop" aria-label="Stop playback">
+                <kbd>K</kbd><span aria-hidden="true">■</span>
+              </button>
+              <button type="button" data-transport="play" aria-label="Play or pause">
+                <kbd>Space</kbd><span id="inspect-play-icon" aria-hidden="true">▶</span>
+              </button>
+              <button type="button" data-transport="forward" aria-label="Forward shuttle">
+                <span aria-hidden="true">▶</span><kbd>L</kbd>
+              </button>
+              <output id="inspect-time">00:00.00 / 00:00.00</output>
+            </div>
+          </section>
+
+          <aside class="inspect-actions" aria-label="Clip work">
+            <section class="clip-summary">
+              <span class="eyebrow">Current clip</span>
+              <div>
+                <strong id="inspect-clip-name">Clip</strong>
+                <span id="inspect-duration">00:00</span>
+              </div>
+              <p id="inspect-decision-state">Undecided</p>
+              <small id="inspect-group-context">Suggested order · No grouping</small>
+            </section>
+
+            <section class="inspect-rationale-section" aria-labelledby="rationale-title">
+              <div class="section-heading">
+                <h2 id="rationale-title">Your rationale</h2>
+                <span>Optional · <kbd>T</kbd></span>
+              </div>
+              <label>
+                <span class="sr-only">Operator rationale for the current clip</span>
+                <input
+                  id="inspect-rationale"
+                  type="text"
+                  maxlength="180"
+                  placeholder="One-line reason for this decision"
+                  autocomplete="off"
+                >
+              </label>
+              <p>Your words. Saved with the clip for search, reports, and editor handoff.</p>
+            </section>
+
+            <section class="inspect-decision-section" aria-labelledby="decision-title">
+              <div class="section-heading">
+                <h2 id="decision-title">Decide</h2>
+                <span>Choice advances</span>
+              </div>
+              <div class="inspect-decisions" role="group" aria-label="Clip decision">
+                <button type="button" data-inspect-decision="keep">
+                  <span aria-hidden="true">✓</span><strong>Keep</strong><kbd>P</kbd>
+                </button>
+                <button type="button" data-inspect-decision="highlight">
+                  <span aria-hidden="true">★</span><strong>Highlight</strong><kbd>H</kbd>
+                </button>
+                <button type="button" data-inspect-decision="reject">
+                  <span aria-hidden="true">×</span><strong>Reject</strong><kbd>X</kbd>
+                </button>
+              </div>
+            </section>
+
+            <section class="next-explanation" aria-label="What happens next">
+              <span class="eyebrow">After a decision</span>
+              <p>The next undecided clip opens here and Inspect stays open. Escape returns to its card in Review.</p>
+            </section>
+
+            <details class="ordering-explanation group-context-panel">
+              <summary>
+                <span>
+                  <strong>Group context</strong>
+                  <small id="group-context-summary">Capture block 1 · Match 1</small>
+                </span>
+                <span aria-hidden="true">›</span>
+              </summary>
+              <div class="group-context-body">
+                <dl>
+                  <div><dt>Capture position</dt><dd id="capture-position">1</dd></div>
+                  <div><dt>Capture block</dt><dd id="capture-block">Block 1</dd></div>
+                </dl>
+                <label>
+                  <span>Match boundary</span>
+                  <select id="match-boundary" aria-label="Match assignment from this clip forward"></select>
+                </label>
+                <p>A change applies from this clip forward in capture order. It never identifies teams or athletes.</p>
+              </div>
+            </details>
+
+            <details class="ordering-explanation">
+              <summary>
+                <span>
+                  <strong>Why this clip is here</strong>
+                  <small>Suggested-order explanation</small>
+                </span>
+                <span aria-hidden="true">›</span>
+              </summary>
+              <p id="ordering-explanation">
+                Analysis placed this clip in the suggested order using measurable footage signals.
+              </p>
+              <small>Read-only attention guidance, not an editorial verdict or your rationale.</small>
+            </details>
+
+            <button
+              class="adjust-toggle"
+              id="toggle-adjust"
+              type="button"
+              aria-expanded="false"
+              aria-controls="adjust-panel"
+            >
+              <span>
+                <strong>Trim &amp; Color</strong>
+                <small id="adjust-summary">No adjustments</small>
+              </span>
+              <span aria-hidden="true">›</span>
+            </button>
+
+            <section class="adjust-panel" id="adjust-panel" aria-label="Trim and color" hidden>
+              <p class="boundary-note">Clip-only and nondestructive. Source footage is unchanged.</p>
+
+              <div class="adjust-group">
+                <div class="section-heading">
+                  <h2>Trim</h2>
+                  <output id="trim-summary">Full clip</output>
+                </div>
+                <div class="trim-buttons">
+                  <button type="button" id="set-in"><kbd>I</kbd> Set in</button>
+                  <button type="button" id="set-out"><kbd>O</kbd> Set out</button>
+                  <button type="button" class="text-button" id="clear-trim">Clear</button>
+                </div>
+              </div>
+
+              <div class="adjust-group">
+                <div class="section-heading">
+                  <h2>Color</h2>
+                  <button type="button" class="text-button" id="reset-color">Reset</button>
+                </div>
+                <label class="preset-row">
+                  <span>Preset</span>
+                  <select id="color-preset">
+                    <option value="neutral">Neutral</option>
+                    <option value="field">Warm field</option>
+                    <option value="shadows">Lift shadows</option>
+                    <option value="gym">Cool gym</option>
+                  </select>
+                </label>
+                <label class="range-row">
+                  <span>Exposure <output id="exposure-value">0</output></span>
+                  <input id="exposure" type="range" min="-40" max="40" value="0">
+                </label>
+                <label class="range-row">
+                  <span>Temperature <output id="temperature-value">0</output></span>
+                  <input id="temperature" type="range" min="-40" max="40" value="0">
+                </label>
+                <label class="range-row">
+                  <span>Saturation <output id="saturation-value">0</output></span>
+                  <input id="saturation" type="range" min="-40" max="40" value="0">
+                </label>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="keys-dialog" id="keys-dialog" aria-labelledby="keys-title">
+      <header>
+        <div>
+          <span class="eyebrow">Desktop Review</span>
+          <h1 id="keys-title">Keyboard reference</h1>
+        </div>
+        <button type="button" id="close-keys" aria-label="Close keyboard reference">×</button>
+      </header>
+      <div class="key-groups">
+        <section>
+          <h2>Decide</h2>
+          <dl>
+            <div><dt><kbd>P</kbd></dt><dd>Keep and advance</dd></div>
+            <div><dt><kbd>H</kbd></dt><dd>Highlight and advance</dd></div>
+            <div><dt><kbd>X</kbd></dt><dd>Reject and advance</dd></div>
+            <div><dt><kbd>U</kbd></dt><dd>Return to undecided</dd></div>
+            <div><dt><kbd>⌘Z</kbd> <kbd>Ctrl Z</kbd></dt><dd>Undo last decision</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2>Move</h2>
+          <dl>
+            <div><dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Move through Review</dd></div>
+            <div><dt><kbd>N</kbd></dt><dd>Next undecided</dd></div>
+            <div><dt><kbd>Enter</kbd></dt><dd>Inspect selected clip</dd></div>
+            <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Previous / next clip while Inspect stays open</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Return to Review</dd></div>
+            <div><dt><kbd>T</kbd></dt><dd>Edit the operator rationale</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2>Playback</h2>
+          <dl>
+            <div><dt><kbd>Space</kbd></dt><dd>Play / pause at 1×</dd></div>
+            <div><dt><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></dt><dd>Reverse / stop / forward</dd></div>
+            <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step one frame in Inspect</dd></div>
+            <div><dt><kbd>M</kbd></dt><dd>Mute / unmute</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2>Trim</h2>
+          <dl>
+            <div><dt><kbd>I</kbd></dt><dd>Set delivery in</dd></div>
+            <div><dt><kbd>O</kbd></dt><dd>Set delivery out</dd></div>
+            <div><dt><kbd>?</kbd></dt><dd>Open this reference</dd></div>
+          </dl>
+        </section>
+      </div>
+      <p class="dialog-note">
+        Suggested order directs attention only. Every editorial decision belongs to the operator.
+      </p>
+    </dialog>
+
+    <script type="module" src="./app.js?rev=20260727-timeline-trim-v2"></script>
+  </body>
+</html>

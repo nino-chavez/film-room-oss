@@ -1,0 +1,1051 @@
+{
+  "event": "jpo",
+  "keeps_n": 116,
+  "picks_n": 12,
+  "keeps": [
+    {
+      "label": "C2260",
+      "decision": "pick",
+      "content_hash": "4f942e399c36f0bb298a274e1334e7fcbc8cb3d3fad808878c1122031925f663",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 4.0
+    },
+    {
+      "label": "C2262",
+      "decision": "keep",
+      "content_hash": "94cd53d760a1613af04cdcabcff93e5f6051354a154f701512c001fbb4c832b3",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 12.01
+    },
+    {
+      "label": "C2263",
+      "decision": "keep",
+      "content_hash": "973980d84be62231a57b65e034d9cb6deb388cbab2284ba7c2096f442cecee0e",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 13.51
+    },
+    {
+      "label": "C2265",
+      "decision": "keep",
+      "content_hash": "d8e0bbf371adc9145cdf35e3d375c1e964e4547f8fbf2d30ab45462116d81a4a",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.01
+    },
+    {
+      "label": "C2266",
+      "decision": "keep",
+      "content_hash": "a31c450fc17722fcf9d0356b6a82f7446e69867a64d0ceafb141f68554f532c6",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.51
+    },
+    {
+      "label": "C2268",
+      "decision": "keep",
+      "content_hash": "adf5694e89f30df4e1d0177a831efc77fdda17592870ba1ec3a8c39abfdc34b2",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.01
+    },
+    {
+      "label": "C2269",
+      "decision": "pick",
+      "content_hash": "f7e405dc3135550284d8e3f7c4738feac23fe320c3bbb5613b1f1d4cb3bf2b68",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.01
+    },
+    {
+      "label": "C2271",
+      "decision": "keep",
+      "content_hash": "03c39d22a356ff26e69f09a91527cb87d7e2805e966464d480b769a768df7d17",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.51
+    },
+    {
+      "label": "C2273",
+      "decision": "keep",
+      "content_hash": "eddd501a6a96fb38485e35145313edadffacb1d75b8acf7039f18b3a061f22f4",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 16.02
+    },
+    {
+      "label": "C2274",
+      "decision": "pick",
+      "content_hash": "b4efeba94e93b80419cd511dd41da1b6a1d155c40786999fc364233b7589e0c4",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.01
+    },
+    {
+      "label": "C2276",
+      "decision": "keep",
+      "content_hash": "6c54a073393a8ccdec680db677b361706d3f7ac8c9ecb4ea1a8f8eab7f75b5ff",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.51
+    },
+    {
+      "label": "C2277",
+      "decision": "pick",
+      "content_hash": "64790739490274b3ed3fc3f02977d440f1c6025c558febc831b01436989d0b2c",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.01
+    },
+    {
+      "label": "C2278",
+      "decision": "keep",
+      "content_hash": "270a962b9e03e1898321822abc7fffd52726c315f13df19c5563e618c05ac99f",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.51
+    },
+    {
+      "label": "C2279",
+      "decision": "keep",
+      "content_hash": "9221d59c3b0ab56762c4ebce9f51a28e1929453147c9604b323efbdbaa4457b6",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 12.51
+    },
+    {
+      "label": "C2280",
+      "decision": "keep",
+      "content_hash": "aebd6a7ffadea0d9e0da15209b5512979863d1476abb8d5b41eef9844bd17211",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 15.02
+    },
+    {
+      "label": "C2282",
+      "decision": "keep",
+      "content_hash": "c3773098ceb06d2cdf4d5cb7498d760730d4fac8d897b43363854bbd077cd2a5",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.51
+    },
+    {
+      "label": "C2283",
+      "decision": "keep",
+      "content_hash": "9d8c9fa63b7ac195f3645194350cf7ef8371ae083e6e1ccd151b81435a01f92f",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.01
+    },
+    {
+      "label": "C2284",
+      "decision": "keep",
+      "content_hash": "443e8ddd4afb5f1b8dae2dd2b23a1799bc58087b3815f31a85d7bf01db1f346c",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.01
+    },
+    {
+      "label": "C2285",
+      "decision": "keep",
+      "content_hash": "1b114a82a6229ad7e25cf1206c92f9095801ec5f73d032af2b89a2e92497f3c3",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 14.51
+    },
+    {
+      "label": "C2287",
+      "decision": "keep",
+      "content_hash": "7ba5253d15e8dadb7901dae739ee74b139242aa4f2d679b1d97b87ca2f0ffef4",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.01
+    },
+    {
+      "label": "C2289",
+      "decision": "keep",
+      "content_hash": "f6bde8f11337e4774859511939b7787cab370c372e85730886a2d0e10d1844ee",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 15.02
+    },
+    {
+      "label": "C2290",
+      "decision": "keep",
+      "content_hash": "6257cddbaf5cb51e4ebc2bd219e1f00c59da258cb9996b7d263904e96737c07e",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.51
+    },
+    {
+      "label": "C2291",
+      "decision": "keep",
+      "content_hash": "0a63547e5622487d73f0fb91bca57e85fc2cb46696fac178893958fa48ad72bd",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.51
+    },
+    {
+      "label": "C2293",
+      "decision": "keep",
+      "content_hash": "f72e7f9c8ae205a4d70627bbcbee86e4d38340e45ef23ec3686025e41cc58500",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 21.02
+    },
+    {
+      "label": "C2295",
+      "decision": "keep",
+      "content_hash": "8fe0e400c3542a877feb37bd360aa98251dc0099d527b4b24c6c867070eb7805",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 13.01
+    },
+    {
+      "label": "C2298",
+      "decision": "keep",
+      "content_hash": "57c061f6021d34d79af5282bf7e5e56eb01737d9c46368867b06240f8793e06d",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.51
+    },
+    {
+      "label": "C2299",
+      "decision": "keep",
+      "content_hash": "56c0a303a55ece3791d6846430eb6a99abf30311ec919edbac64d798c66ada22",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.51
+    },
+    {
+      "label": "C2300",
+      "decision": "keep",
+      "content_hash": "f112fbf96c5b50bed8759473c435c2dde5dbfafce7e2673900a82278eefcd8bc",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 6.01
+    },
+    {
+      "label": "C2302",
+      "decision": "keep",
+      "content_hash": "8c5e2158607c1faa2619cfd14f9e642e0e84866f9ab7e55381c3efe6b3e826cb",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.51
+    },
+    {
+      "label": "C2303",
+      "decision": "keep",
+      "content_hash": "95851c9cc949b6dc9a7b70ff51af28f8bc23f0d5cdd8a8558ebb65e217a20dff",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.51
+    },
+    {
+      "label": "C2306",
+      "decision": "keep",
+      "content_hash": "6bc194a068d06a6c3c5c8d035e287441fe62a06677a0e02031c3485386fc8f57",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.01
+    },
+    {
+      "label": "C2307",
+      "decision": "keep",
+      "content_hash": "3e3d034db33659ff2d651f8259d75648ee559cbdc50812e83b87a9d53e25f880",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 18.02
+    },
+    {
+      "label": "C2308",
+      "decision": "keep",
+      "content_hash": "feeab039b9dd2d9d597bb9638b8a70c5851a19e2ea086d9b46902b3db47fef2d",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.01
+    },
+    {
+      "label": "C2309",
+      "decision": "keep",
+      "content_hash": "7394c286b5b34c66d9d9d84eb6065fd50082a452f0235c6ff139d8c78841e2cb",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 5.51
+    },
+    {
+      "label": "C2310",
+      "decision": "pick",
+      "content_hash": "4a879de2a8c5db65ddffceb2509eb5ac04f4706f75b99cff0c36dbb8ca0c8e4e",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 12.51
+    },
+    {
+      "label": "C2311",
+      "decision": "keep",
+      "content_hash": "f4fd73d565862b3880a6cd9dcc9de60753c4f547e580863144761c6cd1c74c6b",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 12.51
+    },
+    {
+      "label": "C2315",
+      "decision": "keep",
+      "content_hash": "3c7b47c4eba991f9765885b67402a1b54289648fcc0c4285e1b067969165b931",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.51
+    },
+    {
+      "label": "C2316",
+      "decision": "pick",
+      "content_hash": "860a21764066ea4c2f15192a13114b75f8d6bd34358ec14bcae05b8e9c9948d3",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.01
+    },
+    {
+      "label": "C2317",
+      "decision": "pick",
+      "content_hash": "7539633ebd322e2802954f8034359ae69ead11f044df7e84ffcf6bb8c40e20bd",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 18.52
+    },
+    {
+      "label": "C2319",
+      "decision": "keep",
+      "content_hash": "4e20d5bf4e78cf39f7e0e09e3ba79014234f6795d1775678cb7496911bb6d40d",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 18.02
+    },
+    {
+      "label": "C2320",
+      "decision": "keep",
+      "content_hash": "a2ebc9144b0849bdf240e9fe5ea6be111dbd95cb3622af79259b04bcde68ddb1",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 21.52
+    },
+    {
+      "label": "C2323",
+      "decision": "keep",
+      "content_hash": "8937267614850c8c61030be29f899a7f96076bf5f2e3cb2e979d44b76513b5d0",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.01
+    },
+    {
+      "label": "C2324",
+      "decision": "keep",
+      "content_hash": "8ab4a7f3d27add8a9ad6ec7fadce039cced99c2e483ffcf9f694fc00fe860359",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 16.02
+    },
+    {
+      "label": "C2325",
+      "decision": "keep",
+      "content_hash": "57104b3bbfafbfae0ce55a9c136a6c6986ea2620865300c8d41247e514a30cff",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 6.01
+    },
+    {
+      "label": "C2326",
+      "decision": "keep",
+      "content_hash": "0124bedd430ec20ca115d110d532359c983f4d14e11a46f98cb62f0461355bb9",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 12.01
+    },
+    {
+      "label": "C2327",
+      "decision": "keep",
+      "content_hash": "d7b5943692cacef8dc20fb098378784cf236936cbe9b17f453949f2cbd24a431",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 19.52
+    },
+    {
+      "label": "C2328",
+      "decision": "keep",
+      "content_hash": "530878a243134e9ff2c43fcb1b4a2a97c4527a1669d04b050782a4cdae3fde73",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.01
+    },
+    {
+      "label": "C2332",
+      "decision": "keep",
+      "content_hash": "b0920ad5f006ba39ab90b12632211dd889cfdaacdc5788a7d0d24bf4013e393d",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.01
+    },
+    {
+      "label": "C2333",
+      "decision": "keep",
+      "content_hash": "2614bbce938ba0fa971f980827f9c4401517b63264b044c17dbadc9bf0504bd9",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 21.52
+    },
+    {
+      "label": "C2336",
+      "decision": "keep",
+      "content_hash": "d40c0c5f23a88ff9654d64dad6785efa406a7856b4d0c28f93f95948eaf16bf4",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 4.5
+    },
+    {
+      "label": "C2337",
+      "decision": "keep",
+      "content_hash": "d5aba1f2c0c9ab5e31fbb5b356b19a5c675ed66d526672919597bde1aacb11ab",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 18.02
+    },
+    {
+      "label": "C2340",
+      "decision": "keep",
+      "content_hash": "ecfc04fb23930a5c0546db99201e9b0cc5fac2dabfad415aadfda94c23f0a4de",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.01
+    },
+    {
+      "label": "C2341",
+      "decision": "keep",
+      "content_hash": "2d7eef5d0d6a9d21e9c182be2fea277299c6246c5100e8379182b7ec364db605",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.01
+    },
+    {
+      "label": "C2342",
+      "decision": "keep",
+      "content_hash": "b92bc13b91dfbc376a5600405e5b993ef1f0c3a4973284b495dfa0c64bfbda5a",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 13.01
+    },
+    {
+      "label": "C2343",
+      "decision": "keep",
+      "content_hash": "b04e9c49f26d421aab89666615807a4f6b062fd3d3ed58b7100d889259a0d5e8",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.51
+    },
+    {
+      "label": "C2344",
+      "decision": "keep",
+      "content_hash": "0b5c5946db0100d39157b5fa411c59177770d764fbfe8e5dc77c4601cb7daae5",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 13.51
+    },
+    {
+      "label": "C2347",
+      "decision": "keep",
+      "content_hash": "abcfe4ed6f20ee4ba1bd62dd9c6b2331a2463e384b0b57a443dc0f4b3d26c0ab",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.51
+    },
+    {
+      "label": "C2349",
+      "decision": "keep",
+      "content_hash": "beff7fdd2bdeaf788f673c9e41edeae38f3a9a61da145ca70aaceddc290047c9",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 21.02
+    },
+    {
+      "label": "C2351",
+      "decision": "keep",
+      "content_hash": "a73347f959d424cbd440593d1b3dc9d60d0194bc0b905aa8e178f71a8daca29d",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 13.51
+    },
+    {
+      "label": "C2352",
+      "decision": "keep",
+      "content_hash": "5fa794f4e4857722c3fb6b3bedcebcbdd53affc3ba509c650cada5cdd868ec44",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 13.01
+    },
+    {
+      "label": "C2353",
+      "decision": "keep",
+      "content_hash": "db7c089222ed75a5edcc26be33b797aef3e3ff2349dcf7014d095849d3109449",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.51
+    },
+    {
+      "label": "C2354",
+      "decision": "keep",
+      "content_hash": "84c6a66e109f768bbebdeafc099747dcbcedf8c99326b680d19ff23178714ced",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 17.02
+    },
+    {
+      "label": "C2355",
+      "decision": "pick",
+      "content_hash": "a455c9e83523be22cb8c64931bdd62c211971ba1b5a4ec94d06650cd10ecf7aa",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 15.52
+    },
+    {
+      "label": "C2356",
+      "decision": "pick",
+      "content_hash": "4182525e67854328df9f31ce0ca195bfec13a6eccd31f0669656d8668667c82b",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 6.51
+    },
+    {
+      "label": "C2358",
+      "decision": "keep",
+      "content_hash": "0e199157c87c892044e7eaaae2ff870951fb5ca19f8e5de2a1f4516ab1a30283",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 13.01
+    },
+    {
+      "label": "C2361",
+      "decision": "keep",
+      "content_hash": "3aa2b51d94e44fbf58c09180698009c7e7fb2c77d64c64dbd0547cb01cc1682a",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.01
+    },
+    {
+      "label": "C2362",
+      "decision": "keep",
+      "content_hash": "1b984f7b188d7cf35dde5f352f18557f58b72f1e98f76fa9e46680101a31dbdd",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.51
+    },
+    {
+      "label": "C2369",
+      "decision": "keep",
+      "content_hash": "e4c1ec3c14a9b8b1b391eaab3c1499108cabbe436159f7753fa1cb05c42f1b76",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 15.02
+    },
+    {
+      "label": "C2370",
+      "decision": "keep",
+      "content_hash": "5a8413463cb76ffee7c682a5923f0cf5049d7f6b2bec7d78417905fec1d2a79b",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 6.01
+    },
+    {
+      "label": "C2371",
+      "decision": "keep",
+      "content_hash": "7aa7f48438f6d79de65068c494c14b1e5331e1678d2adfe5e71244feef631e0f",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 14.01
+    },
+    {
+      "label": "C2372",
+      "decision": "keep",
+      "content_hash": "4f90cc7c7dbff418085b4420a214dc0d931108fa9d9fcddab8102848dfce227b",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.01
+    },
+    {
+      "label": "C2373",
+      "decision": "keep",
+      "content_hash": "7f63698d20f5b51e9310fdd429c17dc36029f8fcfd6dda45e8ab82dc6623eedf",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.01
+    },
+    {
+      "label": "C2375",
+      "decision": "keep",
+      "content_hash": "382c97018a17989d6d00fa5257aa81d9dbaf741ba8ef6e19c772074a954028f4",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 14.01
+    },
+    {
+      "label": "C2380",
+      "decision": "keep",
+      "content_hash": "03e5ad017c38eaf14cfed2acb6f6666495e2a4d1f916204cbaaf22edce4e7c84",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 6.51
+    },
+    {
+      "label": "C2381",
+      "decision": "keep",
+      "content_hash": "53324fdbda46763f4c2aaaf10029d738c5031252be2179eaa1c9a093e40041f6",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.01
+    },
+    {
+      "label": "C2382",
+      "decision": "keep",
+      "content_hash": "41341efee55964ad409bf605ba41a8167f6b89ff01f84a30d849deacdb177d98",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.51
+    },
+    {
+      "label": "C2386",
+      "decision": "keep",
+      "content_hash": "7a541482f4c9d1752be7a64323115157f625b21b574a7cc8cbd15501c504e6a2",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 16.02
+    },
+    {
+      "label": "C2387",
+      "decision": "keep",
+      "content_hash": "e29fd32970b69cc1cb03dcc5e3d0ccedfd9f0838ac685b4f422c197588170080",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 17.02
+    },
+    {
+      "label": "C2388",
+      "decision": "keep",
+      "content_hash": "34333a0844b213b04f58579d4d453669552feb1398e314af4c0759e364e05f53",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.51
+    },
+    {
+      "label": "C2389",
+      "decision": "keep",
+      "content_hash": "903f05420cae6e464c0e18852f8e2198a8fcab6de16695a7c0b4b6c2a752e033",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.01
+    },
+    {
+      "label": "C2391",
+      "decision": "keep",
+      "content_hash": "dcca7d97d7611b5c05d73db845b95cb383b1651adadb3ddfa1c8fd0c67cba1b4",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.01
+    },
+    {
+      "label": "C2393",
+      "decision": "keep",
+      "content_hash": "7d0e186a919748e611181bb73a1036c550e7b10617e6ded7d7fa561298160d3b",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 12.01
+    },
+    {
+      "label": "C2394",
+      "decision": "keep",
+      "content_hash": "babfb7f592863a9bcbe7863dbb75d07ef38d75f8c79f5f70c451d019054e7e86",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.51
+    },
+    {
+      "label": "C2395",
+      "decision": "keep",
+      "content_hash": "a7123d1edbc35cc60ac484279ff067652b4842ed2210c2eda9da67ee99b1c5ff",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 12.01
+    },
+    {
+      "label": "C2397",
+      "decision": "keep",
+      "content_hash": "12a8d422b6c51fd2ffdeefcfd46e7d9896d62c3b4da033eb03d1368227735122",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.51
+    },
+    {
+      "label": "C2398",
+      "decision": "keep",
+      "content_hash": "ff5bc974a125f4bfd2c73f863fa0cf8b2a09cbf27cda8cbc345a051de3a7d8f5",
+      "mode": "per-play",
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 3.5
+    },
+    {
+      "label": "C2399",
+      "decision": "pick",
+      "content_hash": "f15962d7e1225b687f48ed95f9db0c5a507cf648c449c14bdf4be12d19bb37bb",
+      "mode": "per-play",
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 20.02
+    },
+    {
+      "label": "C2402",
+      "decision": "keep",
+      "content_hash": "99f46efae4d98ab14946745fdb81dfbb41149d20fcef9fa6b9ef66bef6c292b8",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 14.01
+    },
+    {
+      "label": "C2403",
+      "decision": "keep",
+      "content_hash": "626f913e6b01eb55ff270edcbf88dbd8584e99bf29d3fe19864234c5b428daa5",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.51
+    },
+    {
+      "label": "C2404",
+      "decision": "keep",
+      "content_hash": "fb4fd28c17fe6483874f31833a39ef2d15e6ae84de41fcb7c03080f0f06ec3b0",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 15.02
+    },
+    {
+      "label": "C2405",
+      "decision": "keep",
+      "content_hash": "2732ed70eb4fb51da689ab9ce3b5688b8dbf34cdb3f9b29176e0dc7f7483d6eb",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.51
+    },
+    {
+      "label": "C2406",
+      "decision": "keep",
+      "content_hash": "8d90a627585654f5829e5796cc842b27eaa082b999a4d1b601b4f74b8dcd9169",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.51
+    },
+    {
+      "label": "C2407",
+      "decision": "keep",
+      "content_hash": "60d8295371cb8206f3a31d0f3acaa5e86ef4b7d7d4ae520cb0e2c6c30e942ce3",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.01
+    },
+    {
+      "label": "C2408",
+      "decision": "keep",
+      "content_hash": "e4afaaf0e0d5864af83faf5eadace9d44fed5db74e17cf3e22b63e8139eddbb4",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.51
+    },
+    {
+      "label": "C2409",
+      "decision": "keep",
+      "content_hash": "b6bb94777c5b64bd85e4e6ee561724d7153bb6c0753b34a93f0e3ea4a2f14b2c",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.01
+    },
+    {
+      "label": "C2410",
+      "decision": "keep",
+      "content_hash": "fe9d33447103e5376a7d50c5d53de8827a9b62b9080968a1a3dd0bb77b9f8133",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 15.02
+    },
+    {
+      "label": "C2413",
+      "decision": "keep",
+      "content_hash": "03f4313decc02d216df4042daa36e53b70b6be78337a4813e3fea98e10970921",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.51
+    },
+    {
+      "label": "C2414",
+      "decision": "keep",
+      "content_hash": "d2d1d68225a08b80b6b82d0c8ed1ea9d3f2cf4e4471d9429787c25e26ed189cf",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.51
+    },
+    {
+      "label": "C2415",
+      "decision": "keep",
+      "content_hash": "166c9f78f9432522f64646fb19bf258e1a00708cff08a7f2140ce4c3c96fd287",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 7.51
+    },
+    {
+      "label": "C2416",
+      "decision": "keep",
+      "content_hash": "30752a8c7f08beb56a07e9ea8c18886339261a85c0fbcb0e241e26aa7579a4e2",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.51
+    },
+    {
+      "label": "C2417",
+      "decision": "keep",
+      "content_hash": "6bbd4b08f687bd9d5732e7efd6a7140316abb6f321b10c6b39781a77ba5bda53",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 19.02
+    },
+    {
+      "label": "C2418",
+      "decision": "keep",
+      "content_hash": "5bb89794f21f2b7c7dc3b4d6090fb0505eccc10c567b9701317c73f6b7fb3e4f",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.51
+    },
+    {
+      "label": "C2422",
+      "decision": "keep",
+      "content_hash": "9d0b4d3d3002b0dd7bc95fef4a1fbf486415d89e1eee138c1b19e3dddd3e0505",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.51
+    },
+    {
+      "label": "C2423",
+      "decision": "keep",
+      "content_hash": "8d7598c2e3b4195236e76d4cd85c4cbe9319ee96e1d89c1db1163932c0f837a8",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.01
+    },
+    {
+      "label": "C2424",
+      "decision": "keep",
+      "content_hash": "4bb43600b94e047a2d0d2daf6c571f81cc9ee0f19ead5ed423aaceca2707723f",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 19.52
+    },
+    {
+      "label": "C2425",
+      "decision": "keep",
+      "content_hash": "e3d90f826c2593dff37619be47cebd449171f5d3c78e93be3774d0a064656fe6",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 15.02
+    },
+    {
+      "label": "C2426",
+      "decision": "keep",
+      "content_hash": "3eaa74b8e551f5e4aaabebe192cb82b4db4090f6ad27f0bf6508ffde3d1a03ed",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 16.52
+    },
+    {
+      "label": "C2428",
+      "decision": "keep",
+      "content_hash": "b48fba1cae9fc19ca354ca24d012347c17568be05c2a17debc846e98cb087df3",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 5.51
+    },
+    {
+      "label": "C2431",
+      "decision": "keep",
+      "content_hash": "d0cc09883e232099f03ab137db1aa34228864ee11dc590728c3a8bfadd860a84",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 9.01
+    },
+    {
+      "label": "C2435",
+      "decision": "keep",
+      "content_hash": "078f7caa3ca2b416c6c747996d13f873cf2cb2d42356d31cfdd41d92d6115a4d",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.51
+    },
+    {
+      "label": "C2436",
+      "decision": "pick",
+      "content_hash": "a93b825d20e3e9a8945be70693425e240cc4b25b203e6e64e7e9e8dfa8a5d592",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 14.51
+    },
+    {
+      "label": "C2437",
+      "decision": "pick",
+      "content_hash": "76a230d9b7a7aa5f8e77fe9d86d68333f260c1a05234c577adfb30995d341781",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 11.51
+    },
+    {
+      "label": "C2438",
+      "decision": "keep",
+      "content_hash": "51fd4d1b717019bf210162bf0fee4791e105bf0469799e2518983b66c983590c",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 12.01
+    },
+    {
+      "label": "C2439",
+      "decision": "keep",
+      "content_hash": "921eba875b915aa2656978cd5816921e20d06f2a165ada7a0427e2599c717941",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 16.02
+    },
+    {
+      "label": "C2440",
+      "decision": "keep",
+      "content_hash": "48c1aa24d6ea90523489d70783aad0a03a8969d28b43d09b8a5642c231fc1e3d",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 18.02
+    },
+    {
+      "label": "C2441",
+      "decision": "keep",
+      "content_hash": "fa2e90b6fa7115025d6cfa61bcb9cf09a5c45da05c3c20d908ff8ba78f00a59d",
+      "mode": "per-play",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.01
+    }
+  ]
+}

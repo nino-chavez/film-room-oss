@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-07-29",
+  "evidence_kind": "post-preflight-yolox-training-mechanism-index-not-real-training-or-model-quality",
+  "evidence_revision": "a2644bcd64fd3972ac759abc68a331ea00dc5519",
+  "candidate": "yolox-tiny",
+  "source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+  "historical_preflight": {
+    "path": "research/vision-models/trainer-preflight-v2.json",
+    "sha256": "7316f5174cdc2c30fc6f1e9545d0556d01770c65a695db5c25475ef50f92ab86",
+    "immutable_historical_evidence": true
+  },
+  "locked_environment": {
+    "path": "research/vision-models/environments/yolox-trainer-smoke.lock",
+    "python": "3.12.11",
+    "torch": "2.7.0",
+    "torchvision": "0.22.0"
+  },
+  "decision_chain": [
+    {
+      "path": "decisions/0050-film-room-vision-and-windows-rebaseline.md",
+      "sha256": "d584d146c6b3a341aa7c084234aaacca7387bd4767e9041c2c4a4ec767aea9af"
+    },
+    {
+      "path": "decisions/0051-yolox-tiny-safe-checkpoint-recovery.md",
+      "sha256": "68517328714b103509dafdac5e0821f45db178a7b16f9241b39a1902f5b03d2d"
+    },
+    {
+      "path": "decisions/0052-yolox-tiny-lifecycle-transitions.md",
+      "sha256": "4eea03b46dc526c6e448de534b9f4714a0af8ad341aaacc762c443f3afb5239f"
+    },
+    {
+      "path": "decisions/0053-yolox-tiny-ema-recovery.md",
+      "sha256": "2d0ace16408c7dbb73d548b900b8254198a3e4d2ae14a872c976d6e8271f1bf7"
+    },
+    {
+      "path": "decisions/0054-yolox-tiny-evaluator-conformance.md",
+      "sha256": "2bbe0f27f3fd46b7ffd530ec6efa05202314ce76b50b6005bf62fa0d8369222b"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "local-backward",
+      "status": "cpu-supported-mps-contradicted",
+      "receipt_path": "research/vision-models/yolox-local-backward-feasibility-v2.json",
+      "receipt_sha256": "936e0a590d1dfc70ec3df193a5f2afebc98f101744ab600e3abde29017f04858"
+    },
+    {
+      "id": "mps-model-loss-port",
+      "status": "contradicted-at-next-unported-assignment-loss-boundary",
+      "receipt_path": "research/vision-models/yolox-mps-model-port-v2.json",
+      "receipt_sha256": "33d2240531b413dec1eb74002080643569e7d92781802aff4cfa1bdd79c4124b"
+    },
+    {
+      "id": "mps-assignment-loss-port",
+      "status": "supported-on-generated-fixtures",
+      "receipt_path": "research/vision-models/yolox-mps-assignment-loss-port-v2.json",
+      "receipt_sha256": "9bcc273bd4d94fd8a3993f1eca05fadbf4118946acfdef48f457f8dc488e202b"
+    },
+    {
+      "id": "cpu-mps-single-device-trainer",
+      "status": "supported-on-generated-fixtures",
+      "receipt_path": "research/vision-models/yolox-mps-trainer-loop-v2.json",
+      "receipt_sha256": "540812cbef48d00525b75b2ac277bcfe4c652c63a4b7fd28581147fc467a255e"
+    },
+    {
+      "id": "production-like-coco-loader-and-augmentation",
+      "status": "supported-on-generated-fixtures",
+      "receipt_path": "research/vision-models/yolox-synthetic-coco-trainer-v2.json",
+      "receipt_sha256": "93e6aa01bf5d48be3d5e3923cd9baa7a7d0e8fe09e5d87ebe7282fa4f41dfa8a"
+    },
+    {
+      "id": "safe-epoch-boundary-checkpoint-recovery",
+      "status": "supported-on-generated-fixtures",
+      "receipt_path": "research/vision-models/yolox-safe-checkpoint-recovery-v2.json",
+      "receipt_sha256": "53c30f5a85dc8fc76066fa83e8a722603941c8d7da4d7fc94ca8a0f85501db26"
+    },
+    {
+      "id": "mosaic-l1-and-fixed-choice-resize-lifecycle",
+      "status": "supported-on-generated-fixtures",
+      "receipt_path": "research/vision-models/yolox-lifecycle-transitions-v2.json",
+      "receipt_sha256": "ca97b36a5eeb20d5e49171ba7711db1b58b97c4ebe8561a49bdeaf84dc899fed"
+    },
+    {
+      "id": "ema-execution-and-recovery",
+      "status": "supported-on-generated-fixtures",
+      "receipt_path": "research/vision-models/yolox-ema-recovery-v2.json",
+      "receipt_sha256": "058b4b4762712db3cbf522e98977eeb78c7546e832c363efd60bad167fa823f4"
+    },
+    {
+      "id": "cpu-mps-coco-evaluator",
+      "status": "supported-on-generated-fixtures",
+      "receipt_path": "research/vision-models/yolox-evaluator-conformance-v2.json",
+      "receipt_sha256": "ece9096441ea0ff289a23e90d9552c03f2c3a087b8bbe195c191fd64f8ec7b16"
+    }
+  ],
+  "mechanism_summary": {
+    "generated_fixture_only": true,
+    "cpu_mps_single_device_training": "supported",
+    "production_like_coco_loader_and_augmentation": "supported",
+    "safe_checkpoint_recovery": "supported",
+    "atomic_no_overwrite_checkpoint_publication": "supported",
+    "training_lifecycle": "supported",
+    "ema_execution_and_recovery": "supported",
+    "cpu_mps_coco_evaluator": "supported"
+  },
+  "real_footage_accessed": false,
+  "real_labels_used": false,
+  "real_data_trainer_configuration_emitted": false,
+  "checkpoint_accepted": false,
+  "real_training_performed": false,
+  "model_quality_measured": false,
+  "candidate_eligible": false,
+  "candidate_selected": false,
+  "production_cutover_eligible": false
+}

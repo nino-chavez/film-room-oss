@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "candidate": "desktop-integrated-unsigned-candidate-2026-07-28",
+  "captured_at_utc": "2026-07-29T00:06:59Z",
+  "status": "mechanically-complete-unsigned-candidate",
+  "authority": {
+    "product_dispositions_changed": false,
+    "integrated_candidate_operator_disposition": "open",
+    "review_disposition": "approved under Decision 0043",
+    "ingest_disposition": "authorized; production encounter open",
+    "deliver_disposition": "authorized; production encounter open",
+    "handoff_disposition": "authorized under Decision 0048; production and real-editor gates open",
+    "shell_library_disposition": "native-candidate authority under Decision 0047",
+    "activity_settings_help_prototypes_adopted": false
+  },
+  "source": {
+    "git_head": "eb3b1e59a13a2b3d9116846af16a87f7a788b881",
+    "working_tree": "dirty; exact identity is the recorded file hashes and built artifacts",
+    "primary_files": {
+      "pipeline/app.html": "0a0d238ab946c798c5ebc2e61e3e0d5f1b23b28594d2dadfbc18a9f4094b97a4",
+      "pipeline/review-v2.css": "4d4778b7522302a027e8c3c6f1c864a25d2df346698862bb911c4f6d98b7878a",
+      "pipeline/ingest-v2.css": "0f7ae49b224985881ea056f1596e0708a49bc116be6c11edfd0288b5398e38db",
+      "pipeline/deliver-v2.css": "d215f22f6a576a160aad4e139d29f0598a2052a1fcac05006a30994c69854f10",
+      "pipeline/deliver-v2.js": "f288f778e40be2dec80df86dea22ce959d0cfc0fba8ee01e3ccb16b312587669",
+      "pipeline/handoff-v2.css": "a4182ad4f3baa036e733ef3426ea79932d0c99f78f658b0ce20ee5eafeadcf9d",
+      "pipeline/handoff-v2.js": "a8cb6edcb700cf7c49388b7543b39c4b66cf001e95b72e5d7086a02803b32e5c",
+      "pipeline/shell-v2.css": "b83544875577a089917d949d948754f8182e43902f11d08c655a5a7e52334e40",
+      "pipeline/serve.py": "59c94bfa14a34c240eaf7ce11cdb064349c55dd01d5f73f2d37505b977120c56",
+      "pipeline/jobs.py": "a93adb7cde878977584e54f1fc2941d1d5df68c081ea2c558098b9058349219b",
+      "pipeline/handoff_package.py": "df9f515655832d7e0b5640a478efe597e4c170110b0b1185cfb42ed3fe1405dd",
+      "pipeline/copy_verify.py": "ac1da402af08e6e708992406dd3af59568725224b6905ae01e93225210c29b94",
+      "apps/shell/scripts/stage-release.py": "75ae396b387b1b9116e20737845815d2ff61a35e222ac4544a61bf6d36f09e63",
+      "apps/shell/release-profile.yml": "00ffe4fc7c16b1a327250c3a7d38dbb8698ddb75effd81334013b427c5eee463",
+      "apps/shell/src-tauri/src/main.rs": "3832520f279e3dcaf82f1ec7c87cf2b4b8a72f29cd6ae7c60ff66c33d30c975f"
+    }
+  },
+  "release_stage": {
+    "path": "apps/shell/build/pipeline-release",
+    "file_count": 44,
+    "core_job_count": 7,
+    "tree_sha256": "783222b495c6cdfa0e36b531a8bd603ec075d68cbe287db021d9a0f56f71877d",
+    "release_build_manifest_sha256": "9918e0efcab60fa3f1e67abf0025258f4f4904e6887a86d29afaad550024b8cc"
+  },
+  "application": {
+    "path": "apps/shell/src-tauri/target/release/bundle/macos/Film Room.app",
+    "tree_sha256": "34f503efd2d42ba92f0559ac7b0a740a66adabd4e6fd6ce4d9463e2ed02adeb2",
+    "executable_sha256": "57274abac0fa2ab2e307dca5c78029b714e59217b8352cf15c454cac21b1ce1b",
+    "pipeline_file_count": 44,
+    "pipeline_tree_sha256": "783222b495c6cdfa0e36b531a8bd603ec075d68cbe287db021d9a0f56f71877d",
+    "release_build_manifest_sha256": "9918e0efcab60fa3f1e67abf0025258f4f4904e6887a86d29afaad550024b8cc",
+    "stage_pipeline_equal": true,
+    "stage_manifest_equal": true,
+    "bundle_identifier": "com.filmroom.shell",
+    "version": "0.1.0",
+    "minimum_macos": "12.0",
+    "architecture": "arm64"
+  },
+  "dmg": {
+    "path": "apps/shell/src-tauri/target/release/bundle/macos/Film-Room.dmg",
+    "sha256": "df85e5a95884185ad9b0b3c68f3231f8b00bf051d795fe5356446ac828636c85",
+    "size_bytes": 557749190,
+    "layout_check": "pass",
+    "checksum_check": "pass"
+  },
+  "distribution_state": {
+    "candidate_is_unsigned": true,
+    "executable_signature": "linker-generated ad hoc only",
+    "strict_bundle_codesign_verify": "failed; resources are not sealed",
+    "gatekeeper_app": "not accepted",
+    "gatekeeper_dmg": "not accepted",
+    "notarization": "not submitted",
+    "stapling": "not attempted"
+  },
+  "mechanical_checks": {
+    "release_contracts": "pass; 82 pytest checks plus standalone contract scripts",
+    "focused_handoff_contracts": "pass; 37 tests",
+    "integrated_playwright_smoke": "pass; 13 tests",
+    "tauri_rust_tests": "pass; 4 tests",
+    "native_ingest": "pass",
+    "native_review_inspect": "pass",
+    "native_inspect_accessibility_snapshot": "visible surface confirmed; Inspect subtree was not enumerated, so assistive-technology evidence remains open",
+    "native_deliver": "pass",
+    "native_handoff": "pass",
+    "first_run_one_clip_controls_visible_without_scroll": true,
+    "release_build": "pass",
+    "package_readiness": "pass",
+    "backup_restore": "pass",
+    "startup_diagnostics": "pass",
+    "dmg_layout_and_checksum": "pass",
+    "git_diff_check": "pass"
+  },
+  "intentional_fail_closed": {
+    "visual_system": {
+      "status": "historical evidence bundle unbound",
+      "hash_mismatches": 92,
+      "revision_contradictions": 3,
+      "required_next_authority": "fresh human inspection and maintainer receipt"
+    },
+    "launch_info": {
+      "status": "blocked",
+      "reason": "real support contact and schedule are not designated"
+    }
+  },
+  "supersession": {
+    "scope": "whole-app source, stage, app, and DMG identity only",
+    "retained": [
+      "operator observations",
+      "bounded approvals",
+      "corrective rationale",
+      "negative evidence",
+      "regression requirements"
+    ]
+  },
+  "open_external_gates": [
+    "exact integrated operator disposition",
+    "human compact, zoom, VoiceOver, high-contrast, keyboard, ergonomics, and native-feel review",
+    "representative removable-card real event",
+    "representative real Deliver outputs",
+    "receiving-editor and second-Mac portable-package CapCut encounter",
+    "real support owner and schedule",
+    "Developer ID signing, notarization, stapling, and clean-account Gatekeeper installation",
+    "second-operator cold encounter and uninterrupted real event"
+  ]
+}

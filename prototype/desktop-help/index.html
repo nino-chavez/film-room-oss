@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Film Room — Desktop Help Prototype</title>
+    <link rel="stylesheet" href="../../packages/design-tokens/css/desktop.css">
+    <link rel="stylesheet" href="./styles.css?rev=20260727-help-v1">
+  </head>
+  <body>
+    <a class="skip-link" href="#help-content">Skip to Help</a>
+
+    <div class="app-shell">
+      <header class="titlebar" aria-label="Film Room Help toolbar">
+        <div class="titlebar-leading">
+          <a class="return-button" id="header-return" href="../desktop-ingest/">
+            <span aria-hidden="true">‹</span>
+            <span id="header-return-label">Return to Film Room</span>
+          </a>
+          <span class="titlebar-divider" aria-hidden="true"></span>
+          <span class="product-mark" aria-hidden="true">CB</span>
+          <span class="section-name">Help</span>
+        </div>
+
+        <div class="titlebar-status">
+          <span>Local guide</span>
+        </div>
+
+        <div class="titlebar-actions">
+          <span class="local-context">Nothing sent automatically</span>
+          <button class="quiet-button" id="focus-search" type="button">
+            <kbd>/</kbd> Search
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace" id="help-workspace">
+        <section class="task-strip" aria-labelledby="help-job">
+          <div>
+            <p class="eyebrow" id="task-eyebrow">Help · Local guide</p>
+            <h1 id="help-job">Find an answer or recover safely</h1>
+          </div>
+          <p class="task-consequence" id="task-consequence">
+            Help explains the next action and its consequence. Reading Help
+            never changes footage, decisions, settings, or local files.
+          </p>
+        </section>
+
+        <section class="help-frame" aria-label="Film Room Help">
+          <nav class="topic-nav" aria-labelledby="topics-title">
+            <header class="nav-header">
+              <h2 id="topics-title">Topics</h2>
+              <span id="topic-count">8</span>
+            </header>
+
+            <label class="search-field" for="help-search">
+              <span class="search-label">Search Help</span>
+              <input id="help-search" type="search"
+                placeholder="Try “trim”, “missing files”, or “backup”"
+                autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+
+            <div class="topic-items" id="topic-items"></div>
+
+            <div class="return-context">
+              <p class="eyebrow">Return context</p>
+              <strong id="return-context-title">Film Room</strong>
+              <p id="return-context-copy">Your current workspace remains available.</p>
+            </div>
+          </nav>
+
+          <section class="help-content" id="help-content" tabindex="-1">
+            <div id="article-content"></div>
+          </section>
+        </section>
+
+        <section class="trust-line" aria-label="Help boundaries">
+          <span>Guidance is stored in the app</span>
+          <span>Logs and backups can contain private paths</span>
+          <span>Source footage is never required by default</span>
+          <span>Restore and exit require explicit confirmation</span>
+        </section>
+      </main>
+
+      <footer class="status-bar">
+        <p id="status-message" role="status" aria-live="polite">
+          Help loaded. Search or choose a topic.
+        </p>
+        <label class="prototype-switcher">
+          <span>Prototype state</span>
+          <select id="scenario-select" aria-label="Choose prototype state">
+            <option value="home">Help home</option>
+            <option value="review">From Review</option>
+            <option value="no-results">No search results</option>
+            <option value="backup-failure">Backup failure</option>
+            <option value="restore-invalid">Invalid restore</option>
+            <option value="active-jobs">Active work blocks restore</option>
+            <option value="restore-success">Restore success</option>
+            <option value="exit-failure">Exit package failure</option>
+            <option value="exit-success">Exit success</option>
+          </select>
+        </label>
+      </footer>
+    </div>
+
+    <dialog class="confirmation-dialog" id="confirmation-dialog"
+      aria-labelledby="confirmation-title">
+      <header class="dialog-header">
+        <div>
+          <p class="eyebrow" id="confirmation-eyebrow">Confirm consequence</p>
+          <h2 id="confirmation-title">Confirm action</h2>
+        </div>
+        <button class="icon-button" id="close-confirmation" type="button"
+          aria-label="Close confirmation">×</button>
+      </header>
+      <div id="confirmation-copy"></div>
+      <div class="dialog-actions">
+        <button class="secondary-button" id="cancel-confirmation"
+          type="button">Cancel</button>
+        <button class="danger-button" id="commit-confirmation"
+          type="button">Confirm</button>
+      </div>
+    </dialog>
+
+    <script src="./app.js?rev=20260727-help-v1"></script>
+  </body>
+</html>

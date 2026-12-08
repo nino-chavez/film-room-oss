@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "profile": "static repository-local browser prototype",
+  "product_revision": null,
+  "boundary": [
+    "prototype evidence only",
+    "not production UI",
+    "not a native-window observation",
+    "not human approval or comprehension evidence"
+  ],
+  "checks": {
+    "current_proposed_comparison": true,
+    "review_library_ingest_deliver": true,
+    "review_grid_and_detail_selectable": true,
+    "shared_review_selection_persists": true,
+    "review_grid_is_event_scoped": true,
+    "library_remains_cross_event": true,
+    "sample_only_practice_guidance": true,
+    "ingest_ready_running_interrupted_done": true,
+    "inspector_trim_and_color": true,
+    "horizontal_overflow_1440": 0,
+    "horizontal_overflow_800": 0
+  },
+  "captures": [
+    "docs/provenance/archive/native-workstation-visual-0035/prototype/evidence/studio-graphite-review-1440x900.png",
+    "docs/provenance/archive/native-workstation-visual-0035/prototype/evidence/studio-graphite-review-grid-1440x900.png",
+    "docs/provenance/archive/native-workstation-visual-0035/prototype/evidence/studio-graphite-review-adjust-1440x900.png",
+    "docs/provenance/archive/native-workstation-visual-0035/prototype/evidence/studio-graphite-review-sample-1440x900.png",
+    "docs/provenance/archive/native-workstation-visual-0035/prototype/evidence/studio-graphite-library-1440x900.png",
+    "docs/provenance/archive/native-workstation-visual-0035/prototype/evidence/studio-graphite-ingest-running-1440x900.png",
+    "docs/provenance/archive/native-workstation-visual-0035/prototype/evidence/studio-graphite-ingest-interrupted-1440x900.png",
+    "docs/provenance/archive/native-workstation-visual-0035/prototype/evidence/studio-graphite-deliver-1440x900.png",
+    "docs/provenance/archive/native-workstation-visual-0035/prototype/evidence/studio-graphite-review-800x600.png",
+    "docs/provenance/archive/native-workstation-visual-0035/prototype/evidence/studio-graphite-ingest-interrupted-800x600.png"
+  ],
+  "console_errors": []
+}

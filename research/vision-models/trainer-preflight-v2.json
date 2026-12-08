@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-07-25",
+  "evidence_kind": "exact-upstream-training-surface-and-local-toolchain-preflight-not-trainer-configuration",
+  "product_revision": "71ce12e6362b1a523ba19db04cde200ce83d7b04",
+  "selection_boundary": {
+    "active_preflight_candidates": [
+      "d-fine-n",
+      "yolox-tiny"
+    ],
+    "deferred_candidates": {
+      "d-fine-s": "deferred until its Objects365 Person 0 and Volleyball 239 head transfer is pinned and tested",
+      "create-ml-object-detector": "deferred until full Xcode is installed and its transfer-base terms and input semantics are reviewed"
+    },
+    "candidate_selected": false
+  },
+  "local_toolchain_observation": {
+    "macos": "26.5.2",
+    "macos_build": "25F84",
+    "architecture": "arm64",
+    "python": "3.14.6",
+    "active_developer_directory": "/Library/Developer/CommandLineTools",
+    "full_xcode_available": false,
+    "uv_available": true,
+    "isolated_training_environment_created": false,
+    "installed_package_versions": {
+      "torch": null,
+      "torchvision": null,
+      "coremltools": null,
+      "onnx": null,
+      "onnxruntime": null,
+      "pycocotools": null,
+      "faster-coco-eval": null,
+      "opencv-python": null,
+      "PyYAML": "6.0.3",
+      "numpy": "2.4.0"
+    }
+  },
+  "common_experiment_contract": {
+    "class_count": 2,
+    "class_order": [
+      "person",
+      "volleyball"
+    ],
+    "training_split": "train",
+    "selection_split": "validation",
+    "test_split_included": false,
+    "fixed_run_seeds": [
+      1103,
+      2203,
+      3301,
+      4409,
+      5501
+    ],
+    "third_party_logging_allowed": false,
+    "network_access_during_training_allowed": false,
+    "real_footage_accessed_in_preflight": false,
+    "starting_checkpoint_mode": "unresolved-no-checkpoint-may-load",
+    "runtime_budget_status": "open",
+    "dependency_lock_status": "missing",
+    "trainer_invocation": null
+  },
+  "candidates": [
+    {
+      "id": "d-fine-n",
+      "source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+      "source_archive_observation": {
+        "download": "official GitHub revision archive",
+        "sha256": "4b34b579e0318fa92e36195af57058f823017d08695862db758365b965697d61",
+        "upstream_digest": false
+      },
+      "audited_files": {
+        "requirements.txt": "bbcee279e63e2d0a84f062da109173ade45b2c186894f4c7ed5861c695c8581b",
+        "train.py": "4b1b13f64bba72669437f31016d37c44f415f0206affee8e910120a0c52cacb2",
+        "configs/dataset/custom_detection.yml": "3e70e5f4d45a4c5df3bb18d48de602007a203dd237bb69293bdde9443c23d06f",
+        "configs/dfine/custom/dfine_hgnetv2_n_custom.yml": "1fdc3ff9b45cf69c8b130a3f53bddf809b19a08d8e6e4db2b4b1afb530ae75ce",
+        "configs/dfine/include/dataloader.yml": "ba5587f4f822f11fefb2dcfadbd0ec5bc315528030c64f7e071324c0a9fc9de1",
+        "configs/dfine/include/dfine_hgnetv2.yml": "bc42ce00626127eab028eab7e827af635cdff3a627851e2373644701656d0e64",
+        "configs/runtime.yml": "a395084a74fb61a3aec1348e0cdb968a1e2ad427323a60e724b18fa9d09f7742",
+        "src/data/dataset/coco_dataset.py": "feea2a595058351410833c9d40c4ae4b221211695a5d9cc5fcb63d0f9b28a3ff",
+        "src/nn/backbone/hgnetv2.py": "88e7b784ae77c65afcf181fd47364218ed806ba1e130579ddf7a64af94e2bfe2",
+        "src/solver/_solver.py": "82e4b9bd07e137eabc95d2c9e8c43a693eefe9dafd1f0302f51fe252033875c5"
+      },
+      "upstream_defaults_requiring_override": [
+        "custom dataset class count is the placeholder 777",
+        "custom train and validation paths are placeholders",
+        "custom N config inherits HGNetv2 pretrained true",
+        "pretrained true downloads PPHGNetV2_B0_stage1.pth from the network",
+        "backbone, tuning, and resume paths deserialize checkpoints with unrestricted torch.load",
+        "default total batch sizes, epoch count, AMP, device, and worker count are not a Film Room runtime decision"
+      ],
+      "required_future_configuration": {
+        "num_classes": 2,
+        "remap_mscoco_category": false,
+        "coco_category_ids": {
+          "person": 0,
+          "volleyball": 1
+        },
+        "loader_internal_labels": {
+          "person": 0,
+          "volleyball": 1
+        },
+        "train_annotation": "annotations/instances_train.json",
+        "validation_annotation": "annotations/instances_val.json",
+        "train_images": "images/train",
+        "validation_images": "images/val",
+        "HGNetv2.pretrained": false,
+        "tuning_checkpoint": null,
+        "resume_checkpoint": null,
+        "output_location": "ignored-or-external-local-directory",
+        "unresolved_fields": [
+          "exact dependency lock",
+          "Python version",
+          "device and accelerator",
+          "batch size",
+          "epochs",
+          "AMP setting",
+          "worker count",
+          "runtime budget",
+          "starting checkpoint legal and compatibility decision",
+          "safe checkpoint-loading implementation"
+        ]
+      },
+      "dependency_record": {
+        "upstream_requirements_exactly_pinned": false,
+        "upstream_declares": [
+          "torch>=2.0.1",
+          "torchvision>=0.15.2",
+          "faster-coco-eval>=1.6.6",
+          "PyYAML",
+          "tensorboard",
+          "scipy",
+          "calflops",
+          "transformers",
+          "loguru"
+        ],
+        "isolated_lock_emitted": false
+      },
+      "checkpoint_accepted": false,
+      "trainer_configuration_emitted": false,
+      "eligible": false
+    },
+    {
+      "id": "yolox-tiny",
+      "source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+      "source_archive_observation": {
+        "download": "official GitHub revision archive",
+        "sha256": "103b59b2d679f2ab829e7f7bf348242c400efa925a4adb262cbf3dd375c4ec0c",
+        "upstream_digest": false
+      },
+      "audited_files": {
+        "requirements.txt": "dd8c97eaaa7e1898774ecef622a6cdbba72dbc3928d117e38a77d0dedae5e85e",
+        "setup.py": "f17d39a8b3809a98b53cb7e170983f53e33b3681fc46b01f675200bc7b7c65bd",
+        "tools/train.py": "e3d2e8d507aee2e8b56e9f41f6678709020fad0d265b3db96c6a786963121229",
+        "exps/default/yolox_tiny.py": "376c31c2389d519f0526be41894761327b6fba61026a855d6bcf173840a1df56",
+        "exps/example/custom/yolox_s.py": "4a2d100ed66d1d607cde6e86bd6e6ae6e566c1037ebf01b87cc753ab011d6a13",
+        "yolox/exp/base_exp.py": "17827fe9311840355b78365f9c463a9519732dc9fbef47f7c65df01f35378cad",
+        "yolox/exp/yolox_base.py": "09044d977cb729f42a4a123f6b37c46a8dfeab7e2cc6ba200cbfec4b883fe73c",
+        "yolox/data/datasets/coco.py": "7763cc346522dcc28fa2467d610018bf77f0c51ba638d0574f41fff6cc7f6b17",
+        "yolox/core/trainer.py": "70582ffa9bd084ccd43b2f4cc12f8313a33339a2b8d4b4b80da12b2b2472c41d",
+        "yolox/utils/checkpoint.py": "45db04c7130e234537b11dd1a87d3e41320466f6161a1c94d266bedef94e0c7c",
+        "docs/train_custom_data.md": "7cb6f9ae0fb5923143449c95a8c8a02f7d53cda1dafccf5262f4e7a01759e36e"
+      },
+      "upstream_defaults_requiring_override": [
+        "tiny config inherits COCO class count 80",
+        "tiny config inherits default COCO dataset paths and annotation names",
+        "base COCO loader expects image directories named train2017 and val2017 while the Film Room arm emits images/train and images/val",
+        "custom example targets YOLOX-S and placeholder class count 71 rather than YOLOX-Tiny",
+        "fine-tuning and resume paths deserialize checkpoints with unrestricted torch.load",
+        "trainer hardcodes cuda rank devices and torch.cuda.set_device",
+        "random resize allocates its control tensor with .cuda()",
+        "requirements leave most dependency versions unconstrained",
+        "default output path, batch size, epochs, logger, device, AMP, workers, and augmentation policy are not a Film Room runtime decision"
+      ],
+      "required_future_configuration": {
+        "architecture": {
+          "depth": 0.33,
+          "width": 0.375,
+          "input_size": [
+            416,
+            416
+          ],
+          "test_size": [
+            416,
+            416
+          ],
+          "enable_mixup": false
+        },
+        "num_classes": 2,
+        "coco_category_ids": {
+          "person": 1,
+          "volleyball": 2
+        },
+        "loader_internal_labels": {
+          "person": 0,
+          "volleyball": 1
+        },
+        "data_dir": "detector-arm-root",
+        "annotation_directory": "annotations",
+        "train_annotation_argument": "instances_train.json",
+        "validation_annotation_argument": "instances_val.json",
+        "train_images": "images/train",
+        "validation_images": "images/val",
+        "dataset_loader_override_required": true,
+        "dataset_name_arguments": {
+          "train": "images/train",
+          "validation": "images/val"
+        },
+        "checkpoint": null,
+        "resume": false,
+        "execution_backend_status": "blocked-pinned-upstream-trainer-is-cuda-only",
+        "required_execution_boundary": "audited CPU or MPS source port on this Mac, or a separately authorized CUDA environment",
+        "output_location": "ignored-or-external-local-directory",
+        "third_party_logger": null,
+        "unresolved_fields": [
+          "exact dependency lock",
+          "Python version",
+          "CPU or MPS source port versus separately authorized CUDA environment",
+          "batch size",
+          "epochs",
+          "AMP setting",
+          "worker count",
+          "augmentation policy",
+          "runtime budget",
+          "starting checkpoint legal and compatibility decision",
+          "safe checkpoint-loading implementation"
+        ]
+      },
+      "dependency_record": {
+        "upstream_requirements_exactly_pinned": false,
+        "upstream_notable_constraints": [
+          "torch>=1.7",
+          "pycocotools>=2.0.2",
+          "onnx>=1.13.0",
+          "onnx-simplifier==0.4.10"
+        ],
+        "isolated_lock_emitted": false
+      },
+      "checkpoint_accepted": false,
+      "trainer_configuration_emitted": false,
+      "eligible": false
+    }
+  ],
+  "candidate_eligibility_count": 0,
+  "dependency_installed": false,
+  "trainer_configuration_emitted": false,
+  "checkpoint_code_executed": false,
+  "model_training_performed": false,
+  "production_cutover_eligible": false
+}

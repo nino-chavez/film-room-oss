@@ -1,0 +1,15 @@
+{
+  "name": "film-room-sample-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.7.68 preview",
+    "check": "npx --yes hyperframes@0.7.68 check",
+    "render": "npx --yes hyperframes@0.7.68 render",
+    "publish": "npx --yes hyperframes@0.7.68 publish"
+  },
+  "dependencies": {
+    "gsap": "3.14.2"
+  },
+  "license": "AGPL-3.0-only"
+}

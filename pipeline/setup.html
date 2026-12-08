@@ -1,0 +1,1174 @@
+<!-- {{APP_NAME}} first-run setup and recurring native Settings.
+     Served at /setup always, and at / while the machine is in the unambiguous
+     fresh state (no operator.json, empty DB). The first-run encounter stays in
+     the main window; ?mode=window presents the same persistence behavior as a
+     secondary Settings window without reproducing the workflow shell.
+     Copy bar: plain language, decisions grouped, capability probed live —
+     the UI form of the bootstrap doctor, not a wall of errors. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{APP_NAME}} — setup</title>
+<link rel="stylesheet" href="/ui.css">
+<style>
+  /* D2: color/type/spacing now come from the G1-picked system (ADR-0010,
+     packages/design-tokens) via /ui.css's @import. --panel/--panel2/--ok/
+     --warn/--fail are this file's own names for --surface/--raised/--pick/
+     --story/--reject; every existing selector keeps working unchanged. */
+  :root {
+    color-scheme: dark;
+    --panel: var(--surface);
+    --panel2: var(--raised);
+    --ok: var(--pick);
+    --warn: var(--story);
+    --fail: var(--reject);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 60px;
+         font: var(--fs-body)/1.5 var(--font-ui); }
+  header.setup-header { display: grid; grid-template-columns: auto auto 1fr auto;
+           align-items: center; gap: 12px; padding: 11px 20px;
+           border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 8;
+           background: oklch(var(--film-desktop-bg-lch) / .96);
+           backdrop-filter: blur(16px); }
+  header h1 { font-size: var(--fs-title); font-weight: 650; letter-spacing: .01em; }
+  header .brand-mark {
+    width: 25px; height: 25px; border-radius: var(--r-sm);
+    background: var(--accent); box-shadow: none; letter-spacing: .02em;
+  }
+  header .sub { color: var(--dim); font-size: var(--fs-micro); min-width: 0; }
+  header .guide { color: var(--accent); text-decoration: none; font-size: var(--fs-ctrl); }
+  #setup-back[hidden] { display: none; }
+  main { max-width: var(--layout-setup-max); margin: 0 auto; padding: 28px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px;
+          align-items: start; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+          padding: 18px 20px; margin-bottom: 16px; }
+  .step h2 { font-size: var(--fs-body); font-weight: 600; margin-bottom: 2px; }
+  .step h2 span { color: var(--dim); font-weight: 400; margin-right: 8px; }
+  .step .why { color: var(--dim); font-size: var(--fs-ctrl); margin-bottom: 12px; }
+  label { display: block; margin-top: 10px; }
+  label b { display: block; font-size: var(--fs-ctrl); font-weight: 600; margin-bottom: 4px; }
+  label small { display: block; color: var(--dim); font-size: var(--fs-micro); margin-top: 4px; }
+  input { width: 100%; background: var(--panel2); border: 1px solid var(--line);
+          color: var(--text); border-radius: 6px; padding: 8px 10px;
+          font: inherit; font-size: var(--fs-ctrl); }
+  input:focus { border-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: var(--focus-off); }
+  .pathrow { display: flex; gap: 8px; align-items: center; }
+  .pathrow input { flex: 1; }
+  /* D3: progressive enhancement — Choose… only exists under the Tauri shell
+     (tauri-plugin-dialog); a plain browser at :8765 keeps typed paths. */
+  .tauri-only { display: none; }
+  body.has-tauri .tauri-only { display: inline-flex; }
+  .choose { border: 1px solid var(--line); background: var(--panel2); color: var(--text);
+            border-radius: 6px; padding: 8px 14px; font: inherit; font-size: var(--fs-ctrl);
+            cursor: pointer; white-space: nowrap; }
+  body.drag-over .step { border-color: var(--accent); }
+  .optional { color: var(--warn); font-size: var(--fs-micro); border: 1px solid var(--warn);
+              border-radius: 4px; padding: 0 6px; margin-left: 6px; font-weight: 400; }
+  .actionrow { display: flex; gap: 10px; align-items: center; margin-top: 18px; }
+  button { border: 1px solid var(--line); background: var(--panel2); color: var(--text);
+           border-radius: 6px; padding: 9px 18px; font: inherit; font-size: var(--fs-ctrl);
+           cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+                   font-weight: 600; }
+  button:disabled { opacity: .45; cursor: default; }
+  #open { text-decoration: none; background: var(--ok);
+          border: 1px solid var(--ok); color: var(--on-positive); font-weight: 650;
+          border-radius: 6px; padding: 9px 14px; font-size: var(--fs-ctrl); white-space: nowrap; }
+  .msg { font-size: var(--fs-ctrl); color: var(--fail); margin-top: 10px; }
+  .msg.good { color: var(--ok); }
+  /* health panel */
+  .health { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+            padding: 18px 20px; position: sticky; top: 20px; }
+  .health h2 { font-size: var(--fs-body); font-weight: 600; margin-bottom: 2px; }
+  .health .why { color: var(--dim); font-size: var(--fs-ctrl); margin-bottom: 10px; }
+  .check { display: grid; grid-template-columns: 14px 1fr; gap: 10px;
+           padding: 9px 0; border-top: 1px solid var(--line); }
+  .check .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 4px;
+                background: var(--dim); }
+  .check.ok .dot { background: var(--ok); }
+  .check.warn .dot { background: var(--warn); }
+  .check.fail .dot { background: var(--fail); }
+  .check b { font-size: var(--fs-ctrl); font-weight: 600; display: block; }
+  .check .d { color: var(--dim); font-size: var(--fs-micro); }
+  .check .fix { color: var(--warn); font-size: var(--fs-micro); margin-top: 2px; }
+  .check.fail .fix { color: var(--fail); }
+  .activation { display: none; background: var(--panel); border: 1px solid var(--ok);
+                border-radius: 10px; padding: 18px 20px; margin-top: 18px; }
+  .activation.show { display: block; }
+  .activation h2 { font-size: var(--fs-title); margin-bottom: 4px; }
+  .activation > p { color: var(--dim); font-size: var(--fs-ctrl); margin-bottom: 12px; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice { border: 1px solid var(--line); background: var(--panel2); border-radius: 8px;
+            padding: 14px; color: var(--text); text-decoration: none; width: 100%;
+            text-align: left; cursor: pointer; font: inherit; }
+  .choice b { display: block; font-size: var(--fs-ctrl); margin-bottom: 3px; }
+  .choice span { color: var(--dim); font-size: var(--fs-micro); display: block; }
+  .choice.recommended { border-color: var(--accent); }
+  .choice.ready { border-color: var(--ok); }
+  .choice em { color: var(--accent); font-size: var(--fs-micro); font-style: normal;
+               text-transform: uppercase; letter-spacing: .06em; }
+  .guided-focus { outline: 2px solid var(--accent); outline-offset: var(--focus-off); }
+  body.recovery-mode #sample { display: none; }
+  body.recovery-mode .choices { grid-template-columns: 1fr; }
+  body.recovery-mode .activation { border-color: var(--accent); }
+  @media (max-width: 720px) {
+    header.setup-header { grid-template-columns: auto 1fr auto; }
+    header .sub { display: none; }
+    main { padding: 22px 18px; }
+    .choices { grid-template-columns: 1fr; }
+    .health { position: static; }
+  }
+  .first-run-progress, .wizard-footer { display: none; }
+  body.first-run-wizard main {
+    width: min(100%, 920px); padding-top: 22px;
+  }
+  body.first-run-wizard .task-header {
+    max-width: 760px; margin: 0 auto 16px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  body.first-run-wizard .task-aside { align-self: start; }
+  body.first-run-wizard .first-run-progress {
+    display: block; max-width: 760px; margin: 0 auto 18px;
+  }
+  .first-run-progress ol {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 6px; padding: 0; list-style: none;
+  }
+  .first-run-progress li {
+    min-width: 0; padding: 8px 10px; border-bottom: 2px solid var(--line);
+    color: var(--dim); font-size: var(--fs-micro);
+  }
+  .first-run-progress li strong {
+    display: block; overflow: hidden; color: inherit; font-size: var(--fs-ctrl);
+    font-weight: 650; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .first-run-progress li[aria-current="step"] {
+    border-color: var(--accent); color: var(--text);
+  }
+  .first-run-progress li[data-complete="true"] {
+    border-color: var(--pick); color: var(--text);
+  }
+  body.first-run-wizard .cols {
+    display: block; max-width: 760px; margin: 0 auto;
+  }
+  body.first-run-wizard .activation,
+  body.first-run-wizard .step,
+  body.first-run-wizard .health,
+  body.first-run-wizard .actionrow { display: none; }
+  body.first-run-wizard[data-setup-step="0"] #activation,
+  body.first-run-wizard[data-setup-step="1"] #setup-locations,
+  body.first-run-wizard[data-setup-step="2"] #setup-finished,
+  body.first-run-wizard[data-setup-step="3"] #machine-check { display: block; }
+  body.first-run-wizard #setup-identity,
+  body.first-run-wizard #setup-originals-label,
+  body.first-run-wizard #data-recovery { display: none !important; }
+  body.first-run-wizard .activation,
+  body.first-run-wizard .step,
+  body.first-run-wizard .health { margin: 0; padding: 22px 24px; }
+  body.first-run-wizard .health { position: static; }
+  body.first-run-wizard .actionrow {
+    max-width: 760px; min-height: 24px; margin: 10px auto 0;
+  }
+  body.first-run-wizard .actionrow #save { display: none; }
+  body.first-run-wizard .actionrow .msg { display: block; margin: 0; }
+  body.first-run-wizard .wizard-footer {
+    display: flex; max-width: 760px; min-height: 54px; margin: 14px auto 0;
+    align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: 14px; border-top: 1px solid var(--line);
+  }
+  body.first-run-wizard[data-setup-step="0"] #wizard-back { visibility: hidden; }
+  body.first-run-wizard[data-setup-step="0"] #wizard-next { display: none; }
+  body.first-run-wizard.wizard-complete .first-run-progress,
+  body.first-run-wizard.wizard-complete .wizard-footer,
+  body.first-run-wizard.wizard-complete .activation,
+  body.first-run-wizard.wizard-complete .step,
+  body.first-run-wizard.wizard-complete .health { display: none !important; }
+  body.first-run-wizard .success-panel.show {
+    display: block; max-width: 760px; margin: 20px auto 0;
+  }
+  @media (max-width: 620px) {
+    body.first-run-wizard main { padding: 16px 14px 40px; }
+    body.first-run-wizard .task-aside { display: none; }
+    .first-run-progress ol { gap: 2px; }
+    .first-run-progress li { padding: 6px 4px; }
+    .first-run-progress li span { display: none; }
+    body.first-run-wizard .activation,
+    body.first-run-wizard .step,
+    body.first-run-wizard .health { padding: 18px; }
+  }
+  .utility-window-header, .settings-window-nav { display: none; }
+  .settings-window-content { min-width: 0; }
+  .settings-window-nav a {
+    display: block; padding: 10px 12px; border-radius: var(--r-sm);
+    color: var(--dim); text-decoration: none; font-size: var(--fs-ctrl);
+  }
+  .settings-window-nav a:hover,
+  .settings-window-nav a:focus-visible { background: var(--raised); color: var(--text); }
+  .settings-window-nav a strong { display: block; color: inherit; font-weight: 650; }
+  .settings-window-nav a small { display: block; margin-top: 2px; color: var(--dim);
+    font-size: var(--fs-micro); }
+  .life { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .life:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+  .life summary { cursor: pointer; font-weight: 650; }
+  .life small, .lifecycle-status { display: block; color: var(--dim); }
+  .lifecycle-status { min-height: 24px; margin-top: 10px; }
+  .danger { border-color: var(--reject); color: var(--reject); background: transparent; }
+  .step .button {
+    display: inline-flex; min-height: var(--control-min-h); align-items: center;
+    border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 12px;
+    background: var(--raised); color: var(--text); text-decoration: none;
+    font-size: var(--fs-ctrl);
+  }
+  body.settings-window { min-width: 0; padding-bottom: 0; }
+  body.settings-window > .setup-header { display: none; }
+  body.settings-window main { max-width: none; margin: 0; padding: 0; }
+  body.settings-window .utility-window-header {
+    position: sticky; z-index: 9; top: 0; display: flex; min-height: 58px;
+    align-items: center; justify-content: space-between; gap: 18px;
+    padding: 10px 16px; border-bottom: 1px solid var(--line);
+    background: var(--shell-toolbar, var(--surface));
+  }
+  .utility-window-title { min-width: 0; }
+  .utility-window-title h1 { margin: 0; font-size: var(--fs-title); font-weight: 650; }
+  .utility-window-title p { margin: 2px 0 0; color: var(--dim); font-size: var(--fs-micro); }
+  body.settings-window .settings-window-layout {
+    display: grid; min-height: calc(100vh - 58px);
+    grid-template-columns: 218px minmax(0, 1fr);
+  }
+  body.settings-window .settings-window-nav {
+    position: sticky; top: 58px; display: block; height: calc(100vh - 58px);
+    padding: 16px 10px; overflow-y: auto; border-right: 1px solid var(--line);
+    background: var(--surface);
+  }
+  body.settings-window .settings-window-content {
+    width: min(100%, 820px); padding: 20px 24px 48px;
+  }
+  body.settings-window .task-header {
+    align-items: flex-start; margin-bottom: 16px; padding: 0 0 16px;
+  }
+  body.settings-window .task-title { font-size: var(--fs-page); }
+  body.settings-window .task-copy { margin-top: 5px; font-size: var(--fs-ctrl); }
+  body.settings-window .activation { display: none !important; }
+  body.settings-window .cols { grid-template-columns: minmax(0, 1fr); }
+  body.settings-window .health { position: static; }
+  body.settings-window .step,
+  body.settings-window .health { scroll-margin-top: 122px; }
+  body:not(.settings-window) #data-recovery { display: none; }
+  @media (max-width: 780px) {
+    body.settings-window .settings-window-layout { grid-template-columns: minmax(0, 1fr); }
+    body.settings-window .settings-window-nav {
+      position: sticky; top: 58px; z-index: 7; display: flex; height: auto;
+      gap: 4px; padding: 8px; overflow-x: auto; border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    body.settings-window .settings-window-nav a {
+      flex: 0 0 auto; padding: 7px 9px; white-space: nowrap;
+    }
+    body.settings-window .settings-window-nav a small { display: none; }
+    body.settings-window .settings-window-content {
+      width: 100%; padding: 16px 16px 40px;
+    }
+  }
+</style>
+
+<a class="skip-link" href="#workspace">Skip to setup choices</a>
+<header class="setup-header">
+  <a id="setup-back" class="return-link" href="/" hidden>← Back to {{APP_NAME}}</a>
+  <div class="brand-lockup">
+    <span class="brand-mark" aria-hidden="true">CB</span>
+    <h1>{{APP_NAME}}</h1>
+  </div>
+  <span class="sub" id="setup-mode">first-run setup</span>
+  <a class="guide" id="setup-guide" href="/help">Operator guide</a>
+</header>
+
+<main id="workspace" tabindex="-1">
+  <header class="utility-window-header" aria-label="{{APP_NAME}} Settings">
+    <div class="utility-window-title">
+      <h1>Settings</h1>
+      <p id="settings-window-context">This Mac · changes stay local</p>
+    </div>
+    <button type="button" id="settings-done">Done</button>
+  </header>
+
+  <div class="settings-window-layout">
+    <nav class="settings-window-nav" aria-label="Settings sections">
+      <a href="#setup-locations"><strong>Storage &amp; media</strong>
+        <small>Folders and camera filenames</small></a>
+      <a href="#setup-identity"><strong>Delivery identity</strong>
+        <small>Optional marks for branded output</small></a>
+      <a href="#machine-check"><strong>Machine check</strong>
+        <small>Tools and reachable folders</small></a>
+      <a href="#data-recovery"><strong>Data &amp; recovery</strong>
+        <small>Export, backup, restore, or leave safely</small></a>
+    </nav>
+
+    <div class="settings-window-content">
+  <div class="task-header">
+    <div class="task-header-main">
+      <div class="task-eyebrow" id="setup-eyebrow">Set up this Mac</div>
+      <h2 class="task-title" id="setup-title" tabindex="-1">Choose where {{APP_NAME}} reads and writes</h2>
+      <p class="task-copy" id="setup-lede">{{APP_NAME}} makes review-ready copies and posters and
+        keeps your clips in capture order. You make every editorial decision. Set up
+        this Mac, then rehearse once or use your footage.</p>
+    </div>
+    <div class="task-aside">
+      <span class="context-pill">Local settings</span>
+      <span>These choices stay on this Mac</span>
+    </div>
+  </div>
+
+  <nav class="first-run-progress" id="first-run-progress"
+    aria-label="First-launch setup progress">
+    <ol>
+      <li data-wizard-step="0" aria-current="step"><span>1</span>
+        <strong>Start</strong></li>
+      <li data-wizard-step="1"><span>2</span>
+        <strong>Footage</strong></li>
+      <li data-wizard-step="2"><span>3</span>
+        <strong>Finished work</strong></li>
+      <li data-wizard-step="3"><span>4</span>
+        <strong>Ready check</strong></li>
+    </ol>
+  </nav>
+
+  <div class="cols">
+    <div>
+      <section class="activation show" id="activation">
+        <h2 id="activation-title">See the workflow before choosing folders</h2>
+        <p id="activation-copy">Start with a synthetic clip to see how one clip goes from Review to a finished output, or finish setup below to use real footage.</p>
+        <div class="choices">
+          <button class="choice recommended" id="sample" type="button">
+            <em>Recommended</em><b>Learn with one sample clip</b>
+            <span>Private synthetic footage. Open Review, play the clip, make one decision, then follow it into the output workflow.</span>
+          </button>
+          <button class="choice" id="real" type="button" data-ready="false">
+            <b id="real-label">Set up for my footage</b>
+            <span id="real-copy">Choose your local storage locations below. You’ll choose a camera card or any local footage folder later in Ingest.</span>
+          </button>
+        </div>
+        <p class="msg" id="activation-msg" role="status" aria-live="polite"></p>
+      </section>
+
+      <form id="f" onsubmit="return false">
+        <div class="step" id="setup-locations">
+          <h2><span>1</span> Where your footage lives</h2>
+          <p class="why">{{APP_NAME}} reads raw camera files from your archive and
+             releases local copies only after they're safely there.</p>
+          <label>
+            <b>Archive folder</b>
+            <div class="pathrow">
+              <input id="mount" required placeholder="/Volumes/Footage or ~/Library/CloudStorage/Footage">
+              <button type="button" class="choose tauri-only" data-target="mount"
+                data-kind="dir" aria-label="Choose archive folder">Choose…</button>
+            </div>
+            <small>The folder your footage backs up to — a cloud-synced folder,
+                   NAS path, or external disk. It must be reachable from this
+                   machine and connected to the right account.</small>
+          </label>
+          <label>
+            <b>Camera file pattern</b>
+            <input id="globs" required placeholder="*.MP4, *.mp4" value="*.MP4, *.mp4">
+            <small>The default accepts every top-level MP4 in the camera-card
+                   folder. Narrow it when useful: Sony <code>C*.MP4</code>,
+                   Pixel <code>PXL_*.mp4</code>, or attachment exports
+                   <code>att.*.mp4</code>. Separate patterns with commas;
+                   {{APP_NAME}} uses them through preparation, Review, and archive.</small>
+          </label>
+          <label id="setup-originals-label">
+            <b>Verified originals folder <span class="optional">needed only for card copy</span></b>
+            <div class="pathrow">
+              <input id="originals" placeholder="~/Movies/Verified Originals">
+              <button type="button" class="choose tauri-only" data-target="originals"
+                data-kind="dir" aria-label="Choose verified originals folder">Choose…</button>
+            </div>
+            <small>When you explicitly choose Copy, verify, and prepare in Ingest,
+              {{APP_NAME}} copies the selected batch here and verifies every file.
+              Local folders can still be prepared in place without this setting.</small>
+          </label>
+        </div>
+
+        <div class="step" id="setup-finished">
+          <h2><span>2</span> Where finished work goes</h2>
+          <p class="why">Rendered clips, handoff folders, and anything headed to
+             your editing tools land here.</p>
+          <label>
+            <b>Finished-work folder</b>
+            <div class="pathrow">
+              <input id="dest" required placeholder="~/Movies/film-room">
+              <button type="button" class="choose tauri-only" data-target="dest"
+                data-kind="dir" aria-label="Choose finished-work folder">Choose…</button>
+            </div>
+            <small>Created for you if it doesn't exist yet.</small>
+          </label>
+        </div>
+
+        <div class="step" id="setup-identity">
+          <h2><span>3</span> Your brand on the clips<span class="optional">can skip for now</span></h2>
+          <p class="why">Two PNGs with transparency: the club's mark for vertical
+             reels, your own wordmark for horizontal cuts. {{APP_NAME}} copies both
+             into itself, so moving or renaming the originals later can't change
+             clips you've already delivered. You can review and cut without them
+             — publishing waits until they're set.</p>
+          <label>
+            <b>The club's mark, vertical (PNG)</b>
+            <div class="pathrow">
+              <input id="wm" placeholder="~/Brand/club-watermark.png">
+              <button type="button" class="choose tauri-only" data-target="wm"
+                data-kind="png" aria-label="Choose vertical club mark PNG">Choose…</button>
+            </div>
+          </label>
+          <label>
+            <b>Your own wordmark, horizontal (PNG)</b>
+            <div class="pathrow">
+              <input id="bug" placeholder="~/Brand/wordmark-white.png">
+              <button type="button" class="choose tauri-only" data-target="bug"
+                data-kind="png" aria-label="Choose horizontal wordmark PNG">Choose…</button>
+            </div>
+            <small>Leave both empty to skip. Fill both to set your brand.</small>
+          </label>
+        </div>
+
+        <div class="actionrow">
+          <button class="primary" id="save">Save and check</button>
+          <span class="msg" id="msg" role="status" aria-live="polite"></span>
+        </div>
+        <div class="success-panel" id="save-success" role="status" aria-live="polite">
+          <p id="save-success-copy"></p>
+          <a id="open" href="/?start=ingest">Return to event</a>
+        </div>
+      </form>
+
+      <section class="step" id="data-recovery">
+        <h2>Data &amp; recovery</h2>
+        <p class="why">Export or protect {{APP_NAME}}-owned state. Source footage and
+          finished work are outside these actions.</p>
+        <div class="life">
+          <h3>Readable export</h3>
+          <p>Download library metadata, decisions, captions, job history, and
+            non-secret settings. Source video is represented by its recorded path.</p>
+          <a class="button" href="/api/export/timeline" download>Download readable export</a>
+        </div>
+        <div class="life">
+          <h3>Restorable backup</h3>
+          <p>The backup includes the database, decisions, captions, job history,
+            settings, brand-path configuration, and a readable JSON export.</p>
+          <a class="button" id="backup" href="/api/backup" download>Download backup</a>
+        </div>
+        <details class="life">
+          <summary>Restore a backup</summary>
+          <p>Restore replaces the current library and settings only after validation.
+            {{APP_NAME}} first keeps a rollback backup of the current state.</p>
+          <label for="restore-file"><b>{{APP_NAME}} backup</b></label>
+          <input id="restore-file" type="file"
+            accept=".zip,.filmroom-backup.zip,application/zip">
+          <label for="restore-confirm"><b>Type RESTORE to continue</b></label>
+          <input id="restore-confirm" type="text" autocomplete="off">
+          <button id="restore" disabled>Restore library and settings</button>
+        </details>
+        <details class="life">
+          <summary>Remove a completed event from Library</summary>
+          <p id="event-removal-copy">This removes the selected event's Library records,
+            decisions, and event job history after {{APP_NAME}} writes and verifies a
+            recovery backup. Source footage, finished work, proxies, thumbnails, renders,
+            handoff links, and logs remain untouched.</p>
+          <label for="remove-event"><b>Event to remove</b></label>
+          <select id="remove-event" autocomplete="off">
+            <option value="">Checking Library events…</option>
+          </select>
+          <label id="remove-event-confirm-label" for="remove-event-confirm">
+            <b>Choose an event first</b>
+          </label>
+          <input id="remove-event-confirm" type="text" autocomplete="off" disabled>
+          <button class="danger" id="remove-event-button" disabled>
+            Remove this event from Library
+          </button>
+        </details>
+        <details class="life">
+          <summary>Remove local {{APP_NAME}} data</summary>
+          <p id="exit-copy">{{APP_NAME}} first writes a verified exit package in your
+            configured finished-work folder. It then removes only {{APP_NAME}}-owned
+            local state. Source footage and finished work remain untouched.</p>
+          <label for="exit-confirm"><b>Type {{CONFIRM_WIPE}} to continue</b></label>
+          <input id="exit-confirm" type="text" autocomplete="off">
+          <button class="danger" id="exit" disabled>
+            Write exit package and remove local data
+          </button>
+        </details>
+        <p class="lifecycle-status" id="lifecycle-status"
+          role="status" aria-live="polite"></p>
+      </section>
+
+    </div>
+
+    <aside class="health" id="machine-check">
+      <h2>Machine check</h2>
+      <p class="why">Live checks of what this machine can actually do — not just
+         what's installed.</p>
+      <div id="checks"><p class="d" style="color:var(--dim);font-size: var(--fs-micro)">checking…</p></div>
+    </aside>
+  </div>
+  <div class="wizard-footer" id="wizard-footer">
+    <button type="button" id="wizard-back">Back</button>
+    <button type="button" class="primary" id="wizard-next">Continue</button>
+  </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const h = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[ch]);
+const classToken = value => String(value ?? '').replace(/[^a-z0-9_-]/gi, '');
+const ORDER = ["ffmpeg", "ffprobe", "storage", "originals", "workbench",
+               "raw_globs", "brand", "library"];
+const setupParams = new URLSearchParams(location.search);
+const RETURN_TARGETS = new Set(["ingest", "review", "deliver", "publish", "handoff", "library"]);
+const SETTINGS_SECTIONS = new Set(["storage", "identity", "machine", "recovery"]);
+const settingsWindow = setupParams.get("mode") === "window";
+const requestedReturn = setupParams.get("return") || setupParams.get("from");
+const setupReturn = RETURN_TARGETS.has(requestedReturn) ? requestedReturn : null;
+const requestedSection = SETTINGS_SECTIONS.has(setupParams.get("section"))
+  ? setupParams.get("section") : null;
+const firstRunWizard = !settingsWindow;
+const recoveryMode = setupReturn === "ingest";
+const contextualReturn = Boolean(setupReturn);
+const returnView = setupReturn === "publish" ? "deliver" : setupReturn;
+const returnHref = contextualReturn ? `/?start=${encodeURIComponent(returnView)}` : "/";
+const returnLabel = returnView === "deliver" ? "Deliver"
+  : returnView ? returnView[0].toUpperCase() + returnView.slice(1) : "{{APP_NAME}}";
+if (contextualReturn) document.body.classList.add("recovery-mode");
+if (settingsWindow) {
+  document.body.classList.add("settings-window");
+  document.title = "{{APP_NAME}} Settings";
+  $("settings-window-context").textContent = contextualReturn
+    ? `This Mac · ${returnLabel} remains open`
+    : "This Mac · changes stay local";
+} else {
+  document.body.classList.add("first-run-wizard");
+  document.body.dataset.setupStep = "0";
+}
+
+let wizardStep = 0;
+const wizardCopy = [
+  {
+    eyebrow: "First launch · Step 1 of 4",
+    title: "Start with a rehearsal or your footage",
+    lede: "{{APP_NAME}} works locally and leaves every editorial decision to you. Rehearse with one synthetic clip, or make the two required folder choices for your footage.",
+  },
+  {
+    eyebrow: "First launch · Step 2 of 4",
+    title: "Choose the footage archive",
+    lede: "Choose the folder where your camera originals are backed up. The default camera filename pattern works for most MP4 cards and can be changed later in Settings.",
+  },
+  {
+    eyebrow: "First launch · Step 3 of 4",
+    title: "Choose where finished work goes",
+    lede: "{{APP_NAME}} writes rendered clips, reports, and editor packages here. Source footage stays in its recorded location.",
+  },
+  {
+    eyebrow: "First launch · Step 4 of 4",
+    title: "Check this Mac and continue",
+    lede: "Confirm the local tools and folders {{APP_NAME}} can use. Saving these choices does not inspect, move, or change your footage.",
+  },
+];
+
+function setWizardStep(nextStep, { focus = true } = {}) {
+  if (!firstRunWizard) return;
+  wizardStep = Math.max(0, Math.min(3, nextStep));
+  document.body.dataset.setupStep = String(wizardStep);
+  document.querySelectorAll("[data-wizard-step]").forEach(item => {
+    const step = Number(item.dataset.wizardStep);
+    if (step === wizardStep) item.setAttribute("aria-current", "step");
+    else item.removeAttribute("aria-current");
+    item.dataset.complete = String(step < wizardStep);
+  });
+  const copy = wizardCopy[wizardStep];
+  $("setup-eyebrow").textContent = recoveryMode
+    ? `Resume event setup · Step ${wizardStep + 1} of 4`
+    : copy.eyebrow;
+  $("setup-title").textContent = recoveryMode && wizardStep === 0
+    ? "Finish setup for the preserved event"
+    : copy.title;
+  $("setup-lede").textContent = recoveryMode && wizardStep === 0
+    ? "Your footage source, transfer choice, and event are preserved. Complete this short setup, then return to Ingest without re-entering them."
+    : copy.lede;
+  $("wizard-next").textContent = wizardStep === 3 ? "Save and continue" : "Continue";
+  $("msg").textContent = "";
+  if (wizardStep === 3 && lastDoc) renderChecks(lastDoc);
+  if (focus) {
+    window.scrollTo({ top: 0, behavior: "auto" });
+    $("setup-title").focus({ preventScroll: true });
+  }
+}
+
+async function closeSettingsWindow() {
+  if (settingsWindow && window.__TAURI__?.core?.invoke) {
+    try {
+      await window.__TAURI__.core.invoke("close_utility_window", {
+        utility: "settings",
+      });
+      return;
+    } catch (error) {
+      $("msg").textContent = "Settings could not close. Your changes are preserved.";
+      console.error(error);
+      return;
+    }
+  }
+  location.assign(contextualReturn ? returnHref : "/");
+}
+
+$("settings-done").addEventListener("click", closeSettingsWindow);
+$("setup-guide").addEventListener("click", event => {
+  if (!window.__TAURI__?.core?.invoke) return;
+  event.preventDefault();
+  window.__TAURI__.core.invoke("open_utility_window", {
+    utility: "help",
+    returnContext: returnView || "ingest",
+    section: null,
+    topic: "start",
+  }).catch(error => {
+    $("msg").textContent = "Operator Guide could not open. Settings remain unchanged.";
+    console.error(error);
+  });
+});
+
+// D3: native pickers + drag-and-drop under the Tauri shell (progressive
+// enhancement — window.__TAURI__ only exists there; a plain browser at
+// :8765 has no dialog plugin and keeps typed paths, per ADR-0010 clause 3).
+if (window.__TAURI__) {
+  document.body.classList.add('has-tauri');
+  const { dialog, webview } = window.__TAURI__;
+
+  document.querySelectorAll('.choose').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const target = $(btn.dataset.target);
+      const opts = btn.dataset.kind === 'png'
+        ? { multiple: false, directory: false, filters: [{ name: 'PNG', extensions: ['png'] }] }
+        : { multiple: false, directory: true };
+      $("msg").textContent = "";
+      $("msg").className = "msg";
+      btn.disabled = true;
+      btn.setAttribute("aria-busy", "true");
+      btn.textContent = "Opening…";
+      try {
+        if (!dialog?.open) throw new Error("native dialog API unavailable");
+        const picked = await dialog.open(opts);
+        if (typeof picked !== 'string' || !picked) return;
+        target.value = picked;
+        target.dispatchEvent(new Event('input'));
+      } catch {
+        const item = btn.dataset.kind === "png" ? "PNG" : "folder";
+        $("msg").textContent = `{{APP_NAME}} couldn’t open the picker. Drag the ${item} ` +
+          "onto this field or paste its path, then try again.";
+        target.focus();
+      } finally {
+        btn.disabled = false;
+        btn.removeAttribute("aria-busy");
+        btn.textContent = "Choose…";
+      }
+    });
+  });
+
+  webview.getCurrentWebview().onDragDropEvent(ev => {
+    if (ev.payload.type === 'over') {
+      document.body.classList.add('drag-over');
+      return;
+    }
+    document.body.classList.remove('drag-over');
+    if (ev.payload.type !== 'drop') return;
+    const path = ev.payload.paths[0];
+    if (!path) return;
+    // position arrives in PHYSICAL pixels; elementFromPoint wants logical —
+    // on any Retina display (2x) an unconverted point lands ~2x off-target.
+    const dpr = window.devicePixelRatio || 1;
+    const el = document.elementFromPoint(
+      ev.payload.position.x / dpr, ev.payload.position.y / dpr);
+    const input = el?.closest('label')?.querySelector('input');
+    if (input) {
+      input.value = path;
+      input.dispatchEvent(new Event('input'));
+    }
+  });
+}
+function renderChecks(doc) {
+  const rows = { ...doc.checks };
+  if (firstRunWizard) {
+    rows.storage = {
+      status: $("mount").value.trim() ? "ok" : "warn",
+      label: "Footage archive",
+      detail: $("mount").value.trim() || "not chosen",
+      fix: $("mount").value.trim() ? "" : "Choose the folder before continuing.",
+    };
+    rows.workbench = {
+      status: $("dest").value.trim() ? "ok" : "warn",
+      label: "Finished-work folder",
+      detail: $("dest").value.trim() || "not chosen",
+      fix: $("dest").value.trim() ? "" : "Choose the folder before continuing.",
+    };
+    rows.raw_globs = {
+      status: $("globs").value.trim() ? "ok" : "warn",
+      label: "Camera file pattern",
+      detail: $("globs").value.trim() || "not chosen",
+      fix: $("globs").value.trim() ? "" : "Use the MP4 default or enter a camera pattern.",
+    };
+    delete rows.originals;
+    delete rows.brand;
+    delete rows.library;
+  }
+  $("checks").innerHTML = ORDER.filter(k => rows[k]).map(k => {
+    const c = rows[k];
+    return `<div class="check ${classToken(c.status)}" data-check="${classToken(k)}">
+      <div class="dot"></div>
+      <div><b>${h(c.label)}</b><span class="d">${h(c.detail)}</span>
+      ${c.fix ? `<div class="fix">${h(c.fix)}</div>` : ""}</div></div>`;
+  }).join("");
+}
+
+function render(doc) {
+  renderChecks(doc);
+  if (doc.config) {
+    if (doc.config.archive_mount_base && !$("mount").value)
+      $("mount").value = doc.config.archive_mount_base;
+    if (doc.config.workbench_dest && !$("dest").value)
+      $("dest").value = doc.config.workbench_dest;
+    if (doc.config.originals_dest && !$("originals").value)
+      $("originals").value = doc.config.originals_dest;
+    if (doc.config.raw_globs && !$("globs").dataset.touched)
+      $("globs").value = doc.config.raw_globs.join(", ");
+  }
+  // A practice clip can populate the Library without supplying any of the
+  // operator's real storage choices. Real-footage readiness comes only from
+  // the complete saved operator setup.
+  const ready = doc.operator_ready === true;
+  const setupBack = $("setup-back");
+  setupBack.hidden = !(ready || contextualReturn);
+  setupBack.href = returnHref;
+  setupBack.textContent = contextualReturn ? `← Return to ${returnLabel}` : "← Back to {{APP_NAME}}";
+  $("setup-mode").textContent = ready ? "settings and machine check" : "first-run setup";
+  $("setup-eyebrow").textContent = recoveryMode
+    ? "Return to your preserved event"
+    : contextualReturn ? `Settings for ${returnLabel}`
+    : (ready ? "{{APP_NAME}} settings" : "Set up this Mac");
+  $("setup-title").textContent = recoveryMode
+    ? "Finish the settings preparation needs"
+    : contextualReturn ? `Review settings, then return to ${returnLabel}`
+    : "Choose where {{APP_NAME}} reads and writes";
+  $("setup-lede").textContent = recoveryMode
+    ? "Your footage source, event, and transfer choice are preserved in Ingest. Save the needed local-folder and camera-pattern choices here, then return to resume preparation."
+    : contextualReturn
+      ? `Your working event and ${returnLabel} destination are preserved. Review or save the settings below, then use the always-visible return action.`
+    : ready
+      ? "Review where {{APP_NAME}} reads footage, writes finished work, and whether this Mac is ready. Changes stay local to this account."
+      : "{{APP_NAME}} makes review-ready copies and posters and keeps your clips in capture order. You make every editorial decision. Set up this Mac, then rehearse once or use your footage.";
+  $("activation-title").textContent = recoveryMode
+    ? (ready ? "Setup is ready" : "Complete setup, then return to your event")
+    : contextualReturn
+      ? (ready ? `Settings are ready for ${returnLabel}` : `Complete setup, then return to ${returnLabel}`)
+    : ready ? "Your first two minutes" : "See the workflow before choosing folders";
+  $("activation-copy").textContent = recoveryMode
+    ? (ready
+      ? "Return to the preserved event in Ingest and retry preparation."
+      : "The event stays preserved while you complete the required locations and camera pattern below.")
+    : contextualReturn
+      ? (ready
+        ? `Return to ${returnLabel}; the working event and page context remain selected.`
+        : `Complete the required choices below. {{APP_NAME}} will return to ${returnLabel} without changing the working event.`)
+    : ready
+      ? "Setup is saved. Choose a guided rehearsal or go straight to a real event."
+      : "Start with a synthetic clip to see how one clip goes from Review to a finished output, or finish setup below to use real footage.";
+  $("real").dataset.ready = String(ready);
+  $("real").classList.toggle("ready", ready);
+  $("real-label").textContent = ready
+    ? (recoveryMode ? "Return to my event"
+      : contextualReturn ? `Return to ${returnLabel}` : "Use my footage")
+    : (recoveryMode ? "Complete setup below" : "Set up for my footage");
+  $("real-copy").textContent = ready
+    ? (recoveryMode
+      ? "Your footage source, event, and transfer choice are waiting in Ingest."
+      : contextualReturn
+        ? `Your working event is waiting in ${returnLabel}.`
+      : "Choose a camera card or local footage folder in Ingest, then follow local preparation into Review.")
+    : (recoveryMode
+      ? "Save the required choices below; no event details will be lost."
+      : "Choose your local storage locations below. You’ll choose the footage source later in Ingest.");
+  if (settingsWindow) {
+    setupBack.hidden = true;
+    $("setup-eyebrow").textContent = "Settings · This Mac";
+    $("setup-title").textContent = "Configure local folders and output identity";
+    $("setup-lede").textContent =
+      "These choices affect future local preparation and outputs. Existing source footage, " +
+      "Review decisions, and generated files stay unchanged.";
+  } else if (firstRunWizard) {
+    setWizardStep(wizardStep, { focus: false });
+  }
+}
+
+let lastDoc = null;
+async function refresh() {
+  lastDoc = await (await fetch("/api/doctor")).json();
+  render(lastDoc);
+}
+
+$("globs").addEventListener("input", e => e.target.dataset.touched = "1");
+
+$("real").addEventListener("click", () => {
+  if ($("real").dataset.ready === "true") {
+    location.assign(contextualReturn ? returnHref : "/?start=ingest");
+    return;
+  }
+  if (firstRunWizard) {
+    setWizardStep(1);
+    $("mount").focus({ preventScroll: true });
+    return;
+  }
+  $("setup-locations").scrollIntoView({behavior: "smooth", block: "start"});
+  $("mount").focus({preventScroll: true});
+  $("mount").classList.add("guided-focus");
+  $("mount").addEventListener("blur",
+    () => $("mount").classList.remove("guided-focus"), {once: true});
+  $("activation-msg").className = "msg good";
+  $("activation-msg").textContent = "Next: choose your Archive folder.";
+});
+
+$("wizard-back").addEventListener("click", () => {
+  setWizardStep(wizardStep - 1);
+});
+
+$("wizard-next").addEventListener("click", () => {
+  if (wizardStep === 1) {
+    if (!$("mount").value.trim()) {
+      $("msg").textContent = "Choose the archive folder before continuing.";
+      $("mount").focus();
+      return;
+    }
+    if (!$("globs").value.trim()) {
+      $("msg").textContent = "Enter at least one camera file pattern before continuing.";
+      $("globs").focus();
+      return;
+    }
+  }
+  if (wizardStep === 2 && !$("dest").value.trim()) {
+    $("msg").textContent = "Choose the finished-work folder before continuing.";
+    $("dest").focus();
+    return;
+  }
+  if (wizardStep === 3) {
+    $("save").click();
+    return;
+  }
+  setWizardStep(wizardStep + 1);
+});
+
+$("save").addEventListener("click", async () => {
+  $("msg").textContent = ""; $("msg").className = "msg";
+  $("save-success").classList.remove("show");
+  const required = [
+    ["mount", "Choose the archive folder before saving."],
+    ["dest", "Choose the finished-work folder before saving."],
+    ["globs", "Enter at least one camera file pattern before saving."],
+  ];
+  const missing = required.find(([id]) => !$(id).value.trim());
+  if (missing) {
+    $("msg").textContent = missing[1]; $(missing[0]).focus(); return;
+  }
+  const wm = $("wm").value.trim(), bug = $("bug").value.trim();
+  if ((wm && !bug) || (!wm && bug)) {
+    $("msg").textContent = "Brand needs both files — or leave both empty to skip.";
+    $(wm ? "bug" : "wm").focus();
+    return;
+  }
+  $("save").disabled = true;
+  if (firstRunWizard) $("wizard-next").disabled = true;
+  try {
+    let r = await fetch("/api/setup/operator", { method: "POST",
+      body: JSON.stringify({ archive_mount_base: $("mount").value.trim(),
+                             workbench_dest: $("dest").value.trim(),
+                             originals_dest: $("originals").value.trim(),
+                             raw_globs: $("globs").value }) });
+    let doc = await r.json();
+    if (!r.ok) { $("msg").textContent = doc.error; return; }
+    if (wm && bug) {
+      r = await fetch("/api/setup/brand", { method: "POST",
+        body: JSON.stringify({ watermark_vertical: wm,
+                               corner_bug_horizontal: bug }) });
+      doc = await r.json();
+      if (!r.ok) { $("msg").textContent = doc.error; return; }
+    }
+    lastDoc = doc; render(doc);
+    const returnToEvent = recoveryMode;
+    $("save-success-copy").textContent = settingsWindow
+      ? "Settings saved. The open {{APP_NAME}} workspace is unchanged."
+      : returnToEvent
+      ? "Setup saved. Return to your preserved source and resume preparation."
+      : contextualReturn
+        ? `Settings saved. Return to ${returnLabel}; your working event is preserved.`
+        : "Settings saved. {{APP_NAME}} is ready for a practice clip or a real event.";
+    $("open").href = contextualReturn ? returnHref
+      : firstRunWizard ? "/?start=ingest" : "/";
+    $("open").textContent = settingsWindow ? "Done"
+      : returnToEvent ? "Return to event"
+      : contextualReturn ? `Return to ${returnLabel}`
+      : firstRunWizard ? "Continue to Ingest" : "Back to {{APP_NAME}}";
+    $("save-success").classList.add("show");
+    $("open").classList.add("guided-focus");
+    $("open").addEventListener("blur",
+      () => $("open").classList.remove("guided-focus"), { once: true });
+    if (firstRunWizard) {
+      document.body.classList.add("wizard-complete");
+      $("setup-eyebrow").textContent = "First launch · Complete";
+      $("setup-title").textContent = "This Mac is ready";
+      $("setup-lede").textContent =
+        "Your local locations are saved. Continue to Ingest to choose a camera card " +
+        "or footage folder; optional identity and recovery controls remain in Settings.";
+    }
+    $("open").focus({ preventScroll: true });
+  } finally {
+    $("save").disabled = false;
+    if (firstRunWizard) $("wizard-next").disabled = false;
+  }
+});
+
+$("sample").addEventListener("click", async () => {
+  $("sample").disabled = true;
+  $("activation-msg").className = "msg";
+  $("activation-msg").textContent = "Installing the practice clip…";
+  const r = await fetch("/api/sample/install", { method: "POST" });
+  const doc = await r.json();
+  if (!r.ok) {
+    $("activation-msg").textContent = doc.error || "The sample could not be installed.";
+    $("sample").disabled = false;
+    return;
+  }
+  location.href = "/?tour=sample";
+});
+
+$("open").addEventListener("click", event => {
+  if (!settingsWindow) return;
+  event.preventDefault();
+  closeSettingsWindow();
+});
+
+const lifeStatus = $("lifecycle-status");
+const restoreFile = $("restore-file");
+const restoreConfirm = $("restore-confirm");
+const restoreButton = $("restore");
+const removeEventSelect = $("remove-event");
+const removeEventConfirm = $("remove-event-confirm");
+const removeEventConfirmLabel = $("remove-event-confirm-label");
+const removeEventButton = $("remove-event-button");
+const exitConfirm = $("exit-confirm");
+const exitButton = $("exit");
+let lifecycleAvailable = false;
+let exitAvailable = false;
+let eventRemovalAvailable = false;
+let removableEvents = [];
+
+function selectedRemovalEvent() {
+  return removableEvents.find(item => item.event_name === removeEventSelect.value);
+}
+
+function eventRemovalPhrase() {
+  const event = selectedRemovalEvent();
+  return event ? `REMOVE EVENT ${event.event_name}` : "";
+}
+
+function updateEventRemovalPrompt() {
+  const phrase = eventRemovalPhrase();
+  if (phrase) {
+    removeEventConfirmLabel.textContent = `Type ${phrase} to continue`;
+    removeEventConfirm.placeholder = phrase;
+    removeEventConfirm.disabled = !eventRemovalAvailable;
+  } else {
+    removeEventConfirmLabel.textContent = "Choose an event first";
+    removeEventConfirm.placeholder = "";
+    removeEventConfirm.disabled = true;
+  }
+  updateLifecycleButtons();
+}
+
+function renderRemovableEvents(events) {
+  removableEvents = Array.isArray(events) ? events.filter(item =>
+    item && typeof item.event_name === "string"
+  ) : [];
+  removeEventSelect.replaceChildren();
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  if (removableEvents.length) {
+    placeholder.textContent = "Choose a completed event…";
+  } else {
+    placeholder.textContent = "No Library events are available";
+  }
+  removeEventSelect.append(placeholder);
+  for (const item of removableEvents) {
+    const option = document.createElement("option");
+    option.value = item.event_name;
+    option.textContent = `${item.event_name} — ${item.sources} sources, ${item.clips} clips`;
+    removeEventSelect.append(option);
+  }
+  removeEventSelect.disabled = !(eventRemovalAvailable && removableEvents.length);
+  updateEventRemovalPrompt();
+}
+
+function updateLifecycleButtons() {
+  restoreButton.disabled = !(lifecycleAvailable && restoreFile.files.length &&
+    restoreConfirm.value === "RESTORE");
+  removeEventButton.disabled = !(eventRemovalAvailable && selectedRemovalEvent() &&
+    removeEventConfirm.value === eventRemovalPhrase());
+  exitButton.disabled = !(exitAvailable &&
+    exitConfirm.value === "{{CONFIRM_WIPE}}");
+}
+restoreFile.addEventListener("change", updateLifecycleButtons);
+restoreConfirm.addEventListener("input", updateLifecycleButtons);
+removeEventSelect.addEventListener("change", () => {
+  removeEventConfirm.value = "";
+  updateEventRemovalPrompt();
+});
+removeEventConfirm.addEventListener("input", updateLifecycleButtons);
+exitConfirm.addEventListener("input", updateLifecycleButtons);
+
+async function loadLifecycle() {
+  try {
+    const response = await fetch("/api/lifecycle");
+    const doc = await response.json();
+    if (!response.ok)
+      throw new Error(doc.error || "Data and recovery controls are unavailable.");
+    lifecycleAvailable = !doc.active_jobs;
+    exitAvailable = lifecycleAvailable && Boolean(doc.exit.package_destination);
+    eventRemovalAvailable = lifecycleAvailable &&
+      doc.remove_event && doc.remove_event.recovery_backup === true;
+    renderRemovableEvents(doc.remove_event?.events);
+    if (doc.exit.package_destination) {
+      $("exit-copy").append(document.createTextNode(
+        ` Exit package destination: ${doc.exit.package_destination}/{{APP_NAME}} Exports.`));
+    } else {
+      lifeStatus.textContent =
+        "Choose and save a finished-work folder before removing local {{APP_NAME}} data.";
+    }
+    if (doc.active_jobs) {
+      lifeStatus.textContent =
+        `${doc.active_jobs} queued or running job(s). Finish or cancel them before restore, event removal, or local-data removal.`;
+    }
+    updateLifecycleButtons();
+  } catch (error) {
+    const backup = $("backup");
+    backup.setAttribute("aria-disabled", "true");
+    backup.removeAttribute("href");
+    lifecycleAvailable = false;
+    exitAvailable = false;
+    eventRemovalAvailable = false;
+    restoreButton.disabled = true;
+    removeEventSelect.disabled = true;
+    removeEventConfirm.disabled = true;
+    removeEventButton.disabled = true;
+    exitButton.disabled = true;
+    lifeStatus.textContent = error.message;
+  }
+}
+
+restoreButton.addEventListener("click", async () => {
+  restoreButton.disabled = true;
+  lifeStatus.textContent = "Checking the backup before replacing anything…";
+  try {
+    const response = await fetch("/api/restore", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/zip",
+        "X-Film-Room-Confirmation": "RESTORE",
+      },
+      body: restoreFile.files[0],
+    });
+    const doc = await response.json();
+    if (!response.ok) {
+      const error = new Error(doc.error || "Restore failed.");
+      error.stateUnchanged = doc.state_unchanged;
+      throw error;
+    }
+    lifeStatus.textContent =
+      `Restored. The previous state is in ${doc.rollback_backup}. Quit and reopen {{APP_NAME}}.`;
+    restoreFile.disabled = true;
+    restoreConfirm.disabled = true;
+    exitConfirm.disabled = true;
+  } catch (error) {
+    const state = error.stateUnchanged === true
+      ? "The current library and settings are unchanged."
+      : error.stateUnchanged === false
+        ? "Automatic rollback could not be confirmed. Quit {{APP_NAME}} and use the rollback path in the error before editing."
+        : "{{APP_NAME}} could not confirm the result. Quit and reopen it, then inspect the library and recovery folder before editing.";
+    lifeStatus.textContent = `${error.message} ${state}`;
+    updateLifecycleButtons();
+  }
+});
+
+removeEventButton.addEventListener("click", async () => {
+  const selected = selectedRemovalEvent();
+  if (!selected) return;
+  removeEventButton.disabled = true;
+  lifeStatus.textContent = "Writing and verifying the recovery backup before removing the event…";
+  try {
+    const response = await fetch("/api/lifecycle/remove-event", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        event: selected.event_name,
+        confirmation: removeEventConfirm.value,
+      }),
+    });
+    const doc = await response.json();
+    if (!response.ok)
+      throw new Error(doc.error || "Library event removal failed.");
+    lifeStatus.textContent =
+      `Removed ${doc.event} (${doc.removed.sources} sources, ${doc.removed.clips} clips). ` +
+      `Recovery backup: ${doc.recovery_backup}. Source footage, finished work, and generated media were not changed. ` +
+      "Use Help → Refresh {{APP_NAME}} to update the Library.";
+    restoreFile.disabled = true;
+    restoreConfirm.disabled = true;
+    removeEventSelect.disabled = true;
+    removeEventConfirm.disabled = true;
+    exitConfirm.disabled = true;
+  } catch (error) {
+    lifeStatus.textContent = `${error.message} The Library is unchanged unless the recovery path says otherwise.`;
+    updateLifecycleButtons();
+  }
+});
+
+exitButton.addEventListener("click", async () => {
+  exitButton.disabled = true;
+  lifeStatus.textContent = "Writing and verifying the exit package before removal…";
+  try {
+    const response = await fetch("/api/exit", {
+      method: "POST",
+      body: JSON.stringify({ confirmation: exitConfirm.value }),
+    });
+    const doc = await response.json();
+    if (!response.ok)
+      throw new Error(doc.error || "Local-data removal failed.");
+    lifeStatus.textContent =
+      `Exit package saved at ${doc.exit_package}. Source footage and finished work were not changed. Quit {{APP_NAME}} now.`;
+    restoreFile.disabled = true;
+    restoreConfirm.disabled = true;
+    exitConfirm.disabled = true;
+  } catch (error) {
+    lifeStatus.textContent = `${error.message} {{APP_NAME}} could not confirm the final state. ` +
+      "Do not retry immediately; inspect the {{APP_NAME}} Exports folder, then quit and reopen {{APP_NAME}}.";
+    updateLifecycleButtons();
+  }
+});
+
+refresh().then(() => {
+  if (!settingsWindow) return;
+  loadLifecycle();
+  const target = {
+    storage: "setup-locations",
+    identity: "setup-identity",
+    machine: "machine-check",
+    recovery: "data-recovery",
+  }[requestedSection];
+  if (target) requestAnimationFrame(() => $(target).scrollIntoView({ block: "start" }));
+});
+</script>

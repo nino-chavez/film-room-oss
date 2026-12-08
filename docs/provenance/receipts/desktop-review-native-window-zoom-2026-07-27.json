@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "evidence_boundary": "test-root-only native content-zoom command result; proves the packaged shell applied the requested factor, not visual reflow, assistive-technology output, or human comprehension",
+  "command": "zoom-in",
+  "zoom_factor": 2.00,
+  "zoom_percent": 200
+}

@@ -1,0 +1,19 @@
+# Film Room D-FINE-N synthetic Core ML compatibility probe only.
+#
+# Core ML Tools 9.0's runtime warning identifies torch 2.7.0 as the exact
+# PyTorch release it tested. This research-only lock is deliberately separate
+# from the torch 2.7.1 D-FINE CPU smoke environment.
+torch==2.7.0
+torchvision==0.22.0
+coremltools==9.0
+
+# Exact transitive versions and artifact hashes are resolved into the adjacent
+# lock file. These are the dependencies declared by exact D-FINE source
+# revision 7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6.
+faster-coco-eval>=1.6.6
+PyYAML
+tensorboard
+scipy
+calflops
+transformers
+loguru

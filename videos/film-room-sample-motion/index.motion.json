@@ -1,0 +1,15 @@
+{
+  "duration": 6,
+  "maxStaticSec": 2,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#frm-review-word", "bySec": 0.5 },
+    { "kind": "appearsBy", "selector": "#frm-pause-word", "bySec": 2.4 },
+    { "kind": "appearsBy", "selector": "#frm-decide-word", "bySec": 3.6 },
+    { "kind": "appearsBy", "selector": "#frm-handoff-word", "bySec": 5.4 },
+    { "kind": "before", "a": "#frm-review-word", "b": "#frm-pause-word" },
+    { "kind": "before", "a": "#frm-pause-word", "b": "#frm-decide-word" },
+    { "kind": "before", "a": "#frm-decide-word", "b": "#frm-handoff-word" },
+    { "kind": "staysInFrame", "selector": "#frm-ball" },
+    { "kind": "keepsMoving", "withinSelector": "#stage" }
+  ]
+}

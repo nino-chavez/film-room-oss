@@ -1,0 +1,2181 @@
+/*
+ * Desktop Review v2 — Decision 0043.
+ *
+ * Scoped to the direct Review board and its optional Inspect disclosures.
+ * The global shell and adjacent workflow destinations remain unchanged.
+ */
+
+#review {
+  --review-panel: var(--surface);
+  --review-raised: var(--raised);
+  --review-active: var(--code-bg);
+  --review-line: var(--line);
+  --review-line-strong: #4a4e55;
+  --review-text: var(--text);
+  --review-muted: var(--dim);
+  --review-quiet: var(--dim);
+  --review-accent: var(--story);
+  --review-accent-soft: oklch(var(--film-desktop-story-lch) / .17);
+  --review-black: var(--media-bg);
+}
+
+#review.has-media #revview {
+  height: calc(100vh - 72px);
+  min-height: 360px;
+}
+
+#review :focus-visible {
+  outline-color: var(--review-accent);
+}
+
+.direct-review-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 30px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.direct-review-task {
+  grid-row: 1;
+}
+
+.direct-review-board {
+  grid-row: 2;
+}
+
+.direct-review-status {
+  grid-row: 3;
+}
+
+.direct-review-shell[data-workspace="inspect"] {
+  grid-template-rows: minmax(0, 1fr) 30px;
+}
+
+.direct-review-shell[data-workspace="inspect"] .direct-review-inspect {
+  grid-row: 1;
+}
+
+.direct-review-shell[data-workspace="inspect"] .direct-review-status {
+  grid-row: 2;
+}
+
+.direct-review-shell button,
+.direct-review-shell select,
+.direct-review-shell input,
+.direct-review-inspect button,
+.direct-review-inspect select,
+.direct-review-inspect input,
+.direct-review-keys button {
+  color: inherit;
+  font: inherit;
+}
+
+.direct-review-shell button,
+.direct-review-shell select,
+.direct-review-inspect button,
+.direct-review-inspect select,
+.direct-review-keys button {
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  background: var(--review-panel);
+}
+
+.direct-review-shell button,
+.direct-review-inspect button,
+.direct-review-keys button {
+  cursor: pointer;
+}
+
+.direct-review-shell button:hover,
+.direct-review-inspect button:hover,
+.direct-review-keys button:hover {
+  border-color: var(--review-line-strong);
+  background: var(--review-raised);
+}
+
+.direct-review-shell button:disabled,
+.direct-review-inspect button:disabled,
+.direct-review-shell select:disabled,
+.direct-review-inspect select:disabled {
+  cursor: default;
+  opacity: .46;
+}
+
+.direct-review-shell kbd,
+.direct-review-inspect kbd,
+.direct-review-keys kbd {
+  min-width: 1.6em;
+  padding: 1px 5px;
+  border: 1px solid var(--review-line-strong);
+  border-radius: 3px;
+  background: var(--review-active);
+  color: var(--review-muted);
+  font: 650 var(--fs-micro)/1.35 var(--font-ui);
+  text-align: center;
+}
+
+.direct-review-progress {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(110px, 180px) auto auto;
+  align-items: center;
+  justify-content: end;
+  gap: 10px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-progress progress {
+  width: min(15vw, 180px);
+  height: 4px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  background: var(--review-raised);
+  accent-color: var(--review-accent);
+}
+
+.direct-review-progress progress::-webkit-progress-value {
+  background: var(--review-accent);
+}
+
+.direct-review-remaining {
+  padding-left: 9px;
+  border-left: 1px solid var(--review-line);
+  color: var(--review-text);
+}
+
+.direct-review-task-inner {
+  grid-template-columns: minmax(240px, auto) minmax(320px, 1fr) auto;
+}
+
+.direct-review-current {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  gap: 8px;
+}
+
+.review-eyebrow {
+  color: var(--review-quiet);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.direct-review-current strong {
+  font-size: var(--fs-ctrl);
+}
+
+.direct-review-state {
+  overflow: hidden;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.direct-review-state::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--review-quiet);
+}
+
+.direct-review-task-inner > p {
+  min-width: 0;
+  max-width: 66ch;
+  color: var(--review-text);
+  font-size: var(--fs-ctrl);
+  line-height: 1.35;
+  text-align: left;
+}
+
+.direct-review-text-button {
+  min-height: 28px;
+  padding: 3px 7px;
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--review-muted) !important;
+}
+
+.direct-review-board {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 0 14px 28px;
+  background: var(--bg);
+  scrollbar-color: var(--review-line-strong) transparent;
+}
+
+.direct-review-heading {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  gap: 20px;
+  padding: 9px 2px;
+  background: var(--bg);
+}
+
+.direct-review-heading > div:first-child {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  gap: 8px;
+}
+
+.direct-review-heading h2 {
+  font-size: var(--fs-ctrl);
+}
+
+.direct-review-heading span {
+  color: var(--review-quiet);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-organization {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  gap: 10px;
+}
+
+.direct-review-organization label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+  color: var(--review-quiet);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-organization select {
+  width: auto;
+  min-width: 108px;
+  height: 28px;
+  padding: 0 25px 0 7px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-groups,
+.direct-review-group {
+  width: 100%;
+  min-width: 0;
+}
+
+.direct-review-group + .direct-review-group {
+  margin-top: 20px;
+}
+
+.direct-review-group-header {
+  position: sticky;
+  z-index: 3;
+  top: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 34px;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 5px 8px;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  background: oklch(var(--film-desktop-bg-lch) / .96);
+  color: var(--review-muted);
+}
+
+.direct-review-group-header strong,
+.direct-review-group-header span {
+  font-size: var(--fs-micro);
+}
+
+.direct-review-group-header span {
+  color: var(--review-quiet);
+}
+
+.direct-review-card-grid {
+  display: grid;
+  /* Empty tracks intentionally remain: a one-clip event must not stretch its
+     card until the decision controls fall below the Review viewport. */
+  grid-template-columns: repeat(auto-fill, minmax(min(248px, 100%), 1fr));
+  align-items: start;
+  gap: 13px;
+}
+
+.direct-review-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  background: var(--review-panel);
+  contain: layout paint;
+}
+
+.direct-review-card[data-selected="true"] {
+  box-shadow: inset 0 0 0 2px var(--review-accent);
+}
+
+.direct-review-card[data-selected="true"]::before {
+  position: absolute;
+  z-index: 8;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--review-accent);
+  content: "";
+}
+
+.direct-review-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  background: var(--review-black);
+}
+
+.direct-review-card[data-orientation="landscape"] .direct-review-media {
+  aspect-ratio: 16 / 9;
+}
+
+.direct-review-media img,
+.direct-review-media video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--review-black);
+  object-fit: contain;
+}
+
+.direct-review-media video {
+  z-index: 0;
+}
+
+.direct-review-poster {
+  z-index: 1;
+  opacity: 1;
+}
+
+.direct-review-media[data-media-engaged="true"] .direct-review-poster {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.direct-review-media-select {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.direct-review-duration,
+.direct-review-inspect-open {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  padding: 3px 6px;
+  border: 1px solid rgb(255 255 255 / .16);
+  border-radius: 3px;
+  background: rgb(8 8 8 / .82);
+  color: var(--review-text);
+  font: var(--fs-micro) var(--font-mono);
+}
+
+.direct-review-duration {
+  right: 8px;
+}
+
+.direct-review-inspect-open {
+  z-index: 7;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  gap: 6px;
+  border-color: var(--review-accent);
+  color: var(--review-accent);
+  font-family: var(--font-ui);
+  font-weight: 700;
+}
+
+.direct-review-card-transport {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  gap: 7px;
+  padding: 6px;
+  border-top: 1px solid rgb(255 255 255 / .15);
+  background: rgb(8 8 8 / .88);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.direct-review-card-transport[hidden] {
+  display: none;
+}
+
+.direct-review-card[data-selected="true"] .direct-review-card-transport {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.direct-review-card-transport button {
+  position: relative;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 28px;
+  gap: 5px;
+  padding: 0 7px;
+  background: var(--review-active);
+}
+
+.direct-review-card-transport .direct-review-play {
+  min-width: 58px;
+  border-color: var(--review-accent);
+}
+
+.direct-review-card-details {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  padding: 9px 10px 7px;
+}
+
+.direct-review-card-identity,
+.direct-review-card-state {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  gap: 7px;
+}
+
+.direct-review-card-identity strong {
+  overflow: hidden;
+  font-size: var(--fs-ctrl);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.direct-review-order-position,
+.direct-review-card-result,
+.direct-review-card-adjustment {
+  color: var(--review-quiet);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-card-result:not([data-decision="undecided"]) {
+  color: var(--review-muted);
+}
+
+.direct-review-card-adjustment {
+  overflow: hidden;
+  max-width: 92px;
+  padding-left: 6px;
+  border-left: 1px solid var(--review-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.direct-review-rationale-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--review-line);
+  background: var(--review-active);
+}
+
+.direct-review-rationale-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 27px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  outline: 0;
+  background: transparent;
+  color: var(--review-text);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-rationale-input:hover {
+  border-color: var(--review-line);
+  background: var(--review-panel);
+}
+
+.direct-review-rationale-input:focus {
+  border-color: var(--review-accent);
+  background: var(--review-panel);
+}
+
+.direct-review-rationale-summary {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.direct-review-rationale-summary[data-empty="true"] {
+  color: var(--review-quiet);
+}
+
+.direct-review-card-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  border-top: 1px solid var(--review-line);
+  background: var(--review-line);
+}
+
+.direct-review-card-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 38px;
+  gap: 5px;
+  padding: 5px 3px;
+  border: 0;
+  border-radius: 0;
+  background: var(--review-panel);
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-card-actions button[aria-pressed="true"] {
+  background: var(--review-raised);
+  color: var(--review-text);
+  font-weight: 700;
+}
+
+.direct-review-card-actions button[data-retry="true"],
+.direct-review-inspect-decisions button[data-retry="true"] {
+  border-color: var(--review-accent);
+}
+
+.direct-review-card-actions kbd {
+  display: inline-block;
+  visibility: hidden;
+}
+
+.direct-review-card[data-selected="true"] .direct-review-card-actions kbd {
+  visibility: visible;
+}
+
+.direct-review-status {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  padding: 0 12px;
+  border-top: 1px solid var(--review-line);
+  background: var(--code-bg);
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-save-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--review-accent);
+}
+
+.direct-review-status p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.direct-review-status-hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.direct-review-status-hint kbd {
+  border: 0;
+  background: transparent;
+}
+
+.direct-review-inspect {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--bg);
+  color: var(--review-text);
+}
+
+.direct-review-inspect[hidden] {
+  display: none;
+}
+
+.direct-review-keys::backdrop {
+  background: rgb(0 0 0 / .72);
+}
+
+.direct-review-inspect-shell {
+  display: grid;
+  grid-template-rows: 46px minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.direct-review-inspect-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-width: 0;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--review-line);
+  background: var(--code-bg);
+}
+
+.direct-review-back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  gap: 7px;
+  padding: 0 9px;
+}
+
+.direct-review-back > span {
+  color: var(--review-accent);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.direct-review-inspect-title {
+  min-width: 0;
+  text-align: center;
+}
+
+.direct-review-inspect-title h2 {
+  margin-top: 1px;
+  font-size: var(--fs-title);
+}
+
+.direct-review-inspect-header-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+}
+
+.direct-review-inspect-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.direct-review-inspect-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  gap: 6px;
+  padding: 0 7px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-inspect-position {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-inspect-position span + span {
+  padding-left: 9px;
+  border-left: 1px solid var(--review-line);
+}
+
+.direct-review-inspect-workspace {
+  --inspect-media-width: clamp(320px, calc((100dvh - 255px) * .5625), 720px);
+  display: grid;
+  grid-template-columns: 220px var(--inspect-media-width) 360px;
+  align-items: start;
+  justify-content: center;
+  width: max-content;
+  height: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  gap: 18px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  overflow: hidden;
+}
+
+.direct-review-nearby {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  max-width: 220px;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  background: var(--review-panel);
+}
+
+.direct-review-nearby > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--review-line);
+}
+
+.direct-review-nearby > header strong {
+  font-size: var(--fs-ctrl);
+}
+
+.direct-review-nearby > header span {
+  color: var(--review-quiet);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-nearby-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  min-height: 0;
+  overflow: auto;
+  gap: 4px;
+  padding: 6px;
+}
+
+.direct-review-nearby-item {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 8px;
+  padding: 4px;
+  text-align: left;
+}
+
+.direct-review-nearby-item[aria-current="true"] {
+  border-color: var(--review-accent);
+  background: var(--review-accent-soft);
+}
+
+.direct-review-nearby-item img {
+  display: block;
+  width: 52px;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 2px;
+  background: var(--review-black);
+  object-fit: contain;
+}
+
+.direct-review-nearby-item > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.direct-review-nearby-item strong,
+.direct-review-nearby-item em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.direct-review-nearby-item strong {
+  font-size: var(--fs-micro);
+}
+
+.direct-review-nearby-item em {
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+  font-style: normal;
+}
+
+.direct-review-media-column {
+  align-self: start;
+  justify-self: center;
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 720px;
+}
+
+.direct-review-inspect-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--review-line-strong);
+  border-radius: var(--r-sm);
+  background: var(--review-black);
+}
+
+.direct-review-inspect-frame video,
+.direct-review-inspect-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--review-black);
+  object-fit: contain;
+}
+
+.direct-review-inspect-missing {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+}
+
+.direct-review-play-overlay {
+  position: absolute;
+  z-index: 4;
+  inset: 50% auto auto 50%;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  padding-left: 3px;
+  border-color: rgb(255 255 255 / .34);
+  border-radius: 50%;
+  background: rgb(12 12 12 / .78);
+  transform: translate(-50%, -50%);
+}
+
+.direct-review-inspect-frame[data-playing="true"] .direct-review-play-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.direct-review-timeline {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 30px;
+  margin: 4px 0 2px;
+}
+
+.direct-review-timeline-track {
+  position: absolute;
+  top: 15px;
+  right: 7px;
+  left: 7px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--review-line-strong);
+  pointer-events: none;
+}
+
+.direct-review-delivery-span {
+  position: absolute;
+  inset-block: 0;
+  display: none;
+  min-width: 2px;
+  border-radius: inherit;
+  background: var(--review-accent);
+}
+
+.direct-review-timeline[data-trimmed="true"] .direct-review-delivery-span {
+  display: block;
+}
+
+.direct-review-trim-marker {
+  position: absolute;
+  z-index: 3;
+  top: -11px;
+  display: none;
+  width: 2px;
+  height: 22px;
+  background: var(--review-accent);
+}
+
+.direct-review-trim-marker > span {
+  position: absolute;
+  top: -1px;
+  display: grid;
+  width: 17px;
+  height: 12px;
+  place-items: center;
+  border-radius: 2px 2px 2px 0;
+  background: var(--review-accent);
+  color: var(--on-positive);
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.direct-review-trim-out > span {
+  right: 0;
+  border-radius: 2px 2px 0;
+}
+
+.direct-review-moment-marker {
+  position: absolute;
+  z-index: 4;
+  top: -11px;
+  width: 2px;
+  height: 22px;
+  background: var(--review-ink);
+}
+
+.direct-review-moment-marker > span {
+  position: absolute;
+  left: -7px;
+  top: -1px;
+  display: grid;
+  width: 14px;
+  height: 12px;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--review-ink);
+  color: var(--review-canvas);
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.direct-review-playhead {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.direct-review-playhead::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.direct-review-playhead::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  margin-top: -4.5px;
+  appearance: none;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--review-text);
+  box-shadow: 0 0 0 1px var(--review-line-strong);
+}
+
+.direct-review-inspect-transport {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  align-items: center;
+  justify-content: start;
+  gap: 6px;
+}
+
+.direct-review-inspect-transport button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 34px;
+  gap: 5px;
+  padding: 0 6px;
+}
+
+.direct-review-time {
+  display: block;
+  width: 100%;
+  min-height: 15px;
+  color: var(--review-muted);
+  font: var(--fs-micro) var(--font-mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.direct-review-clip-work {
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 4px 16px;
+  overflow: auto;
+  scrollbar-color: var(--review-line-strong) transparent;
+}
+
+.direct-review-media-column:fullscreen {
+  --fullscreen-viewer-width: min(100%, calc((100dvh - 123px) * .5625));
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding: 14px;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  background: var(--review-black);
+}
+
+.direct-review-media-column:fullscreen:has(
+  .direct-review-inspect-frame[data-orientation="landscape"]) {
+  --fullscreen-viewer-width: min(100%, calc((100dvh - 123px) * 1.7778));
+}
+
+.direct-review-media-column:fullscreen .direct-review-inspect-frame {
+  align-self: center;
+  justify-self: center;
+  width: var(--fullscreen-viewer-width);
+  max-height: calc(100dvh - 123px);
+}
+
+.direct-review-media-column:fullscreen
+  .direct-review-inspect-frame[data-orientation="landscape"] {
+  aspect-ratio: 16 / 9;
+}
+
+.direct-review-media-column:fullscreen .direct-review-timeline,
+.direct-review-media-column:fullscreen .direct-review-time,
+.direct-review-media-column:fullscreen .direct-review-inspect-transport {
+  justify-self: center;
+  width: var(--fullscreen-viewer-width);
+}
+
+.direct-review-media-column::backdrop {
+  background: var(--review-black);
+}
+
+.direct-review-clip-summary {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--review-line);
+}
+
+.direct-review-clip-summary > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.direct-review-clip-summary strong {
+  font-size: var(--fs-title);
+}
+
+.direct-review-clip-summary p,
+.direct-review-clip-summary small {
+  margin-top: 4px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+/* A marked moment is a saved fact, so it reads in body text, not as a hint.
+   No accent: amber already marks selection and the chosen decision. */
+.direct-review-inspect-moment[data-state="marked"] {
+  color: var(--review-text);
+}
+
+.direct-review-rationale-section,
+.direct-review-decision-section {
+  display: block;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--review-line);
+}
+
+.direct-review-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 10px;
+}
+
+.direct-review-section-heading h3 {
+  font-size: var(--fs-ctrl);
+}
+
+.direct-review-section-heading > span,
+.direct-review-section-heading output {
+  color: var(--review-quiet);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-rationale-section label {
+  display: block;
+  margin-top: 8px;
+}
+
+.direct-review-inspect-rationale {
+  width: 100%;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  outline: 0;
+  background: var(--review-panel);
+  color: var(--review-text);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-rationale-section > p {
+  margin-top: 6px;
+  color: var(--review-quiet);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-inspect-decisions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.direct-review-inspect-decisions button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-width: 0;
+  min-height: 46px;
+  gap: 6px;
+  padding: 7px 8px;
+  text-align: left;
+}
+
+.direct-review-inspect-decisions button[aria-pressed="true"] {
+  border-color: var(--review-accent);
+  background: var(--review-accent-soft);
+}
+
+.direct-review-next {
+  display: block;
+  padding: 11px 12px;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  background: var(--review-panel);
+}
+
+.direct-review-next p {
+  margin-top: 4px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-disclosure {
+  margin-top: 12px;
+  padding-top: 0;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  background: var(--review-panel);
+}
+
+.direct-review-disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 49px;
+  gap: 12px;
+  padding: 8px 10px;
+  list-style: none;
+}
+
+.direct-review-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.direct-review-disclosure summary > span:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.direct-review-disclosure summary strong {
+  font-size: var(--fs-micro);
+}
+
+.direct-review-disclosure summary small,
+.direct-review-disclosure > small {
+  color: var(--review-quiet);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-disclosure summary > span:last-child {
+  color: var(--review-accent);
+  font-size: 1.2rem;
+}
+
+.direct-review-disclosure[open] summary > span:last-child {
+  transform: rotate(90deg);
+}
+
+.direct-review-disclosure > p {
+  padding: 0 10px 5px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-disclosure > small {
+  display: block;
+  padding: 0 10px 10px;
+}
+
+.direct-review-feedback-entry,
+.direct-review-feedback-queue {
+  margin-top: 12px;
+  padding: 11px;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  background: var(--review-panel);
+}
+
+.direct-review-feedback-entry {
+  border-left: 3px solid var(--review-accent);
+}
+
+.direct-review-feedback-entry .direct-review-section-heading > div {
+  display: grid;
+  gap: 2px;
+}
+
+.direct-review-feedback-entry p,
+.direct-review-feedback-queue p {
+  margin-top: 6px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-feedback-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.direct-review-feedback-actions button,
+.direct-review-feedback-queue button {
+  min-height: 34px;
+  padding: 5px 8px;
+  font-size: var(--fs-micro);
+}
+
+.direct-review-feedback-actions .primary {
+  border-color: var(--review-accent);
+}
+
+.direct-review-feedback-queue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.direct-review-feedback-queue h3 {
+  margin-top: 2px;
+  font-size: var(--fs-ctrl);
+}
+
+.direct-review-group-context {
+  padding: 0 10px 10px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-adjust-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 50px;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.direct-review-adjust-toggle > span:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.direct-review-adjust-toggle strong {
+  font-size: var(--fs-ctrl);
+}
+
+.direct-review-adjust-toggle small {
+  overflow: hidden;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+  text-overflow: ellipsis;
+}
+
+.direct-review-adjust-toggle > span:last-child {
+  color: var(--review-accent);
+  font-size: 1.25rem;
+}
+
+.direct-review-adjust-toggle[aria-expanded="true"] > span:last-child {
+  transform: rotate(90deg);
+}
+
+.direct-review-adjust-panel {
+  display: block;
+  margin-top: 8px;
+  padding: 11px;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  background: var(--review-panel);
+}
+
+.direct-review-boundary-note,
+.direct-review-adjust-note,
+.direct-review-adjust-status {
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-adjust-group + .direct-review-adjust-group {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid var(--review-line);
+}
+
+.direct-review-trim-buttons,
+.direct-review-adjust-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.direct-review-trim-buttons button,
+.direct-review-adjust-actions button {
+  min-height: 31px;
+  padding: 4px 8px;
+}
+
+.direct-review-adjust-row {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-adjust-row > span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.direct-review-adjust-row input {
+  width: 100%;
+  accent-color: var(--review-accent);
+}
+
+.direct-review-preset {
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+}
+
+.direct-review-preset select {
+  min-width: 0;
+  height: 31px;
+  padding: 0 8px;
+}
+
+.direct-review-adjust-actions .primary {
+  border-color: var(--review-accent);
+}
+
+.direct-review-preview-tint {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.direct-review-truth {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.direct-review-feedback-dialog {
+  width: min(760px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--review-line-strong);
+  border-radius: 7px;
+  background: var(--review-panel);
+  color: var(--review-text);
+}
+
+.direct-review-correction-dialog {
+  width: min(1040px, calc(100vw - 28px));
+}
+
+.direct-review-feedback-dialog::backdrop {
+  background: rgb(4 5 6 / .78);
+}
+
+.direct-review-feedback-dialog-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: calc(100dvh - 30px);
+  margin: 0;
+  color: var(--review-text);
+}
+
+.direct-review-feedback-dialog header,
+.direct-review-feedback-dialog footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--review-panel);
+}
+
+.direct-review-feedback-dialog header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--review-line);
+}
+
+.direct-review-feedback-dialog header > div {
+  min-width: 0;
+}
+
+.direct-review-feedback-dialog h2 {
+  margin-top: 2px;
+  font-size: var(--fs-title);
+}
+
+.direct-review-feedback-dialog header > button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+.direct-review-feedback-dialog footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--review-line);
+}
+
+.direct-review-feedback-dialog footer > button {
+  min-height: 34px;
+  padding: 5px 10px;
+}
+
+.direct-review-feedback-dialog footer .primary {
+  border-color: var(--review-accent);
+}
+
+.direct-review-feedback-dialog-body,
+.direct-review-correction-body {
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+}
+
+.direct-review-feedback-boundary {
+  padding: 10px 11px;
+  border-left: 3px solid var(--review-accent);
+  background: var(--review-active);
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-feedback-boundary strong {
+  color: var(--review-text);
+}
+
+.direct-review-order-body fieldset {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+}
+
+.direct-review-order-body legend,
+.direct-review-feedback-note > span {
+  margin-bottom: 5px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+}
+
+.direct-review-order-body label:not(.direct-review-feedback-note) {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-order-body input {
+  accent-color: var(--review-accent);
+}
+
+.direct-review-feedback-note {
+  display: grid;
+  margin-top: 13px;
+}
+
+.direct-review-feedback-note textarea {
+  width: 100%;
+  min-height: 66px;
+  padding: 8px;
+  resize: vertical;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  outline: 0;
+  background: var(--review-active);
+  color: var(--review-text);
+  font: var(--fs-micro)/1.4 var(--font-ui);
+}
+
+.direct-review-feedback-consequence {
+  margin-top: 10px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-order-feedback-mode {
+  display: block;
+  margin-top: 7px;
+  color: var(--review-quiet);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-feedback-error {
+  display: grid;
+  gap: 4px;
+  margin-top: 11px;
+  padding: 10px;
+  border: 1px solid var(--review-line-strong);
+  border-radius: var(--r-sm);
+  background: var(--review-active);
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-feedback-error[hidden],
+.direct-review-feedback-complete[hidden] {
+  display: none;
+}
+
+.direct-review-feedback-error button {
+  justify-self: start;
+  min-height: 31px;
+  margin-top: 4px;
+  padding: 4px 8px;
+}
+
+.direct-review-feedback-complete {
+  display: grid;
+  min-height: 210px;
+  place-content: center;
+  gap: 7px;
+  padding: 24px;
+  text-align: center;
+}
+
+.direct-review-feedback-complete > strong {
+  justify-self: center;
+  padding: 4px 7px;
+  border: 1px solid var(--review-accent);
+  border-radius: var(--r-sm);
+  color: var(--review-accent);
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+}
+
+.direct-review-feedback-complete p,
+.direct-review-feedback-complete small {
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-correction-body {
+  display: grid;
+  grid-template-columns: minmax(280px, .95fr) minmax(320px, 1.05fr);
+  gap: 14px;
+}
+
+.direct-review-correction-frame-stage {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+  background: var(--review-black);
+}
+
+.direct-review-correction-frame-stage img {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.direct-review-correction-frame-stage[data-state="ready"] img {
+  display: block;
+}
+
+.direct-review-correction-frame-stage[data-state="ready"] p {
+  display: none;
+}
+
+.direct-review-correction-frame-stage p {
+  padding: 12px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+  text-align: center;
+}
+
+.direct-review-frame-identity {
+  display: grid;
+  margin-top: 9px;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+}
+
+.direct-review-frame-identity > div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 8px;
+  font-size: var(--fs-micro);
+}
+
+.direct-review-frame-identity > div + div {
+  border-top: 1px solid var(--review-line);
+}
+
+.direct-review-frame-identity dt {
+  color: var(--review-quiet);
+}
+
+.direct-review-frame-identity dd {
+  overflow: hidden;
+  color: var(--review-muted);
+  font-family: var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.direct-review-correction-controls {
+  min-width: 0;
+}
+
+.direct-review-correction-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 9px;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+}
+
+.direct-review-correction-choice > span {
+  display: grid;
+  gap: 2px;
+}
+
+.direct-review-correction-choice small {
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-correction-choice button {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: var(--fs-micro);
+}
+
+.direct-review-correction-choice button[aria-pressed="true"] {
+  border-color: var(--review-accent);
+  background: var(--review-accent-soft);
+}
+
+.direct-review-correction-count {
+  margin-right: auto;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-package-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.direct-review-package-columns > div,
+.direct-review-package-records {
+  padding: 11px;
+  border: 1px solid var(--review-line);
+  border-radius: var(--r-sm);
+}
+
+.direct-review-package-columns h3,
+.direct-review-package-records h3 {
+  font-size: var(--fs-ctrl);
+}
+
+.direct-review-package-columns ul {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 0 18px;
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-package-records {
+  margin-top: 10px;
+}
+
+.direct-review-package-records ol {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.direct-review-package-records li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--review-line);
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-package-record-identity {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.direct-review-package-record-identity code {
+  min-width: 0;
+  color: var(--review-quiet);
+  font: var(--fs-micro)/1.35 var(--font-mono);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.direct-review-package-record-summary {
+  align-self: start;
+  text-align: right;
+}
+
+.direct-review-keys {
+  width: min(780px, calc(100vw - 28px));
+  max-height: calc(100vh - 28px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--review-line-strong);
+  border-radius: 7px;
+  background: var(--review-panel);
+  color: var(--review-text);
+}
+
+.direct-review-keys > header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--review-line);
+  background: var(--review-panel);
+}
+
+.direct-review-keys h2 {
+  margin-top: 2px;
+  font-size: var(--fs-title);
+}
+
+.direct-review-keys-close {
+  width: 32px;
+  height: 32px;
+}
+
+.direct-review-key-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 24px;
+  padding: 16px;
+}
+
+.direct-review-key-groups section {
+  display: block;
+}
+
+.direct-review-key-groups h3 {
+  margin-bottom: 8px;
+  font-size: var(--fs-micro);
+}
+
+.direct-review-key-groups dl {
+  display: grid;
+  gap: 1px;
+  background: var(--review-line);
+}
+
+.direct-review-key-groups dl > div {
+  display: grid;
+  grid-template-columns: minmax(90px, auto) 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 8px;
+  background: var(--review-panel);
+}
+
+.direct-review-key-groups dd {
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+.direct-review-key-note {
+  padding: 12px 16px;
+  border-top: 1px solid var(--review-line);
+  color: var(--review-muted);
+  font-size: var(--fs-micro);
+}
+
+@media (max-width: 1080px) {
+  .direct-review-task-inner {
+    grid-template-columns: minmax(210px, auto) minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+
+  .direct-review-inspect-workspace {
+    grid-template-columns: clamp(250px, 43vw, 430px) minmax(320px, 360px);
+    justify-content: center;
+    width: min(100%, 840px);
+    max-width: 840px;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .direct-review-nearby {
+    display: none;
+  }
+
+  .direct-review-media-column {
+    width: min(43vw, calc((100dvh - 255px) * .5625));
+    min-width: 250px;
+    max-width: 430px;
+  }
+}
+
+@media (max-width: 820px) {
+  .direct-review-task-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 16px;
+  }
+
+  .direct-review-task-inner > p {
+    grid-column: 1 / -1;
+  }
+
+  .direct-review-progress {
+    grid-template-columns: 92px auto auto;
+  }
+
+  .direct-review-board {
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .direct-review-shell {
+    grid-template-rows: auto minmax(0, 1fr) 27px;
+  }
+
+  .direct-review-shell[data-workspace="inspect"] {
+    grid-template-rows: minmax(0, 1fr) 27px;
+  }
+
+  .direct-review-progress progress,
+  .direct-review-progress-label,
+  .direct-review-remaining {
+    display: none;
+  }
+
+  .direct-review-task-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .direct-review-task-inner > p {
+    grid-column: 1 / -1;
+    font-size: var(--fs-micro);
+  }
+
+  .direct-review-status-hint {
+    display: none;
+  }
+
+  .direct-review-status {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .direct-review-heading > div:first-child > span,
+  .direct-review-organization label > span,
+  .direct-review-organization-guidance {
+    display: none;
+  }
+
+  .direct-review-organization select {
+    min-width: 102px;
+  }
+
+  .direct-review-card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  }
+
+  .direct-review-key-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 620px), (max-width: 680px) {
+  .direct-review-inspect-shell {
+    grid-template-rows: 48px minmax(0, 1fr);
+  }
+
+  .direct-review-inspect-header {
+    grid-template-columns: auto 1fr auto;
+    padding-inline: 9px;
+  }
+
+  .direct-review-inspect-title {
+    padding-inline: 8px;
+  }
+
+  .direct-review-inspect-title .review-eyebrow,
+  .direct-review-inspect-remaining,
+  .direct-review-inspect-nav span {
+    display: none;
+  }
+
+  .direct-review-inspect-workspace {
+    display: block;
+    min-height: 0;
+    padding: 10px;
+    overflow: auto;
+  }
+
+  .direct-review-media-column {
+    width: min(82vw, 300px);
+    min-width: 0;
+    max-width: none;
+    margin: 0 auto;
+  }
+
+  .direct-review-inspect-frame {
+    justify-self: center;
+    width: min(100%, max(120px, calc((100dvh - 235px) * .5625)));
+  }
+
+  .direct-review-timeline {
+    height: 18px;
+    margin: 0;
+  }
+
+  .direct-review-timeline-track {
+    top: 9px;
+  }
+
+  .direct-review-trim-marker {
+    top: -7px;
+    height: 16px;
+  }
+
+  .direct-review-trim-marker > span {
+    top: 0;
+    width: 14px;
+    height: 9px;
+  }
+
+  .direct-review-playhead {
+    height: 18px;
+  }
+
+  .direct-review-inspect-transport {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .direct-review-inspect-transport button {
+    min-width: 0;
+    height: 30px;
+    padding-inline: 3px;
+  }
+
+  .direct-review-time {
+    min-height: 13px;
+    text-align: center;
+  }
+
+  .direct-review-fullscreen-label {
+    display: none;
+  }
+
+  .direct-review-clip-work {
+    width: min(100%, 360px);
+    max-width: 360px;
+    margin: 12px auto 18px;
+    overflow: visible;
+  }
+
+  .direct-review-feedback-dialog {
+    width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+
+  .direct-review-feedback-dialog-shell {
+    max-height: calc(100dvh - 14px);
+  }
+
+  .direct-review-feedback-dialog header,
+  .direct-review-feedback-dialog footer {
+    padding: 7px 9px;
+  }
+
+  .direct-review-feedback-dialog h2 {
+    font-size: var(--fs-ctrl);
+  }
+
+  .direct-review-correction-body {
+    grid-template-columns: minmax(210px, .8fr) minmax(300px, 1.2fr);
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .direct-review-frame-identity > div {
+    grid-template-columns: 84px minmax(0, 1fr);
+    padding-block: 4px;
+  }
+
+  .direct-review-correction-choice {
+    margin-top: 5px;
+    padding: 6px;
+  }
+
+  .direct-review-correction-controls .direct-review-feedback-note {
+    margin-top: 7px;
+  }
+
+  .direct-review-correction-controls .direct-review-feedback-note textarea {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .direct-review-feedback-actions,
+  .direct-review-package-columns,
+  .direct-review-correction-body {
+    grid-template-columns: 1fr;
+  }
+
+  .direct-review-feedback-queue {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .direct-review-package-records li {
+    grid-template-columns: 1fr;
+  }
+
+  .direct-review-package-record-summary {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .direct-review-shell *,
+  .direct-review-inspect *,
+  .direct-review-keys * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

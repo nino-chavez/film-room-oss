@@ -1,0 +1,8477 @@
+{
+  "C1786": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.018,
+        "hang_s": 0.87,
+        "ball_rate": 0.614
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 3.28,
+        "focus_min": 483.2,
+        "pan_mag": 12.414
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.28,
+        "jitter_p90": 12.627,
+        "focus_min": 483.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.614,
+        "mean_npers": 3.64,
+        "focus_med": 1176.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 55.1,
+        "bounce_cy": 0.699,
+        "max_down_speed": 238.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 5.47,
+        "reversals": 9,
+        "ball_rate": 0.614
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.3,
+        "landing_cy": 0.723,
+        "ball_rate": 0.614
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 5.47,
+        "early_ball_rate": 0.926,
+        "reversals": 9
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 9,
+        "ball_rate": 0.614,
+        "duration_s": 5.47
+      }
+    }
+  },
+  "C1788": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.142,
+        "hang_s": 1.47,
+        "ball_rate": 0.633
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.364,
+        "focus_min": 501.5,
+        "pan_mag": 3.122
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.364,
+        "jitter_p90": 4.667,
+        "focus_min": 501.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.633,
+        "mean_npers": 3.89,
+        "focus_med": 2011.5
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 186.1,
+        "bounce_cy": 0.809,
+        "max_down_speed": 307.7
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 11,
+        "ball_rate": 0.633
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.005,
+        "landing_cy": 0.809,
+        "ball_rate": 0.633
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 0.476,
+        "reversals": 11
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 11,
+        "ball_rate": 0.633,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1792": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.026,
+        "hang_s": 2.07,
+        "ball_rate": 0.942
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.666,
+        "focus_min": 479.9,
+        "pan_mag": 5.338
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.666,
+        "jitter_p90": 9.119,
+        "focus_min": 479.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.942,
+        "mean_npers": 5.48,
+        "focus_med": 787.1
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 710.8,
+        "bounce_cy": 0.67,
+        "max_down_speed": 710.8
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 23.0,
+        "reversals": 69,
+        "ball_rate": 0.942
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.436,
+        "landing_cy": 0.753,
+        "ball_rate": 0.942
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 23.0,
+        "early_ball_rate": 0.948,
+        "reversals": 69
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 69,
+        "ball_rate": 0.942,
+        "duration_s": 23.0
+      }
+    }
+  },
+  "C1796": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.008,
+        "hang_s": 1.47,
+        "ball_rate": 0.847
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.978,
+        "focus_min": 713.3,
+        "pan_mag": 3.525
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.978,
+        "jitter_p90": 7.407,
+        "focus_min": 713.3
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.847,
+        "mean_npers": 3.76,
+        "focus_med": 853.5
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.2,
+        "bounce_cy": 0.639,
+        "max_down_speed": 248.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 6.47,
+        "reversals": 12,
+        "ball_rate": 0.847
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.266,
+        "landing_cy": 0.692,
+        "ball_rate": 0.847
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 6.47,
+        "early_ball_rate": 0.969,
+        "reversals": 12
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 12,
+        "ball_rate": 0.847,
+        "duration_s": 6.47
+      }
+    }
+  },
+  "C1798": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.018,
+        "hang_s": 2.0,
+        "ball_rate": 0.79
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.276,
+        "focus_min": 613.8,
+        "pan_mag": 3.412
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.276,
+        "jitter_p90": 6.31,
+        "focus_min": 613.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.79,
+        "mean_npers": 3.79,
+        "focus_med": 825.8
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 350.4,
+        "bounce_cy": 0.64,
+        "max_down_speed": 350.4
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 12.93,
+        "reversals": 35,
+        "ball_rate": 0.79
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.265,
+        "landing_cy": 0.659,
+        "ball_rate": 0.79
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 12.93,
+        "early_ball_rate": 0.692,
+        "reversals": 35
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 35,
+        "ball_rate": 0.79,
+        "duration_s": 12.93
+      }
+    }
+  },
+  "C1800": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.009,
+        "hang_s": 1.07,
+        "ball_rate": 0.608
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.626,
+        "focus_min": 216.2,
+        "pan_mag": 2.367
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.626,
+        "jitter_p90": 8.423,
+        "focus_min": 216.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.994,
+        "ball_rate": 0.608,
+        "mean_npers": 4.03,
+        "focus_med": 664.5
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 730.4,
+        "bounce_cy": 0.724,
+        "max_down_speed": 730.4
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.47,
+        "reversals": 28,
+        "ball_rate": 0.608
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.458,
+        "landing_cy": 0.807,
+        "ball_rate": 0.608
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 10.47,
+        "early_ball_rate": 0.788,
+        "reversals": 28
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 28,
+        "ball_rate": 0.608,
+        "duration_s": 10.47
+      }
+    }
+  },
+  "C1801": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.011,
+        "hang_s": 1.87,
+        "ball_rate": 0.557
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 6.624,
+        "focus_min": 212.0,
+        "pan_mag": 6.698
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 6.624,
+        "jitter_p90": 25.94,
+        "focus_min": 212.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.557,
+        "mean_npers": 3.7,
+        "focus_med": 543.2
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 134.2
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 10.47,
+        "reversals": 11,
+        "ball_rate": 0.557
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.232,
+        "landing_cy": 0.714,
+        "ball_rate": 0.557
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 10.47,
+        "early_ball_rate": 0.231,
+        "reversals": 11
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 11,
+        "ball_rate": 0.557,
+        "duration_s": 10.47
+      }
+    }
+  },
+  "C1803": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.012,
+        "hang_s": 0.93,
+        "ball_rate": 0.585
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.147,
+        "focus_min": 384.4,
+        "pan_mag": 5.827
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.147,
+        "jitter_p90": 14.294,
+        "focus_min": 384.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.978,
+        "ball_rate": 0.585,
+        "mean_npers": 4.74,
+        "focus_med": 881.6
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 1.6,
+        "bounce_cy": 0.716,
+        "max_down_speed": 129.7
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.93,
+        "reversals": 12,
+        "ball_rate": 0.585
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.499,
+        "landing_cy": 0.716,
+        "ball_rate": 0.585
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.93,
+        "early_ball_rate": 0.533,
+        "reversals": 12
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 12,
+        "ball_rate": 0.585,
+        "duration_s": 8.93
+      }
+    }
+  },
+  "C1804": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.016,
+        "hang_s": 1.07,
+        "ball_rate": 0.439
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 3.389,
+        "focus_min": 682.8,
+        "pan_mag": 5.227
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.389,
+        "jitter_p90": 17.759,
+        "focus_min": 682.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.994,
+        "ball_rate": 0.439,
+        "mean_npers": 2.77,
+        "focus_med": 1635.7
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 126.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 11.47,
+        "reversals": 14,
+        "ball_rate": 0.439
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.379,
+        "landing_cy": 0.609,
+        "ball_rate": 0.439
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.47,
+        "early_ball_rate": 0.649,
+        "reversals": 14
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 14,
+        "ball_rate": 0.439,
+        "duration_s": 11.47
+      }
+    }
+  },
+  "C1806": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.055,
+        "hang_s": 1.53,
+        "ball_rate": 0.615
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 3.397,
+        "focus_min": 217.8,
+        "pan_mag": 7.381
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.397,
+        "jitter_p90": 14.309,
+        "focus_min": 217.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.615,
+        "mean_npers": 4.81,
+        "focus_med": 861.4
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 13.4,
+        "bounce_cy": 0.671,
+        "max_down_speed": 117.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.93,
+        "reversals": 10,
+        "ball_rate": 0.615
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.413,
+        "landing_cy": 0.671,
+        "ball_rate": 0.615
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.93,
+        "early_ball_rate": 0.889,
+        "reversals": 10
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 10,
+        "ball_rate": 0.615,
+        "duration_s": 8.93
+      }
+    }
+  },
+  "C1807": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.151,
+        "hang_s": 0.67,
+        "ball_rate": 0.348
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.934,
+        "focus_min": 536.2,
+        "pan_mag": 1.683
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.934,
+        "jitter_p90": 12.519,
+        "focus_min": 536.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.985,
+        "ball_rate": 0.348,
+        "mean_npers": 3.35,
+        "focus_med": 1278.5
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 132.3
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.93,
+        "reversals": 7,
+        "ball_rate": 0.348
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.342,
+        "landing_cy": 0.601,
+        "ball_rate": 0.348
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.93,
+        "early_ball_rate": 0.578,
+        "reversals": 7
+      }
+    },
+    "service_error": {
+      "fires": true,
+      "evidence": {
+        "reversals": 7,
+        "ball_rate": 0.348,
+        "duration_s": 8.93
+      }
+    }
+  },
+  "C1808": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.011,
+        "hang_s": 1.13,
+        "ball_rate": 0.633
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.992,
+        "focus_min": 137.8,
+        "pan_mag": 2.637
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.992,
+        "jitter_p90": 12.416,
+        "focus_min": 137.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.633,
+        "mean_npers": 3.02,
+        "focus_med": 784.8
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 789.7,
+        "bounce_cy": 0.643,
+        "max_down_speed": 789.7
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 7.93,
+        "reversals": 10,
+        "ball_rate": 0.633
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.483,
+        "landing_cy": 0.643,
+        "ball_rate": 0.633
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 7.93,
+        "early_ball_rate": 0.55,
+        "reversals": 10
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 10,
+        "ball_rate": 0.633,
+        "duration_s": 7.93
+      }
+    }
+  },
+  "C1809": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.006,
+        "hang_s": 1.07,
+        "ball_rate": 0.543
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 5.721,
+        "focus_min": 506.3,
+        "pan_mag": 4.461
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 5.721,
+        "jitter_p90": 19.54,
+        "focus_min": 506.3
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.543,
+        "mean_npers": 2.98,
+        "focus_med": 625.5
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 114.6
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 6.93,
+        "reversals": 7,
+        "ball_rate": 0.543
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.371,
+        "landing_cy": 0.511,
+        "ball_rate": 0.543
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 6.93,
+        "early_ball_rate": 0.514,
+        "reversals": 7
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 7,
+        "ball_rate": 0.543,
+        "duration_s": 6.93
+      }
+    }
+  },
+  "C1812": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.011,
+        "hang_s": 2.4,
+        "ball_rate": 0.798
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.841,
+        "focus_min": 404.0,
+        "pan_mag": 4.68
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.841,
+        "jitter_p90": 20.642,
+        "focus_min": 404.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.798,
+        "mean_npers": 3.79,
+        "focus_med": 628.6
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 403.4,
+        "bounce_cy": 0.683,
+        "max_down_speed": 620.5
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 12.47,
+        "reversals": 30,
+        "ball_rate": 0.798
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.477,
+        "landing_cy": 0.733,
+        "ball_rate": 0.798
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 12.47,
+        "early_ball_rate": 0.758,
+        "reversals": 30
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 30,
+        "ball_rate": 0.798,
+        "duration_s": 12.47
+      }
+    }
+  },
+  "C1814": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.324,
+        "hang_s": 1.53,
+        "ball_rate": 0.924
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.369,
+        "focus_min": 555.2,
+        "pan_mag": 1.687
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.369,
+        "jitter_p90": 5.79,
+        "focus_min": 555.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.924,
+        "mean_npers": 5.2,
+        "focus_med": 725.1
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 93.0,
+        "bounce_cy": 0.718,
+        "max_down_speed": 93.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 6.93,
+        "reversals": 24,
+        "ball_rate": 0.924
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.117,
+        "landing_cy": 0.809,
+        "ball_rate": 0.924
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 6.93,
+        "early_ball_rate": 0.771,
+        "reversals": 24
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 24,
+        "ball_rate": 0.924,
+        "duration_s": 6.93
+      }
+    }
+  },
+  "C1816": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.037,
+        "hang_s": 0.8,
+        "ball_rate": 0.617
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.385,
+        "focus_min": 277.6,
+        "pan_mag": 1.786
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.385,
+        "jitter_p90": 9.709,
+        "focus_min": 277.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.617,
+        "mean_npers": 4.13,
+        "focus_med": 546.3
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 551.6,
+        "bounce_cy": 0.774,
+        "max_down_speed": 551.6
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 22,
+        "ball_rate": 0.617
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.323,
+        "landing_cy": 0.774,
+        "ball_rate": 0.617
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 0.571,
+        "reversals": 22
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 22,
+        "ball_rate": 0.617,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1817": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.039,
+        "hang_s": 3.4,
+        "ball_rate": 0.8
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.976,
+        "focus_min": 469.9,
+        "pan_mag": 2.817
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.976,
+        "jitter_p90": 12.757,
+        "focus_min": 469.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.8,
+        "mean_npers": 5.21,
+        "focus_med": 668.0
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 309.9,
+        "bounce_cy": 0.657,
+        "max_down_speed": 309.9
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "reversals": 22,
+        "ball_rate": 0.8
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.172,
+        "landing_cy": 0.677,
+        "ball_rate": 0.8
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "early_ball_rate": 0.855,
+        "reversals": 22
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 22,
+        "ball_rate": 0.8,
+        "duration_s": 10.93
+      }
+    }
+  },
+  "C1821": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.005,
+        "hang_s": 2.2,
+        "ball_rate": 0.689
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 6.479,
+        "focus_min": 225.4,
+        "pan_mag": 8.304
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 6.479,
+        "jitter_p90": 19.314,
+        "focus_min": 225.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.988,
+        "ball_rate": 0.689,
+        "mean_npers": 3.74,
+        "focus_med": 647.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 125.2,
+        "bounce_cy": 0.621,
+        "max_down_speed": 517.2
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 22.0,
+        "reversals": 46,
+        "ball_rate": 0.689
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.124,
+        "landing_cy": 0.621,
+        "ball_rate": 0.689
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 22.0,
+        "early_ball_rate": 0.827,
+        "reversals": 46
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 46,
+        "ball_rate": 0.689,
+        "duration_s": 22.0
+      }
+    }
+  },
+  "C1822": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.008,
+        "hang_s": 0.93,
+        "ball_rate": 0.361
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 11.306,
+        "focus_min": 191.3,
+        "pan_mag": 17.124
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 11.306,
+        "jitter_p90": 35.001,
+        "focus_min": 191.3
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.976,
+        "ball_rate": 0.361,
+        "mean_npers": 2.11,
+        "focus_med": 816.2
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 144.7
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 5.47,
+        "reversals": 5,
+        "ball_rate": 0.361
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.437,
+        "landing_cy": 0.547,
+        "ball_rate": 0.361
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 5.47,
+        "early_ball_rate": 0.667,
+        "reversals": 5
+      }
+    },
+    "service_error": {
+      "fires": true,
+      "evidence": {
+        "reversals": 5,
+        "ball_rate": 0.361,
+        "duration_s": 5.47
+      }
+    }
+  },
+  "C1823": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.008,
+        "hang_s": 0.47,
+        "ball_rate": 0.35
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 6.166,
+        "focus_min": 1.3,
+        "pan_mag": 8.919
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 6.166,
+        "jitter_p90": 28.081,
+        "focus_min": 1.3
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.879,
+        "ball_rate": 0.35,
+        "mean_npers": 2.44,
+        "focus_med": 305.7
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 10.3,
+        "bounce_cy": 0.646,
+        "max_down_speed": 224.8
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 21.47,
+        "reversals": 28,
+        "ball_rate": 0.35
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.438,
+        "landing_cy": 0.901,
+        "ball_rate": 0.35
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 21.47,
+        "early_ball_rate": 0.477,
+        "reversals": 28
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 28,
+        "ball_rate": 0.35,
+        "duration_s": 21.47
+      }
+    }
+  },
+  "C1824": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.053,
+        "hang_s": 0.4,
+        "ball_rate": 0.183
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 5.212,
+        "focus_min": 479.4,
+        "pan_mag": 5.039
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 5.212,
+        "jitter_p90": 17.225,
+        "focus_min": 479.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.183,
+        "mean_npers": 2.95,
+        "focus_med": 724.4
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 248.1
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 3.93,
+        "reversals": 0,
+        "ball_rate": 0.183
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.281,
+        "landing_cy": 0.67,
+        "ball_rate": 0.183
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 3.93,
+        "early_ball_rate": 0.5,
+        "reversals": 0
+      }
+    },
+    "service_error": {
+      "fires": true,
+      "evidence": {
+        "reversals": 0,
+        "ball_rate": 0.183,
+        "duration_s": 3.93
+      }
+    }
+  },
+  "C1827": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.012,
+        "hang_s": 0.93,
+        "ball_rate": 0.254
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 7.775,
+        "focus_min": 30.4,
+        "pan_mag": 5.739
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 7.775,
+        "jitter_p90": 29.821,
+        "focus_min": 30.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.997,
+        "ball_rate": 0.254,
+        "mean_npers": 2.47,
+        "focus_med": 546.0
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 408.3,
+        "bounce_cy": 0.729,
+        "max_down_speed": 842.9
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 22.47,
+        "reversals": 11,
+        "ball_rate": 0.254
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.45,
+        "landing_cy": 0.936,
+        "ball_rate": 0.254
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 22.47,
+        "early_ball_rate": 0.482,
+        "reversals": 11
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 11,
+        "ball_rate": 0.254,
+        "duration_s": 22.47
+      }
+    }
+  },
+  "C1830": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.022,
+        "hang_s": 2.47,
+        "ball_rate": 0.72
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.83,
+        "focus_min": 681.3,
+        "pan_mag": 3.975
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.83,
+        "jitter_p90": 9.396,
+        "focus_min": 681.3
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.72,
+        "mean_npers": 3.4,
+        "focus_med": 1519.8
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 625.6,
+        "bounce_cy": 0.731,
+        "max_down_speed": 625.6
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 14.47,
+        "reversals": 32,
+        "ball_rate": 0.72
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.219,
+        "landing_cy": 0.806,
+        "ball_rate": 0.72
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 14.47,
+        "early_ball_rate": 0.847,
+        "reversals": 32
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 32,
+        "ball_rate": 0.72,
+        "duration_s": 14.47
+      }
+    }
+  },
+  "C1831": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.007,
+        "hang_s": 1.8,
+        "ball_rate": 0.755
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 6.184,
+        "focus_min": 26.8,
+        "pan_mag": 11.705
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 6.184,
+        "jitter_p90": 26.331,
+        "focus_min": 26.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.997,
+        "ball_rate": 0.755,
+        "mean_npers": 3.22,
+        "focus_med": 551.5
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 587.9,
+        "bounce_cy": 0.731,
+        "max_down_speed": 587.9
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 19.0,
+        "reversals": 37,
+        "ball_rate": 0.755
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.167,
+        "landing_cy": 0.798,
+        "ball_rate": 0.755
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 19.0,
+        "early_ball_rate": 0.716,
+        "reversals": 37
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 37,
+        "ball_rate": 0.755,
+        "duration_s": 19.0
+      }
+    }
+  },
+  "C1833": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.039,
+        "hang_s": 1.33,
+        "ball_rate": 0.824
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.316,
+        "focus_min": 459.5,
+        "pan_mag": 5.64
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.316,
+        "jitter_p90": 13.154,
+        "focus_min": 459.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.952,
+        "ball_rate": 0.824,
+        "mean_npers": 3.52,
+        "focus_med": 755.4
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 644.6,
+        "bounce_cy": 0.691,
+        "max_down_speed": 644.6
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "reversals": 26,
+        "ball_rate": 0.824
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.448,
+        "landing_cy": 0.861,
+        "ball_rate": 0.824
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 10.93,
+        "early_ball_rate": 1.0,
+        "reversals": 26
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 26,
+        "ball_rate": 0.824,
+        "duration_s": 10.93
+      }
+    }
+  },
+  "C1834": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.012,
+        "hang_s": 3.27,
+        "ball_rate": 0.867
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.571,
+        "focus_min": 447.8,
+        "pan_mag": 2.98
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.571,
+        "jitter_p90": 19.139,
+        "focus_min": 447.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.993,
+        "ball_rate": 0.867,
+        "mean_npers": 3.35,
+        "focus_med": 890.2
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 25.1,
+        "bounce_cy": 0.677,
+        "max_down_speed": 91.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.93,
+        "reversals": 16,
+        "ball_rate": 0.867
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.486,
+        "landing_cy": 0.738,
+        "ball_rate": 0.867
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.93,
+        "early_ball_rate": 0.867,
+        "reversals": 16
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 16,
+        "ball_rate": 0.867,
+        "duration_s": 8.93
+      }
+    }
+  },
+  "C1835": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.041,
+        "hang_s": 1.53,
+        "ball_rate": 0.665
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.249,
+        "focus_min": 882.1,
+        "pan_mag": 2.908
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.249,
+        "jitter_p90": 4.128,
+        "focus_min": 882.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.665,
+        "mean_npers": 5.31,
+        "focus_med": 1297.0
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 24.3,
+        "bounce_cy": 0.7,
+        "max_down_speed": 93.8
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 10.47,
+        "reversals": 13,
+        "ball_rate": 0.665
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.113,
+        "landing_cy": 0.7,
+        "ball_rate": 0.665
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.47,
+        "early_ball_rate": 0.923,
+        "reversals": 13
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 13,
+        "ball_rate": 0.665,
+        "duration_s": 10.47
+      }
+    }
+  },
+  "C1839": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.281,
+        "hang_s": 2.2,
+        "ball_rate": 0.949
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.514,
+        "focus_min": 523.3,
+        "pan_mag": 0.688
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.514,
+        "jitter_p90": 3.988,
+        "focus_min": 523.3
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.949,
+        "mean_npers": 6.63,
+        "focus_med": 702.3
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 466.1,
+        "bounce_cy": 0.775,
+        "max_down_speed": 466.1
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 12.93,
+        "reversals": 54,
+        "ball_rate": 0.949
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.064,
+        "landing_cy": 0.828,
+        "ball_rate": 0.949
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 12.93,
+        "early_ball_rate": 0.969,
+        "reversals": 54
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 54,
+        "ball_rate": 0.949,
+        "duration_s": 12.93
+      }
+    }
+  },
+  "C1840": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.211,
+        "hang_s": 1.8,
+        "ball_rate": 0.679
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.112,
+        "focus_min": 469.5,
+        "pan_mag": 2.076
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.112,
+        "jitter_p90": 5.948,
+        "focus_min": 469.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.679,
+        "mean_npers": 6.09,
+        "focus_med": 764.9
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 226.2,
+        "bounce_cy": 0.736,
+        "max_down_speed": 226.2
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "reversals": 15,
+        "ball_rate": 0.679
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.08,
+        "landing_cy": 0.872,
+        "ball_rate": 0.679
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "early_ball_rate": 0.564,
+        "reversals": 15
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 15,
+        "ball_rate": 0.679,
+        "duration_s": 10.93
+      }
+    }
+  },
+  "C1841": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.074,
+        "hang_s": 2.33,
+        "ball_rate": 0.555
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.692,
+        "focus_min": 481.7,
+        "pan_mag": 8.163
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.692,
+        "jitter_p90": 19.365,
+        "focus_min": 481.7
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.984,
+        "ball_rate": 0.555,
+        "mean_npers": 3.05,
+        "focus_med": 648.9
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 57.1,
+        "bounce_cy": 0.677,
+        "max_down_speed": 157.8
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 11,
+        "ball_rate": 0.555
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.447,
+        "landing_cy": 0.677,
+        "ball_rate": 0.555
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 0.857,
+        "reversals": 11
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 11,
+        "ball_rate": 0.555,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1843": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.017,
+        "hang_s": 1.13,
+        "ball_rate": 0.367
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.14,
+        "focus_min": 291.8,
+        "pan_mag": 9.192
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.14,
+        "jitter_p90": 23.391,
+        "focus_min": 291.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.367,
+        "mean_npers": 3.04,
+        "focus_med": 667.6
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 151.2
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 6,
+        "ball_rate": 0.367
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.09,
+        "landing_cy": 0.933,
+        "ball_rate": 0.367
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 0.714,
+        "reversals": 6
+      }
+    },
+    "service_error": {
+      "fires": true,
+      "evidence": {
+        "reversals": 6,
+        "ball_rate": 0.367,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1845": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.015,
+        "hang_s": 0.4,
+        "ball_rate": 0.321
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 3.462,
+        "focus_min": 167.3,
+        "pan_mag": 5.292
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.462,
+        "jitter_p90": 15.949,
+        "focus_min": 167.3
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.958,
+        "ball_rate": 0.321,
+        "mean_npers": 2.18,
+        "focus_med": 748.2
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 3.1,
+        "bounce_cy": 0.682,
+        "max_down_speed": 828.2
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 10.93,
+        "reversals": 10,
+        "ball_rate": 0.321
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.058,
+        "landing_cy": 0.982,
+        "ball_rate": 0.321
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "early_ball_rate": 0.473,
+        "reversals": 10
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 10,
+        "ball_rate": 0.321,
+        "duration_s": 10.93
+      }
+    }
+  },
+  "C1846": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.032,
+        "hang_s": 2.2,
+        "ball_rate": 0.91
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.812,
+        "focus_min": 290.5,
+        "pan_mag": 3.439
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.812,
+        "jitter_p90": 8.513,
+        "focus_min": 290.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.91,
+        "mean_npers": 5.66,
+        "focus_med": 819.8
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 892.3,
+        "bounce_cy": 0.735,
+        "max_down_speed": 892.3
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 23.0,
+        "reversals": 80,
+        "ball_rate": 0.91
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.027,
+        "landing_cy": 0.861,
+        "ball_rate": 0.91
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 23.0,
+        "early_ball_rate": 0.939,
+        "reversals": 80
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 80,
+        "ball_rate": 0.91,
+        "duration_s": 23.0
+      }
+    }
+  },
+  "C1848": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.294,
+        "hang_s": 0.73,
+        "ball_rate": 0.984
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.993,
+        "focus_min": 3.7,
+        "pan_mag": 2.726
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.993,
+        "jitter_p90": 12.07,
+        "focus_min": 3.7
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.617,
+        "ball_rate": 0.984,
+        "mean_npers": 3.91,
+        "focus_med": 806.9
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 161.1,
+        "bounce_cy": 0.79,
+        "max_down_speed": 161.1
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 34,
+        "ball_rate": 0.984
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.39,
+        "landing_cy": 0.879,
+        "ball_rate": 0.984
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 1.0,
+        "reversals": 34
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 34,
+        "ball_rate": 0.984,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1849": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.348,
+        "hang_s": 0.53,
+        "ball_rate": 0.85
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.561,
+        "focus_min": 3.1,
+        "pan_mag": 1.846
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.561,
+        "jitter_p90": 7.086,
+        "focus_min": 3.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.694,
+        "ball_rate": 0.85,
+        "mean_npers": 4.5,
+        "focus_med": 870.4
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 143.0,
+        "bounce_cy": 0.751,
+        "max_down_speed": 143.0
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.93,
+        "reversals": 46,
+        "ball_rate": 0.85
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.094,
+        "landing_cy": 0.788,
+        "ball_rate": 0.85
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 11.93,
+        "early_ball_rate": 1.0,
+        "reversals": 46
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 46,
+        "ball_rate": 0.85,
+        "duration_s": 11.93
+      }
+    }
+  },
+  "C1850": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.008,
+        "hang_s": 1.47,
+        "ball_rate": 0.855
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.755,
+        "focus_min": 3.4,
+        "pan_mag": 2.894
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.755,
+        "jitter_p90": 9.935,
+        "focus_min": 3.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.786,
+        "ball_rate": 0.855,
+        "mean_npers": 5.03,
+        "focus_med": 733.6
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 533.1,
+        "bounce_cy": 0.807,
+        "max_down_speed": 1043.9
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.47,
+        "reversals": 39,
+        "ball_rate": 0.855
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.359,
+        "landing_cy": 0.86,
+        "ball_rate": 0.855
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 11.47,
+        "early_ball_rate": 1.0,
+        "reversals": 39
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 39,
+        "ball_rate": 0.855,
+        "duration_s": 11.47
+      }
+    }
+  },
+  "C1852": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.011,
+        "hang_s": 2.8,
+        "ball_rate": 0.904
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.06,
+        "focus_min": 434.0,
+        "pan_mag": 3.804
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.06,
+        "jitter_p90": 8.194,
+        "focus_min": 434.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.904,
+        "mean_npers": 7.47,
+        "focus_med": 796.4
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 657.1,
+        "bounce_cy": 0.827,
+        "max_down_speed": 806.1
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 23.47,
+        "reversals": 49,
+        "ball_rate": 0.904
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.296,
+        "landing_cy": 0.861,
+        "ball_rate": 0.904
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 23.47,
+        "early_ball_rate": 0.991,
+        "reversals": 49
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 49,
+        "ball_rate": 0.904,
+        "duration_s": 23.47
+      }
+    }
+  },
+  "C1853": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.177,
+        "hang_s": 1.33,
+        "ball_rate": 0.509
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.255,
+        "focus_min": 336.9,
+        "pan_mag": 1.907
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.255,
+        "jitter_p90": 4.065,
+        "focus_min": 336.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.509,
+        "mean_npers": 4.68,
+        "focus_med": 395.4
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 74.2,
+        "bounce_cy": 0.72,
+        "max_down_speed": 103.6
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 11.47,
+        "reversals": 13,
+        "ball_rate": 0.509
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.276,
+        "landing_cy": 0.736,
+        "ball_rate": 0.509
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 11.47,
+        "early_ball_rate": 0.281,
+        "reversals": 13
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 13,
+        "ball_rate": 0.509,
+        "duration_s": 11.47
+      }
+    }
+  },
+  "C1854": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.02,
+        "hang_s": 0.4,
+        "ball_rate": 0.741
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.933,
+        "focus_min": 114.8,
+        "pan_mag": 2.253
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.933,
+        "jitter_p90": 8.869,
+        "focus_min": 114.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.741,
+        "mean_npers": 3.6,
+        "focus_med": 554.2
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 28.6,
+        "bounce_cy": 0.837,
+        "max_down_speed": 133.3
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "reversals": 19,
+        "ball_rate": 0.741
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.042,
+        "landing_cy": 0.837,
+        "ball_rate": 0.741
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 9.47,
+        "early_ball_rate": 0.809,
+        "reversals": 19
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 19,
+        "ball_rate": 0.741,
+        "duration_s": 9.47
+      }
+    }
+  },
+  "C1856": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 1.0,
+        "hang_s": 0.0,
+        "ball_rate": 0.0
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.231,
+        "focus_min": 660.8,
+        "pan_mag": 0.3
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.231,
+        "jitter_p90": 0.89,
+        "focus_min": 660.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.0,
+        "mean_npers": 6.53,
+        "focus_med": 702.5
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 0.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 5.93,
+        "reversals": 0,
+        "ball_rate": 0.0
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 1.0,
+        "landing_cy": null,
+        "ball_rate": 0.0
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 5.93,
+        "early_ball_rate": 0.0,
+        "reversals": 0
+      }
+    },
+    "service_error": {
+      "fires": true,
+      "evidence": {
+        "reversals": 0,
+        "ball_rate": 0.0,
+        "duration_s": 5.93
+      }
+    }
+  },
+  "C1857": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.178,
+        "hang_s": 2.2,
+        "ball_rate": 0.6
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.081,
+        "focus_min": 907.7,
+        "pan_mag": 1.442
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.081,
+        "jitter_p90": 6.007,
+        "focus_min": 907.7
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.6,
+        "mean_npers": 3.62,
+        "focus_med": 1091.5
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 1.0,
+        "bounce_cy": 0.645,
+        "max_down_speed": 81.4
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.93,
+        "reversals": 13,
+        "ball_rate": 0.6
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.357,
+        "landing_cy": 0.708,
+        "ball_rate": 0.6
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.93,
+        "early_ball_rate": 0.467,
+        "reversals": 13
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 13,
+        "ball_rate": 0.6,
+        "duration_s": 8.93
+      }
+    }
+  },
+  "C1858": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.011,
+        "hang_s": 1.33,
+        "ball_rate": 0.459
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.989,
+        "focus_min": 810.2,
+        "pan_mag": 1.745
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.989,
+        "jitter_p90": 4.662,
+        "focus_min": 810.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.459,
+        "mean_npers": 4.56,
+        "focus_med": 1431.4
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 97.5
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.93,
+        "reversals": 8,
+        "ball_rate": 0.459
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.492,
+        "landing_cy": 0.604,
+        "ball_rate": 0.459
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.93,
+        "early_ball_rate": 0.511,
+        "reversals": 8
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 8,
+        "ball_rate": 0.459,
+        "duration_s": 8.93
+      }
+    }
+  },
+  "C1859": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.023,
+        "hang_s": 0.8,
+        "ball_rate": 0.319
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.594,
+        "focus_min": 619.9,
+        "pan_mag": 1.22
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.594,
+        "jitter_p90": 7.709,
+        "focus_min": 619.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.319,
+        "mean_npers": 6.13,
+        "focus_med": 1127.8
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 3.4,
+        "bounce_cy": 0.688,
+        "max_down_speed": 120.1
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 7.47,
+        "reversals": 3,
+        "ball_rate": 0.319
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.375,
+        "landing_cy": 0.688,
+        "ball_rate": 0.319
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 7.47,
+        "early_ball_rate": 0.514,
+        "reversals": 3
+      }
+    },
+    "service_error": {
+      "fires": true,
+      "evidence": {
+        "reversals": 3,
+        "ball_rate": 0.319,
+        "duration_s": 7.47
+      }
+    }
+  },
+  "C1860": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.03,
+        "hang_s": 2.07,
+        "ball_rate": 0.74
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.023,
+        "focus_min": 583.4,
+        "pan_mag": 2.136
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.023,
+        "jitter_p90": 8.879,
+        "focus_min": 583.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.74,
+        "mean_npers": 2.69,
+        "focus_med": 1192.6
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 678.0,
+        "bounce_cy": 0.684,
+        "max_down_speed": 732.5
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.93,
+        "reversals": 16,
+        "ball_rate": 0.74
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.45,
+        "landing_cy": 0.772,
+        "ball_rate": 0.74
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 9.93,
+        "early_ball_rate": 0.98,
+        "reversals": 16
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 16,
+        "ball_rate": 0.74,
+        "duration_s": 9.93
+      }
+    }
+  },
+  "C1861": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.008,
+        "hang_s": 2.2,
+        "ball_rate": 0.443
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.153,
+        "focus_min": 346.0,
+        "pan_mag": 1.802
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.153,
+        "jitter_p90": 8.474,
+        "focus_min": 346.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.99,
+        "ball_rate": 0.443,
+        "mean_npers": 3.52,
+        "focus_med": 1174.4
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 79.5,
+        "bounce_cy": 0.735,
+        "max_down_speed": 104.6
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 13.93,
+        "reversals": 11,
+        "ball_rate": 0.443
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.25,
+        "landing_cy": 0.735,
+        "ball_rate": 0.443
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 13.93,
+        "early_ball_rate": 0.029,
+        "reversals": 11
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 11,
+        "ball_rate": 0.443,
+        "duration_s": 13.93
+      }
+    }
+  },
+  "C1862": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.083,
+        "hang_s": 1.07,
+        "ball_rate": 0.741
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.285,
+        "focus_min": 209.2,
+        "pan_mag": 5.499
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.285,
+        "jitter_p90": 9.439,
+        "focus_min": 209.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.993,
+        "ball_rate": 0.741,
+        "mean_npers": 5.37,
+        "focus_med": 630.3
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 672.8,
+        "bounce_cy": 0.801,
+        "max_down_speed": 672.8
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.93,
+        "reversals": 19,
+        "ball_rate": 0.741
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.025,
+        "landing_cy": 0.801,
+        "ball_rate": 0.741
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.93,
+        "early_ball_rate": 0.956,
+        "reversals": 19
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 19,
+        "ball_rate": 0.741,
+        "duration_s": 8.93
+      }
+    }
+  },
+  "C1863": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.162,
+        "hang_s": 0.93,
+        "ball_rate": 0.672
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.817,
+        "focus_min": 691.1,
+        "pan_mag": 3.084
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.817,
+        "jitter_p90": 8.596,
+        "focus_min": 691.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.672,
+        "mean_npers": 7.02,
+        "focus_med": 1074.8
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 609.8,
+        "bounce_cy": 0.706,
+        "max_down_speed": 609.8
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 16,
+        "ball_rate": 0.672
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.395,
+        "landing_cy": 0.796,
+        "ball_rate": 0.672
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 0.857,
+        "reversals": 16
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 16,
+        "ball_rate": 0.672,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1864": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.218,
+        "hang_s": 1.4,
+        "ball_rate": 0.706
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.94,
+        "focus_min": 490.0,
+        "pan_mag": 3.992
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.94,
+        "jitter_p90": 10.592,
+        "focus_min": 490.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.706,
+        "mean_npers": 4.52,
+        "focus_med": 1295.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 503.0,
+        "bounce_cy": 0.97,
+        "max_down_speed": 503.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "reversals": 15,
+        "ball_rate": 0.706
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.341,
+        "landing_cy": 0.97,
+        "ball_rate": 0.706
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 9.47,
+        "early_ball_rate": 0.915,
+        "reversals": 15
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 15,
+        "ball_rate": 0.706,
+        "duration_s": 9.47
+      }
+    }
+  },
+  "C1866": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.06,
+        "hang_s": 3.53,
+        "ball_rate": 0.973
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 3.423,
+        "focus_min": 328.4,
+        "pan_mag": 10.546
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.423,
+        "jitter_p90": 11.702,
+        "focus_min": 328.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.993,
+        "ball_rate": 0.973,
+        "mean_npers": 3.19,
+        "focus_med": 713.9
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 424.3,
+        "bounce_cy": 0.699,
+        "max_down_speed": 424.3
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.93,
+        "reversals": 28,
+        "ball_rate": 0.973
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.141,
+        "landing_cy": 0.886,
+        "ball_rate": 0.973
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.93,
+        "early_ball_rate": 1.0,
+        "reversals": 28
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 28,
+        "ball_rate": 0.973,
+        "duration_s": 9.93
+      }
+    }
+  },
+  "C1867": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.319,
+        "hang_s": 1.07,
+        "ball_rate": 0.364
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.81,
+        "focus_min": 509.9,
+        "pan_mag": 2.051
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.81,
+        "jitter_p90": 5.936,
+        "focus_min": 509.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.364,
+        "mean_npers": 6.23,
+        "focus_med": 1439.1
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 473.0,
+        "bounce_cy": 0.698,
+        "max_down_speed": 473.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "reversals": 8,
+        "ball_rate": 0.364
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.459,
+        "landing_cy": 0.835,
+        "ball_rate": 0.364
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "early_ball_rate": 0.064,
+        "reversals": 8
+      }
+    },
+    "service_error": {
+      "fires": true,
+      "evidence": {
+        "reversals": 8,
+        "ball_rate": 0.364,
+        "duration_s": 9.47
+      }
+    }
+  },
+  "C1869": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.288,
+        "hang_s": 1.4,
+        "ball_rate": 0.646
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.706,
+        "focus_min": 493.3,
+        "pan_mag": 1.946
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.706,
+        "jitter_p90": 3.239,
+        "focus_min": 493.3
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.646,
+        "mean_npers": 6.15,
+        "focus_med": 1258.3
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 74.5,
+        "bounce_cy": 0.701,
+        "max_down_speed": 206.5
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 7.47,
+        "reversals": 15,
+        "ball_rate": 0.646
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.265,
+        "landing_cy": 0.701,
+        "ball_rate": 0.646
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 7.47,
+        "early_ball_rate": 1.0,
+        "reversals": 15
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 15,
+        "ball_rate": 0.646,
+        "duration_s": 7.47
+      }
+    }
+  },
+  "C1870": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.31,
+        "hang_s": 1.2,
+        "ball_rate": 0.733
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.717,
+        "focus_min": 707.5,
+        "pan_mag": 1.425
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.717,
+        "jitter_p90": 4.043,
+        "focus_min": 707.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.733,
+        "mean_npers": 6.18,
+        "focus_med": 904.6
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 166.0,
+        "bounce_cy": 0.63,
+        "max_down_speed": 258.5
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 5.93,
+        "reversals": 18,
+        "ball_rate": 0.733
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.228,
+        "landing_cy": 0.718,
+        "ball_rate": 0.733
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 5.93,
+        "early_ball_rate": 0.9,
+        "reversals": 18
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 18,
+        "ball_rate": 0.733,
+        "duration_s": 5.93
+      }
+    }
+  },
+  "C1871": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.045,
+        "hang_s": 0.2,
+        "ball_rate": 0.033
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 63.084,
+        "focus_min": 224.1,
+        "pan_mag": 27.517
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 63.084,
+        "jitter_p90": 138.563,
+        "focus_min": 224.1
+      }
+    },
+    "unusable": {
+      "fires": true,
+      "evidence": {
+        "person_frac": 0.116,
+        "ball_rate": 0.033,
+        "mean_npers": 0.26,
+        "focus_med": 554.0
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 7.1,
+        "bounce_cy": 0.671,
+        "max_down_speed": 65.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 24.0,
+        "reversals": 4,
+        "ball_rate": 0.033
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.211,
+        "landing_cy": 0.671,
+        "ball_rate": 0.033
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 24.0,
+        "early_ball_rate": 0.067,
+        "reversals": 4
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 4,
+        "ball_rate": 0.033,
+        "duration_s": 24.0
+      }
+    }
+  },
+  "C1872": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.352,
+        "hang_s": 1.0,
+        "ball_rate": 0.482
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.825,
+        "focus_min": 541.4,
+        "pan_mag": 1.872
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.825,
+        "jitter_p90": 4.137,
+        "focus_min": 541.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.482,
+        "mean_npers": 4.75,
+        "focus_med": 641.1
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 135.7,
+        "bounce_cy": 0.669,
+        "max_down_speed": 193.1
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 5.47,
+        "reversals": 7,
+        "ball_rate": 0.482
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.178,
+        "landing_cy": 0.981,
+        "ball_rate": 0.482
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 5.47,
+        "early_ball_rate": 1.0,
+        "reversals": 7
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 7,
+        "ball_rate": 0.482,
+        "duration_s": 5.47
+      }
+    }
+  },
+  "C1873": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.244,
+        "hang_s": 1.4,
+        "ball_rate": 0.909
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.953,
+        "focus_min": 509.6,
+        "pan_mag": 1.939
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.953,
+        "jitter_p90": 5.359,
+        "focus_min": 509.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.909,
+        "mean_npers": 7.59,
+        "focus_med": 748.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 259.5,
+        "bounce_cy": 0.689,
+        "max_down_speed": 259.5
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "reversals": 25,
+        "ball_rate": 0.909
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.133,
+        "landing_cy": 0.689,
+        "ball_rate": 0.909
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 9.47,
+        "early_ball_rate": 0.915,
+        "reversals": 25
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 25,
+        "ball_rate": 0.909,
+        "duration_s": 9.47
+      }
+    }
+  },
+  "C1875": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.016,
+        "hang_s": 1.33,
+        "ball_rate": 0.794
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.617,
+        "focus_min": 209.9,
+        "pan_mag": 3.628
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.617,
+        "jitter_p90": 5.008,
+        "focus_min": 209.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.794,
+        "mean_npers": 6.44,
+        "focus_med": 603.5
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 76.4,
+        "bounce_cy": 0.724,
+        "max_down_speed": 79.4
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 19.0,
+        "reversals": 34,
+        "ball_rate": 0.794
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.292,
+        "landing_cy": 0.795,
+        "ball_rate": 0.794
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 19.0,
+        "early_ball_rate": 0.632,
+        "reversals": 34
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 34,
+        "ball_rate": 0.794,
+        "duration_s": 19.0
+      }
+    }
+  },
+  "C1877": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.007,
+        "hang_s": 1.27,
+        "ball_rate": 0.708
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.698,
+        "focus_min": 453.0,
+        "pan_mag": 0.913
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.698,
+        "jitter_p90": 5.839,
+        "focus_min": 453.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.708,
+        "mean_npers": 6.08,
+        "focus_med": 851.6
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 283.6,
+        "bounce_cy": 0.707,
+        "max_down_speed": 925.2
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 15.47,
+        "reversals": 19,
+        "ball_rate": 0.708
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.384,
+        "landing_cy": 0.82,
+        "ball_rate": 0.708
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 15.47,
+        "early_ball_rate": 0.753,
+        "reversals": 19
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 19,
+        "ball_rate": 0.708,
+        "duration_s": 15.47
+      }
+    }
+  },
+  "C1878": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.207,
+        "hang_s": 1.47,
+        "ball_rate": 0.773
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.574,
+        "focus_min": 413.4,
+        "pan_mag": 3.529
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.574,
+        "jitter_p90": 12.627,
+        "focus_min": 413.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.773,
+        "mean_npers": 5.29,
+        "focus_med": 623.9
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 221.1,
+        "bounce_cy": 0.659,
+        "max_down_speed": 221.1
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 26,
+        "ball_rate": 0.773
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.451,
+        "landing_cy": 0.744,
+        "ball_rate": 0.773
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 0.976,
+        "reversals": 26
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 26,
+        "ball_rate": 0.773,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1879": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.062,
+        "hang_s": 1.27,
+        "ball_rate": 0.922
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.274,
+        "focus_min": 292.2,
+        "pan_mag": 3.51
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.274,
+        "jitter_p90": 6.102,
+        "focus_min": 292.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.996,
+        "ball_rate": 0.922,
+        "mean_npers": 1.89,
+        "focus_med": 474.7
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 310.8,
+        "bounce_cy": 0.695,
+        "max_down_speed": 310.8
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 17.0,
+        "reversals": 51,
+        "ball_rate": 0.922
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.234,
+        "landing_cy": 0.799,
+        "ball_rate": 0.922
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 17.0,
+        "early_ball_rate": 0.941,
+        "reversals": 51
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 51,
+        "ball_rate": 0.922,
+        "duration_s": 17.0
+      }
+    }
+  },
+  "C1884": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.057,
+        "hang_s": 1.87,
+        "ball_rate": 0.601
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.457,
+        "focus_min": 325.9,
+        "pan_mag": 4.876
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.457,
+        "jitter_p90": 5.184,
+        "focus_min": 325.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.601,
+        "mean_npers": 7.41,
+        "focus_med": 653.8
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 91.6,
+        "bounce_cy": 0.665,
+        "max_down_speed": 301.4
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 10.47,
+        "reversals": 14,
+        "ball_rate": 0.601
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.454,
+        "landing_cy": 0.726,
+        "ball_rate": 0.601
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.47,
+        "early_ball_rate": 0.769,
+        "reversals": 14
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 14,
+        "ball_rate": 0.601,
+        "duration_s": 10.47
+      }
+    }
+  },
+  "C1888": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.248,
+        "hang_s": 0.93,
+        "ball_rate": 0.811
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.098,
+        "focus_min": 428.7,
+        "pan_mag": 4.454
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.098,
+        "jitter_p90": 8.912,
+        "focus_min": 428.7
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.811,
+        "mean_npers": 5.19,
+        "focus_med": 616.6
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 712.0,
+        "bounce_cy": 0.946,
+        "max_down_speed": 828.1
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "reversals": 28,
+        "ball_rate": 0.811
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.054,
+        "landing_cy": 0.962,
+        "ball_rate": 0.811
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "early_ball_rate": 0.66,
+        "reversals": 28
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 28,
+        "ball_rate": 0.811,
+        "duration_s": 9.47
+      }
+    }
+  },
+  "C1889": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.012,
+        "hang_s": 1.73,
+        "ball_rate": 0.782
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.158,
+        "focus_min": 294.2,
+        "pan_mag": 6.457
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.158,
+        "jitter_p90": 8.922,
+        "focus_min": 294.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.984,
+        "ball_rate": 0.782,
+        "mean_npers": 3.91,
+        "focus_med": 760.1
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 449.9,
+        "bounce_cy": 0.65,
+        "max_down_speed": 449.9
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 12.47,
+        "reversals": 25,
+        "ball_rate": 0.782
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.405,
+        "landing_cy": 0.758,
+        "ball_rate": 0.782
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 12.47,
+        "early_ball_rate": 0.903,
+        "reversals": 25
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 25,
+        "ball_rate": 0.782,
+        "duration_s": 12.47
+      }
+    }
+  },
+  "C1891": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.224,
+        "hang_s": 0.53,
+        "ball_rate": 0.689
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.001,
+        "focus_min": 221.7,
+        "pan_mag": 17.808
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.001,
+        "jitter_p90": 12.776,
+        "focus_min": 221.7
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.989,
+        "ball_rate": 0.689,
+        "mean_npers": 3.17,
+        "focus_med": 524.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 362.8,
+        "bounce_cy": 0.898,
+        "max_down_speed": 362.8
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 5.93,
+        "reversals": 12,
+        "ball_rate": 0.689
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.045,
+        "landing_cy": 0.898,
+        "ball_rate": 0.689
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 5.93,
+        "early_ball_rate": 0.8,
+        "reversals": 12
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 12,
+        "ball_rate": 0.689,
+        "duration_s": 5.93
+      }
+    }
+  },
+  "C1892": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.028,
+        "hang_s": 0.53,
+        "ball_rate": 0.553
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 6.111,
+        "focus_min": 255.8,
+        "pan_mag": 10.095
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 6.111,
+        "jitter_p90": 15.905,
+        "focus_min": 255.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.553,
+        "mean_npers": 2.0,
+        "focus_med": 422.9
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 70.6,
+        "bounce_cy": 0.661,
+        "max_down_speed": 95.7
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 2.47,
+        "reversals": 3,
+        "ball_rate": 0.553
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.089,
+        "landing_cy": 0.758,
+        "ball_rate": 0.553
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 2.47,
+        "early_ball_rate": 0.417,
+        "reversals": 3
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 3,
+        "ball_rate": 0.553,
+        "duration_s": 2.47
+      }
+    }
+  },
+  "C1893": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.006,
+        "hang_s": 1.33,
+        "ball_rate": 0.844
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.827,
+        "focus_min": 211.1,
+        "pan_mag": 6.702
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.827,
+        "jitter_p90": 7.292,
+        "focus_min": 211.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.994,
+        "ball_rate": 0.844,
+        "mean_npers": 2.79,
+        "focus_med": 747.0
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 668.1,
+        "bounce_cy": 0.79,
+        "max_down_speed": 668.1
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.47,
+        "reversals": 23,
+        "ball_rate": 0.844
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.41,
+        "landing_cy": 0.79,
+        "ball_rate": 0.844
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.47,
+        "early_ball_rate": 0.93,
+        "reversals": 23
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 23,
+        "ball_rate": 0.844,
+        "duration_s": 11.47
+      }
+    }
+  },
+  "C1896": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.015,
+        "hang_s": 2.13,
+        "ball_rate": 0.819
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.363,
+        "focus_min": 580.4,
+        "pan_mag": 4.24
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.363,
+        "jitter_p90": 10.781,
+        "focus_min": 580.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.819,
+        "mean_npers": 5.31,
+        "focus_med": 970.3
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 67.9,
+        "bounce_cy": 0.806,
+        "max_down_speed": 76.2
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 5.47,
+        "reversals": 9,
+        "ball_rate": 0.819
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.231,
+        "landing_cy": 0.806,
+        "ball_rate": 0.819
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 5.47,
+        "early_ball_rate": 1.0,
+        "reversals": 9
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 9,
+        "ball_rate": 0.819,
+        "duration_s": 5.47
+      }
+    }
+  },
+  "C1898": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.189,
+        "hang_s": 1.33,
+        "ball_rate": 0.944
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.807,
+        "focus_min": 437.6,
+        "pan_mag": 5.487
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.807,
+        "jitter_p90": 11.055,
+        "focus_min": 437.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.944,
+        "mean_npers": 5.9,
+        "focus_med": 947.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 377.9,
+        "bounce_cy": 0.757,
+        "max_down_speed": 377.9
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 5.93,
+        "reversals": 14,
+        "ball_rate": 0.944
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.217,
+        "landing_cy": 0.785,
+        "ball_rate": 0.944
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 5.93,
+        "early_ball_rate": 0.933,
+        "reversals": 14
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 14,
+        "ball_rate": 0.944,
+        "duration_s": 5.93
+      }
+    }
+  },
+  "C1901": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.094,
+        "hang_s": 1.47,
+        "ball_rate": 0.467
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.882,
+        "focus_min": 438.7,
+        "pan_mag": 4.569
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.882,
+        "jitter_p90": 15.414,
+        "focus_min": 438.7
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.467,
+        "mean_npers": 3.7,
+        "focus_med": 633.0
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 117.8
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.93,
+        "reversals": 5,
+        "ball_rate": 0.467
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.32,
+        "landing_cy": 0.583,
+        "ball_rate": 0.467
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.93,
+        "early_ball_rate": 0.733,
+        "reversals": 5
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 5,
+        "ball_rate": 0.467,
+        "duration_s": 8.93
+      }
+    }
+  },
+  "C1902": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.043,
+        "hang_s": 1.4,
+        "ball_rate": 0.72
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 5.27,
+        "focus_min": 158.1,
+        "pan_mag": 14.148
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 5.27,
+        "jitter_p90": 22.57,
+        "focus_min": 158.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.72,
+        "mean_npers": 3.77,
+        "focus_med": 604.3
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 917.0,
+        "bounce_cy": 0.76,
+        "max_down_speed": 917.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.93,
+        "reversals": 19,
+        "ball_rate": 0.72
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.472,
+        "landing_cy": 0.909,
+        "ball_rate": 0.72
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 9.93,
+        "early_ball_rate": 0.76,
+        "reversals": 19
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 19,
+        "ball_rate": 0.72,
+        "duration_s": 9.93
+      }
+    }
+  },
+  "C1903": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.401,
+        "hang_s": 0.6,
+        "ball_rate": 0.39
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.662,
+        "focus_min": 318.2,
+        "pan_mag": 0.588
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.662,
+        "jitter_p90": 9.373,
+        "focus_min": 318.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.39,
+        "mean_npers": 2.91,
+        "focus_med": 851.4
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 4.3,
+        "bounce_cy": 0.677,
+        "max_down_speed": 279.1
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 6.93,
+        "reversals": 5,
+        "ball_rate": 0.39
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.14,
+        "landing_cy": 0.823,
+        "ball_rate": 0.39
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 6.93,
+        "early_ball_rate": 0.229,
+        "reversals": 5
+      }
+    },
+    "service_error": {
+      "fires": true,
+      "evidence": {
+        "reversals": 5,
+        "ball_rate": 0.39,
+        "duration_s": 6.93
+      }
+    }
+  },
+  "C1910": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.026,
+        "hang_s": 1.53,
+        "ball_rate": 0.806
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 3.044,
+        "focus_min": 190.2,
+        "pan_mag": 7.255
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.044,
+        "jitter_p90": 17.62,
+        "focus_min": 190.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.806,
+        "mean_npers": 2.9,
+        "focus_med": 685.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 364.5,
+        "bounce_cy": 0.696,
+        "max_down_speed": 412.9
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "reversals": 26,
+        "ball_rate": 0.806
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.232,
+        "landing_cy": 0.889,
+        "ball_rate": 0.806
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 10.93,
+        "early_ball_rate": 0.655,
+        "reversals": 26
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 26,
+        "ball_rate": 0.806,
+        "duration_s": 10.93
+      }
+    }
+  },
+  "C1911": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.016,
+        "hang_s": 1.07,
+        "ball_rate": 0.822
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.75,
+        "focus_min": 176.8,
+        "pan_mag": 3.778
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.75,
+        "jitter_p90": 14.283,
+        "focus_min": 176.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.996,
+        "ball_rate": 0.822,
+        "mean_npers": 3.18,
+        "focus_med": 788.8
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 385.8,
+        "bounce_cy": 0.651,
+        "max_down_speed": 797.9
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 14.93,
+        "reversals": 45,
+        "ball_rate": 0.822
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.43,
+        "landing_cy": 0.723,
+        "ball_rate": 0.822
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 14.93,
+        "early_ball_rate": 0.88,
+        "reversals": 45
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 45,
+        "ball_rate": 0.822,
+        "duration_s": 14.93
+      }
+    }
+  },
+  "C1912": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.06,
+        "hang_s": 0.27,
+        "ball_rate": 0.224
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 9.951,
+        "focus_min": 17.0,
+        "pan_mag": 22.56
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 9.951,
+        "jitter_p90": 120.967,
+        "focus_min": 17.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.976,
+        "ball_rate": 0.224,
+        "mean_npers": 2.59,
+        "focus_med": 333.2
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 33.9,
+        "bounce_cy": 0.775,
+        "max_down_speed": 875.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 10.93,
+        "reversals": 10,
+        "ball_rate": 0.224
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.294,
+        "landing_cy": 0.993,
+        "ball_rate": 0.224
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 10.93,
+        "early_ball_rate": 0.127,
+        "reversals": 10
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 10,
+        "ball_rate": 0.224,
+        "duration_s": 10.93
+      }
+    }
+  },
+  "C1913": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.268,
+        "hang_s": 1.93,
+        "ball_rate": 0.4
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 0.647,
+        "focus_min": 368.0,
+        "pan_mag": 1.141
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.647,
+        "jitter_p90": 14.689,
+        "focus_min": 368.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.4,
+        "mean_npers": 3.67,
+        "focus_med": 757.2
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 6.2,
+        "bounce_cy": 0.668,
+        "max_down_speed": 125.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.93,
+        "reversals": 6,
+        "ball_rate": 0.4
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.312,
+        "landing_cy": 0.673,
+        "ball_rate": 0.4
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.93,
+        "early_ball_rate": 0.14,
+        "reversals": 6
+      }
+    },
+    "service_error": {
+      "fires": true,
+      "evidence": {
+        "reversals": 6,
+        "ball_rate": 0.4,
+        "duration_s": 9.93
+      }
+    }
+  },
+  "C1914": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.195,
+        "hang_s": 1.13,
+        "ball_rate": 0.741
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.954,
+        "focus_min": 9.4,
+        "pan_mag": 2.259
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.954,
+        "jitter_p90": 8.287,
+        "focus_min": 9.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.994,
+        "ball_rate": 0.741,
+        "mean_npers": 6.96,
+        "focus_med": 1024.5
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 124.1,
+        "bounce_cy": 0.684,
+        "max_down_speed": 147.0
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.47,
+        "reversals": 23,
+        "ball_rate": 0.741
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.022,
+        "landing_cy": 0.791,
+        "ball_rate": 0.741
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.47,
+        "early_ball_rate": 0.923,
+        "reversals": 23
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 23,
+        "ball_rate": 0.741,
+        "duration_s": 10.47
+      }
+    }
+  },
+  "C1915": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.319,
+        "hang_s": 0.67,
+        "ball_rate": 0.589
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.122,
+        "focus_min": 237.3,
+        "pan_mag": 4.506
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.122,
+        "jitter_p90": 11.996,
+        "focus_min": 237.3
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.987,
+        "ball_rate": 0.589,
+        "mean_npers": 5.1,
+        "focus_med": 751.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 482.2,
+        "bounce_cy": 0.703,
+        "max_down_speed": 482.2
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.47,
+        "reversals": 21,
+        "ball_rate": 0.589
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.484,
+        "landing_cy": 0.705,
+        "ball_rate": 0.589
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.47,
+        "early_ball_rate": 0.962,
+        "reversals": 21
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 21,
+        "ball_rate": 0.589,
+        "duration_s": 10.47
+      }
+    }
+  },
+  "C1916": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.005,
+        "hang_s": 1.8,
+        "ball_rate": 0.615
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.971,
+        "focus_min": 195.9,
+        "pan_mag": 7.588
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.971,
+        "jitter_p90": 15.857,
+        "focus_min": 195.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.995,
+        "ball_rate": 0.615,
+        "mean_npers": 3.74,
+        "focus_med": 446.5
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 45.0,
+        "bounce_cy": 0.622,
+        "max_down_speed": 93.7
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 12.93,
+        "reversals": 22,
+        "ball_rate": 0.615
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.179,
+        "landing_cy": 0.759,
+        "ball_rate": 0.615
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 12.93,
+        "early_ball_rate": 0.785,
+        "reversals": 22
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 22,
+        "ball_rate": 0.615,
+        "duration_s": 12.93
+      }
+    }
+  },
+  "C1918": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.005,
+        "hang_s": 2.8,
+        "ball_rate": 0.716
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.541,
+        "focus_min": 246.5,
+        "pan_mag": 2.868
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.541,
+        "jitter_p90": 13.203,
+        "focus_min": 246.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.997,
+        "ball_rate": 0.716,
+        "mean_npers": 3.49,
+        "focus_med": 669.3
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 496.2,
+        "bounce_cy": 0.97,
+        "max_down_speed": 708.5
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 26.47,
+        "reversals": 56,
+        "ball_rate": 0.716
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.495,
+        "landing_cy": 0.97,
+        "ball_rate": 0.716
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 26.47,
+        "early_ball_rate": 0.803,
+        "reversals": 56
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 56,
+        "ball_rate": 0.716,
+        "duration_s": 26.47
+      }
+    }
+  },
+  "C1920": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.012,
+        "hang_s": 2.0,
+        "ball_rate": 0.692
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 5.274,
+        "focus_min": 90.1,
+        "pan_mag": 5.814
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 5.274,
+        "jitter_p90": 23.186,
+        "focus_min": 90.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.958,
+        "ball_rate": 0.692,
+        "mean_npers": 2.48,
+        "focus_med": 663.0
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 369.5,
+        "bounce_cy": 0.667,
+        "max_down_speed": 748.5
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 15.93,
+        "reversals": 29,
+        "ball_rate": 0.692
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.159,
+        "landing_cy": 0.787,
+        "ball_rate": 0.692
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 15.93,
+        "early_ball_rate": 0.812,
+        "reversals": 29
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 29,
+        "ball_rate": 0.692,
+        "duration_s": 15.93
+      }
+    }
+  },
+  "C1921": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.006,
+        "hang_s": 2.2,
+        "ball_rate": 0.679
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.682,
+        "focus_min": 142.7,
+        "pan_mag": 6.482
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.682,
+        "jitter_p90": 16.224,
+        "focus_min": 142.7
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.99,
+        "ball_rate": 0.679,
+        "mean_npers": 2.73,
+        "focus_med": 670.5
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 4.9,
+        "bounce_cy": 0.639,
+        "max_down_speed": 588.8
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 20.47,
+        "reversals": 27,
+        "ball_rate": 0.679
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.008,
+        "landing_cy": 0.748,
+        "ball_rate": 0.679
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 20.47,
+        "early_ball_rate": 0.853,
+        "reversals": 27
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 27,
+        "ball_rate": 0.679,
+        "duration_s": 20.47
+      }
+    }
+  },
+  "C1924": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.038,
+        "hang_s": 2.87,
+        "ball_rate": 0.567
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.07,
+        "focus_min": 197.1,
+        "pan_mag": 5.098
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.07,
+        "jitter_p90": 9.225,
+        "focus_min": 197.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.989,
+        "ball_rate": 0.567,
+        "mean_npers": 2.36,
+        "focus_med": 290.4
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 3.9,
+        "bounce_cy": 0.637,
+        "max_down_speed": 563.9
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 11.93,
+        "reversals": 11,
+        "ball_rate": 0.567
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.374,
+        "landing_cy": 0.7,
+        "ball_rate": 0.567
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.93,
+        "early_ball_rate": 0.433,
+        "reversals": 11
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 11,
+        "ball_rate": 0.567,
+        "duration_s": 11.93
+      }
+    }
+  },
+  "C1925": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.109,
+        "hang_s": 1.07,
+        "ball_rate": 0.653
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.16,
+        "focus_min": 133.8,
+        "pan_mag": 3.474
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.16,
+        "jitter_p90": 30.617,
+        "focus_min": 133.8
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.653,
+        "mean_npers": 3.76,
+        "focus_med": 272.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 93.9,
+        "bounce_cy": 0.75,
+        "max_down_speed": 341.4
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 4.93,
+        "reversals": 8,
+        "ball_rate": 0.653
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.429,
+        "landing_cy": 0.75,
+        "ball_rate": 0.653
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 4.93,
+        "early_ball_rate": 0.64,
+        "reversals": 8
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 8,
+        "ball_rate": 0.653,
+        "duration_s": 4.93
+      }
+    }
+  },
+  "C1926": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.248,
+        "hang_s": 1.0,
+        "ball_rate": 0.88
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 3.424,
+        "focus_min": 374.9,
+        "pan_mag": 7.304
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.424,
+        "jitter_p90": 10.984,
+        "focus_min": 374.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.88,
+        "mean_npers": 4.17,
+        "focus_med": 512.7
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 117.0,
+        "bounce_cy": 0.756,
+        "max_down_speed": 453.9
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 4.93,
+        "reversals": 13,
+        "ball_rate": 0.88
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.244,
+        "landing_cy": 0.776,
+        "ball_rate": 0.88
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 4.93,
+        "early_ball_rate": 0.96,
+        "reversals": 13
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 13,
+        "ball_rate": 0.88,
+        "duration_s": 4.93
+      }
+    }
+  },
+  "C1927": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.031,
+        "hang_s": 2.07,
+        "ball_rate": 0.763
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.958,
+        "focus_min": 154.5,
+        "pan_mag": 3.265
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.958,
+        "jitter_p90": 8.754,
+        "focus_min": 154.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.763,
+        "mean_npers": 2.47,
+        "focus_med": 380.9
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 380.7,
+        "bounce_cy": 0.703,
+        "max_down_speed": 876.2
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.47,
+        "reversals": 18,
+        "ball_rate": 0.763
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.257,
+        "landing_cy": 0.862,
+        "ball_rate": 0.763
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.47,
+        "early_ball_rate": 0.667,
+        "reversals": 18
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 18,
+        "ball_rate": 0.763,
+        "duration_s": 11.47
+      }
+    }
+  },
+  "C1928": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.016,
+        "hang_s": 2.27,
+        "ball_rate": 0.584
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 3.1,
+        "focus_min": 502.5,
+        "pan_mag": 6.126
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.1,
+        "jitter_p90": 9.175,
+        "focus_min": 502.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.584,
+        "mean_npers": 4.04,
+        "focus_med": 942.4
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 203.4,
+        "bounce_cy": 0.947,
+        "max_down_speed": 203.4
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 7.47,
+        "reversals": 8,
+        "ball_rate": 0.584
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.092,
+        "landing_cy": 0.947,
+        "ball_rate": 0.584
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 7.47,
+        "early_ball_rate": 0.703,
+        "reversals": 8
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 8,
+        "ball_rate": 0.584,
+        "duration_s": 7.47
+      }
+    }
+  },
+  "C1929": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.267,
+        "hang_s": 2.33,
+        "ball_rate": 0.741
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.387,
+        "focus_min": 594.2,
+        "pan_mag": 1.677
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.387,
+        "jitter_p90": 4.775,
+        "focus_min": 594.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.741,
+        "mean_npers": 3.33,
+        "focus_med": 873.1
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 8.9,
+        "bounce_cy": 0.679,
+        "max_down_speed": 594.8
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.93,
+        "reversals": 14,
+        "ball_rate": 0.741
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.451,
+        "landing_cy": 0.969,
+        "ball_rate": 0.741
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.93,
+        "early_ball_rate": 0.644,
+        "reversals": 14
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 14,
+        "ball_rate": 0.741,
+        "duration_s": 8.93
+      }
+    }
+  },
+  "C1932": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.091,
+        "hang_s": 1.27,
+        "ball_rate": 0.58
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.394,
+        "focus_min": 74.6,
+        "pan_mag": 4.063
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.394,
+        "jitter_p90": 15.582,
+        "focus_min": 74.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.58,
+        "mean_npers": 3.21,
+        "focus_med": 446.8
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 211.4,
+        "bounce_cy": 0.659,
+        "max_down_speed": 211.4
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "reversals": 12,
+        "ball_rate": 0.58
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.371,
+        "landing_cy": 0.885,
+        "ball_rate": 0.58
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "early_ball_rate": 0.234,
+        "reversals": 12
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 12,
+        "ball_rate": 0.58,
+        "duration_s": 9.47
+      }
+    }
+  },
+  "C1935": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.02,
+        "hang_s": 1.6,
+        "ball_rate": 0.837
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.121,
+        "focus_min": 192.9,
+        "pan_mag": 7.607
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 4.121,
+        "jitter_p90": 13.672,
+        "focus_min": 192.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.837,
+        "mean_npers": 3.4,
+        "focus_med": 334.5
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 400.2,
+        "bounce_cy": 0.855,
+        "max_down_speed": 927.8
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 15.47,
+        "reversals": 31,
+        "ball_rate": 0.837
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.451,
+        "landing_cy": 0.855,
+        "ball_rate": 0.837
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 15.47,
+        "early_ball_rate": 0.974,
+        "reversals": 31
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 31,
+        "ball_rate": 0.837,
+        "duration_s": 15.47
+      }
+    }
+  },
+  "C1938": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.099,
+        "hang_s": 1.47,
+        "ball_rate": 0.633
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.564,
+        "focus_min": 299.0,
+        "pan_mag": 1.949
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.564,
+        "jitter_p90": 8.141,
+        "focus_min": 299.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.633,
+        "mean_npers": 2.72,
+        "focus_med": 545.1
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 23.1,
+        "bounce_cy": 0.666,
+        "max_down_speed": 122.3
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.47,
+        "reversals": 19,
+        "ball_rate": 0.633
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.199,
+        "landing_cy": 0.764,
+        "ball_rate": 0.633
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.47,
+        "early_ball_rate": 0.769,
+        "reversals": 19
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 19,
+        "ball_rate": 0.633,
+        "duration_s": 10.47
+      }
+    }
+  },
+  "C1941": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.097,
+        "hang_s": 1.53,
+        "ball_rate": 0.833
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.436,
+        "focus_min": 132.6,
+        "pan_mag": 5.563
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.436,
+        "jitter_p90": 13.803,
+        "focus_min": 132.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.992,
+        "ball_rate": 0.833,
+        "mean_npers": 3.41,
+        "focus_med": 460.0
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 374.8,
+        "bounce_cy": 0.625,
+        "max_down_speed": 374.8
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 7.93,
+        "reversals": 14,
+        "ball_rate": 0.833
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.231,
+        "landing_cy": 0.744,
+        "ball_rate": 0.833
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 7.93,
+        "early_ball_rate": 0.975,
+        "reversals": 14
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 14,
+        "ball_rate": 0.833,
+        "duration_s": 7.93
+      }
+    }
+  },
+  "C1943": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.063,
+        "hang_s": 1.4,
+        "ball_rate": 0.783
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.979,
+        "focus_min": 140.7,
+        "pan_mag": 3.609
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.979,
+        "jitter_p90": 10.64,
+        "focus_min": 140.7
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.783,
+        "mean_npers": 3.14,
+        "focus_med": 493.3
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 10.4,
+        "bounce_cy": 0.62,
+        "max_down_speed": 563.8
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 7.93,
+        "reversals": 23,
+        "ball_rate": 0.783
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.085,
+        "landing_cy": 0.63,
+        "ball_rate": 0.783
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 7.93,
+        "early_ball_rate": 0.975,
+        "reversals": 23
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 23,
+        "ball_rate": 0.783,
+        "duration_s": 7.93
+      }
+    }
+  },
+  "C1946": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.019,
+        "hang_s": 1.53,
+        "ball_rate": 0.462
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.132,
+        "focus_min": 167.1,
+        "pan_mag": 3.251
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.132,
+        "jitter_p90": 10.726,
+        "focus_min": 167.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.462,
+        "mean_npers": 3.53,
+        "focus_med": 261.7
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 43.6,
+        "bounce_cy": 0.632,
+        "max_down_speed": 125.1
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "reversals": 8,
+        "ball_rate": 0.462
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.09,
+        "landing_cy": 0.632,
+        "ball_rate": 0.462
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 9.47,
+        "early_ball_rate": 0.66,
+        "reversals": 8
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 8,
+        "ball_rate": 0.462,
+        "duration_s": 9.47
+      }
+    }
+  },
+  "C1949": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.012,
+        "hang_s": 1.07,
+        "ball_rate": 0.463
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.681,
+        "focus_min": 132.6,
+        "pan_mag": 2.248
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.681,
+        "jitter_p90": 5.401,
+        "focus_min": 132.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.463,
+        "mean_npers": 3.06,
+        "focus_med": 227.3
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 1.7,
+        "bounce_cy": 0.631,
+        "max_down_speed": 563.0
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 12.47,
+        "reversals": 19,
+        "ball_rate": 0.463
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.416,
+        "landing_cy": 0.777,
+        "ball_rate": 0.463
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 12.47,
+        "early_ball_rate": 0.403,
+        "reversals": 19
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 19,
+        "ball_rate": 0.463,
+        "duration_s": 12.47
+      }
+    }
+  },
+  "C1953": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.054,
+        "hang_s": 3.33,
+        "ball_rate": 0.672
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.011,
+        "focus_min": 163.6,
+        "pan_mag": 4.671
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.011,
+        "jitter_p90": 12.046,
+        "focus_min": 163.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.672,
+        "mean_npers": 3.43,
+        "focus_med": 212.9
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 60.4,
+        "bounce_cy": 0.627,
+        "max_down_speed": 326.4
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 14,
+        "ball_rate": 0.672
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.005,
+        "landing_cy": 0.694,
+        "ball_rate": 0.672
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 0.976,
+        "reversals": 14
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 14,
+        "ball_rate": 0.672,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1954": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.059,
+        "hang_s": 2.0,
+        "ball_rate": 0.771
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.747,
+        "focus_min": 66.4,
+        "pan_mag": 5.298
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.747,
+        "jitter_p90": 13.29,
+        "focus_min": 66.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.771,
+        "mean_npers": 2.57,
+        "focus_med": 199.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 747.3,
+        "bounce_cy": 0.657,
+        "max_down_speed": 747.3
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 6.93,
+        "reversals": 18,
+        "ball_rate": 0.771
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.466,
+        "landing_cy": 0.727,
+        "ball_rate": 0.771
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 6.93,
+        "early_ball_rate": 0.6,
+        "reversals": 18
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 18,
+        "ball_rate": 0.771,
+        "duration_s": 6.93
+      }
+    }
+  },
+  "C1955": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.004,
+        "hang_s": 2.0,
+        "ball_rate": 0.646
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.908,
+        "focus_min": 84.5,
+        "pan_mag": 4.558
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.908,
+        "jitter_p90": 10.815,
+        "focus_min": 84.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.988,
+        "ball_rate": 0.646,
+        "mean_npers": 2.7,
+        "focus_med": 207.1
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 379.5,
+        "bounce_cy": 0.672,
+        "max_down_speed": 379.5
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 15.93,
+        "reversals": 30,
+        "ball_rate": 0.646
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.004,
+        "landing_cy": 0.769,
+        "ball_rate": 0.646
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 15.93,
+        "early_ball_rate": 0.7,
+        "reversals": 30
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 30,
+        "ball_rate": 0.646,
+        "duration_s": 15.93
+      }
+    }
+  },
+  "C1956": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.008,
+        "hang_s": 2.4,
+        "ball_rate": 0.642
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.472,
+        "focus_min": 88.5,
+        "pan_mag": 2.657
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.472,
+        "jitter_p90": 10.943,
+        "focus_min": 88.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.988,
+        "ball_rate": 0.642,
+        "mean_npers": 3.65,
+        "focus_med": 214.1
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 171.5,
+        "bounce_cy": 0.761,
+        "max_down_speed": 172.9
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.47,
+        "reversals": 15,
+        "ball_rate": 0.642
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.358,
+        "landing_cy": 0.761,
+        "ball_rate": 0.642
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.47,
+        "early_ball_rate": 0.877,
+        "reversals": 15
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 15,
+        "ball_rate": 0.642,
+        "duration_s": 11.47
+      }
+    }
+  },
+  "C1960": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.177,
+        "hang_s": 1.2,
+        "ball_rate": 0.531
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.663,
+        "focus_min": 158.1,
+        "pan_mag": 2.764
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.663,
+        "jitter_p90": 8.339,
+        "focus_min": 158.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.531,
+        "mean_npers": 3.33,
+        "focus_med": 223.8
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 141.7,
+        "bounce_cy": 0.625,
+        "max_down_speed": 141.7
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 9,
+        "ball_rate": 0.531
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.129,
+        "landing_cy": 0.625,
+        "ball_rate": 0.531
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 0.405,
+        "reversals": 9
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 9,
+        "ball_rate": 0.531,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1961": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.021,
+        "hang_s": 1.6,
+        "ball_rate": 0.636
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.963,
+        "focus_min": 112.0,
+        "pan_mag": 3.556
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.963,
+        "jitter_p90": 8.878,
+        "focus_min": 112.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.636,
+        "mean_npers": 3.3,
+        "focus_med": 210.1
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 71.9
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "reversals": 12,
+        "ball_rate": 0.636
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.313,
+        "landing_cy": 0.573,
+        "ball_rate": 0.636
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 9.47,
+        "early_ball_rate": 0.617,
+        "reversals": 12
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 12,
+        "ball_rate": 0.636,
+        "duration_s": 9.47
+      }
+    }
+  },
+  "C1963": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.007,
+        "hang_s": 1.4,
+        "ball_rate": 0.461
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 3.125,
+        "focus_min": 201.1,
+        "pan_mag": 3.94
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.125,
+        "jitter_p90": 10.49,
+        "focus_min": 201.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.461,
+        "mean_npers": 3.97,
+        "focus_med": 271.0
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 429.2
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 11,
+        "ball_rate": 0.461
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.287,
+        "landing_cy": 0.558,
+        "ball_rate": 0.461
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 0.69,
+        "reversals": 11
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 11,
+        "ball_rate": 0.461,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1964": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.007,
+        "hang_s": 2.8,
+        "ball_rate": 0.656
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.254,
+        "focus_min": 51.6,
+        "pan_mag": 3.739
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.254,
+        "jitter_p90": 9.814,
+        "focus_min": 51.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.656,
+        "mean_npers": 3.77,
+        "focus_med": 293.1
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 148.9,
+        "bounce_cy": 0.629,
+        "max_down_speed": 302.1
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 14.47,
+        "reversals": 20,
+        "ball_rate": 0.656
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.45,
+        "landing_cy": 0.759,
+        "ball_rate": 0.656
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 14.47,
+        "early_ball_rate": 0.944,
+        "reversals": 20
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 20,
+        "ball_rate": 0.656,
+        "duration_s": 14.47
+      }
+    }
+  },
+  "C1965": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.126,
+        "hang_s": 1.53,
+        "ball_rate": 0.858
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.19,
+        "focus_min": 254.9,
+        "pan_mag": 2.125
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.19,
+        "jitter_p90": 8.304,
+        "focus_min": 254.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.858,
+        "mean_npers": 3.64,
+        "focus_med": 404.9
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 29.9,
+        "bounce_cy": 0.707,
+        "max_down_speed": 79.2
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 7.93,
+        "reversals": 16,
+        "ball_rate": 0.858
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.199,
+        "landing_cy": 0.707,
+        "ball_rate": 0.858
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 7.93,
+        "early_ball_rate": 0.875,
+        "reversals": 16
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 16,
+        "ball_rate": 0.858,
+        "duration_s": 7.93
+      }
+    }
+  },
+  "C1966": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.011,
+        "hang_s": 1.53,
+        "ball_rate": 0.624
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.011,
+        "focus_min": 9.3,
+        "pan_mag": 3.843
+      }
+    },
+    "camera_issues": {
+      "fires": true,
+      "evidence": {
+        "jitter": 3.011,
+        "jitter_p90": 15.583,
+        "focus_min": 9.3
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.994,
+        "ball_rate": 0.624,
+        "mean_npers": 2.66,
+        "focus_med": 319.7
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 439.2,
+        "bounce_cy": 0.699,
+        "max_down_speed": 439.2
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "reversals": 20,
+        "ball_rate": 0.624
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.286,
+        "landing_cy": 0.738,
+        "ball_rate": 0.624
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "early_ball_rate": 0.745,
+        "reversals": 20
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 20,
+        "ball_rate": 0.624,
+        "duration_s": 10.93
+      }
+    }
+  },
+  "C1968": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.006,
+        "hang_s": 1.67,
+        "ball_rate": 0.741
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.729,
+        "focus_min": 154.6,
+        "pan_mag": 2.464
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.729,
+        "jitter_p90": 9.087,
+        "focus_min": 154.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.741,
+        "mean_npers": 3.13,
+        "focus_med": 437.6
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 372.6,
+        "bounce_cy": 0.854,
+        "max_down_speed": 372.6
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 18.47,
+        "reversals": 35,
+        "ball_rate": 0.741
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.292,
+        "landing_cy": 0.854,
+        "ball_rate": 0.741
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 18.47,
+        "early_ball_rate": 0.957,
+        "reversals": 35
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 35,
+        "ball_rate": 0.741,
+        "duration_s": 18.47
+      }
+    }
+  },
+  "C1969": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.079,
+        "hang_s": 3.07,
+        "ball_rate": 0.656
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 1.964,
+        "focus_min": 251.9,
+        "pan_mag": 2.688
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.964,
+        "jitter_p90": 11.584,
+        "focus_min": 251.9
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.656,
+        "mean_npers": 3.59,
+        "focus_med": 462.0
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 63.4,
+        "bounce_cy": 0.725,
+        "max_down_speed": 99.7
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.47,
+        "reversals": 8,
+        "ball_rate": 0.656
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.423,
+        "landing_cy": 0.725,
+        "ball_rate": 0.656
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.47,
+        "early_ball_rate": 0.952,
+        "reversals": 8
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 8,
+        "ball_rate": 0.656,
+        "duration_s": 8.47
+      }
+    }
+  },
+  "C1971": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.015,
+        "hang_s": 1.53,
+        "ball_rate": 0.684
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.401,
+        "focus_min": 343.1,
+        "pan_mag": 1.837
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.401,
+        "jitter_p90": 10.848,
+        "focus_min": 343.1
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.684,
+        "mean_npers": 4.18,
+        "focus_med": 447.8
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 91.0
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 6.47,
+        "reversals": 5,
+        "ball_rate": 0.684
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.181,
+        "landing_cy": 0.721,
+        "ball_rate": 0.684
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 6.47,
+        "early_ball_rate": 0.938,
+        "reversals": 5
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 5,
+        "ball_rate": 0.684,
+        "duration_s": 6.47
+      }
+    }
+  },
+  "C1972": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.009,
+        "hang_s": 1.47,
+        "ball_rate": 0.49
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.474,
+        "focus_min": 159.5,
+        "pan_mag": 3.843
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.474,
+        "jitter_p90": 11.716,
+        "focus_min": 159.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.49,
+        "mean_npers": 3.39,
+        "focus_med": 324.7
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.0,
+        "bounce_cy": null,
+        "max_down_speed": 256.5
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "reversals": 8,
+        "ball_rate": 0.49
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.008,
+        "landing_cy": 0.695,
+        "ball_rate": 0.49
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 9.47,
+        "early_ball_rate": 0.191,
+        "reversals": 8
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 8,
+        "ball_rate": 0.49,
+        "duration_s": 9.47
+      }
+    }
+  },
+  "C1973": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.013,
+        "hang_s": 1.53,
+        "ball_rate": 0.767
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.854,
+        "focus_min": 133.5,
+        "pan_mag": 5.484
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.854,
+        "jitter_p90": 18.563,
+        "focus_min": 133.5
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 0.995,
+        "ball_rate": 0.767,
+        "mean_npers": 2.41,
+        "focus_med": 400.8
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 26.5,
+        "bounce_cy": 0.625,
+        "max_down_speed": 384.9
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 13.93,
+        "reversals": 29,
+        "ball_rate": 0.767
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.104,
+        "landing_cy": 0.763,
+        "ball_rate": 0.767
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 13.93,
+        "early_ball_rate": 0.843,
+        "reversals": 29
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 29,
+        "ball_rate": 0.767,
+        "duration_s": 13.93
+      }
+    }
+  },
+  "C1974": {
+    "sky_ball": {
+      "fires": false,
+      "evidence": {
+        "apex_frac": 0.009,
+        "hang_s": 0.6,
+        "ball_rate": 0.461
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.786,
+        "focus_min": 83.6,
+        "pan_mag": 1.278
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 0.786,
+        "jitter_p90": 6.687,
+        "focus_min": 83.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.461,
+        "mean_npers": 2.71,
+        "focus_med": 282.2
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 880.8,
+        "bounce_cy": 0.853,
+        "max_down_speed": 880.8
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.93,
+        "reversals": 20,
+        "ball_rate": 0.461
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.282,
+        "landing_cy": 0.988,
+        "ball_rate": 0.461
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.93,
+        "early_ball_rate": 0.433,
+        "reversals": 20
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 20,
+        "ball_rate": 0.461,
+        "duration_s": 11.93
+      }
+    }
+  },
+  "C1975": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.025,
+        "hang_s": 1.53,
+        "ball_rate": 0.636
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.895,
+        "focus_min": 138.2,
+        "pan_mag": 4.065
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 3.895,
+        "jitter_p90": 14.387,
+        "focus_min": 138.2
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.636,
+        "mean_npers": 3.04,
+        "focus_med": 372.6
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 1202.1,
+        "bounce_cy": 0.97,
+        "max_down_speed": 1202.1
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "reversals": 17,
+        "ball_rate": 0.636
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.065,
+        "landing_cy": 0.97,
+        "ball_rate": 0.636
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 10.93,
+        "early_ball_rate": 0.709,
+        "reversals": 17
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 17,
+        "ball_rate": 0.636,
+        "duration_s": 10.93
+      }
+    }
+  },
+  "C1976": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.008,
+        "hang_s": 1.53,
+        "ball_rate": 0.726
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.918,
+        "focus_min": 164.4,
+        "pan_mag": 4.171
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.918,
+        "jitter_p90": 14.473,
+        "focus_min": 164.4
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.726,
+        "mean_npers": 3.06,
+        "focus_med": 351.5
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 0.4,
+        "bounce_cy": 0.649,
+        "max_down_speed": 103.5
+      }
+    },
+    "rally": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 8.93,
+        "reversals": 10,
+        "ball_rate": 0.726
+      }
+    },
+    "was_it_in": {
+      "fires": true,
+      "evidence": {
+        "wasitin_edge": 0.071,
+        "landing_cy": 0.78,
+        "ball_rate": 0.726
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 8.93,
+        "early_ball_rate": 0.667,
+        "reversals": 10
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 10,
+        "ball_rate": 0.726,
+        "duration_s": 8.93
+      }
+    }
+  },
+  "C1977": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.047,
+        "hang_s": 1.67,
+        "ball_rate": 0.775
+      }
+    },
+    "clean_camera": {
+      "fires": true,
+      "evidence": {
+        "jitter": 2.698,
+        "focus_min": 163.0,
+        "pan_mag": 3.802
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 2.698,
+        "jitter_p90": 17.583,
+        "focus_min": 163.0
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.775,
+        "mean_npers": 2.86,
+        "focus_med": 401.6
+      }
+    },
+    "bounce_kill": {
+      "fires": true,
+      "evidence": {
+        "bounce_speed": 230.2,
+        "bounce_cy": 0.668,
+        "max_down_speed": 230.2
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.47,
+        "reversals": 18,
+        "ball_rate": 0.775
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.476,
+        "landing_cy": 0.706,
+        "ball_rate": 0.775
+      }
+    },
+    "ace_serve": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 11.47,
+        "early_ball_rate": 0.895,
+        "reversals": 18
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 18,
+        "ball_rate": 0.775,
+        "duration_s": 11.47
+      }
+    }
+  },
+  "C1979": {
+    "sky_ball": {
+      "fires": true,
+      "evidence": {
+        "apex_frac": 0.012,
+        "hang_s": 3.4,
+        "ball_rate": 0.586
+      }
+    },
+    "clean_camera": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.984,
+        "focus_min": 139.6,
+        "pan_mag": 2.901
+      }
+    },
+    "camera_issues": {
+      "fires": false,
+      "evidence": {
+        "jitter": 1.984,
+        "jitter_p90": 8.623,
+        "focus_min": 139.6
+      }
+    },
+    "unusable": {
+      "fires": false,
+      "evidence": {
+        "person_frac": 1.0,
+        "ball_rate": 0.586,
+        "mean_npers": 2.6,
+        "focus_med": 380.4
+      }
+    },
+    "bounce_kill": {
+      "fires": false,
+      "evidence": {
+        "bounce_speed": 4.1,
+        "bounce_cy": 0.699,
+        "max_down_speed": 119.1
+      }
+    },
+    "rally": {
+      "fires": true,
+      "evidence": {
+        "duration_s": 13.93,
+        "reversals": 16,
+        "ball_rate": 0.586
+      }
+    },
+    "was_it_in": {
+      "fires": false,
+      "evidence": {
+        "wasitin_edge": 0.155,
+        "landing_cy": 0.772,
+        "ball_rate": 0.586
+      }
+    },
+    "ace_serve": {
+      "fires": false,
+      "evidence": {
+        "duration_s": 13.93,
+        "early_ball_rate": 0.671,
+        "reversals": 16
+      }
+    },
+    "service_error": {
+      "fires": false,
+      "evidence": {
+        "reversals": 16,
+        "ball_rate": 0.586,
+        "duration_s": 13.93
+      }
+    }
+  }
+}

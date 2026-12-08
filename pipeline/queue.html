@@ -1,0 +1,467 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>film-room — review queue</title>
+<style>
+  :root {
+    --bg: #101216; --panel: #171a20; --panel2: #1e222a; --line: #2a2f3a;
+    --text: #d6dae2; --dim: #8b93a1; --accent: #5aa9e6; --pick: #4caf7d;
+    --reject: #c96a6a; --story: #c9a15a; --beauty: #7d9ce0;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text);
+         font: 14px/1.5 -apple-system, "SF Pro Text", Helvetica, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 14px 20px;
+           border-bottom: 1px solid var(--line); position: sticky; top: 0;
+           background: var(--bg); z-index: 5; }
+  header h1 { font-size: 16px; font-weight: 600; letter-spacing: .02em; }
+  header .sub { color: var(--dim); font-size: 12px; }
+  nav button { background: none; border: 1px solid var(--line); color: var(--dim);
+               padding: 5px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  nav button.active { color: var(--text); border-color: var(--accent); }
+  main { max-width: 1760px; margin: 0 auto; padding: 20px 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+          overflow: hidden; display: flex; flex-direction: column; }
+  .card video { width: 100%; aspect-ratio: 9/16; background: #000; display: block; }
+  .card .vslot { width: 100%; aspect-ratio: 9/16; background: #000; }
+  .card .vslot img.poster { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .card .body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .rowline { display: flex; justify-content: space-between; align-items: baseline; }
+  .label { font-weight: 600; font-size: 15px; }
+  .rank { color: var(--dim); font-size: 12px; }
+  .arms { display: flex; flex-direction: column; gap: 4px; }
+  .arm { display: grid; grid-template-columns: 52px 1fr 38px; gap: 8px; align-items: center;
+         font-size: 12px; color: var(--dim); }
+  .bar { height: 6px; border-radius: 3px; background: var(--panel2); overflow: hidden; }
+  .bar i { display: block; height: 100%; }
+  details { border-top: 1px solid var(--line); padding-top: 8px; }
+  summary { cursor: pointer; color: var(--dim); font-size: 12px; }
+  table.feat { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
+  table.feat td { padding: 2px 0; color: var(--dim); }
+  table.feat td:last-child { text-align: right; color: var(--text);
+                             font-variant-numeric: tabular-nums; }
+  .actions { display: flex; gap: 8px; margin-top: auto; }
+  .actions button { flex: 1; padding: 7px 0; border-radius: 6px; border: 1px solid var(--line);
+                    background: var(--panel2); color: var(--text); cursor: pointer; font-size: 13px; }
+  .actions button.pick.on { background: var(--pick); border-color: var(--pick); color: #08130d; }
+  .actions button.reject.on { background: var(--reject); border-color: var(--reject); color: #160b0b; }
+  .why { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px;
+         color: var(--text); padding: 6px 8px; font: inherit; font-size: 12px; }
+  .pending { color: var(--story); font-size: 12px; }
+  .decided { color: var(--dim); font-size: 11px; }
+  .flag { display: inline-block; border: 1px solid var(--story); color: var(--story);
+          border-radius: 4px; font-size: 10.5px; padding: 1px 6px; cursor: help;
+          align-self: flex-start; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { border-radius: 10px; font-size: 10.5px; padding: 1px 8px; cursor: default;
+          background: var(--panel2); border: 1px solid var(--line); color: var(--text); }
+  .chip.detector { background: none; border-style: dashed; color: var(--dim); }
+  .chip.derank { border-color: var(--reject); color: var(--reject); cursor: help; }
+  .toolbar select.tagfilter, .toolbar select.eventfilter { background: var(--panel2);
+          border: 1px solid var(--line); color: var(--text); border-radius: 5px;
+          padding: 3px 6px; font-size: 12px; }
+  .card.focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .quickbar { position: sticky; bottom: 0; z-index: 6; background: var(--bg);
+              border-top: 1px solid var(--line); padding: 8px 20px; display: flex;
+              gap: 6px; align-items: center; flex-wrap: wrap; }
+  .quickbar .hint { color: var(--dim); font-size: 11px; margin-right: 6px; }
+  .quickbar .qr { border: 1px solid var(--line); background: var(--panel2); color: var(--text);
+                  border-radius: 10px; font-size: 11px; padding: 2px 9px; cursor: pointer;
+                  max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .quickbar .qr b { color: var(--accent); font-weight: 600; }
+  .toolbar { display: flex; align-items: center; gap: 10px; margin: 0 0 16px;
+             flex-wrap: wrap; }
+  .toolbar .sortlbl { color: var(--dim); font-size: 12px; }
+  .toolbar button.sort { background: none; border: 1px solid var(--line); color: var(--dim);
+                         padding: 3px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+  .toolbar button.sort.on { color: var(--text); border-color: var(--accent); }
+  .toolbar .spacer { flex: 1; }
+  .toolbar button.render { background: var(--panel2); border: 1px solid var(--accent);
+                           color: var(--text); padding: 5px 14px; border-radius: 6px;
+                           cursor: pointer; font-size: 13px; }
+  .toolbar button.render:disabled { opacity: .5; cursor: default; }
+  .toolbar .renderinfo { color: var(--dim); font-size: 12px; }
+  .toolbar .renderinfo a { color: var(--accent); }
+  /* rally list */
+  .rally { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+           margin-bottom: 8px; }
+  .rally .head { display: grid; grid-template-columns: 110px 1fr 90px 200px; gap: 10px;
+                 padding: 10px 14px; align-items: center; cursor: pointer; }
+  .rally .span { font-variant-numeric: tabular-nums; }
+  .rally .dur { color: var(--dim); font-size: 12px; }
+  .rally .state { font-size: 12px; color: var(--dim); text-align: right; }
+  .rally .state .accept { color: var(--pick); } .rally .state .reject { color: var(--reject); }
+  .rally .state .trim { color: var(--story); }
+  .rally .detail { border-top: 1px solid var(--line); padding: 12px 14px; display: none; }
+  .rally.open .detail { display: block; }
+  .rally video { width: 100%; max-height: 420px; background: #000; }
+  .trimrow { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 13px; }
+  .trimrow input { width: 80px; background: var(--panel2); border: 1px solid var(--line);
+                   border-radius: 6px; color: var(--text); padding: 5px 7px; font: inherit; }
+  .trimrow button { padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line);
+                    background: var(--panel2); color: var(--text); cursor: pointer; }
+  .note { color: var(--dim); font-size: 12px; margin: 6px 0 14px; }
+</style>
+
+<header>
+  <h1>film-room</h1>
+  <nav>
+    <button id="tab-reel" class="active">Reel queue</button>
+    <button id="tab-rally">Rally queue</button>
+  </nav>
+  <span class="sub" id="counts"></span>
+</header>
+<main>
+  <p class="note" id="blurb"></p>
+  <div id="view"></div>
+</main>
+
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const view = $('#view');
+const SCORES = 'exp2e_score.py@v1 equal-weights';
+const FEATS = 'exp2e_features.py@v1';
+let tab = 'reel';
+
+async function post(body) {
+  const r = await fetch('/api/review', {method: 'POST',
+    headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+// Grid virtualization: 347+ mounted <video> elements exceed browser media-
+// player caps, so cards scroll as apex-frame posters and the real <video>
+// mounts only near the viewport (and unmounts when far, unless playing).
+const thumbOf = (proxy) =>
+  '/media/' + encodeURI((proxy || '').replace('/proxies/', '/thumbs/').replace(/\.mp4$/, '.jpg'));
+const vObserver = new IntersectionObserver((entries) => {
+  for (const e of entries) e.isIntersecting ? mountVideo(e.target) : unmountVideo(e.target);
+}, {rootMargin: '900px 0px'});
+function mountVideo(slot) {
+  if (slot.querySelector('video')) return;
+  const v = document.createElement('video');
+  v.controls = true; v.playsInline = true; v.preload = 'metadata';
+  v.poster = slot.dataset.thumb; v.src = slot.dataset.src;
+  slot.replaceChildren(v);
+}
+function unmountVideo(slot) {
+  const v = slot.querySelector('video');
+  if (!v || (!v.paused && !v.ended)) return;   // never unmount a playing video
+  const img = document.createElement('img');
+  img.className = 'poster'; img.loading = 'lazy'; img.src = slot.dataset.thumb;
+  slot.replaceChildren(img);
+}
+
+function fmt(v) {
+  if (v == null) return '—';
+  return Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : (+v).toFixed(v % 1 ? 3 : 0);
+}
+function ts(s) { return `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`; }
+
+let reelSort = 'chrono';  // rank-default served a disproven ranker (AUC .55); chrono gives matchup context
+let corpusSizes = {};   // event_name -> clip count (ranks are per-event corpora)
+let tagFilter = '';
+let eventFilter = '';
+let focusIdx = -1;      // keyboard review loop
+let quickRationales = [];
+
+// Error-family tags derank a clip (12/13 error-tagged clips were operator rejects)
+// unless a story-side override tag is present (the exception, C1835, was a
+// humor pick). Evidence: exp4-spec.md triage + mined 113-clip ground truth.
+const ERROR_TAGS = ['service_error', 'serve_receive_error', 'player_error',
+                    'point_on_error', 'net_violation', 'missed_block'];
+const OVERRIDE_TAGS = ['humor', 'celebration', 'lowlight'];
+function deranked(c) {
+  if (c.review?.decision === 'pick') return false;  // operator outranks detectors (DP-3)
+  const t = (c.tags || []).map(x => x.tag);
+  return ERROR_TAGS.some(x => t.includes(x)) && !OVERRIDE_TAGS.some(x => t.includes(x));
+}
+
+let updateCountsFn = null;
+
+async function loadReel() {
+  const clips = await (await fetch('/api/queue/reel')).json();
+  corpusSizes = {};
+  for (const c of clips) corpusSizes[c.event_name] = (corpusSizes[c.event_name] || 0) + 1;
+  const events = Object.keys(corpusSizes);
+  $('#blurb').textContent = 'Every rank decomposes into the features below it — expand a card to audit. ' +
+    'Tags: solid chips are the operator’s own words (mined rationales); dashed chips are detector fires (Exp 4). ' +
+    'Error-tagged clips sink to the bottom of every sort unless a humor/celebration override is present.';
+
+  const tagCounts = {};
+  for (const c of clips) for (const t of new Set((c.tags || []).map(x => x.tag)))
+    tagCounts[t] = (tagCounts[t] || 0) + 1;
+  const tagOptions = Object.entries(tagCounts).sort((a, b) => b[1] - a[1])
+    .map(([t, n]) => `<option value="${t}">${t} (${n})</option>`).join('');
+
+  const eventOptions = events.map(e =>
+    `<option value="${e}">${e} (${corpusSizes[e]})</option>`).join('');
+  const eventSelect = events.length > 1
+    ? `<select class="eventfilter"><option value="">all events</option>${eventOptions}</select>` : '';
+
+  // quick-rationales: the operator's own most-reused phrases, mined live
+  const phraseCounts = {};
+  for (const c of clips) {
+    const r = c.review?.rationale?.trim();
+    if (r) phraseCounts[r] = (phraseCounts[r] || 0) + 1;
+  }
+  quickRationales = Object.entries(phraseCounts).filter(([, n]) => n >= 2)
+    .sort((a, b) => b[1] - a[1]).slice(0, 6).map(([t]) => t);
+
+  const bar = document.createElement('div'); bar.className = 'toolbar';
+  bar.innerHTML = `<span class="sortlbl">sort:</span>
+    <button class="sort" data-k="chrono">chrono</button>
+    <button class="sort" data-k="rank">final</button>
+    <button class="sort" data-k="beauty_rank">beauty</button>
+    <button class="sort" data-k="story_rank">story</button>
+    ${eventSelect}
+    <select class="tagfilter"><option value="">all tags</option>${tagOptions}</select>
+    <span class="spacer"></span>
+    <span class="renderinfo"></span>
+    <button class="render">render reel</button>`;
+  const grid = document.createElement('div'); grid.className = 'grid';
+
+  const updateCounts = () => {
+    const inScope = clips.filter(c => !eventFilter || c.event_name === eventFilter);
+    const done = inScope.filter(c => c.review).length;
+    $('#counts').textContent = `${eventFilter || 'all events'}: ${done}/${inScope.length} decided` +
+      ` · j/k navigate · p pick · r reject · u next undecided · 1-${quickRationales.length} quick rationale`;
+  };
+  const draw = () => {
+    if (reelSort === 'chrono') clips.sort((a, b) =>
+      (deranked(a) - deranked(b)) || a.label.localeCompare(b.label));
+    else clips.sort((a, b) => (deranked(a) - deranked(b)) ||
+      (a.features[SCORES]?.[reelSort] ?? 99) - (b.features[SCORES]?.[reelSort] ?? 99));
+    bar.querySelectorAll('.sort').forEach(b => b.classList.toggle('on', b.dataset.k === reelSort));
+    const shown = clips.filter(c =>
+      (!eventFilter || c.event_name === eventFilter) &&
+      (!tagFilter || (c.tags || []).some(x => x.tag === tagFilter)));
+    focusIdx = -1;
+    grid.replaceChildren(...shown.map(reelCard));
+    updateCounts();
+  };
+  bar.querySelectorAll('.sort').forEach(b => b.onclick = () => { reelSort = b.dataset.k; draw(); });
+  $('.tagfilter', bar).onchange = (e) => { tagFilter = e.target.value; draw(); };
+  const evSel = $('.eventfilter', bar);
+  if (evSel) evSel.onchange = (e) => { eventFilter = e.target.value; draw(); };
+  updateCountsFn = updateCounts;
+
+  // keyboard review loop
+  const focusCard = (i) => {
+    const cards = [...grid.children];
+    if (!cards[i]) return;
+    cards.forEach(el => el.classList.remove('focus'));
+    focusIdx = i;
+    cards[i].classList.add('focus');
+    cards[i].scrollIntoView({block: 'center'});
+    const slot = cards[i].querySelector('.vslot');
+    mountVideo(slot);
+    const v = slot.querySelector('video');
+    document.querySelectorAll('.card video').forEach(x => { if (x !== v) x.pause(); });
+    if (v) { v.muted = true; v.play().catch(() => {}); }
+  };
+  const nextUndecided = () => {
+    const cards = [...grid.children];
+    const i = cards.findIndex((el, idx) => idx > focusIdx && !el.dataset.decided);
+    if (i >= 0) focusCard(i);
+  };
+  document.onkeydown = (e) => {
+    if (tab !== 'reel' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const active = document.activeElement;
+    if (/TEXTAREA|INPUT|SELECT/.test(active?.tagName || '')) {
+      if (e.key === 'Escape') active.blur();
+      return;
+    }
+    const cards = [...grid.children];
+    if (!cards.length) return;
+    if (e.key === 'j' || e.key === 'ArrowDown') { e.preventDefault(); focusCard(Math.min(cards.length - 1, focusIdx + 1)); }
+    else if (e.key === 'k' || e.key === 'ArrowUp') { e.preventDefault(); focusCard(Math.max(0, focusIdx - 1)); }
+    else if (e.key === 'u') nextUndecided();
+    else if ((e.key === 'p' || e.key === 'r') && focusIdx >= 0)
+      (cards[focusIdx].decide?.(e.key === 'p' ? 'pick' : 'reject') || Promise.resolve()).then(nextUndecided);
+    else if ((e.key === 't' || e.key === 'Enter') && focusIdx >= 0) { e.preventDefault(); cards[focusIdx].querySelector('.why')?.focus(); }
+    else if (e.key === 'm' && focusIdx >= 0) { const v = cards[focusIdx].querySelector('video'); if (v) v.muted = !v.muted; }
+    else if (/^[1-9]$/.test(e.key) && focusIdx >= 0) {
+      const q = quickRationales[+e.key - 1];
+      if (q) cards[focusIdx].querySelector('.why').value = q;
+    }
+  };
+
+  const qb = document.createElement('div'); qb.className = 'quickbar';
+  if (quickRationales.length) {
+    qb.innerHTML = `<span class="hint">quick rationale (fills the why box):</span>` +
+      quickRationales.map((t, i) => `<span class="qr" title="${t}"><b>${i + 1}</b> ${t}</span>`).join('');
+    qb.querySelectorAll('.qr').forEach((el, i) => el.onclick = () => {
+      const card = [...grid.children][focusIdx];
+      if (card) card.querySelector('.why').value = quickRationales[i];
+    });
+  }
+
+  const info = $('.renderinfo', bar), btn = $('.render', bar);
+  const picks = clips.filter(c => c.review?.decision === 'pick').length;
+  btn.textContent = `render reel (${picks} picks)`;
+  const refresh = async (poll) => {
+    const st = await (await fetch('/api/render/status')).json();
+    btn.disabled = st.rendering || picks === 0;
+    if (st.rendering) {
+      info.textContent = 'rendering…';
+      if (poll) setTimeout(() => refresh(true), 3000);
+    } else if (st.last) {
+      info.innerHTML = `last render: ${Math.round(st.last.duration_s)}s, ` +
+        `${st.last.clips.length} clips — <a href="${st.last.url}" target="_blank">view</a>`;
+    } else info.textContent = 'no render yet';
+  };
+  btn.onclick = async () => {
+    await fetch('/api/render', {method: 'POST'});
+    refresh(true);
+  };
+  refresh(false);
+
+  draw();
+  view.replaceChildren(bar, grid, qb);
+}
+
+function reelCard(c) {
+  const s = c.features[SCORES] || {}, f = c.features[FEATS] || {};
+  const arm = (s.score_beauty ?? 0) >= (s.score_story ?? 0) ? 'beauty' : 'story';
+  const pw = (c.events || []).find(e => e.type === 'post_window');
+  const artifact = !!(pw && pw.payload && pw.payload.fallback_last25pct);
+  const flag = artifact
+    ? `<span class="flag" title="Clip was cut <1s after the rally, so the post-play window fell back onto in-play frames — this story score measures play, not celebration (Exp 2e confound).">story score suspect</span>`
+    : '';
+  const chipEls = (c.tags || []).map(t =>
+    `<span class="chip ${t.source}" title="${t.source}: ${t.provenance}">${t.tag}</span>`);
+  if (deranked(c)) chipEls.push(
+    `<span class="chip derank" title="Error-family tag with no humor/celebration override — auto-deranked to the bottom of every sort (12/13 error-tagged clips were rejects).">deranked: error</span>`);
+  const chips = chipEls.length ? `<div class="chips">${chipEls.join('')}</div>` : '';
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = `
+    <div class="vslot"></div>
+    <div class="body">
+      <div class="rowline">
+        <span class="label">${c.label}</span>
+        <span class="rank">#${fmt(s.rank)} of ${corpusSizes[c.event_name] || '?'} · ${arm} arm</span>
+      </div>
+      <div class="arms">
+        <div class="arm"><span>beauty</span><span class="bar"><i style="width:${(s.score_beauty??0)*100}%;background:var(--beauty)"></i></span><span>${fmt(s.score_beauty)}</span></div>
+        <div class="arm"><span>story</span><span class="bar"><i style="width:${(s.score_story??0)*100}%;background:var(--story);${artifact ? 'opacity:.35' : ''}"></i></span><span>${fmt(s.score_story)}</span></div>
+      </div>${flag}${chips}
+      <details><summary>features (${Object.keys(f).length}) — exp2e, measured locally</summary>
+        <table class="feat">${Object.entries(f).map(([k,v]) =>
+          `<tr><td>${k}</td><td>${fmt(v)}</td></tr>`).join('')}</table>
+      </details>
+      <div class="review"></div>
+      <textarea class="why" rows="2" placeholder="why? (one line — this trains the ranker)"></textarea>
+      <div class="actions">
+        <button class="pick">pick</button>
+        <button class="reject">reject</button>
+      </div>
+    </div>`;
+  const slot = $('.vslot', card);
+  slot.dataset.src = `/media/${encodeURI(c.proxy_path || '')}`;
+  slot.dataset.thumb = thumbOf(c.proxy_path);
+  const img = document.createElement('img');
+  img.className = 'poster'; img.loading = 'lazy'; img.src = slot.dataset.thumb;
+  slot.replaceChildren(img);
+  vObserver.observe(slot);
+  const why = $('.why', card);
+  const render = (rev) => {
+    const box = $('.review', card);
+    card.dataset.decided = rev ? '1' : '';
+    $('.pick', card).classList.toggle('on', rev?.decision === 'pick');
+    $('.reject', card).classList.toggle('on', rev?.decision === 'reject');
+    if (!rev) { box.innerHTML = ''; return; }
+    box.innerHTML = rev.rationale
+      ? `<div class="decided">${rev.decision} — ${rev.rationale}</div>`
+      : `<div class="pending">${rev.decision} — rationale pending (the ranker needs it)</div>`;
+    if (rev.rationale) why.value = rev.rationale;
+  };
+  render(c.review);
+  card.decide = async (d) => {
+    const res = await post({label: c.label, queue: 'reel', decision: d,
+                            rationale: why.value.trim() || null});
+    c.review = res.review;
+    render(res.review);
+    updateCountsFn?.();
+  };
+  for (const d of ['pick', 'reject']) {
+    $(`.${d}`, card).onclick = () => card.decide(d);
+  }
+  return card;
+}
+
+async function loadRally() {
+  const clips = await (await fetch('/api/queue/rally')).json();
+  const reviewed = clips.filter(c => c.review).length;
+  $('#counts').textContent = `${clips.length} candidates · ${reviewed} reviewed`;
+  $('#blurb').textContent = 'Rally candidates nominated by the Exp 1b segmenter (far-court masked motion × ' +
+    'person gate). Boundaries are known to over-extend (~58% vs 41% true play-time) — trim is a first-class decision.';
+  const list = document.createElement('div');
+  for (const c of clips) list.appendChild(rallyRow(c));
+  view.replaceChildren(list);
+}
+
+function rallyRow(c) {
+  const row = document.createElement('div'); row.className = 'rally';
+  const dur = (c.end_s - c.start_s).toFixed(1);
+  row.innerHTML = `
+    <div class="head">
+      <span class="label">${c.label}</span>
+      <span class="span">${ts(c.start_s)} – ${ts(c.end_s)}</span>
+      <span class="dur">${dur}s</span>
+      <span class="state"></span>
+    </div>
+    <div class="detail"></div>`;
+  const state = $('.state', row);
+  const render = (rev) => {
+    state.innerHTML = rev
+      ? `<span class="${rev.decision}">${rev.decision}${rev.adjusted_start_s != null
+          ? ` → ${ts(rev.adjusted_start_s)}–${ts(rev.adjusted_end_s)}` : ''}</span>`
+      : 'unreviewed';
+  };
+  render(c.review);
+  $('.head', row).onclick = () => {
+    row.classList.toggle('open');
+    const det = $('.detail', row);
+    if (row.classList.contains('open') && !det.dataset.loaded) {
+      det.dataset.loaded = '1';
+      det.innerHTML = `
+        <video controls preload="metadata"
+               src="/media/${encodeURI(c.source_path)}#t=${c.start_s},${c.end_s}"></video>
+        <div class="trimrow">
+          start <input class="t0" value="${c.start_s}">
+          <button class="set0" title="set start from playhead">⇤ playhead</button>
+          end <input class="t1" value="${c.end_s}">
+          <button class="set1" title="set end from playhead">playhead ⇥</button>
+          <button class="accept">accept</button>
+          <button class="trim">trim</button>
+          <button class="rej">reject</button>
+        </div>`;
+      const vid = $('video', det);
+      $('.set0', det).onclick = () => { $('.t0', det).value = vid.currentTime.toFixed(2); };
+      $('.set1', det).onclick = () => { $('.t1', det).value = vid.currentTime.toFixed(2); };
+      const send = async (decision) => {
+        const t0 = parseFloat($('.t0', det).value), t1 = parseFloat($('.t1', det).value);
+        const body = {label: c.label, queue: 'rally', decision};
+        if (decision === 'trim') { body.adjusted_start_s = t0; body.adjusted_end_s = t1; }
+        render((await post(body)).review);
+      };
+      $('.accept', det).onclick = () => send('accept');
+      $('.trim', det).onclick = () => send('trim');
+      $('.rej', det).onclick = () => send('reject');
+    }
+  };
+  return row;
+}
+
+function switchTab(t) {
+  tab = t;
+  $('#tab-reel').classList.toggle('active', t === 'reel');
+  $('#tab-rally').classList.toggle('active', t === 'rally');
+  (t === 'reel' ? loadReel : loadRally)();
+}
+$('#tab-reel').onclick = () => switchTab('reel');
+$('#tab-rally').onclick = () => switchTab('rally');
+switchTab('reel');
+</script>

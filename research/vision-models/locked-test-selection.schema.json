@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://filmroom.local/schemas/locked-test-selection-v1.json",
+  "title": "Film Room Vision locked-test selection receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "dataset_id",
+    "dataset_definition_sha256",
+    "slot",
+    "engine",
+    "inference",
+    "validation_report_path",
+    "validation_report_sha256",
+    "validation_predictions_path",
+    "validation_annotation_snapshot_sha256",
+    "validation_predictions_sha256",
+    "score_policy_sha256",
+    "selected_metric",
+    "locked_test_use_ledger_path",
+    "locked_test_use_ledger_initial_sha256",
+    "locked_test_readiness_receipt_path",
+    "locked_test_readiness_receipt_sha256",
+    "test_annotation_snapshot_sha256",
+    "selected_by",
+    "selected_at",
+    "authorized_for_locked_test",
+    "note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "receipt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_definition_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "slot": {
+      "enum": [
+        "selected-candidate",
+        "incumbent-comparator"
+      ]
+    },
+    "engine": {
+      "type": "object"
+    },
+    "inference": {
+      "type": "object"
+    },
+    "validation_report_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validation_report_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "validation_predictions_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validation_annotation_snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "validation_predictions_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "score_policy_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "selected_metric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locked_test_use_ledger_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locked_test_use_ledger_initial_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "locked_test_readiness_receipt_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locked_test_readiness_receipt_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "test_annotation_snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "selected_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "authorized_for_locked_test": {
+      "const": true
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

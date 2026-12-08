@@ -1,0 +1,29 @@
+# film-room pipeline deps — pinned here + uv.lock so analyze stages stop
+# depending on whatever the system python happens to have installed.
+# Extractor stages (pipeline/extract/) run via `uv run --project <root>`; the
+# rest of pipeline/ runs on bare python3 and stays close to stdlib — the only
+# third-party imports on the console's path are Pillow (deliver_album grading)
+# and PyYAML (policy_ledger). The packaged app selects those two from this lock.
+[project]
+name = "film-room"
+version = "0.1.0"
+description = "Local-first volleyball event-media console"
+requires-python = ">=3.12"
+dependencies = [
+    "ultralytics>=8.3",
+    "opencv-python>=4.10",
+    "numpy>=2",
+]
+
+# Test-only. Deliberately not a project dependency: it must not reach the
+# packaged app's python runtime. Declared because `release-check.sh contracts`
+# runs `python3 -m pytest tests/` on the system interpreter — five test files
+# are pytest functions and execute nowhere else — so pytest went from an
+# ambient convenience to something a gate needs present.
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false

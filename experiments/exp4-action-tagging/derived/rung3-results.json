@@ -1,0 +1,85 @@
+{
+  "universe_n": 113,
+  "base_rate": 0.407,
+  "gates": {
+    "auc_ge_0.75": false,
+    "precision_at_20_ge_14": false,
+    "either_passes": false
+  },
+  "headline_pick_prob_alone": {
+    "auc": 0.5522,
+    "precision_at_20": 11,
+    "note": "zero fit, zero leakage \u2014 the cleanest number"
+  },
+  "fusion_logistic_loo": {
+    "auc": 0.3482,
+    "precision_at_20": 6,
+    "note": "HONEST fusion headline (leave-one-out)"
+  },
+  "fusion_logistic_insample": {
+    "auc": 0.5785,
+    "precision_at_20": 12,
+    "note": "optimistic \u2014 in-sample fit, for reference only"
+  },
+  "fusion_rule_based": {
+    "auc": 0.5235,
+    "precision_at_20": 11,
+    "note": "transparent, guard baked in"
+  },
+  "baselines": {
+    "auc_equalweights": 0.546,
+    "precision_at_20": 11,
+    "chance_auc": 0.5
+  },
+  "features": [
+    "pick_prob",
+    "vlm_play_shape",
+    "vlm_moment_story",
+    "vlm_errors",
+    "vlm_craft_routing",
+    "r1_service_error",
+    "r1_too_short",
+    "r1_camera_issues"
+  ],
+  "logistic_coefficients_full_fit": {
+    "intercept": -0.403,
+    "pick_prob": 0.194,
+    "vlm_play_shape": -0.137,
+    "vlm_moment_story": 0.148,
+    "vlm_errors": 0.15,
+    "vlm_craft_routing": -0.015,
+    "r1_service_error": -0.233,
+    "r1_too_short": -0.289,
+    "r1_camera_issues": -0.009
+  },
+  "guard_service_error_vs_celebration_picks": {
+    "C1824": {
+      "in_universe": true,
+      "picked": true,
+      "vlm_tags": [
+        "joust",
+        "clean_camera"
+      ],
+      "pick_probability": 0.35,
+      "r1_service_error_fires": true,
+      "loo_fusion_rank": 112,
+      "rule_fusion_rank": 88,
+      "pickprob_rank": 11,
+      "of_n": 113
+    },
+    "C1843": {
+      "in_universe": true,
+      "picked": true,
+      "vlm_tags": [
+        "pass_set_kill",
+        "clean_camera"
+      ],
+      "pick_probability": 0.15,
+      "r1_service_error_fires": true,
+      "loo_fusion_rank": 113,
+      "rule_fusion_rank": 101,
+      "pickprob_rank": 43,
+      "of_n": 113
+    }
+  }
+}

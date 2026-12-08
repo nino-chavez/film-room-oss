@@ -1,0 +1,176 @@
+diff --git a/yolox/core/trainer.py b/yolox/core/trainer.py
+index c52289c..d4f9f3c 100644
+--- a/yolox/core/trainer.py
++++ b/yolox/core/trainer.py
+@@ -47,7 +47,16 @@ class Trainer:
+             "synthetic_coco_probe",
+             False,
+         )
+-        self.probe_mode = self.synthetic_probe or self.synthetic_coco_probe
++        self.synthetic_checkpoint_probe = getattr(
++            args,
++            "synthetic_checkpoint_probe",
++            False,
++        )
++        self.probe_mode = (
++            self.synthetic_probe
++            or self.synthetic_coco_probe
++            or self.synthetic_checkpoint_probe
++        )
+         if self.probe_mode:
+             if args.fp16:
+                 raise ValueError("probe mode does not authorize AMP")
+@@ -128,6 +137,17 @@ class Trainer:
+             self.before_epoch()
+             self.train_in_iter()
+             self.after_epoch()
++            if self.synthetic_checkpoint_probe:
++                epoch_observer = getattr(
++                    self.args,
++                    "synthetic_epoch_observer",
++                    None,
++                )
++                if (
++                    epoch_observer is not None
++                    and epoch_observer(self)
++                ):
++                    return
+
+     def train_in_iter(self):
+         for self.iter in range(self.max_iter):
+@@ -216,7 +236,20 @@ class Trainer:
+         self.optimizer = self.exp.get_optimizer(self.args.batch_size)
+
+         # value of epoch will be set in `resume_train`
+-        model = self.resume_train(model)
++        safe_resume = None
++        safe_restore = getattr(
++            self.args,
++            "synthetic_safe_restore",
++            None,
++        )
++        if self.synthetic_checkpoint_probe and safe_restore is not None:
++            safe_resume = safe_restore(self, model, self.optimizer)
++            self.start_epoch = safe_resume["start_epoch"]
++            self.exp.synthetic_sampler_start = safe_resume[
++                "sampler_cursor"
++            ]
++        else:
++            model = self.resume_train(model)
+
+         # data related init
+         self.no_aug = self.start_epoch >= self.max_epoch - self.exp.no_aug_epochs
+@@ -227,7 +260,15 @@ class Trainer:
+             cache_img=self.args.cache,
+         )
+         logger.info("init prefetcher, this might take one minute or less...")
+-        self.prefetcher = DataPrefetcher(self.train_loader, self.device)
++        self.prefetcher = DataPrefetcher(
++            self.train_loader,
++            self.device,
++            prefetched_batch=(
++                safe_resume["prefetched_batch"]
++                if safe_resume is not None
++                else None
++            ),
++        )
+         # max_iter means iters per epoch
+         self.max_iter = len(self.train_loader)
+
+@@ -246,6 +287,9 @@ class Trainer:
+
+         self.model = model
+
++        if safe_resume is not None:
++            self.args.synthetic_resume_finalize(self, safe_resume)
++
+         if self.probe_mode:
+             logger.info("Single-device Trainer probe start...")
+             return
+diff --git a/yolox/data/data_prefetcher.py b/yolox/data/data_prefetcher.py
+index a682a40..363d976 100644
+--- a/yolox/data/data_prefetcher.py
++++ b/yolox/data/data_prefetcher.py
+@@ -13,7 +13,12 @@ class DataPrefetcher:
+     https://github.com/NVIDIA/apex/issues/304#issuecomment-493562789.
+     """
+
+-    def __init__(self, loader, device="cuda"):
++    def __init__(
++        self,
++        loader,
++        device="cuda",
++        prefetched_batch=None,
++    ):
+         self.loader = iter(loader)
+         self.device = torch.device(device)
+         self.stream = (
+@@ -23,7 +28,12 @@ class DataPrefetcher:
+         )
+         self.input_to_device = self._input_to_device_for_image
+         self.record_stream = DataPrefetcher._record_stream_for_image
+-        self.preload()
++        if prefetched_batch is None:
++            self.preload()
++        else:
++            self.next_input, self.next_target = prefetched_batch
++            self.input_to_device()
++            self.next_target = self.next_target.to(self.device)
+
+     def preload(self):
+         try:
+diff --git a/yolox/data/samplers.py b/yolox/data/samplers.py
+index 6b7ea38..aefb3c1 100644
+--- a/yolox/data/samplers.py
++++ b/yolox/data/samplers.py
+@@ -45,6 +45,7 @@ class InfiniteSampler(Sampler):
+         seed: Optional[int] = 0,
+         rank=0,
+         world_size=1,
++        start_index=0,
+     ):
+         """
+         Args:
+@@ -58,6 +59,9 @@ class InfiniteSampler(Sampler):
+         assert size > 0
+         self._shuffle = shuffle
+         self._seed = int(seed)
++        self._start_index = int(start_index)
++        if self._start_index < 0:
++            raise ValueError("sampler start index must be nonnegative")
+
+         if dist.is_available() and dist.is_initialized():
+             self._rank = dist.get_rank()
+@@ -67,7 +71,10 @@ class InfiniteSampler(Sampler):
+             self._world_size = world_size
+
+     def __iter__(self):
+-        start = self._rank
++        start = (
++            self._rank
++            + self._start_index * self._world_size
++        )
+         yield from itertools.islice(
+             self._infinite_indices(), start, None, self._world_size
+         )
+diff --git a/yolox/exp/yolox_base.py b/yolox/exp/yolox_base.py
+index 3533ab8..7eed576 100644
+--- a/yolox/exp/yolox_base.py
++++ b/yolox/exp/yolox_base.py
+@@ -204,7 +204,15 @@ class Exp(BaseExp):
+         if is_distributed:
+             batch_size = batch_size // dist.get_world_size()
+
+-        sampler = InfiniteSampler(len(self.dataset), seed=self.seed if self.seed else 0)
++        sampler = InfiniteSampler(
++            len(self.dataset),
++            seed=self.seed if self.seed else 0,
++            start_index=getattr(
++                self,
++                "synthetic_sampler_start",
++                0,
++            ),
++        )
+
+         batch_sampler = YoloBatchSampler(
+             sampler=sampler,

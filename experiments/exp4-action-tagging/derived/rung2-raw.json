@@ -1,0 +1,3917 @@
+{
+ "meta": {
+  "model": "claude-sonnet-5",
+  "frames": 8,
+  "max_edge": 1024,
+  "n_clips": 113,
+  "wall_s": 57.4,
+  "cost_measured_usd": 1.9916,
+  "cost_estimate_listprice_usd": 2.9874,
+  "tokens_in": 915936,
+  "tokens_out": 15975,
+  "per_clip_measured_usd": 0.01762,
+  "per_clip_estimate_usd": 0.02644,
+  "cost_source": "openrouter.usage.cost",
+  "projected_total_usd": 1.992,
+  "projected_over_113": 113,
+  "status_counts": {
+   "ok": 113,
+   "invalid_tags": 0,
+   "failed": 0
+  },
+  "n_retried": 3
+ },
+ "records": [
+  {
+   "label": "C1786",
+   "duration_s": 5.5,
+   "frame_times": [
+    0.28,
+    0.65,
+    1.25,
+    3.4,
+    3.6,
+    4.2,
+    4.4,
+    5.22
+   ],
+   "n_frames": 8,
+   "cost": 0.019892,
+   "tokens_in": 7896,
+   "tokens_out": 410,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"broken_play\", \"celebration\", \"slow_mo_candidate\"], \"pick_probability\": 0.55, \"reason\": \"Scrambling chase and dive for the ball followed by a team celebration huddle suggests a memorable, non-routine point worth reel inclusion.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "broken_play",
+    "celebration",
+    "slow_mo_candidate"
+   ],
+   "pick_probability": 0.55,
+   "reason": "Scrambling chase and dive for the ball followed by a team celebration huddle suggests a memorable, non-routine point worth reel inclusion.",
+   "status": "ok"
+  },
+  {
+   "label": "C1788",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.43,
+    0.98,
+    1.9,
+    2.1,
+    2.3,
+    2.5,
+    5.3,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.016442,
+   "tokens_in": 7896,
+   "tokens_out": 65,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.08, \"reason\": \"Routine serve-and-set sequence with no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.08,
+   "reason": "Routine serve-and-set sequence with no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1792",
+   "duration_s": 23.1,
+   "frame_times": [
+    1.16,
+    5.5,
+    8.7,
+    10.4,
+    11.7,
+    15.7,
+    18.8,
+    21.95
+   ],
+   "n_frames": 8,
+   "cost": 0.016692,
+   "tokens_in": 7896,
+   "tokens_out": 90,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"rally\", \"defensive_play\", \"clean_camera\"], \"pick_probability\": 0.35, \"reason\": \"Extended multi-contact rally with a diving defensive save, but no standout highlight moment like a block, ace, or celebration\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "defensive_play",
+    "clean_camera"
+   ],
+   "pick_probability": 0.35,
+   "reason": "Extended multi-contact rally with a diving defensive save, but no standout highlight moment like a block, ace, or celebration",
+   "status": "ok"
+  },
+  {
+   "label": "C1796",
+   "duration_s": 6.5,
+   "frame_times": [
+    0.33,
+    0.76,
+    1.47,
+    1.7,
+    1.9,
+    2.18,
+    2.9,
+    6.17
+   ],
+   "n_frames": 8,
+   "cost": 0.016582,
+   "tokens_in": 7896,
+   "tokens_out": 79,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard pass-set-kill rally sequence with clean camera work, no rare or highlight-worthy moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard pass-set-kill rally sequence with clean camera work, no rare or highlight-worthy moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1798",
+   "duration_s": 13.0,
+   "frame_times": [
+    0.1,
+    0.3,
+    0.65,
+    1.0,
+    1.2,
+    5.5,
+    6.8,
+    12.35
+   ],
+   "n_frames": 8,
+   "cost": 0.016512,
+   "tokens_in": 7896,
+   "tokens_out": 72,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine multi-contact rally with clean camera but no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine multi-contact rally with clean camera but no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1800",
+   "duration_s": 10.5,
+   "frame_times": [
+    0.53,
+    3.9,
+    4.1,
+    4.4,
+    4.6,
+    7.1,
+    7.6,
+    9.97
+   ],
+   "n_frames": 8,
+   "cost": 0.016562,
+   "tokens_in": 7896,
+   "tokens_out": 77,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"rally\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine multi-contact rally ending in a standard attack, no rare highlight moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine multi-contact rally ending in a standard attack, no rare highlight moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1801",
+   "duration_s": 10.5,
+   "frame_times": [
+    0.53,
+    0.8,
+    1.2,
+    1.8,
+    2.0,
+    3.1,
+    6.8,
+    9.97
+   ],
+   "n_frames": 8,
+   "cost": 0.016482,
+   "tokens_in": 7896,
+   "tokens_out": 69,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve/attack sequence with no standout highlight moment\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve/attack sequence with no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1803",
+   "duration_s": 9.0,
+   "frame_times": [
+    0.45,
+    1.04,
+    1.3,
+    3.0,
+    3.5,
+    6.2,
+    6.4,
+    8.55
+   ],
+   "n_frames": 8,
+   "cost": 0.039473999999999995,
+   "tokens_in": 15792,
+   "tokens_out": 789,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"camera_issues\", \"b_roll\"], \"pick",
+     "ok": false,
+     "invalid": []
+    },
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"point_on_error\"], \"pick_probability\": 0.05, \"reason\": \"Routine pass-set-attack sequence ending in a stray ball, then camera drifts to sideline/bench footage \u2014 not reel-worthy.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": true,
+   "tags": [
+    "pass_set_kill",
+    "point_on_error"
+   ],
+   "pick_probability": 0.05,
+   "reason": "Routine pass-set-attack sequence ending in a stray ball, then camera drifts to sideline/bench footage \u2014 not reel-worthy.",
+   "status": "ok"
+  },
+  {
+   "label": "C1804",
+   "duration_s": 11.5,
+   "frame_times": [
+    0.58,
+    2.8,
+    3.2,
+    3.7,
+    4.2,
+    4.4,
+    9.3,
+    10.92
+   ],
+   "n_frames": 8,
+   "cost": 0.016542,
+   "tokens_in": 7896,
+   "tokens_out": 75,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine multi-contact rally with no standout highlight moment, unlikely to be picked over more spectacular plays\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine multi-contact rally with no standout highlight moment, unlikely to be picked over more spectacular plays",
+   "status": "ok"
+  },
+  {
+   "label": "C1806",
+   "duration_s": 9.0,
+   "frame_times": [
+    0.45,
+    1.04,
+    1.5,
+    1.7,
+    1.9,
+    2.1,
+    6.1,
+    8.55
+   ],
+   "n_frames": 8,
+   "cost": 0.016502,
+   "tokens_in": 7896,
+   "tokens_out": 71,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine pass-set-attack sequence with clean camera, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine pass-set-attack sequence with clean camera, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1807",
+   "duration_s": 9.0,
+   "frame_times": [
+    0.45,
+    1.04,
+    2.03,
+    3.9,
+    4.1,
+    4.3,
+    4.5,
+    8.55
+   ],
+   "n_frames": 8,
+   "cost": 0.016482,
+   "tokens_in": 7896,
+   "tokens_out": 69,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine pass-set sequence with players resetting after, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine pass-set sequence with players resetting after, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1808",
+   "duration_s": 8.0,
+   "frame_times": [
+    0.4,
+    0.93,
+    1.2,
+    1.6,
+    1.8,
+    2.68,
+    3.56,
+    7.6
+   ],
+   "n_frames": 8,
+   "cost": 0.016572,
+   "tokens_in": 7896,
+   "tokens_out": 78,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine serve/set/return sequence with no standout skill moment, so unlikely to be picked for the reel\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine serve/set/return sequence with no standout skill moment, so unlikely to be picked for the reel",
+   "status": "ok"
+  },
+  {
+   "label": "C1809",
+   "duration_s": 7.0,
+   "frame_times": [
+    0.3,
+    0.6,
+    0.82,
+    1.58,
+    2.35,
+    4.8,
+    5.6,
+    6.65
+   ],
+   "n_frames": 8,
+   "cost": 0.018122,
+   "tokens_in": 7896,
+   "tokens_out": 233,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"block\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine pass-set-kill with a net block, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "block",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine pass-set-kill with a net block, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1812",
+   "duration_s": 12.5,
+   "frame_times": [
+    0.2,
+    0.62,
+    1.5,
+    1.7,
+    1.9,
+    2.4,
+    6.2,
+    11.88
+   ],
+   "n_frames": 8,
+   "cost": 0.016522,
+   "tokens_in": 7896,
+   "tokens_out": 73,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine pass-set-kill sequence ending in a normal point, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine pass-set-kill sequence ending in a normal point, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1814",
+   "duration_s": 7.0,
+   "frame_times": [
+    0.1,
+    0.35,
+    0.82,
+    1.0,
+    2.35,
+    3.3,
+    4.65,
+    6.65
+   ],
+   "n_frames": 8,
+   "cost": 0.021342,
+   "tokens_in": 7896,
+   "tokens_out": 555,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"block_touch\", \"clean_camera\"], \"pick_probability\": 0.25, \"reason\": \"Routine pass-set-attack sequence with a possible block touch at the net, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "block_touch",
+    "clean_camera"
+   ],
+   "pick_probability": 0.25,
+   "reason": "Routine pass-set-attack sequence with a possible block touch at the net, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1816",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.43,
+    0.98,
+    1.92,
+    2.3,
+    3.2,
+    3.5,
+    3.8,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.016502,
+   "tokens_in": 7896,
+   "tokens_out": 71,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Standard serve-jump attack sequence with no rare highlight moment, just routine play\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Standard serve-jump attack sequence with no rare highlight moment, just routine play",
+   "status": "ok"
+  },
+  {
+   "label": "C1817",
+   "duration_s": 11.0,
+   "frame_times": [
+    0.55,
+    1.26,
+    1.7,
+    2.1,
+    2.47,
+    7.4,
+    8.4,
+    10.45
+   ],
+   "n_frames": 8,
+   "cost": 0.016632,
+   "tokens_in": 7896,
+   "tokens_out": 84,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard extended rally with pass-set-attack sequence and fist-bump aftermath, no standout skill moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard extended rally with pass-set-attack sequence and fist-bump aftermath, no standout skill moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1821",
+   "duration_s": 22.1,
+   "frame_times": [
+    1.11,
+    1.8,
+    2.3,
+    3.3,
+    10.3,
+    19.0,
+    21.0,
+    22.0
+   ],
+   "n_frames": 8,
+   "cost": 0.021882,
+   "tokens_in": 7896,
+   "tokens_out": 609,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"camera_issues\"], \"pick_probability\": 0.25, \"reason\": \"Extended multi-contact rally with some camera shake but no decisive highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "camera_issues"
+   ],
+   "pick_probability": 0.25,
+   "reason": "Extended multi-contact rally with some camera shake but no decisive highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1822",
+   "duration_s": 5.5,
+   "frame_times": [
+    0.28,
+    0.65,
+    1.2,
+    1.5,
+    2.5,
+    2.75,
+    3.4,
+    5.22
+   ],
+   "n_frames": 8,
+   "cost": 0.016592,
+   "tokens_in": 7896,
+   "tokens_out": 80,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard set-and-attack sequence with clean camera, but routine play with no standout highlight moment\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard set-and-attack sequence with clean camera, but routine play with no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1823",
+   "duration_s": 21.6,
+   "frame_times": [
+    1.08,
+    6.7,
+    9.5,
+    12.4,
+    14.1,
+    14.4,
+    15.0,
+    20.52
+   ],
+   "n_frames": 8,
+   "cost": 0.016632,
+   "tokens_in": 7896,
+   "tokens_out": 84,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine serve-set-attack sequence with players smiling afterward, no rare or highlight-worthy moment\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine serve-set-attack sequence with players smiling afterward, no rare or highlight-worthy moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1824",
+   "duration_s": 4.0,
+   "frame_times": [
+    0.2,
+    0.48,
+    0.83,
+    1.35,
+    1.61,
+    2.39,
+    3.17,
+    3.8
+   ],
+   "n_frames": 8,
+   "cost": 0.019522,
+   "tokens_in": 7896,
+   "tokens_out": 373,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"joust\", \"clean_camera\"], \"pick_probability\": 0.35, \"reason\": \"Two players jump and reach for the ball simultaneously at the net, suggesting a joust, but ordinary aftermath with no clear standout play or celebration.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "joust",
+    "clean_camera"
+   ],
+   "pick_probability": 0.35,
+   "reason": "Two players jump and reach for the ball simultaneously at the net, suggesting a joust, but ordinary aftermath with no clear standout play or celebration.",
+   "status": "ok"
+  },
+  {
+   "label": "C1827",
+   "duration_s": 22.6,
+   "frame_times": [
+    0.2,
+    1.13,
+    3.7,
+    12.3,
+    13.0,
+    14.0,
+    15.0,
+    21.47
+   ],
+   "n_frames": 8,
+   "cost": 0.016692,
+   "tokens_in": 7896,
+   "tokens_out": 90,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"pass_set_kill\", \"celebration\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine set/attack sequence ending in a brief post-point celebration, not a rare or highlight-worthy play\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "celebration",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine set/attack sequence ending in a brief post-point celebration, not a rare or highlight-worthy play",
+   "status": "ok"
+  },
+  {
+   "label": "C1830",
+   "duration_s": 14.5,
+   "frame_times": [
+    0.73,
+    5.5,
+    5.7,
+    6.1,
+    6.3,
+    8.9,
+    9.1,
+    13.77
+   ],
+   "n_frames": 8,
+   "cost": 0.016502,
+   "tokens_in": 7896,
+   "tokens_out": 71,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve and rally sequence ending in a completed play, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve and rally sequence ending in a completed play, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1831",
+   "duration_s": 19.1,
+   "frame_times": [
+    0.6,
+    0.96,
+    2.1,
+    3.1,
+    7.1,
+    8.8,
+    16.9,
+    18.14
+   ],
+   "n_frames": 8,
+   "cost": 0.016502,
+   "tokens_in": 7896,
+   "tokens_out": 71,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"broken_play\"], \"pick_probability\": 0.15, \"reason\": \"Looks like an extended casual rally with players chasing a ball out of position, no clear standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "broken_play"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Looks like an extended casual rally with players chasing a ball out of position, no clear standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1833",
+   "duration_s": 11.0,
+   "frame_times": [
+    0.55,
+    1.26,
+    2.6,
+    3.1,
+    3.5,
+    3.8,
+    4.89,
+    10.45
+   ],
+   "n_frames": 8,
+   "cost": 0.041244,
+   "tokens_in": 15792,
+   "tokens_out": 966,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\":",
+     "ok": false,
+     "invalid": []
+    },
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"camera_issues\"], \"pick_probability\": 0.05, \"reason\": \"Routine serve-and-return sequence with camera drifting to the grass at the end, nothing rare or skillful enough for the reel.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": true,
+   "tags": [
+    "pass_set_kill",
+    "camera_issues"
+   ],
+   "pick_probability": 0.05,
+   "reason": "Routine serve-and-return sequence with camera drifting to the grass at the end, nothing rare or skillful enough for the reel.",
+   "status": "ok"
+  },
+  {
+   "label": "C1834",
+   "duration_s": 9.0,
+   "frame_times": [
+    0.45,
+    1.04,
+    2.03,
+    2.2,
+    2.7,
+    3.0,
+    3.5,
+    8.55
+   ],
+   "n_frames": 8,
+   "cost": 0.016462,
+   "tokens_in": 7896,
+   "tokens_out": 67,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine serve sequence with no notable outcome shown, unlikely to be picked for highlight reel\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine serve sequence with no notable outcome shown, unlikely to be picked for highlight reel",
+   "status": "ok"
+  },
+  {
+   "label": "C1835",
+   "duration_s": 10.5,
+   "frame_times": [
+    0.53,
+    1.21,
+    2.1,
+    2.4,
+    2.6,
+    3.52,
+    4.1,
+    9.97
+   ],
+   "n_frames": 8,
+   "cost": 0.016602,
+   "tokens_in": 7896,
+   "tokens_out": 81,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard multi-contact rally with clean camera work, but no rare or highlight-worthy moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard multi-contact rally with clean camera work, but no rare or highlight-worthy moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1839",
+   "duration_s": 13.0,
+   "frame_times": [
+    0.65,
+    2.9,
+    3.1,
+    4.0,
+    10.5,
+    11.6,
+    11.8,
+    12.35
+   ],
+   "n_frames": 8,
+   "cost": 0.016482,
+   "tokens_in": 7896,
+   "tokens_out": 69,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine pass-set-kill exchange with no standout skill moment or story beat\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine pass-set-kill exchange with no standout skill moment or story beat",
+   "status": "ok"
+  },
+  {
+   "label": "C1840",
+   "duration_s": 11.0,
+   "frame_times": [
+    0.55,
+    1.26,
+    2.1,
+    3.4,
+    4.0,
+    4.3,
+    8.7,
+    10.45
+   ],
+   "n_frames": 8,
+   "cost": 0.020832,
+   "tokens_in": 7896,
+   "tokens_out": 504,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine serve into a standard pass-set-attack sequence with no standout skill, error, or story moment.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine serve into a standard pass-set-attack sequence with no standout skill, error, or story moment.",
+   "status": "ok"
+  },
+  {
+   "label": "C1841",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.43,
+    0.98,
+    2.8,
+    3.0,
+    3.8,
+    4.9,
+    6.1,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.016662,
+   "tokens_in": 7896,
+   "tokens_out": 87,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve/pass/set/hit sequence with no standout highlight moment; casual multi-exchange play, not reel-worthy\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve/pass/set/hit sequence with no standout highlight moment; casual multi-exchange play, not reel-worthy",
+   "status": "ok"
+  },
+  {
+   "label": "C1843",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.43,
+    0.98,
+    1.92,
+    2.4,
+    2.6,
+    4.0,
+    4.25,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.016582,
+   "tokens_in": 7896,
+   "tokens_out": 79,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard pass-set-attack sequence into a block near the net, no rare or highlight-worthy moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard pass-set-attack sequence into a block near the net, no rare or highlight-worthy moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1845",
+   "duration_s": 11.0,
+   "frame_times": [
+    0.55,
+    1.26,
+    2.47,
+    4.7,
+    4.9,
+    8.6,
+    9.3,
+    10.45
+   ],
+   "n_frames": 8,
+   "cost": 0.016632,
+   "tokens_in": 7896,
+   "tokens_out": 84,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"humor\", \"player_error\", \"point_on_error\"], \"pick_probability\": 0.15, \"reason\": \"Routine attack sequence ending in a laughed-off miss/error, not a standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "humor",
+    "player_error",
+    "point_on_error"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine attack sequence ending in a laughed-off miss/error, not a standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1846",
+   "duration_s": 23.1,
+   "frame_times": [
+    1.16,
+    1.7,
+    2.4,
+    3.7,
+    5.1,
+    12.5,
+    14.9,
+    21.95
+   ],
+   "n_frames": 8,
+   "cost": 0.016522,
+   "tokens_in": 7896,
+   "tokens_out": 73,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"rally\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine rally with pass-set-attack sequence and no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine rally with pass-set-attack sequence and no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1848",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.43,
+    1.0,
+    1.92,
+    2.15,
+    4.25,
+    4.7,
+    6.35,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.016522,
+   "tokens_in": 7896,
+   "tokens_out": 73,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"sky_ball\", \"clean_camera\"], \"pick_probability\": 0.35, \"reason\": \"Ball sent extremely high with long hang time, but sequence resolves into a routine pass/set play\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "sky_ball",
+    "clean_camera"
+   ],
+   "pick_probability": 0.35,
+   "reason": "Ball sent extremely high with long hang time, but sequence resolves into a routine pass/set play",
+   "status": "ok"
+  },
+  {
+   "label": "C1849",
+   "duration_s": 12.0,
+   "frame_times": [
+    0.6,
+    1.37,
+    2.1,
+    2.69,
+    4.02,
+    6.0,
+    6.2,
+    11.4
+   ],
+   "n_frames": 8,
+   "cost": 0.016512,
+   "tokens_in": 7896,
+   "tokens_out": 72,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"sky_ball\", \"clean_camera\"], \"pick_probability\": 0.55, \"reason\": \"Ball sent very high above normal play, tracked cleanly, resembling a sky ball moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "sky_ball",
+    "clean_camera"
+   ],
+   "pick_probability": 0.55,
+   "reason": "Ball sent very high above normal play, tracked cleanly, resembling a sky ball moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1850",
+   "duration_s": 11.5,
+   "frame_times": [
+    0.58,
+    1.32,
+    2.5,
+    5.2,
+    5.9,
+    7.7,
+    9.3,
+    10.92
+   ],
+   "n_frames": 8,
+   "cost": 0.016502,
+   "tokens_in": 7896,
+   "tokens_out": 71,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine pass-set-kill sequence with clean camera, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine pass-set-kill sequence with clean camera, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1852",
+   "duration_s": 23.6,
+   "frame_times": [
+    1.18,
+    1.6,
+    2.3,
+    12.3,
+    14.8,
+    15.9,
+    17.5,
+    22.42
+   ],
+   "n_frames": 8,
+   "cost": 0.016442,
+   "tokens_in": 7896,
+   "tokens_out": 65,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Extended multi-exchange rally with routine play, no standout highlight moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Extended multi-exchange rally with routine play, no standout highlight moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1853",
+   "duration_s": 11.5,
+   "frame_times": [
+    0.58,
+    0.9,
+    1.3,
+    1.5,
+    8.1,
+    8.3,
+    9.2,
+    10.92
+   ],
+   "n_frames": 8,
+   "cost": 0.020912,
+   "tokens_in": 7896,
+   "tokens_out": 512,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"celebration\", \"clean_camera\"], \"pick_probability\": 0.35, \"reason\": \"Routine set-and-attack sequence ending in a team huddle/celebration, not a rare highlight-worthy play\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "celebration",
+    "clean_camera"
+   ],
+   "pick_probability": 0.35,
+   "reason": "Routine set-and-attack sequence ending in a team huddle/celebration, not a rare highlight-worthy play",
+   "status": "ok"
+  },
+  {
+   "label": "C1854",
+   "duration_s": 9.5,
+   "frame_times": [
+    0.48,
+    1.09,
+    1.8,
+    2.0,
+    2.3,
+    2.6,
+    3.18,
+    9.03
+   ],
+   "n_frames": 8,
+   "cost": 0.016482,
+   "tokens_in": 7896,
+   "tokens_out": 69,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine serve and rally exchange with no standout skill or story moment, ending in normal aftermath discussion\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine serve and rally exchange with no standout skill or story moment, ending in normal aftermath discussion",
+   "status": "ok"
+  },
+  {
+   "label": "C1856",
+   "duration_s": 6.0,
+   "frame_times": [
+    0.2,
+    0.71,
+    1.03,
+    2.02,
+    3.0,
+    3.98,
+    4.97,
+    5.7
+   ],
+   "n_frames": 8,
+   "cost": 0.016352,
+   "tokens_in": 7896,
+   "tokens_out": 56,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"unusable\"], \"pick_probability\": 0.02, \"reason\": \"Camera focused on a seated bystander, no actual volleyball action visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "unusable"
+   ],
+   "pick_probability": 0.02,
+   "reason": "Camera focused on a seated bystander, no actual volleyball action visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1857",
+   "duration_s": 9.0,
+   "frame_times": [
+    0.45,
+    1.04,
+    2.03,
+    3.5,
+    3.7,
+    5.9,
+    6.1,
+    8.55
+   ],
+   "n_frames": 8,
+   "cost": 0.016562,
+   "tokens_in": 7896,
+   "tokens_out": 77,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine pass-set-attack rally with players shaking hands after, no rare/skillful highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine pass-set-attack rally with players shaking hands after, no rare/skillful highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1858",
+   "duration_s": 9.0,
+   "frame_times": [
+    0.45,
+    1.04,
+    2.03,
+    2.7,
+    5.2,
+    5.4,
+    5.6,
+    8.55
+   ],
+   "n_frames": 8,
+   "cost": 0.016492,
+   "tokens_in": 7896,
+   "tokens_out": 70,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine serve into a standard pass-set sequence, no standout skill or story moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine serve into a standard pass-set sequence, no standout skill or story moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1859",
+   "duration_s": 7.5,
+   "frame_times": [
+    0.38,
+    0.87,
+    1.7,
+    2.1,
+    2.52,
+    2.7,
+    3.75,
+    7.12
+   ],
+   "n_frames": 8,
+   "cost": 0.016512,
+   "tokens_in": 7896,
+   "tokens_out": 72,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"ace_serve\", \"clean_camera\"], \"pick_probability\": 0.55, \"reason\": \"Serve appears untouched, opposing players stand back without playing it - possible ace\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "ace_serve",
+    "clean_camera"
+   ],
+   "pick_probability": 0.55,
+   "reason": "Serve appears untouched, opposing players stand back without playing it - possible ace",
+   "status": "ok"
+  },
+  {
+   "label": "C1860",
+   "duration_s": 10.0,
+   "frame_times": [
+    0.5,
+    1.15,
+    2.25,
+    3.0,
+    3.3,
+    4.45,
+    7.8,
+    9.5
+   ],
+   "n_frames": 8,
+   "cost": 0.019102,
+   "tokens_in": 7896,
+   "tokens_out": 331,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"sky_ball\", \"celebration\", \"clean_camera\"], \"pick_probability\": 0.55, \"reason\": \"Extended multi-contact rally with a high sky ball and a celebratory moment at the end, filmed cleanly.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "sky_ball",
+    "celebration",
+    "clean_camera"
+   ],
+   "pick_probability": 0.55,
+   "reason": "Extended multi-contact rally with a high sky ball and a celebratory moment at the end, filmed cleanly.",
+   "status": "ok"
+  },
+  {
+   "label": "C1861",
+   "duration_s": 14.0,
+   "frame_times": [
+    0.7,
+    5.5,
+    5.7,
+    6.8,
+    9.7,
+    9.9,
+    10.1,
+    13.3
+   ],
+   "n_frames": 8,
+   "cost": 0.016572,
+   "tokens_in": 7896,
+   "tokens_out": 78,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Looks like a routine multi-contact rally with normal net play, no standout highlight moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Looks like a routine multi-contact rally with normal net play, no standout highlight moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1862",
+   "duration_s": 9.0,
+   "frame_times": [
+    0.45,
+    1.04,
+    2.03,
+    3.02,
+    3.7,
+    6.6,
+    7.1,
+    8.55
+   ],
+   "n_frames": 8,
+   "cost": 0.016602,
+   "tokens_in": 7896,
+   "tokens_out": 81,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"sky_ball\", \"camera_issues\"], \"pick_probability\": 0.35, \"reason\": \"Ball sent very high (sky ball) but otherwise routine play with shaky/whip-pan camera work\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "sky_ball",
+    "camera_issues"
+   ],
+   "pick_probability": 0.35,
+   "reason": "Ball sent very high (sky ball) but otherwise routine play with shaky/whip-pan camera work",
+   "status": "ok"
+  },
+  {
+   "label": "C1863",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.43,
+    0.6,
+    0.8,
+    0.98,
+    1.7,
+    1.92,
+    2.85,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.018772,
+   "tokens_in": 7896,
+   "tokens_out": 298,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"joust\", \"rally\", \"clean_camera\"], \"pick_probability\": 0.75, \"reason\": \"Two opposing players jump and contact the ball simultaneously at the net (joust) after a multi-contact rally, a rare highlight-worthy moment.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "joust",
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.75,
+   "reason": "Two opposing players jump and contact the ball simultaneously at the net (joust) after a multi-contact rally, a rare highlight-worthy moment.",
+   "status": "ok"
+  },
+  {
+   "label": "C1864",
+   "duration_s": 9.5,
+   "frame_times": [
+    0.48,
+    1.09,
+    2.14,
+    2.6,
+    2.8,
+    5.9,
+    7.1,
+    9.03
+   ],
+   "n_frames": 8,
+   "cost": 0.016582,
+   "tokens_in": 7896,
+   "tokens_out": 79,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Extended multi-contact rally that ends routinely with a set/attack, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Extended multi-contact rally that ends routinely with a set/attack, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1866",
+   "duration_s": 10.0,
+   "frame_times": [
+    0.5,
+    1.15,
+    2.25,
+    3.4,
+    3.7,
+    4.3,
+    4.5,
+    9.5
+   ],
+   "n_frames": 8,
+   "cost": 0.016502,
+   "tokens_in": 7896,
+   "tokens_out": 71,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve-pass-set sequence with no standout highlight moment\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve-pass-set sequence with no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1867",
+   "duration_s": 9.5,
+   "frame_times": [
+    0.48,
+    1.09,
+    2.14,
+    3.18,
+    5.0,
+    5.3,
+    7.3,
+    9.03
+   ],
+   "n_frames": 8,
+   "cost": 0.016572,
+   "tokens_in": 7896,
+   "tokens_out": 78,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine serve-to-rally sequence with no standout skill moment, unlikely to be picked for the reel\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine serve-to-rally sequence with no standout skill moment, unlikely to be picked for the reel",
+   "status": "ok"
+  },
+  {
+   "label": "C1869",
+   "duration_s": 7.5,
+   "frame_times": [
+    0.38,
+    0.87,
+    1.69,
+    2.0,
+    2.2,
+    2.4,
+    2.6,
+    7.12
+   ],
+   "n_frames": 8,
+   "cost": 0.016532,
+   "tokens_in": 7896,
+   "tokens_out": 74,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine serve, pass, set, and rally sequence with no standout skill, error, or story moment.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine serve, pass, set, and rally sequence with no standout skill, error, or story moment.",
+   "status": "ok"
+  },
+  {
+   "label": "C1870",
+   "duration_s": 6.0,
+   "frame_times": [
+    0.1,
+    0.3,
+    1.03,
+    2.02,
+    3.0,
+    3.98,
+    4.97,
+    5.7
+   ],
+   "n_frames": 8,
+   "cost": 0.016532,
+   "tokens_in": 7896,
+   "tokens_out": 74,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine pass-set-kill sequence ending in a walk-off, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine pass-set-kill sequence ending in a walk-off, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1871",
+   "duration_s": 24.1,
+   "frame_times": [
+    0.7,
+    1.21,
+    4.05,
+    8.05,
+    12.05,
+    16.05,
+    20.05,
+    22.89
+   ],
+   "n_frames": 8,
+   "cost": 0.016462,
+   "tokens_in": 7896,
+   "tokens_out": 67,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"camera_issues\", \"unusable\"], \"pick_probability\": 0.02, \"reason\": \"Camera dropped/pointed at ground for nearly the whole clip, action not visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "camera_issues",
+    "unusable"
+   ],
+   "pick_probability": 0.02,
+   "reason": "Camera dropped/pointed at ground for nearly the whole clip, action not visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1872",
+   "duration_s": 5.5,
+   "frame_times": [
+    0.28,
+    0.65,
+    1.3,
+    1.5,
+    1.85,
+    2.75,
+    4.1,
+    5.22
+   ],
+   "n_frames": 8,
+   "cost": 0.016522,
+   "tokens_in": 7896,
+   "tokens_out": 73,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine pass-set-kill rally sequence, no rare or highlight-worthy moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine pass-set-kill rally sequence, no rare or highlight-worthy moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1873",
+   "duration_s": 9.5,
+   "frame_times": [
+    0.48,
+    1.09,
+    2.8,
+    3.0,
+    5.6,
+    6.5,
+    6.7,
+    9.03
+   ],
+   "n_frames": 8,
+   "cost": 0.016752,
+   "tokens_in": 7896,
+   "tokens_out": 96,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"celebration\", \"clean_camera\"], \"pick_probability\": 0.25, \"reason\": \"Standard pass-set-attack rally ending in a point with players hugging/celebrating, but no rare highlight moment like a block, ace, or dig.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "celebration",
+    "clean_camera"
+   ],
+   "pick_probability": 0.25,
+   "reason": "Standard pass-set-attack rally ending in a point with players hugging/celebrating, but no rare highlight moment like a block, ace, or dig.",
+   "status": "ok"
+  },
+  {
+   "label": "C1875",
+   "duration_s": 19.1,
+   "frame_times": [
+    0.96,
+    2.5,
+    2.8,
+    3.0,
+    5.9,
+    6.1,
+    7.5,
+    18.14
+   ],
+   "n_frames": 8,
+   "cost": 0.016522,
+   "tokens_in": 7896,
+   "tokens_out": 73,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"clean_camera\"], \"pick_probability\": 0.25, \"reason\": \"Extended multi-exchange rally with clean framing, but no standout skill moment or clear point outcome shown\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.25,
+   "reason": "Extended multi-exchange rally with clean framing, but no standout skill moment or clear point outcome shown",
+   "status": "ok"
+  },
+  {
+   "label": "C1877",
+   "duration_s": 15.5,
+   "frame_times": [
+    0.78,
+    3.2,
+    3.5,
+    3.7,
+    8.1,
+    8.3,
+    8.6,
+    14.72
+   ],
+   "n_frames": 8,
+   "cost": 0.016492,
+   "tokens_in": 7896,
+   "tokens_out": 70,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine pass-set-kill exchange with no standout skill, error, or story moment.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine pass-set-kill exchange with no standout skill, error, or story moment.",
+   "status": "ok"
+  },
+  {
+   "label": "C1878",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.43,
+    0.98,
+    4.0,
+    4.3,
+    4.6,
+    6.4,
+    6.6,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.016422,
+   "tokens_in": 7896,
+   "tokens_out": 63,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"clean_camera\"], \"pick_probability\": 0.25, \"reason\": \"Extended multi-contact rally with clean camera but no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.25,
+   "reason": "Extended multi-contact rally with clean camera but no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1879",
+   "duration_s": 17.1,
+   "frame_times": [
+    0.86,
+    5.7,
+    9.6,
+    10.0,
+    10.4,
+    13.5,
+    16.25,
+    17.0
+   ],
+   "n_frames": 8,
+   "cost": 0.016522,
+   "tokens_in": 7896,
+   "tokens_out": 73,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine serve-pass-set sequence with clean stable camera, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine serve-pass-set sequence with clean stable camera, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1884",
+   "duration_s": 10.5,
+   "frame_times": [
+    0.53,
+    1.21,
+    1.6,
+    2.4,
+    3.0,
+    3.3,
+    3.52,
+    9.97
+   ],
+   "n_frames": 8,
+   "cost": 0.016782,
+   "tokens_in": 7896,
+   "tokens_out": 99,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"ace_serve\", \"service_error\"], \"pick_probability\": 0.15, \"reason\": \"Looks like a routine jump serve with the ball landing on the opponent's side untouched, but plain and undramatic - possibly a service error given ball trajectory near sideline\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "ace_serve",
+    "service_error"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Looks like a routine jump serve with the ball landing on the opponent's side untouched, but plain and undramatic - possibly a service error given ball trajectory near sideline",
+   "status": "ok"
+  },
+  {
+   "label": "C1888",
+   "duration_s": 9.5,
+   "frame_times": [
+    0.48,
+    1.09,
+    2.14,
+    3.3,
+    6.9,
+    7.7,
+    8.0,
+    9.03
+   ],
+   "n_frames": 8,
+   "cost": 0.016472,
+   "tokens_in": 7896,
+   "tokens_out": 68,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"camera_issues\", \"compilation_cut\"], \"pick_probability\": 0.05, \"reason\": \"Distant, static warm-up/rally footage with no clear standout play or story moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "camera_issues",
+    "compilation_cut"
+   ],
+   "pick_probability": 0.05,
+   "reason": "Distant, static warm-up/rally footage with no clear standout play or story moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1889",
+   "duration_s": 12.5,
+   "frame_times": [
+    0.62,
+    3.0,
+    3.2,
+    6.5,
+    9.3,
+    9.5,
+    9.7,
+    11.88
+   ],
+   "n_frames": 8,
+   "cost": 0.016442,
+   "tokens_in": 7896,
+   "tokens_out": 65,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine pass-set sequence with no standout highlight moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine pass-set sequence with no standout highlight moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1891",
+   "duration_s": 6.0,
+   "frame_times": [
+    0.3,
+    0.71,
+    1.36,
+    2.02,
+    2.7,
+    4.1,
+    5.7,
+    5.9
+   ],
+   "n_frames": 8,
+   "cost": 0.019412,
+   "tokens_in": 7896,
+   "tokens_out": 362,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"player_error\", \"point_on_error\", \"clean_camera\"], \"pick_probability\": 0.05, \"reason\": \"Routine pass-set-hit that sails out of bounds, ending in a player chasing the ball down \u2014 a standard error, not reel-worthy.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "player_error",
+    "point_on_error",
+    "clean_camera"
+   ],
+   "pick_probability": 0.05,
+   "reason": "Routine pass-set-hit that sails out of bounds, ending in a player chasing the ball down \u2014 a standard error, not reel-worthy.",
+   "status": "ok"
+  },
+  {
+   "label": "C1892",
+   "duration_s": 2.5,
+   "frame_times": [
+    0.12,
+    0.32,
+    0.53,
+    0.85,
+    1.0,
+    1.49,
+    1.97,
+    2.38
+   ],
+   "n_frames": 8,
+   "cost": 0.016582,
+   "tokens_in": 7896,
+   "tokens_out": 79,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine attack sequence with a block attempt at net, no rare/skillful highlight moment beyond normal play\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine attack sequence with a block attempt at net, no rare/skillful highlight moment beyond normal play",
+   "status": "ok"
+  },
+  {
+   "label": "C1893",
+   "duration_s": 11.5,
+   "frame_times": [
+    0.58,
+    2.5,
+    2.7,
+    2.9,
+    6.3,
+    8.7,
+    10.5,
+    10.92
+   ],
+   "n_frames": 8,
+   "cost": 0.016562,
+   "tokens_in": 7896,
+   "tokens_out": 77,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"block\", \"clean_camera\"], \"pick_probability\": 0.25, \"reason\": \"Extended multi-contact rally with a net block attempt, but no standout highlight moment like an ace or celebration\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "block",
+    "clean_camera"
+   ],
+   "pick_probability": 0.25,
+   "reason": "Extended multi-contact rally with a net block attempt, but no standout highlight moment like an ace or celebration",
+   "status": "ok"
+  },
+  {
+   "label": "C1896",
+   "duration_s": 5.5,
+   "frame_times": [
+    0.28,
+    0.6,
+    0.8,
+    1.0,
+    1.25,
+    1.85,
+    3.6,
+    5.22
+   ],
+   "n_frames": 8,
+   "cost": 0.016522,
+   "tokens_in": 7896,
+   "tokens_out": 73,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine multi-contact rally sequence with clean stable camera, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine multi-contact rally sequence with clean stable camera, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1898",
+   "duration_s": 6.0,
+   "frame_times": [
+    0.3,
+    0.71,
+    1.0,
+    1.3,
+    2.02,
+    2.3,
+    2.67,
+    5.7
+   ],
+   "n_frames": 8,
+   "cost": 0.016522,
+   "tokens_in": 7896,
+   "tokens_out": 73,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine pass-set-kill sequence with clean stable camera, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine pass-set-kill sequence with clean stable camera, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1901",
+   "duration_s": 9.0,
+   "frame_times": [
+    0.45,
+    1.04,
+    1.6,
+    1.8,
+    2.03,
+    2.6,
+    2.8,
+    8.55
+   ],
+   "n_frames": 8,
+   "cost": 0.039334,
+   "tokens_in": 15792,
+   "tokens_out": 775,
+   "attempts": [
+    {
+     "raw": "",
+     "ok": false,
+     "invalid": []
+    },
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Standard pass-set-attack sequence with no standout skill moment, ending in casual walk-off\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": true,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Standard pass-set-attack sequence with no standout skill moment, ending in casual walk-off",
+   "status": "ok"
+  },
+  {
+   "label": "C1902",
+   "duration_s": 10.0,
+   "frame_times": [
+    0.5,
+    1.15,
+    1.7,
+    1.9,
+    5.2,
+    5.5,
+    8.0,
+    9.5
+   ],
+   "n_frames": 8,
+   "cost": 0.016422,
+   "tokens_in": 7896,
+   "tokens_out": 63,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"clean_camera\"], \"pick_probability\": 0.25, \"reason\": \"Looks like a routine multi-exchange rally with no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.25,
+   "reason": "Looks like a routine multi-exchange rally with no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1903",
+   "duration_s": 7.0,
+   "frame_times": [
+    0.35,
+    0.82,
+    1.58,
+    2.35,
+    3.4,
+    3.6,
+    3.8,
+    6.65
+   ],
+   "n_frames": 8,
+   "cost": 0.016592,
+   "tokens_in": 7896,
+   "tokens_out": 80,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine pass-set-kill rally sequence with no standout skill moment, ending in a normal point\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine pass-set-kill rally sequence with no standout skill moment, ending in a normal point",
+   "status": "ok"
+  },
+  {
+   "label": "C1910",
+   "duration_s": 11.0,
+   "frame_times": [
+    0.55,
+    3.5,
+    4.4,
+    4.6,
+    5.1,
+    5.9,
+    10.0,
+    10.45
+   ],
+   "n_frames": 8,
+   "cost": 0.016532,
+   "tokens_in": 7896,
+   "tokens_out": 74,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine serve-receive-set rally with a handshake aftermath, no standout highlight moment.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine serve-receive-set rally with a handshake aftermath, no standout highlight moment.",
+   "status": "ok"
+  },
+  {
+   "label": "C1911",
+   "duration_s": 15.0,
+   "frame_times": [
+    0.75,
+    5.0,
+    5.3,
+    9.3,
+    9.8,
+    10.0,
+    11.7,
+    14.25
+   ],
+   "n_frames": 8,
+   "cost": 0.016502,
+   "tokens_in": 7896,
+   "tokens_out": 71,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine pass-set-attack sequence with clean camera, no standout highlight moment.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine pass-set-attack sequence with clean camera, no standout highlight moment.",
+   "status": "ok"
+  },
+  {
+   "label": "C1912",
+   "duration_s": 11.0,
+   "frame_times": [
+    0.55,
+    5.6,
+    5.8,
+    6.4,
+    6.7,
+    7.4,
+    7.6,
+    10.45
+   ],
+   "n_frames": 8,
+   "cost": 0.020662,
+   "tokens_in": 7896,
+   "tokens_out": 487,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"defensive_play\", \"was_it_in\"], \"pick_probability\": 0.45, \"reason\": \"A diving defensive save near the net followed by players gesturing over a close line call gives it story value worth including.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "defensive_play",
+    "was_it_in"
+   ],
+   "pick_probability": 0.45,
+   "reason": "A diving defensive save near the net followed by players gesturing over a close line call gives it story value worth including.",
+   "status": "ok"
+  },
+  {
+   "label": "C1913",
+   "duration_s": 10.0,
+   "frame_times": [
+    0.5,
+    1.15,
+    2.25,
+    6.4,
+    6.6,
+    7.4,
+    7.9,
+    9.5
+   ],
+   "n_frames": 8,
+   "cost": 0.016512,
+   "tokens_in": 7896,
+   "tokens_out": 72,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine pass-set-kill rally with clean camera, no standout highlight moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine pass-set-kill rally with clean camera, no standout highlight moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1914",
+   "duration_s": 10.5,
+   "frame_times": [
+    0.53,
+    1.21,
+    2.2,
+    2.4,
+    3.6,
+    5.1,
+    9.97,
+    10.4
+   ],
+   "n_frames": 8,
+   "cost": 0.016592,
+   "tokens_in": 7896,
+   "tokens_out": 80,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"player_error\", \"point_on_error\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine multi-exchange rally ending in a player falling/error, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "player_error",
+    "point_on_error",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine multi-exchange rally ending in a player falling/error, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1915",
+   "duration_s": 10.5,
+   "frame_times": [
+    0.53,
+    4.4,
+    4.6,
+    4.9,
+    5.9,
+    6.1,
+    6.5,
+    9.97
+   ],
+   "n_frames": 8,
+   "cost": 0.016642,
+   "tokens_in": 7896,
+   "tokens_out": 85,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"player_error\", \"point_on_error\"], \"pick_probability\": 0.1, \"reason\": \"Ball sails over players and appears to land untouched/out, looking like a routine unforced error rather than a highlight-worthy play\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "player_error",
+    "point_on_error"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Ball sails over players and appears to land untouched/out, looking like a routine unforced error rather than a highlight-worthy play",
+   "status": "ok"
+  },
+  {
+   "label": "C1916",
+   "duration_s": 13.0,
+   "frame_times": [
+    0.65,
+    2.0,
+    2.2,
+    3.2,
+    9.1,
+    9.7,
+    12.35,
+    12.9
+   ],
+   "n_frames": 8,
+   "cost": 0.016462,
+   "tokens_in": 7896,
+   "tokens_out": 67,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"ace_serve\", \"celebration\", \"clean_camera\"], \"pick_probability\": 0.55, \"reason\": \"Serve appears to score directly, followed by team celebration at the net\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "ace_serve",
+    "celebration",
+    "clean_camera"
+   ],
+   "pick_probability": 0.55,
+   "reason": "Serve appears to score directly, followed by team celebration at the net",
+   "status": "ok"
+  },
+  {
+   "label": "C1918",
+   "duration_s": 26.6,
+   "frame_times": [
+    1.33,
+    6.7,
+    7.2,
+    8.4,
+    14.5,
+    19.2,
+    20.2,
+    25.27
+   ],
+   "n_frames": 8,
+   "cost": 0.021242,
+   "tokens_in": 7896,
+   "tokens_out": 545,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"clean_camera\"], \"pick_probability\": 0.3, \"reason\": \"Extended multi-exchange rally with routine play and no standout highlight moment, ending in casual player reaction rather than a clear reel-worthy event.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.3,
+   "reason": "Extended multi-exchange rally with routine play and no standout highlight moment, ending in casual player reaction rather than a clear reel-worthy event.",
+   "status": "ok"
+  },
+  {
+   "label": "C1920",
+   "duration_s": 16.0,
+   "frame_times": [
+    0.8,
+    1.1,
+    5.1,
+    11.1,
+    11.4,
+    12.5,
+    15.2,
+    15.9
+   ],
+   "n_frames": 8,
+   "cost": 0.021112,
+   "tokens_in": 7896,
+   "tokens_out": 532,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"clean_camera\"], \"pick_probability\": 0.35, \"reason\": \"Extended multi-exchange rally with stable camera, but no standout skill, error, or celebration to make it a clear highlight.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.35,
+   "reason": "Extended multi-exchange rally with stable camera, but no standout skill, error, or celebration to make it a clear highlight.",
+   "status": "ok"
+  },
+  {
+   "label": "C1921",
+   "duration_s": 20.6,
+   "frame_times": [
+    1.03,
+    4.6,
+    5.0,
+    8.6,
+    12.1,
+    12.4,
+    15.3,
+    19.57
+   ],
+   "n_frames": 8,
+   "cost": 0.016602,
+   "tokens_in": 7896,
+   "tokens_out": 81,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.2, \"reason\": \"Looks like a standard multi-contact rally ending in a routine attack, no standout highlight moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.2,
+   "reason": "Looks like a standard multi-contact rally ending in a routine attack, no standout highlight moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1924",
+   "duration_s": 12.0,
+   "frame_times": [
+    0.6,
+    1.37,
+    4.3,
+    4.5,
+    4.8,
+    5.0,
+    5.3,
+    11.4
+   ],
+   "n_frames": 8,
+   "cost": 0.016622,
+   "tokens_in": 7896,
+   "tokens_out": 83,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"celebration\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve-pass-set sequence ending in a celebratory handshake, not a standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "celebration",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve-pass-set sequence ending in a celebratory handshake, not a standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1925",
+   "duration_s": 5.0,
+   "frame_times": [
+    0.25,
+    0.59,
+    1.14,
+    2.5,
+    3.2,
+    4.1,
+    4.7,
+    4.9
+   ],
+   "n_frames": 8,
+   "cost": 0.016692,
+   "tokens_in": 7896,
+   "tokens_out": 90,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"camera_issues\", \"point_on_error\"], \"pick_probability\": 0.1, \"reason\": \"Routine pass-set-attack sequence ending in a ball-handling error, with camera whipping away to the sideline afterward\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "camera_issues",
+    "point_on_error"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine pass-set-attack sequence ending in a ball-handling error, with camera whipping away to the sideline afterward",
+   "status": "ok"
+  },
+  {
+   "label": "C1926",
+   "duration_s": 5.0,
+   "frame_times": [
+    0.25,
+    0.7,
+    1.14,
+    1.68,
+    2.23,
+    2.77,
+    3.32,
+    4.75
+   ],
+   "n_frames": 8,
+   "cost": 0.016582,
+   "tokens_in": 7896,
+   "tokens_out": 79,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine pass-set-attack sequence ending with players resetting/shaking hands, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine pass-set-attack sequence ending with players resetting/shaking hands, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1927",
+   "duration_s": 11.5,
+   "frame_times": [
+    0.58,
+    3.0,
+    3.8,
+    4.0,
+    8.0,
+    8.2,
+    8.4,
+    10.92
+   ],
+   "n_frames": 8,
+   "cost": 0.016532,
+   "tokens_in": 7896,
+   "tokens_out": 74,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"rally\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine multi-contact rally ending in a handshake, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine multi-contact rally ending in a handshake, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1928",
+   "duration_s": 7.5,
+   "frame_times": [
+    0.38,
+    0.87,
+    1.69,
+    2.0,
+    2.5,
+    3.8,
+    4.0,
+    7.12
+   ],
+   "n_frames": 8,
+   "cost": 0.016582,
+   "tokens_in": 7896,
+   "tokens_out": 79,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard pass-set-attack rally sequence with no standout defensive save, block, or scoring highlight visible.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard pass-set-attack rally sequence with no standout defensive save, block, or scoring highlight visible.",
+   "status": "ok"
+  },
+  {
+   "label": "C1929",
+   "duration_s": 9.0,
+   "frame_times": [
+    0.45,
+    1.04,
+    2.03,
+    2.9,
+    3.1,
+    3.4,
+    7.1,
+    8.55
+   ],
+   "n_frames": 8,
+   "cost": 0.016532,
+   "tokens_in": 7896,
+   "tokens_out": 74,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine multi-contact rally with no standout skill, defensive save, or scoring moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine multi-contact rally with no standout skill, defensive save, or scoring moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1932",
+   "duration_s": 9.5,
+   "frame_times": [
+    0.48,
+    1.09,
+    4.3,
+    5.3,
+    6.4,
+    6.7,
+    7.9,
+    9.03
+   ],
+   "n_frames": 8,
+   "cost": 0.016462,
+   "tokens_in": 7896,
+   "tokens_out": 67,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"clean_camera\"], \"pick_probability\": 0.25, \"reason\": \"Extended multi-exchange rally with several crossings, but no standout highlight moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.25,
+   "reason": "Extended multi-exchange rally with several crossings, but no standout highlight moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1935",
+   "duration_s": 15.5,
+   "frame_times": [
+    0.78,
+    2.4,
+    2.7,
+    3.3,
+    10.0,
+    10.6,
+    13.3,
+    14.72
+   ],
+   "n_frames": 8,
+   "cost": 0.020332,
+   "tokens_in": 7896,
+   "tokens_out": 454,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"defensive_play\", \"broken_play\", \"clean_camera\"], \"pick_probability\": 0.68, \"reason\": \"Extended multi-exchange rally with a diving dig and scramble near the net, not a routine pass-set-kill\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "defensive_play",
+    "broken_play",
+    "clean_camera"
+   ],
+   "pick_probability": 0.68,
+   "reason": "Extended multi-exchange rally with a diving dig and scramble near the net, not a routine pass-set-kill",
+   "status": "ok"
+  },
+  {
+   "label": "C1938",
+   "duration_s": 10.5,
+   "frame_times": [
+    0.53,
+    1.21,
+    2.36,
+    3.2,
+    3.4,
+    3.7,
+    6.4,
+    9.97
+   ],
+   "n_frames": 8,
+   "cost": 0.016432,
+   "tokens_in": 7896,
+   "tokens_out": 64,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve and rally exchange with no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve and rally exchange with no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1941",
+   "duration_s": 8.0,
+   "frame_times": [
+    0.4,
+    0.93,
+    1.3,
+    1.6,
+    1.81,
+    4.8,
+    5.5,
+    7.6
+   ],
+   "n_frames": 8,
+   "cost": 0.016532,
+   "tokens_in": 7896,
+   "tokens_out": 74,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard serve-pass-set-attack sequence with clean framing, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard serve-pass-set-attack sequence with clean framing, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1943",
+   "duration_s": 8.0,
+   "frame_times": [
+    0.4,
+    0.93,
+    1.6,
+    1.8,
+    2.1,
+    2.3,
+    2.5,
+    7.6
+   ],
+   "n_frames": 8,
+   "cost": 0.016572,
+   "tokens_in": 7896,
+   "tokens_out": 78,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine serve-receive-set-return sequence with no standout highlight moment, ending in casual aftermath.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine serve-receive-set-return sequence with no standout highlight moment, ending in casual aftermath.",
+   "status": "ok"
+  },
+  {
+   "label": "C1946",
+   "duration_s": 9.5,
+   "frame_times": [
+    0.48,
+    1.09,
+    1.8,
+    2.0,
+    2.9,
+    3.18,
+    6.0,
+    9.03
+   ],
+   "n_frames": 8,
+   "cost": 0.016502,
+   "tokens_in": 7896,
+   "tokens_out": 71,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine pass-set-kill sequence with clean camera, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine pass-set-kill sequence with clean camera, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1949",
+   "duration_s": 12.5,
+   "frame_times": [
+    0.62,
+    3.8,
+    5.0,
+    6.3,
+    6.5,
+    7.6,
+    9.3,
+    11.88
+   ],
+   "n_frames": 8,
+   "cost": 0.016562,
+   "tokens_in": 7896,
+   "tokens_out": 77,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.2, \"reason\": \"Standard multi-contact rally with clean ending and handshakes, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.2,
+   "reason": "Standard multi-contact rally with clean ending and handshakes, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1953",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.43,
+    0.98,
+    2.2,
+    2.9,
+    3.9,
+    4.2,
+    4.9,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.016592,
+   "tokens_in": 7896,
+   "tokens_out": 80,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"pass_set_kill\", \"celebration\"], \"pick_probability\": 0.25, \"reason\": \"Standard multi-contact rally ending in a routine attack and casual celebration, not a rare highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "pass_set_kill",
+    "celebration"
+   ],
+   "pick_probability": 0.25,
+   "reason": "Standard multi-contact rally ending in a routine attack and casual celebration, not a rare highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1954",
+   "duration_s": 7.0,
+   "frame_times": [
+    0.1,
+    0.35,
+    0.82,
+    1.8,
+    2.0,
+    2.2,
+    5.9,
+    6.65
+   ],
+   "n_frames": 8,
+   "cost": 0.016542,
+   "tokens_in": 7896,
+   "tokens_out": 75,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve-pass-set rally sequence ending in a normal point, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve-pass-set rally sequence ending in a normal point, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1955",
+   "duration_s": 16.0,
+   "frame_times": [
+    0.8,
+    2.1,
+    2.4,
+    3.4,
+    6.0,
+    6.4,
+    10.8,
+    15.2
+   ],
+   "n_frames": 8,
+   "cost": 0.016532,
+   "tokens_in": 7896,
+   "tokens_out": 74,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine pass-set-kill rally sequence with clean camera, no standout skill or story moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine pass-set-kill rally sequence with clean camera, no standout skill or story moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1956",
+   "duration_s": 11.5,
+   "frame_times": [
+    0.2,
+    0.5,
+    1.2,
+    1.4,
+    2.58,
+    3.85,
+    5.5,
+    10.92
+   ],
+   "n_frames": 8,
+   "cost": 0.016482,
+   "tokens_in": 7896,
+   "tokens_out": 69,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Standard serve into a routine multi-contact rally with no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Standard serve into a routine multi-contact rally with no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1960",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.43,
+    0.98,
+    1.92,
+    2.4,
+    2.6,
+    2.8,
+    4.9,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.016492,
+   "tokens_in": 7896,
+   "tokens_out": 70,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine pass-set-kill exchange over a portable net with no standout skill moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine pass-set-kill exchange over a portable net with no standout skill moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1961",
+   "duration_s": 9.5,
+   "frame_times": [
+    0.1,
+    0.48,
+    0.7,
+    0.9,
+    1.09,
+    1.3,
+    2.14,
+    9.03
+   ],
+   "n_frames": 8,
+   "cost": 0.016602,
+   "tokens_in": 7896,
+   "tokens_out": 81,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve-receive-set-attack sequence with clean camerawork, no standout highlight moment\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve-receive-set-attack sequence with clean camerawork, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1963",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.2,
+    0.43,
+    1.0,
+    1.92,
+    2.85,
+    3.9,
+    5.4,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.016702,
+   "tokens_in": 7896,
+   "tokens_out": 91,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"defensive_play\", \"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.5, \"reason\": \"A diving/reaching defensive save extends the rally into a set-attack sequence, giving a highlight-worthy dig moment.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "defensive_play",
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.5,
+   "reason": "A diving/reaching defensive save extends the rally into a set-attack sequence, giving a highlight-worthy dig moment.",
+   "status": "ok"
+  },
+  {
+   "label": "C1964",
+   "duration_s": 14.5,
+   "frame_times": [
+    0.1,
+    0.73,
+    1.65,
+    5.2,
+    7.4,
+    8.8,
+    9.8,
+    13.77
+   ],
+   "n_frames": 8,
+   "cost": 0.016632,
+   "tokens_in": 7896,
+   "tokens_out": 84,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"rally\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard extended pass-set-attack rally ending in a routine point with players shaking hands, no standout skill moment.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "rally",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard extended pass-set-attack rally ending in a routine point with players shaking hands, no standout skill moment.",
+   "status": "ok"
+  },
+  {
+   "label": "C1965",
+   "duration_s": 8.0,
+   "frame_times": [
+    0.4,
+    0.93,
+    1.8,
+    2.68,
+    4.0,
+    4.2,
+    5.1,
+    7.6
+   ],
+   "n_frames": 8,
+   "cost": 0.016582,
+   "tokens_in": 7896,
+   "tokens_out": 79,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"rally\", \"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard extended rally with pass-set-hit sequences on both sides, no standout highlight moment.\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "rally",
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard extended rally with pass-set-hit sequences on both sides, no standout highlight moment.",
+   "status": "ok"
+  },
+  {
+   "label": "C1966",
+   "duration_s": 11.0,
+   "frame_times": [
+    0.55,
+    1.26,
+    2.47,
+    3.9,
+    4.1,
+    4.4,
+    8.6,
+    10.45
+   ],
+   "n_frames": 8,
+   "cost": 0.016522,
+   "tokens_in": 7896,
+   "tokens_out": 73,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard serve-to-rally sequence ending in a routine point, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard serve-to-rally sequence ending in a routine point, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1968",
+   "duration_s": 18.6,
+   "frame_times": [
+    0.93,
+    5.2,
+    5.5,
+    6.2,
+    9.7,
+    11.9,
+    13.6,
+    17.67
+   ],
+   "n_frames": 8,
+   "cost": 0.016522,
+   "tokens_in": 7896,
+   "tokens_out": 73,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve-to-attack sequence with clean framing, no standout highlight moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve-to-attack sequence with clean framing, no standout highlight moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1969",
+   "duration_s": 8.5,
+   "frame_times": [
+    0.3,
+    0.5,
+    0.7,
+    0.98,
+    1.6,
+    1.92,
+    2.85,
+    8.07
+   ],
+   "n_frames": 8,
+   "cost": 0.016682,
+   "tokens_in": 7896,
+   "tokens_out": 89,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"joust\", \"clean_camera\"], \"pick_probability\": 0.25, \"reason\": \"Standard rally sequence ending in a net-jockeying joust between two players, with fist-bump aftermath rather than big celebration\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "joust",
+    "clean_camera"
+   ],
+   "pick_probability": 0.25,
+   "reason": "Standard rally sequence ending in a net-jockeying joust between two players, with fist-bump aftermath rather than big celebration",
+   "status": "ok"
+  },
+  {
+   "label": "C1971",
+   "duration_s": 6.5,
+   "frame_times": [
+    0.33,
+    0.76,
+    1.47,
+    2.18,
+    2.6,
+    4.2,
+    5.0,
+    6.17
+   ],
+   "n_frames": 8,
+   "cost": 0.016582,
+   "tokens_in": 7896,
+   "tokens_out": 79,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine pass-set-attack sequence with no standout skill moment, ending in a casual regroup\", \"\": \"\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine pass-set-attack sequence with no standout skill moment, ending in a casual regroup",
+   "status": "ok"
+  },
+  {
+   "label": "C1972",
+   "duration_s": 9.5,
+   "frame_times": [
+    0.48,
+    1.09,
+    2.1,
+    2.5,
+    3.7,
+    4.0,
+    7.6,
+    9.03
+   ],
+   "n_frames": 8,
+   "cost": 0.016492,
+   "tokens_in": 7896,
+   "tokens_out": 70,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine serve and rally sequence with no standout skill, error, or story moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine serve and rally sequence with no standout skill, error, or story moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1973",
+   "duration_s": 14.0,
+   "frame_times": [
+    0.7,
+    4.8,
+    5.0,
+    5.5,
+    5.7,
+    8.1,
+    9.3,
+    13.3
+   ],
+   "n_frames": 8,
+   "cost": 0.016572,
+   "tokens_in": 7896,
+   "tokens_out": 78,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve, pass, set, and multi-touch exchange with no standout highlight moment\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve, pass, set, and multi-touch exchange with no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1974",
+   "duration_s": 12.0,
+   "frame_times": [
+    0.2,
+    0.6,
+    1.37,
+    2.69,
+    5.7,
+    6.0,
+    6.2,
+    11.4
+   ],
+   "n_frames": 8,
+   "cost": 0.016572,
+   "tokens_in": 7896,
+   "tokens_out": 78,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.1, \"reason\": \"Routine serve-to-rally sequence with a standard pass/hit exchange, no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.1,
+   "reason": "Routine serve-to-rally sequence with a standard pass/hit exchange, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1975",
+   "duration_s": 11.0,
+   "frame_times": [
+    0.55,
+    1.26,
+    2.47,
+    3.5,
+    3.8,
+    7.5,
+    7.8,
+    10.45
+   ],
+   "n_frames": 8,
+   "cost": 0.016532,
+   "tokens_in": 7896,
+   "tokens_out": 74,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Standard serve-pass-set-attack sequence with no standout highlight moment\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Standard serve-pass-set-attack sequence with no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1976",
+   "duration_s": 9.0,
+   "frame_times": [
+    0.45,
+    1.04,
+    1.2,
+    1.8,
+    2.1,
+    3.02,
+    6.1,
+    8.55
+   ],
+   "n_frames": 8,
+   "cost": 0.016552,
+   "tokens_in": 7896,
+   "tokens_out": 76,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Routine serve-to-attack sequence over the net, no rare or highlight-worthy moment visible\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Routine serve-to-attack sequence over the net, no rare or highlight-worthy moment visible",
+   "status": "ok"
+  },
+  {
+   "label": "C1977",
+   "duration_s": 11.5,
+   "frame_times": [
+    0.58,
+    1.32,
+    2.58,
+    3.0,
+    3.3,
+    3.9,
+    7.3,
+    10.92
+   ],
+   "n_frames": 8,
+   "cost": 0.016572,
+   "tokens_in": 7896,
+   "tokens_out": 78,
+   "attempts": [
+    {
+     "raw": "```json\n{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.12, \"reason\": \"Routine serve leading to a standard pass-set attack sequence, no standout highlight moment\"}\n```",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.12,
+   "reason": "Routine serve leading to a standard pass-set attack sequence, no standout highlight moment",
+   "status": "ok"
+  },
+  {
+   "label": "C1979",
+   "duration_s": 14.0,
+   "frame_times": [
+    0.7,
+    5.1,
+    5.3,
+    5.5,
+    6.1,
+    10.1,
+    10.7,
+    13.3
+   ],
+   "n_frames": 8,
+   "cost": 0.016472,
+   "tokens_in": 7896,
+   "tokens_out": 68,
+   "attempts": [
+    {
+     "raw": "{\"tags\": [\"pass_set_kill\", \"clean_camera\"], \"pick_probability\": 0.15, \"reason\": \"Standard serve into a routine three-contact rally with no standout highlight moment\"}",
+     "ok": true,
+     "invalid": []
+    }
+   ],
+   "invalid_tags": [],
+   "retried": false,
+   "tags": [
+    "pass_set_kill",
+    "clean_camera"
+   ],
+   "pick_probability": 0.15,
+   "reason": "Standard serve into a routine three-contact rally with no standout highlight moment",
+   "status": "ok"
+  }
+ ]
+}

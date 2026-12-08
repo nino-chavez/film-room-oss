@@ -1,0 +1,99 @@
+--- a/yolox/core/trainer.py
++++ b/yolox/core/trainer.py
+@@ -57,11 +57,17 @@
+             "synthetic_lifecycle_probe",
+             False,
+         )
++        self.synthetic_ema_checkpoint_probe = getattr(
++            args,
++            "synthetic_ema_checkpoint_probe",
++            False,
++        )
+         self.probe_mode = (
+             self.synthetic_probe
+             or self.synthetic_coco_probe
+             or self.synthetic_checkpoint_probe
+             or self.synthetic_lifecycle_probe
++            or self.synthetic_ema_checkpoint_probe
+         )
+         if self.probe_mode:
+             if args.fp16:
+@@ -103,13 +109,41 @@
+             ):
+                 raise ValueError(
+                     "lifecycle probe requires exact lifecycle observers"
++                )
++            if self.synthetic_ema_checkpoint_probe and (
++                not callable(
++                    getattr(args, "synthetic_pre_ema_observer", None)
++                )
++                or not callable(
++                    getattr(args, "synthetic_post_ema_observer", None)
++                )
++            ):
++                raise ValueError(
++                    "EMA checkpoint probe requires EMA observers"
++                )
++            if (
++                self.synthetic_ema_checkpoint_probe
++                and (
++                    self.synthetic_probe
++                    or self.synthetic_coco_probe
++                    or self.synthetic_checkpoint_probe
++                    or self.synthetic_lifecycle_probe
+                 )
++            ):
++                raise ValueError("EMA checkpoint probe must be isolated")
+             if (
+                 args.resume
+                 or args.ckpt is not None
+                 or args.cache
+                 or args.occupy
+-                or exp.ema
++                or (
++                    exp.ema
++                    and not self.synthetic_ema_checkpoint_probe
++                )
++                or (
++                    self.synthetic_ema_checkpoint_probe
++                    and not exp.ema
++                )
+                 or exp.save_history_ckpt
+                 or args.logger != "none"
+             ):
+@@ -171,7 +205,10 @@
+             self.before_epoch()
+             self.train_in_iter()
+             self.after_epoch()
+-            if self.synthetic_checkpoint_probe:
++            if (
++                self.synthetic_checkpoint_probe
++                or self.synthetic_ema_checkpoint_probe
++            ):
+                 epoch_observer = getattr(
+                     self.args,
+                     "synthetic_epoch_observer",
+@@ -245,7 +282,11 @@
+                 post_step_observer(self.model, self.optimizer)
+
+         if self.use_model_ema:
++            if self.synthetic_ema_checkpoint_probe:
++                self.args.synthetic_pre_ema_observer(self)
+             self.ema_model.update(self.model)
++            if self.synthetic_ema_checkpoint_probe:
++                self.args.synthetic_post_ema_observer(self)
+
+         lr = self.lr_scheduler.update_lr(self.progress_in_iter + 1)
+         for param_group in self.optimizer.param_groups:
+@@ -286,7 +327,10 @@
+             "synthetic_safe_restore",
+             None,
+         )
+-        if self.synthetic_checkpoint_probe and safe_restore is not None:
++        if (
++            self.synthetic_checkpoint_probe
++            or self.synthetic_ema_checkpoint_probe
++        ) and safe_restore is not None:
+             safe_resume = safe_restore(self, model, self.optimizer)
+             self.start_epoch = safe_resume["start_epoch"]
+             self.exp.synthetic_sampler_start = safe_resume[

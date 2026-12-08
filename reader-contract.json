@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "project": "Cutting Board",
+  "defaults": {
+    "reader": "the video creator operating an event, usually without a technical support person",
+    "job": "move an event from card ingest through review, delivery, and editor handoff without needing to understand the implementation",
+    "assumedKnowledge": [
+      "the event workflow",
+      "basic video editing terms"
+    ],
+    "plainness": "practitioner",
+    "precisionLocks": [
+      "Ingest",
+      "Review",
+      "Deliver",
+      "Handoff",
+      "Library",
+      "Jobs",
+      "Drive",
+      "Premiere",
+      "launchd",
+      "SQLite"
+    ]
+  },
+  "surfaces": [
+    {
+      "name": "operator portal",
+      "renderedRoots": [
+        "apps/portal/dist/index.html",
+        "apps/portal/dist/try/index.html",
+        "apps/portal/dist/operate/index.html"
+      ],
+      "sourceRoots": [
+        "blueprint.yml",
+        "apps/portal/src"
+      ],
+      "allowTerms": [
+        "Instagram",
+        "TikTok",
+        "YouTube Shorts",
+        "FCPXML",
+        "EDL"
+      ],
+      "denyTerms": [
+        {
+          "term": "page bar IS the pipeline",
+          "reason": "an implementation metaphor is doing the work of a task explanation",
+          "replacement": "the console follows four event steps"
+        },
+        {
+          "term": "two-queue surface",
+          "reason": "this is internal migration language",
+          "replacement": "older console"
+        },
+        {
+          "term": "preconditions surfaced",
+          "reason": "this describes the mechanism instead of what the operator sees",
+          "replacement": "the console shows what each step still needs"
+        },
+        {
+          "term": "manifest drift",
+          "reason": "this is an internal diagnosis rather than an operator action",
+          "replacement": "the console flags files that no longer match the event record"
+        },
+        {
+          "term": "substrate facts",
+          "reason": "this is system vocabulary, not the operator's vocabulary",
+          "replacement": "facts the operator confirmed"
+        }
+      ]
+    },
+    {
+      "name": "desktop operator experience",
+      "renderedRoots": [
+        "pipeline/setup.html",
+        "pipeline/app.html",
+        "pipeline/help.html",
+        "pipeline/release-info.html"
+      ],
+      "sourceRoots": [
+        "pipeline/setup.html",
+        "pipeline/app.html",
+        "pipeline/help.html",
+        "pipeline/release-info.html"
+      ],
+      "allowTerms": [
+        "review copies",
+        "visual signal",
+        "story signal",
+        "action hints",
+        "Keep",
+        "Highlight",
+        "Reject",
+        "caption_action",
+        "copy_destination",
+        "ADR-0002"
+      ],
+      "denyTerms": [
+        {
+          "term": "beauty arm",
+          "reason": "an internal score dimension appears before the operator understands the job",
+          "replacement": "visual signal"
+        },
+        {
+          "term": "strongest clips",
+          "reason": "the experimental order is not an editorial quality verdict",
+          "replacement": "analysis order"
+        },
+        {
+          "term": "detector tags",
+          "reason": "an implementation stage obscures the unconfirmed nature of its output",
+          "replacement": "action hints"
+        },
+        {
+          "term": "features",
+          "reason": "the implementation stage name does not explain the operator-visible result",
+          "replacement": "visual scan"
+        },
+        {
+          "term": "scoring",
+          "reason": "the implementation stage name can imply a final judgment",
+          "replacement": "queue order"
+        }
+      ]
+    }
+  ]
+}

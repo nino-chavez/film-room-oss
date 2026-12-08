@@ -1,0 +1,354 @@
+{
+  "_meta": {
+    "model": "models/gemini-3.5-flash",
+    "mode": "video-native",
+    "date": "2026-07-16"
+  },
+  "C1870": {
+    "raw_output": "The video begins with an attacker on the far side jumping to spike a high set. A blocker on the near side jumps to contest the shot at the net, but the attacker successfully spikes the ball past the block to end the rally. The players then walk around the court during the post-play dead time.\n\n```json\n{\"action_tags\": [\"attack\", \"block\", \"rally\", \"dead_time\"], \"rally_complete\": true, \"excitement\": 4, \"craft_score\": 4, \"craft_moment_s\": 1.1, \"best_moment\": \"the spike and block at the net\", \"caption\": \"Rising up for the block at the net.\"}\n```",
+    "parsed": {
+      "action_tags": [
+        "attack",
+        "block",
+        "rally",
+        "dead_time"
+      ],
+      "rally_complete": true,
+      "excitement": 4,
+      "craft_score": 4,
+      "craft_moment_s": 1.1,
+      "best_moment": "the spike and block at the net",
+      "caption": "Rising up for the block at the net."
+    },
+    "wall_seconds": 37.5,
+    "tokens": {
+      "in": 861,
+      "out": 149
+    }
+  },
+  "C1893": {
+    "raw_output": "A player in a light blue tank top serves the ball over the net. On the receiving side, a player in a gray shirt sets the ball overhead to his teammate in patterned shorts, who spikes it. An opposing player in a white jersey attempts to block, but the ball goes past him. A defender in a blue shirt digs the ball, which is then set high by the player in the light blue tank top. The player in the blue shirt jumps and hits the ball back over the net, where it lands on the grass to end the rally.\n\n```json\n{\"action_tags\": [\"serve\", \"receive\", \"set\", \"attack\", \"block\", \"dig\", \"rally\"],\n \"rally_complete\": true,\n \"excitement\": 6,\n \"craft_score\": 6,\n \"craft_moment_s\": 5.5,\n \"best_moment\": \"the spike and block attempt at the net\",\n \"caption\": \"Hustle plays on the grass! Keeping the ball alive for the transition point \ud83c\udfd0\ud83d\udd25\"}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "receive",
+        "set",
+        "attack",
+        "block",
+        "dig",
+        "rally"
+      ],
+      "rally_complete": true,
+      "excitement": 6,
+      "craft_score": 6,
+      "craft_moment_s": 5.5,
+      "best_moment": "the spike and block attempt at the net",
+      "caption": "Hustle plays on the grass! Keeping the ball alive for the transition point \ud83c\udfd0\ud83d\udd25"
+    },
+    "wall_seconds": 22.5,
+    "tokens": {
+      "in": 1395,
+      "out": 221
+    }
+  },
+  "C1898": {
+    "raw_output": "The play begins with a player in a red shirt passing the ball high. A teammate in a grey tank top then executes an overhead set that sends the ball over the net, where it drops untouched on the opponent's side. The players on the near court walk in to high-five and celebrate the point.\n\n```json\n{\"action_tags\": [\"receive\", \"set\", \"rally\", \"celebration\"], \"rally_complete\": true, \"excitement\": 3, \"craft_score\": 4, \"craft_moment_s\": 2.0, \"best_moment\": \"the overhead hand set over the net\", \"caption\": \"Sometimes a well-placed over-set is all you need to find the empty space! \ud83c\udfaf\ud83c\udfd0\"}\n```",
+    "parsed": {
+      "action_tags": [
+        "receive",
+        "set",
+        "rally",
+        "celebration"
+      ],
+      "rally_complete": true,
+      "excitement": 3,
+      "craft_score": 4,
+      "craft_moment_s": 2.0,
+      "best_moment": "the overhead hand set over the net",
+      "caption": "Sometimes a well-placed over-set is all you need to find the empty space! \ud83c\udfaf\ud83c\udfd0"
+    },
+    "wall_seconds": 91.0,
+    "tokens": {
+      "in": 861,
+      "out": 161
+    }
+  },
+  "C1911": {
+    "raw_output": "A player in a white tank top serves the ball over the net. On the receiving side, a shirtless player receives the serve and passes it to his teammate in a grey t-shirt, who sets it high. The shirtless player runs up and spikes the ball, which is met by a two-man block at the net. After the block, a shirtless player attempts a spectacular low kick-save near the net, but the rally ends and the players walk off.\n\n{\"action_tags\": [\"serve\", \"receive\", \"set\", \"attack\", \"block\", \"dig\", \"rally\", \"dead_time\"], \"rally_complete\": true, \"excitement\": 6, \"craft_score\": 7, \"craft_moment_s\": 9.0, \"best_moment\": \"the peak action of the spike and block at the net\", \"caption\": \"Rising high to shut down the spike! \ud83d\udeab\ud83c\udfd0\"}",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "receive",
+        "set",
+        "attack",
+        "block",
+        "dig",
+        "rally",
+        "dead_time"
+      ],
+      "rally_complete": true,
+      "excitement": 6,
+      "craft_score": 7,
+      "craft_moment_s": 9.0,
+      "best_moment": "the peak action of the spike and block at the net",
+      "caption": "Rising high to shut down the spike! \ud83d\udeab\ud83c\udfd0"
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 16.1,
+    "tokens": {
+      "in": 1680,
+      "out": 194
+    }
+  },
+  "C1913": {
+    "raw_output": "The video begins with players preparing on a grass volleyball court with a net dividing the teams. A player on the far side serves the ball high over the net. A player in the foreground wearing patterned shorts drops low to receive and bump the serve. Immediately after the play, the teams walk toward the net to high-five and transition.\n\n```json\n{\n  \"action_tags\": [\"serve\", \"receive\", \"dead_time\", \"celebration\"],\n  \"rally_complete\": true,\n  \"excitement\": 3,\n  \"craft_score\": 3,\n  \"craft_moment_s\": 6.0,\n  \"best_moment\": \"the low-angle bump of the serve receive\",\n  \"caption\": \"Testing the defense with a high serve on the grass courts. \ud83c\udfd0\u2600\ufe0f\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "receive",
+        "dead_time",
+        "celebration"
+      ],
+      "rally_complete": true,
+      "excitement": 3,
+      "craft_score": 3,
+      "craft_moment_s": 6.0,
+      "best_moment": "the low-angle bump of the serve receive",
+      "caption": "Testing the defense with a high serve on the grass courts. \ud83c\udfd0\u2600\ufe0f"
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 11.7,
+    "tokens": {
+      "in": 1225,
+      "out": 180
+    }
+  },
+  "C1918": {
+    "raw_output": "The video features a compilation of several volleyball plays on an outdoor grass court:\n\n1. **0:00 - 0:04**: A serve is received by a player in a white tank top, followed by a set and an attack by a teammate wearing pink shorts.\n2. **0:04 - 0:06**: A player in pink shorts jumps and spikes the ball over the net.\n3. **0:06 - 0:07**: A player in a green tank top dives to the grass to dig the ball.\n4. **0:07 - 0:11**: A player in a white tank top sets the ball for a teammate wearing an Illinois jersey, who jumps and spikes it.\n5. **0:11 - 0:13**: A player in a green tank top sets the ball for a teammate in a white tank top who attacks.\n6. **0:13 - 0:19**: A player in a red shirt spikes the ball after a set by a teammate wearing green.\n7. **0:19 - 0:27**: Players congratulate each other, talk, and celebrate the play.\n\n{\"action_tags\": [\"serve\", \"receive\", \"set\", \"attack\", \"dig\", \"dive\", \"rally\", \"celebration\"], \"rally_complete\": true, \"excitement\": 7, \"craft_score\": 8, \"craft_moment_s\": 10.0, \"best_moment\": \"The player in the Illinois jersey reaching the apex of his jump to spike the ball at 0:10\", \"caption\": \"Spikes, dives, and pure hustle on the grass. \ud83c\udfd0\ud83d\udd25 #grassvolleyball #volleyballlife #verticalsports\"}",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "receive",
+        "set",
+        "attack",
+        "dig",
+        "dive",
+        "rally",
+        "celebration"
+      ],
+      "rally_complete": true,
+      "excitement": 7,
+      "craft_score": 8,
+      "craft_moment_s": 10.0,
+      "best_moment": "The player in the Illinois jersey reaching the apex of his jump to spike the ball at 0:10",
+      "caption": "Spikes, dives, and pure hustle on the grass. \ud83c\udfd0\ud83d\udd25 #grassvolleyball #volleyballlife #verticalsports"
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 16.5,
+    "tokens": {
+      "in": 2761,
+      "out": 378
+    }
+  },
+  "C1921": {
+    "raw_output": "**Play Sequence Description**:\nThe clip features two play sequences from an outdoor grass volleyball match:\n* **First Play (00:00 - 00:10)**: A shirtless player in patterned swim trunks performs a jump serve. On the other side of the net, a player in a white tank top receives the serve. The camera cuts to the net, where a player in a green tank top jumps to attack, met by a blocker in an orange and purple jersey. The ball goes out of play, and a teammate runs to retrieve it.\n* **Second Play (00:11 - 00:20)**: The rally begins with a player in a black t-shirt passing the ball. A player in a white tank top executes a jump set, feeding the player in the green tank top, who spikes the ball over the net. A blocker in the orange and purple jersey (number 9) attempts to block. The play ends, and players walk to the net to discuss the point.\n\n```json\n{\n  \"action_tags\": [\"serve\", \"receive\", \"set\", \"attack\", \"block\", \"dead_time\"],\n  \"rally_complete\": true,\n  \"excitement\": 4,\n  \"craft_score\": 7,\n  \"craft_moment_s\": 14.5,\n  \"best_moment\": \"The jump set and subsequent attack at the net during the second sequence\",\n  \"caption\": \"Rising up for the set \ud83c\udfd0 Elements of a clean transition play. #grassvolleyball #volleyball #vball\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "receive",
+        "set",
+        "attack",
+        "block",
+        "dead_time"
+      ],
+      "rally_complete": true,
+      "excitement": 4,
+      "craft_score": 7,
+      "craft_moment_s": 14.5,
+      "best_moment": "The jump set and subsequent attack at the net during the second sequence",
+      "caption": "Rising up for the set \ud83c\udfd0 Elements of a clean transition play. #grassvolleyball #volleyball #vball"
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 15.1,
+    "tokens": {
+      "in": 2215,
+      "out": 344
+    }
+  },
+  "C1927": {
+    "raw_output": "A shirtless player wearing a red cap serves the ball underhand over the net. On the opposing side, a player receives the serve with a forearm pass, which is then set overhead and sent back over the net. A player in a light blue tank top sets the ball high near the net, allowing the initial server to run up, jump, and spike the ball past an opposing blocker. The play ends with the scoring team celebrating together.\n\n{\"action_tags\": [\"serve\", \"receive\", \"set\", \"attack\", \"block\", \"celebration\"], \"rally_complete\": true, \"excitement\": 6, \"craft_score\": 6, \"craft_moment_s\": 8.5, \"best_moment\": \"The jump spike by the player in the red cap followed by the team celebration.\", \"caption\": \"Perfect teamwork from the serve to the final spike! \ud83c\udfd0\ud83d\udca5\"}",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "receive",
+        "set",
+        "attack",
+        "block",
+        "celebration"
+      ],
+      "rally_complete": true,
+      "excitement": 6,
+      "craft_score": 6,
+      "craft_moment_s": 8.5,
+      "best_moment": "The jump spike by the player in the red cap followed by the team celebration.",
+      "caption": "Perfect teamwork from the serve to the final spike! \ud83c\udfd0\ud83d\udca5"
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 13.7,
+    "tokens": {
+      "in": 1395,
+      "out": 187
+    }
+  },
+  "C1935": {
+    "raw_output": "The play begins with a player in a blue basketball jersey serving a football-shaped ball over the volleyball net. On the receiving side, a player passes the ball, his teammate sets it, and a shirtless player leaps high to spike it back over. The serving team's player in the blue jersey dives to dig the ball, keeping the play alive. His teammate bumps it high, and another teammate pushes it back over the net. The opposing shirtless player jumps extremely high and spikes the ball down. The defender in the blue jersey dives again but cannot reach it as the ball hits the ground, completing the rally. The players then walk around during the ensuing dead time.\n\n```json\n{\"action_tags\": [\"serve\", \"receive\", \"set\", \"attack\", \"dig\", \"dive\", \"rally\", \"dead_time\"],\n \"rally_complete\": true,\n \"excitement\": 8,\n \"craft_score\": 8,\n \"craft_moment_s\": 11.5,\n \"best_moment\": \"The high-flying spike at 11 seconds\",\n \"caption\": \"Grass volleyball with a twist! Insane athleticism and massive hops on this rally. \ud83c\udfd0\ud83d\udd25\"}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "receive",
+        "set",
+        "attack",
+        "dig",
+        "dive",
+        "rally",
+        "dead_time"
+      ],
+      "rally_complete": true,
+      "excitement": 8,
+      "craft_score": 8,
+      "craft_moment_s": 11.5,
+      "best_moment": "The high-flying spike at 11 seconds",
+      "caption": "Grass volleyball with a twist! Insane athleticism and massive hops on this rally. \ud83c\udfd0\ud83d\udd25"
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 13.2,
+    "tokens": {
+      "in": 1759,
+      "out": 253
+    }
+  },
+  "C1943": {
+    "raw_output": "A player in a cap serves the ball over the net. On the receiving side, a player sets the ball high near the net, allowing a teammate to jump and spike it. An opposing player in a green tank top and visor jumps at the net to block the attack.\n\n```json\n{\n  \"action_tags\": [\"serve\", \"set\", \"attack\", \"block\"],\n  \"rally_complete\": true,\n  \"excitement\": 5,\n  \"craft_score\": 6,\n  \"craft_moment_s\": 5.0,\n  \"best_moment\": \"the block at the net\",\n  \"caption\": \"Denied at the net! \ud83d\udeab Great block to close out the play.\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "set",
+        "attack",
+        "block"
+      ],
+      "rally_complete": true,
+      "excitement": 5,
+      "craft_score": 6,
+      "craft_moment_s": 5.0,
+      "best_moment": "the block at the net",
+      "caption": "Denied at the net! \ud83d\udeab Great block to close out the play."
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 10.9,
+    "tokens": {
+      "in": 1043,
+      "out": 160
+    }
+  },
+  "C1955": {
+    "raw_output": "The video shows a grass volleyball rally edited with multiple cuts:\n- **0:00 - 0:01**: A shirtless player on the far side of the net serves the ball.\n- **0:01 - 0:02**: A player on the near side receives the serve.\n- **0:03 - 0:05**: A player in a white tank top sets the ball.\n- **0:05 - 0:07**: A shirtless player in a blue cap jumps and attacks the ball over the net.\n- **0:08 - 0:09**: The player in the blue cap sets the ball high.\n- **0:09 - 0:11**: An attack is made, and a player on the opposing side tries to dig the ball, but it lands on the ground.\n- **0:12 - 0:15**: The rally ends, and the players walk around the court in a post-play transition.\n\n```json\n{\n  \"action_tags\": [\"serve\", \"receive\", \"set\", \"attack\", \"dig\", \"rally\", \"celebration\", \"dead_time\"],\n  \"rally_complete\": true,\n  \"excitement\": 5,\n  \"craft_score\": 3,\n  \"craft_moment_s\": 6.0,\n  \"best_moment\": \"The shirtless player in a blue cap jumping at the net to attack the ball\",\n  \"caption\": \"Trading blows on the grass! \ud83c\udfd0 High-energy rally showing off some great touch and court coverage.\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "receive",
+        "set",
+        "attack",
+        "dig",
+        "rally",
+        "celebration",
+        "dead_time"
+      ],
+      "rally_complete": true,
+      "excitement": 5,
+      "craft_score": 3,
+      "craft_moment_s": 6.0,
+      "best_moment": "The shirtless player in a blue cap jumping at the net to attack the ball",
+      "caption": "Trading blows on the grass! \ud83c\udfd0 High-energy rally showing off some great touch and court coverage."
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 15.0,
+    "tokens": {
+      "in": 1771,
+      "out": 351
+    }
+  },
+  "C1964": {
+    "raw_output": "The play begins with the ball in the air on the near side of the court. A player in a black tank top hits the ball over the net. On the opposing side, a shirtless player receives the ball and passes it to his teammate in a white tank top, who sets it up. Another shirtless teammate then jumps and spikes the ball back over the net. \n\nOn the near side, a player in a grey shirt digs the spike, sending the ball high. A teammate sets the ball back up towards the net. The player in the black tank top jumps to attack, but a shirtless blocker in a light blue cap jumps at the net and successfully blocks the spike, sending the ball straight down onto the near side of the court to end the rally. The blocking team celebrates the point.\n\n{\"action_tags\": [\"receive\", \"set\", \"attack\", \"block\", \"rally\", \"celebration\"], \"rally_complete\": true, \"excitement\": 6, \"craft_score\": 4, \"craft_moment_s\": 9.0, \"best_moment\": \"the stuffed block at the net\", \"caption\": \"Nothing gets past this wall! \ud83d\udeab Massive stuff block to close out the rally.\"}",
+    "parsed": {
+      "action_tags": [
+        "receive",
+        "set",
+        "attack",
+        "block",
+        "rally",
+        "celebration"
+      ],
+      "rally_complete": true,
+      "excitement": 6,
+      "craft_score": 4,
+      "craft_moment_s": 9.0,
+      "best_moment": "the stuffed block at the net",
+      "caption": "Nothing gets past this wall! \ud83d\udeab Massive stuff block to close out the rally."
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 11.5,
+    "tokens": {
+      "in": 1668,
+      "out": 254
+    }
+  },
+  "C1973": {
+    "raw_output": "**Play Sequence Description**:  \nThe clip begins with a player in a grey t-shirt preparing to serve on a grass volleyball court. He tosses the ball up and serves it over the net. On the opposing side, a player receives the ball, and it is quickly returned over the net. A player in a white tank top on the serving side passes the ball to the server, who attempts to play it back over but hits it into the net, ending the rally. The players then walk around as the play becomes dead.\n\n```json\n{\n \"action_tags\": [\"serve\", \"receive\", \"set\", \"rally\", \"dead_time\"],\n \"rally_complete\": true,\n \"excitement\": 3,\n \"craft_score\": 4,\n \"craft_moment_s\": 3.9,\n \"best_moment\": \"the serve contact\",\n \"caption\": \"Classic grass volleyball action under the open sky! \ud83c\udfd0\ud83c\udf31\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "receive",
+        "set",
+        "rally",
+        "dead_time"
+      ],
+      "rally_complete": true,
+      "excitement": 3,
+      "craft_score": 4,
+      "craft_moment_s": 3.9,
+      "best_moment": "the serve contact",
+      "caption": "Classic grass volleyball action under the open sky! \ud83c\udfd0\ud83c\udf31"
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 11.8,
+    "tokens": {
+      "in": 1589,
+      "out": 206
+    }
+  },
+  "C1979": {
+    "raw_output": "The play begins with a shirtless player executing a high, arching skyball serve. On the other side of the net, the opposing team passes the high-falling ball, sets it, and attacks over the net. A defender attempts to dig the hit but shanks the ball out of play, ending the rally. The players then walk toward the net as the play concludes.\n\n```json\n{\n \"action_tags\": [\"serve\", \"receive\", \"set\", \"attack\", \"dig\", \"dead_time\"],\n \"rally_complete\": true,\n \"excitement\": 4,\n \"craft_score\": 8,\n \"craft_moment_s\": 4.5,\n \"best_moment\": \"The cinematic slow-motion serve at the beginning\",\n \"caption\": \"Sending it to the stratosphere \ud83c\udf0c\ud83c\udfd0 #GrassVolleyball #Skyball\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "receive",
+        "set",
+        "attack",
+        "dig",
+        "dead_time"
+      ],
+      "rally_complete": true,
+      "excitement": 4,
+      "craft_score": 8,
+      "craft_moment_s": 4.5,
+      "best_moment": "The cinematic slow-motion serve at the beginning",
+      "caption": "Sending it to the stratosphere \ud83c\udf0c\ud83c\udfd0 #GrassVolleyball #Skyball"
+    },
+    "model": "models/gemini-3.5-flash",
+    "wall_seconds": 12.7,
+    "tokens": {
+      "in": 1589,
+      "out": 187
+    }
+  }
+}

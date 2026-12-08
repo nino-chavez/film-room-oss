@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-07-25",
+  "evidence_kind": "official-source-and-local-toolchain-feasibility-snapshot",
+  "product_revision": "c264a83ca6c3516d55c1711e5ef0cd175f9c4919",
+  "checkpoint_asset_manifest": {
+    "path": "research/vision-models/checkpoint-assets-v2.json",
+    "sha256": "b00d809460ec0d0eb8aaab052a622999f47480323828c9b9cad046a6e4f4ee81",
+    "checkpoint_acceptance_count": 0
+  },
+  "trainer_preflight_manifest": {
+    "path": "research/vision-models/trainer-preflight-v2.json",
+    "sha256": "7316f5174cdc2c30fc6f1e9545d0556d01770c65a695db5c25475ef50f92ab86",
+    "active_candidates": [
+      "d-fine-n",
+      "yolox-tiny"
+    ],
+    "trainer_configuration_emitted": false
+  },
+  "yolox_training_mechanism_index": {
+    "path": "research/vision-models/yolox-training-mechanism-index-v2.json",
+    "sha256": "423677ede7923561111d87061af62b595ac0665436159cca075a5a2cfe8ad02b",
+    "evidence_revision": "a2644bcd64fd3972ac759abc68a331ea00dc5519",
+    "generated_fixture_only": true,
+    "candidate_eligible": false
+  },
+  "dfine_source_provenance_manifest": {
+    "path": "research/vision-models/dfine-source-provenance-v2.json",
+    "sha256": "8277403654c47b5feae042846ac2e33613b4c7f0fc70f9ec0d5de10fa2489fa2",
+    "source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+    "source_git_tree_sha1": "bbe955d3b73f7d8e4e0875571c0040788bd0a869",
+    "full_file_content_map_verified": true
+  },
+  "dfine_synthetic_smoke_receipt": {
+    "path": "research/vision-models/dfine-synthetic-smoke-v2.json",
+    "sha256": "5fd9633d1657a38e907d16ec75cd82dccbffef4652feea8d172c804851051dfe",
+    "product_revision": "c264a83ca6c3516d55c1711e5ef0cd175f9c4919",
+    "harness_revision": "661e380f602607b9f5c08133db10ab7f28d5af5a",
+    "source_provenance_sha256": "8277403654c47b5feae042846ac2e33613b4c7f0fc70f9ec0d5de10fa2489fa2",
+    "result": "random-init-two-class-cpu-forward-and-postprocessing-passed",
+    "model_quality_measured": false
+  },
+  "dfine_coreml_compatibility_receipt": {
+    "path": "research/vision-models/dfine-coreml-compatibility-v2.json",
+    "sha256": "871eb235cddbb33d78c5a16a355af149c4dff967719811d4444de0563afdd2dc",
+    "product_revision": "c264a83ca6c3516d55c1711e5ef0cd175f9c4919",
+    "harness_revision": "e35f34477d29a411a6afbc524c60e9c98df705f2",
+    "source_provenance_sha256": "8277403654c47b5feae042846ac2e33613b4c7f0fc70f9ec0d5de10fa2489fa2",
+    "result": "exact-upstream-deploy-graph-with-output-adapter-coreml-compatibility-contradicted",
+    "artifact_emitted": false
+  },
+  "yolox_source_provenance_manifest": {
+    "path": "research/vision-models/yolox-source-provenance-v2.json",
+    "sha256": "c238274add6dd1b0f9fd0853935af68f9da699be878cffcd650ad3855787941d",
+    "source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+    "source_git_tree_sha1": "af8a2d5d05d6989497f1eae2b4d4290eccbcc1db",
+    "full_file_content_map_verified": true
+  },
+  "yolox_coreml_feasibility_receipt": {
+    "path": "research/vision-models/yolox-coreml-feasibility-v2.json",
+    "sha256": "ce8f685aaf989bd05b30b5831f74aa1960ccdd76fdd7ed35c1fb311f64f071b3",
+    "product_revision": "c264a83ca6c3516d55c1711e5ef0cd175f9c4919",
+    "harness_revision": "52f4b4c2e336102ae9a06a4b1e5fce88d2f9302f",
+    "source_provenance_sha256": "c238274add6dd1b0f9fd0853935af68f9da699be878cffcd650ad3855787941d",
+    "result": "random-init-raw-undecoded-graph-coreml-save-reload-cpu-parity-passed",
+    "retained_artifact_emitted": false
+  },
+  "candidates": [
+    {
+      "id": "create-ml-object-detector",
+      "source_kind": "apple-system-developer-tool",
+      "official_source": "https://developer.apple.com/documentation/createml/mlobjectdetector",
+      "source_license_status": "governed-by-installed-xcode-and-apple-developer-terms",
+      "local_toolchain": {
+        "macos": "26.5.2",
+        "architecture": "arm64",
+        "active_developer_directory": "/Library/Developer/CommandLineTools",
+        "xcode_available": false,
+        "swift": "6.3.3"
+      },
+      "loader_semantics": {
+        "documented_native_coco_input": false,
+        "documented_ignore_or_crowd_semantics": false,
+        "explicit_validation_data_source_required": true
+      },
+      "checkpoint": {
+        "status": "unreviewed-apple-managed-transfer-base",
+        "sha256": null,
+        "license": null,
+        "pretraining_datasets": null
+      },
+      "conversion": {
+        "target": "direct-core-ml-output",
+        "status": "blocked-full-xcode-not-installed"
+      },
+      "eligible": false
+    },
+    {
+      "id": "d-fine-n",
+      "source_kind": "git",
+      "official_source": "https://github.com/Peterande/D-FINE",
+      "source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+      "source_license": "Apache-2.0",
+      "source_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "loader_semantics": {
+        "native_coco": true,
+        "iscrowd_behavior": "filters-crowd-annotations-but-keeps-the-image",
+        "custom_category_behavior": "raw-category-ids-become-training-labels-and-must-be-contiguous-zero-based",
+        "audited_path": "src/data/dataset/coco_dataset.py"
+      },
+      "official_model_record": {
+        "input": "640x640-default-config",
+        "parameters": 4000000,
+        "gflops": 7,
+        "coco_ap_50_95": 42.8,
+        "coco_small_ap_50_95": 22.9,
+        "metric_provenance": "official D-FINE COCO model-zoo checkpoint and final linked training-log evaluation; not a Film Room result",
+        "finest_feature_stride": 16
+      },
+      "checkpoint": {
+        "status": "mechanically-inspected-not-accepted",
+        "release_asset_id": 204585647,
+        "bytes": 15489558,
+        "sha256": "41973938d2784d38a9836990d805b8392855ebf611aba55f0f7add90e110744c",
+        "license": null,
+        "claimed_training_datasets": [
+          "COCO"
+        ],
+        "unresolved_provenance": [
+          "D-FINE checkpoint binary-license scope, training commit, seed, and COCO revision",
+          "PPHGNetV2_B0_stage1.pth license, training recipe, and dataset revision"
+        ],
+        "backbone_stage1_asset": {
+          "release_asset_id": 196046221,
+          "bytes": 7555621,
+          "sha256": "70a372e8cbc59b34c5da2943261ecb633faf304a58e7e05461a27bd8d8b7f3d1",
+          "accepted": false
+        },
+        "accepted": false
+      },
+      "checkpoint_source_compatibility": {
+        "checkpoint_release_repository": "Peterande/storage",
+        "checkpoint_release_tag": "dfinev1.0",
+        "checkpoint_release_tag_commit": "39a3115d4b1183b9035e333e57655f018272ebbe",
+        "reviewed_trainer_source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+        "status": "unproven"
+      },
+      "conversion": {
+        "upstream_onnx_export": true,
+        "core_ml_recipe": false,
+        "status": "contradicted-for-exact-upstream-deploy-graph-with-output-adapter-at-coremltools-9",
+        "compatibility_receipt": "research/vision-models/dfine-coreml-compatibility-v2.json",
+        "compatibility_receipt_sha256": "871eb235cddbb33d78c5a16a355af149c4dff967719811d4444de0563afdd2dc"
+      },
+      "synthetic_compatibility_smoke": {
+        "status": "passed-random-init-cpu-mechanism-only",
+        "python": "3.12.11",
+        "torch": "2.7.1",
+        "torchvision": "0.22.1",
+        "source_git_tree_sha1": "bbe955d3b73f7d8e4e0875571c0040788bd0a869",
+        "source_archive_sha256": "4b34b579e0318fa92e36195af57058f823017d08695862db758365b965697d61",
+        "source_file_count": 150,
+        "source_file_content_map_sha256": "9a5bd279fb6afedddbb1f5935f0b8835cac67a538bed3ea650182c93efaf93eb",
+        "checkpoint_loaded": false,
+        "training_performed": false,
+        "model_quality_measured": false
+      },
+      "eligible": false
+    },
+    {
+      "id": "d-fine-s",
+      "source_kind": "git",
+      "official_source": "https://github.com/Peterande/D-FINE",
+      "source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+      "source_license": "Apache-2.0",
+      "source_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "loader_semantics": {
+        "native_coco": true,
+        "iscrowd_behavior": "filters-crowd-annotations-but-keeps-the-image",
+        "custom_category_behavior": "raw-category-ids-become-training-labels-and-must-be-contiguous-zero-based",
+        "audited_path": "src/data/dataset/coco_dataset.py"
+      },
+      "official_model_record": {
+        "input": "640x640-default-config",
+        "parameters": 10000000,
+        "gflops": 25,
+        "coco_ap_50_95": 48.5,
+        "coco_small_ap_50_95": 29.1,
+        "metric_provenance": "official D-FINE COCO model-zoo checkpoint; architecture evidence only, not the proposed Objects365-to-Film-Room pipeline",
+        "finest_feature_stride": 8,
+        "objects365_custom_transfer_config": "configs/dfine/custom/objects365/dfine_hgnetv2_s_obj2custom.yml",
+        "objects365_head_mapping_status": "not executable for two Film Room classes until a pinned and tested source-row mapping transfers Person 0 and Volleyball 239"
+      },
+      "checkpoint": {
+        "status": "mechanically-inspected-not-accepted",
+        "release_asset_id": 199691543,
+        "bytes": 43301094,
+        "sha256": "b96e35e5aef3dfe4853b76efa7ac8d02179fedcf60f6f3cfb0e69b29399b71a2",
+        "license": null,
+        "claimed_training_datasets": [
+          "Objects365"
+        ],
+        "unresolved_provenance": [
+          "D-FINE checkpoint binary-license scope, training commit, seed, and Objects365 revision",
+          "PPHGNetV2_B0_stage1.pth license, training recipe, and dataset revision",
+          "two-class Person and Volleyball checkpoint-head mapping"
+        ],
+        "backbone_stage1_asset": {
+          "release_asset_id": 196046221,
+          "bytes": 7555621,
+          "sha256": "70a372e8cbc59b34c5da2943261ecb633faf304a58e7e05461a27bd8d8b7f3d1",
+          "accepted": false
+        },
+        "accepted": false
+      },
+      "checkpoint_source_compatibility": {
+        "checkpoint_release_repository": "Peterande/storage",
+        "checkpoint_release_tag": "dfinev1.0",
+        "checkpoint_release_tag_commit": "39a3115d4b1183b9035e333e57655f018272ebbe",
+        "reviewed_trainer_source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+        "status": "unproven"
+      },
+      "conversion": {
+        "upstream_onnx_export": true,
+        "core_ml_recipe": false,
+        "status": "unproven"
+      },
+      "eligible": false
+    },
+    {
+      "id": "yolox-tiny",
+      "source_kind": "git",
+      "official_source": "https://github.com/Megvii-BaseDetection/YOLOX",
+      "source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+      "source_license": "Apache-2.0",
+      "source_license_sha256": "0ec3668d3274bcf29e8a29e9576d5a2cd96fc78d3c5bec4387355a796e5d9088",
+      "loader_semantics": {
+        "native_coco": true,
+        "iscrowd_behavior": "requests-only-noncrowd-annotations-but-keeps-the-image",
+        "audited_path": "yolox/data/datasets/coco.py"
+      },
+      "official_model_record": {
+        "input": "416x416",
+        "parameters": 5060000,
+        "gflops": 6.45,
+        "coco_ap_50_95": 32.8
+      },
+      "checkpoint": {
+        "status": "mechanically-inspected-not-accepted",
+        "release_asset_id": 42725014,
+        "bytes": 40755013,
+        "sha256": "9de513de589ac98bb92d3bca53b5af7b9acfa9b0bacb831f7999d0f7afaee8f0",
+        "license": null,
+        "claimed_training_datasets": [
+          "COCO"
+        ],
+        "unresolved_provenance": [
+          "YOLOX checkpoint binary-license scope, training commit, seed, and COCO revision"
+        ],
+        "accepted": false
+      },
+      "checkpoint_source_compatibility": {
+        "checkpoint_release_repository": "Megvii-BaseDetection/YOLOX",
+        "checkpoint_release_tag": "0.1.1rc0",
+        "checkpoint_release_tag_commit": "e1052df71842031413f6030723c3607b839c80ce",
+        "reviewed_trainer_source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+        "status": "unproven"
+      },
+      "conversion": {
+        "upstream_onnx_export": true,
+        "core_ml_recipe": false,
+        "status": "random-init-raw-undecoded-graph-coreml-save-reload-cpu-parity-passed",
+        "feasibility_receipt": "research/vision-models/yolox-coreml-feasibility-v2.json",
+        "feasibility_receipt_sha256": "ce8f685aaf989bd05b30b5831f74aa1960ccdd76fdd7ed35c1fb311f64f071b3",
+        "decoded_postprocessing_and_trained_weight_parity_status": "unproven"
+      },
+      "synthetic_coreml_feasibility": {
+        "status": "passed-random-init-raw-graph-mechanism-only",
+        "input": "416x416",
+        "raw_output_shape": [
+          1,
+          3549,
+          7
+        ],
+        "coremltools": "9.0",
+        "checkpoint_loaded": false,
+        "training_performed": false,
+        "decoded_detection_parity_measured": false,
+        "performance_budget_measured": false,
+        "model_quality_measured": false,
+        "retained_artifact_emitted": false
+      },
+      "synthetic_training_mechanisms": {
+        "evidence_index": "research/vision-models/yolox-training-mechanism-index-v2.json",
+        "evidence_index_sha256": "423677ede7923561111d87061af62b595ac0665436159cca075a5a2cfe8ad02b",
+        "generated_fixture_only": true,
+        "real_training_performed": false,
+        "model_quality_measured": false
+      },
+      "eligible": false
+    }
+  ],
+  "candidate_eligibility_count": 0,
+  "production_cutover_eligible": false
+}

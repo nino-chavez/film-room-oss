@@ -1,0 +1,136 @@
+{
+  "_meta": {
+    "source": "12-frame contact sheets (4x3 grid, chronological L-R then top-bottom), 1000px",
+    "reader": "Claude (Opus 4.8), frame-read only, no audio/video",
+    "corpus": "14 clips, men's outdoor grass volleyball, 120fps, shallow DoF, multiple adjacent courts",
+    "discipline_note": "Analysis is frame-grounded. Multiple courts in background at shallow depth of field; only foreground-court action was scored. rally_complete is a low-confidence inference from sampled frames (ball trajectory between frames is lost).",
+    "peak_frame_scale": "integer 1-12, reading order",
+    "clip_count": 14
+  },
+  "C1870": {
+    "play_by_play": "Frames 1-4 show the tail of a rally with the ball up near the net and players active around the court. By frames 5-8 the players have spread out and are repositioning with no clear ball contact. Frames 9-12 show players standing and walking near the net, reading as dead time between points. The distant camera and small figures make fine action hard to resolve.",
+    "action_tags": ["rally", "dead_time", "unclear"],
+    "rally_complete": false,
+    "peak_frame": 2,
+    "excitement": 3,
+    "excitement_rationale": "Only the fading tail of a rally is visible before the clip settles into players standing and walking.",
+    "confidence": "low"
+  },
+  "C1893": {
+    "play_by_play": "A player passes near mid-court (frames 1-2) and the ball is played up toward the net (frames 3-4). Frame 6 shows a clean overhead set, and frame 7 shows a jump attack met by a block at the net with the ball crossing over in frame 8. The rally continues with more setting and jumping at the net through frames 9-12.",
+    "action_tags": ["receive", "set", "attack", "block", "rally"],
+    "rally_complete": false,
+    "excitement": 7,
+    "peak_frame": 7,
+    "excitement_rationale": "Clean set-to-spike sequence with a block at the net makes for a watchable rally, but no serve-start or point-end is in-frame so a full point can't be confirmed.",
+    "confidence": "medium"
+  },
+  "C1898": {
+    "play_by_play": "A pass and reception open the sequence (frames 1-2) before a player in red jumps to set/attack at the net (frame 4). Frames 5-7 show another jump set and the ball attacked over the net, and the rally continues (frame 8). It ends with a player holding the ball near the net (frame 12), reading as the point concluding.",
+    "action_tags": ["receive", "set", "attack", "rally", "dead_time"],
+    "rally_complete": true,
+    "peak_frame": 4,
+    "excitement": 6,
+    "excitement_rationale": "Sustained rally with jump sets and an attack over the net, but no diving save or celebration.",
+    "confidence": "medium"
+  },
+  "C1911": {
+    "play_by_play": "Players set up near the net with a ball in hand to open (frames 1-4), suggesting a serve. A pass/bump and continued play follow (frames 5-6), and frame 8 shows a jump attack at the net. Frame 7 shows a player with arms raised (a reach or possible celebration, ambiguous); the clip ends with players standing near the net (frames 11-12).",
+    "action_tags": ["serve", "receive", "attack", "rally", "dead_time"],
+    "rally_complete": true,
+    "peak_frame": 8,
+    "excitement": 5,
+    "excitement_rationale": "A serve-to-attack rally with moderate energy; the one big-gesture frame is ambiguous between a reach and a celebration.",
+    "confidence": "medium"
+  },
+  "C1913": {
+    "play_by_play": "Frames 1-6 are largely static with players standing in position near the net. The ball appears high in the air (frames 7-8), and frame 9 shows a player fully extended in a dive/sprawl on the grass reaching for a dig. Frames 10-12 return to players standing and resetting near the net.",
+    "action_tags": ["dig", "dive", "rally", "dead_time"],
+    "rally_complete": true,
+    "peak_frame": 9,
+    "excitement": 6,
+    "excitement_rationale": "A genuine diving dig is a strong peak moment, though most of the clip is static positioning.",
+    "confidence": "medium"
+  },
+  "C1918": {
+    "play_by_play": "A rally is underway with the ball up near the net (frames 1-3), and frame 4 shows a player in green sprawled on the ground for a diving dig. A jump set follows (frame 5) and frame 7 shows a player spiking at the net with a defender reaching below. The rally continues over the net (frame 8) before players reset and regroup (frames 9-12).",
+    "action_tags": ["set", "attack", "block", "dig", "dive", "rally"],
+    "rally_complete": true,
+    "peak_frame": 7,
+    "excitement": 9,
+    "excitement_rationale": "Packs a diving dig, a jump set, and a clean spike at the net into one sustained rally; short of 10 only because no celebration is in-frame and the frames can't confirm it as the corpus's single most dramatic play.",
+    "confidence": "high"
+  },
+  "C1921": {
+    "play_by_play": "A shirtless player picks up the ball and tosses to serve (frames 1-3), jumping to a serve/attack over the net post in frame 4. Play develops across the court (frames 5-8) and the rally builds to jump sets and attacks at the net (frames 9-12).",
+    "action_tags": ["serve", "receive", "set", "attack", "rally"],
+    "rally_complete": true,
+    "peak_frame": 4,
+    "excitement": 6,
+    "excitement_rationale": "A clear jump serve opens a full point that builds to attacks at the net.",
+    "confidence": "medium"
+  },
+  "C1927": {
+    "play_by_play": "Close foreground frames 1-4 show a capped player holding then releasing a serve. Frames 5-6 show the serve receive with the ball high and a passer in ready position. Frame 10 shows a player leaping high to spike at the net with a blocker's arms up beside him; the clip ends with players resetting near the net (frames 11-12).",
+    "action_tags": ["serve", "receive", "set", "attack", "block", "rally"],
+    "rally_complete": true,
+    "peak_frame": 10,
+    "excitement": 7,
+    "excitement_rationale": "A full point from a clearly framed serve through a high spike met at the net.",
+    "confidence": "high"
+  },
+  "C1935": {
+    "play_by_play": "Early play at the net (frames 1-2) leads to a shirtless player sprawled on the ground for a diving dig in frame 3. A jump set follows (frame 5) and frame 7 shows a second player diving/sprawling for another dig. The long rally continues with more play near the net before resetting (frames 9-12).",
+    "action_tags": ["set", "dig", "dive", "attack", "rally"],
+    "rally_complete": true,
+    "peak_frame": 3,
+    "excitement": 9,
+    "excitement_rationale": "Two separate diving digs in one extended rally make this a strong reel candidate; short of 10 only because no celebration is in-frame and the frames can't confirm it as the corpus's single most dramatic play.",
+    "confidence": "high"
+  },
+  "C1943": {
+    "play_by_play": "A capped player in grey holds the ball and tosses to a jump serve (frames 1-4), sending it over the net. The receiving side passes and sets (frames 5-7) and the rally continues with a jump set at the net in frame 9. Play settles with players repositioning (frames 10-12).",
+    "action_tags": ["serve", "receive", "set", "rally"],
+    "rally_complete": true,
+    "peak_frame": 3,
+    "excitement": 5,
+    "excitement_rationale": "A clean jump serve and orderly set sequence, but no spike, dig, or celebration lands in-frame.",
+    "confidence": "medium"
+  },
+  "C1955": {
+    "play_by_play": "Opening frames show players at the net with the ball served and chased (frames 1-3). Frames 4-5 show a jump set and a player up at the net for an attack or block, and frames 7-8 show more jumping and attacking at the net. The rally winds down with players standing and walking near the net (frames 9-12).",
+    "action_tags": ["serve", "receive", "set", "attack", "block", "rally", "dead_time"],
+    "rally_complete": true,
+    "peak_frame": 8,
+    "excitement": 6,
+    "excitement_rationale": "Multiple jumps and attacks at the net make a lively rally, though no single moment is a standout.",
+    "confidence": "medium"
+  },
+  "C1964": {
+    "play_by_play": "The clip opens mid-rally with a player reaching up under a high ball (frame 1) and jump sets near the net (frames 2, 6-7). Frame 8 shows a player attacking at the net with a defender's arms raised in a block. The rally continues with more play at the net before players reset (frames 9-12).",
+    "action_tags": ["set", "attack", "block", "rally", "dig"],
+    "rally_complete": true,
+    "peak_frame": 8,
+    "excitement": 6,
+    "excitement_rationale": "Continuous setting and an attack-versus-block exchange at the net sustain the rally without a peak highlight.",
+    "confidence": "medium"
+  },
+  "C1973": {
+    "play_by_play": "Close foreground frames 1-4 show a grey-shirted player holding and stepping into a serve. The ball crosses the net and is received (frames 5-7), and frame 8 shows a player in a white tank jumping to set/attack at the net. A net post partially obscures the lower frames; play continues and resets (frames 9-12).",
+    "action_tags": ["serve", "receive", "set", "attack", "rally"],
+    "rally_complete": true,
+    "peak_frame": 8,
+    "excitement": 5,
+    "excitement_rationale": "A full point from serve to a net attack, but a third of the clip is static serve prep and a post blocks part of the action.",
+    "confidence": "medium"
+  },
+  "C1979": {
+    "play_by_play": "Close foreground frames 1-4 show a shirtless player holding the ball and tossing into a jump serve (frame 5). The receiving side passes and plays it up (frames 6-8), and frame 9 shows a jump set at the net. A blurred foreground post obscures the lower frames; the clip ends with players standing near the net (frames 11-12).",
+    "action_tags": ["serve", "receive", "set", "attack", "rally"],
+    "rally_complete": true,
+    "peak_frame": 5,
+    "excitement": 4,
+    "excitement_rationale": "A full point, but a third of the clip is static serve prep and a foreground post obscures much of the rally.",
+    "confidence": "medium"
+  }
+}

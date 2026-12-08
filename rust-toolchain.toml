@@ -1,0 +1,9 @@
+# The Rust toolchain for every cargo build in this repository (Decision 0072).
+#
+# 1.98.0 is the first release whose strip step leaves the Mach-O string pool
+# 8-byte aligned (rust-lang/rust#157750). Older compilers on a macOS 27 SDK host
+# emit proc macros and app binaries that macOS 27's dyld refuses to load.
+[toolchain]
+channel = "1.98.1"
+targets = ["aarch64-apple-darwin", "x86_64-pc-windows-msvc"]
+profile = "minimal"

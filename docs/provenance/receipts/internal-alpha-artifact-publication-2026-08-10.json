@@ -1,0 +1,78 @@
+{
+ "schema": "film-room-internal-alpha-artifact-publication-v1",
+ "published_at_utc": "2026-08-11T06:38:00Z",
+ "authority": {
+  "decision": "decisions/0064-internal-alpha-distribution.md",
+  "scope": "unlisted, public-with-link internal alpha for people the operator invites"
+ },
+ "source": {
+  "revision": "188b017ab7d3e073c267007d8a0689de851db9eb",
+  "tree": "60dfb9d24638884c9c56bc8fb222b93abc70e16b"
+ },
+ "transport": {
+  "bucket": "film-room-beta-kit",
+  "public_base_url": "https://pub-d00a690361b94f6593ee777b13773ba2.r2.dev",
+  "exact_key_absent_before_upload": true,
+  "client_no_overwrite_mode": true,
+  "older_objects_overwritten": false,
+  "server_atomic_conditional_creation_claimed": false
+ },
+ "artifacts": [
+  {
+   "platform": "macos-arm64",
+   "filename": "Film-Room-0.1.0-arm64-signed-notarized.dmg",
+   "byte_count": 559705065,
+   "sha256": "8468210c8a525543b04324bd7108bbe1463666814cefa31cfdb1a703a8a3e012",
+   "source_revision": "ee46629838cef3a019cc90413b34bfbc98e64708",
+   "candidate_receipt": "docs/provenance/receipts/macos-signed-notarized-2026-08-10.json",
+   "candidate_receipt_sha256": "ad638cb60c33d786bcaed45c51072e22ccb0bb2a2d85a6619e3052f3bb876aea",
+   "signing": "Developer ID signed; Apple notarization accepted; app and DMG stapled",
+   "r2_key": "releases/0.1.0/e4001db8/Film-Room-0.1.0-arm64-signed-notarized.dmg",
+   "public_url": "https://pub-d00a690361b94f6593ee777b13773ba2.r2.dev/releases/0.1.0/8468210c/Film-Room-0.1.0-arm64-signed-notarized.dmg",
+   "authenticated_metadata": {
+    "byte_count": 559705065,
+    "content_type": "application/x-apple-diskimage"
+   },
+   "authenticated_full_readback_sha256": "8468210c8a525543b04324bd7108bbe1463666814cefa31cfdb1a703a8a3e012",
+   "public_response": {
+    "status": 200,
+    "content_type": "application/x-apple-diskimage",
+    "content_length": 559705065,
+    "accept_ranges": "bytes",
+    "etag": "6d842bfe92e6e3f1d14f973dbef8d518-9"
+   },
+   "public_full_readback_sha256": "8468210c8a525543b04324bd7108bbe1463666814cefa31cfdb1a703a8a3e012",
+   "candidate_receipt_path": "docs/provenance/receipts/macos-signed-notarized-2026-08-11.json"
+  },
+  {
+   "platform": "windows-x64",
+   "filename": "Film-Room-0.1.0-x64-setup.exe",
+   "byte_count": 243113645,
+   "sha256": "73ebb4f0189775495cf3c0a3a1b44200d9854d6c0888a671fa90c393efb59876",
+   "source_revision": "ee46629838cef3a019cc90413b34bfbc98e64708",
+   "candidate_receipt": "docs/provenance/receipts/windows-unsigned-w2-2026-08-10.json",
+   "candidate_receipt_sha256": "c0d0d96eb34929474d34794a2161f9bd62500f663b4f67b5e844ff4bdec72e1f",
+   "signing": "unsigned; no Authenticode certificate table",
+   "r2_key": "releases/0.1.0/73ebb4f0/Film-Room-0.1.0-x64-setup.exe",
+   "public_url": "https://pub-d00a690361b94f6593ee777b13773ba2.r2.dev/releases/0.1.0/73ebb4f0/Film-Room-0.1.0-x64-setup.exe",
+   "authenticated_metadata": {
+    "byte_count": 243113645,
+    "content_type": "application/vnd.microsoft.portable-executable"
+   },
+   "authenticated_full_readback_sha256": "73ebb4f0189775495cf3c0a3a1b44200d9854d6c0888a671fa90c393efb59876",
+   "public_response": {
+    "status": 200,
+    "content_type": "application/vnd.microsoft.portable-executable",
+    "content_length": 243113645,
+    "accept_ranges": "bytes",
+    "content_disposition": "attachment; filename=Film-Room-0.1.0-x64-setup.exe",
+    "etag": "58b799a59193917e312b4627fd327ee0"
+   },
+   "public_full_readback_sha256": "73ebb4f0189775495cf3c0a3a1b44200d9854d6c0888a671fa90c393efb59876"
+  }
+ ],
+ "scope_note": "This proves exact artifact transport and the stated Mac signing/notarization facts. It does not promise support or claim a general public launch. The Windows installer is deliberately identified as unsigned.",
+ "supersedes": [
+  "the 2026-08-10 macOS artifact at e4001db8 \u2014 replaced by the AGPL-correct build"
+ ]
+}

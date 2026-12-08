@@ -1,0 +1,5 @@
+{
+  "_comment": "Brand marks by ROLE (pipeline/club.py): watermark_vertical is the CLUB's co-branded overlay for vertical clips; corner_bug_horizontal is YOUR OWN wordmark for horizontal ones. The setup page copies chosen files into config/brand/ and stores their names \u2014 that copy is what renders read, so a moved original cannot change work already delivered. A full path with separators is honored as given if you would rather point at a live checkout.",
+  "watermark_vertical": "your-club-watermark.png",
+  "corner_bug_horizontal": "your-wordmark.png"
+}

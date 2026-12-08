@@ -1,0 +1,50 @@
+# recipient-safety.yml — executable denylist for this initiative's recipient-safe
+# outputs (Blueprint decisions/05, step 4). Maps each classification the manifest
+# forbids (actor-output.yml → event-delivery-report.projection.forbidden) to
+# concrete detectable patterns. The leakage lint runs these BEFORE issuance:
+#   npm run lint:package   (hard-fail-before-issue; attest only after clean)
+# A classification with no patterns here FAILS the lint — an unexecutable
+# denylist proves nothing.
+
+forbidden_patterns:
+  research/:
+    - 'research/'
+    - 'director-interest'
+    - 'conversation-brief'
+    - 'competitive'
+  decisions/:
+    - 'decisions/'
+    - 'ADR-\d'
+  pricing:
+    - '\$\s?\d{2,}'
+    - 'pricing'
+    - 'price\b'
+    - 'per[- ]event rate'
+    - 'economics'
+  club-identity:                             # the portal (provenance-portal output) never names the club;
+    - '[Cc]lub[ -]?[Oo]ne'                   #   the delivery report is the only club-facing artifact.
+    - 'club-one'                             # Public mirror: the client is aliased (Decision 0065), so
+                                             #   these patterns match the alias, not the real name.
+  negotiation:
+    - 'negotiat'
+    - 'walk[- ]away'
+    - 'concession'
+    - 'what not to claim'
+    - 'leverage'
+  competitor-analysis:                       # named vendors + market-position language. The decision
+    - 'Gipper'                               #   aid may say what the tool does NOT do; it may never
+    - 'BallerTV'                             #   position that against a named competitor.
+    - 'Box ?Out Sports'
+    - 'SportsEngine'
+    - 'TeamSnap'
+    - 'LeagueApps'
+    - 'Hudl'
+    - 'VolleyVideo'
+    - 'Opus ?Clip'
+    - 'market (position|share|gap)'
+    - 'incumbent'
+  player-frames:                             # footage-derived imagery. The delivery report embeds
+    - 'data:image/(jpeg|jpg|png);base64'     #   frames deliberately (private handoff); artifacts that
+    - 'src="/media/'                         #   may be FORWARDED inside a club must carry none, so
+    - 'data/thumbs/'                         #   nobody circulates pictures of minors by accident.
+    - 'data/proxies/'

@@ -1,0 +1,200 @@
+{
+  "candidate": "d-fine-n",
+  "candidate_selected": false,
+  "checkpoint_loaded": false,
+  "configuration": {
+    "backbone_pretrained": false,
+    "check_input_seed": 7102,
+    "checkpoint": null,
+    "class_order": [
+      "person",
+      "volleyball"
+    ],
+    "film_room_custom_model_graph_rewrite_performed": false,
+    "input_dtype": "float32",
+    "input_shape": [
+      1,
+      3,
+      64,
+      64
+    ],
+    "model_seed": 1103,
+    "num_classes": 2,
+    "output_boundary_adapter_scope": "extract pred_logits and pred_boxes from the upstream dictionary as an ordered tensor tuple",
+    "output_boundary_adapter_used": true,
+    "query_count_reduced_for_mechanism_probe": 10,
+    "random_initialization": true,
+    "trace_input_seed": 7101,
+    "trainer_invoked": false,
+    "training_performed": false,
+    "upstream_deploy_transform_applied": true,
+    "upstream_deploy_transform_scope": "upstream-defined module fusion replacement deletion and decoder slicing",
+    "upstream_source_edited": false
+  },
+  "coreml_artifact_available": false,
+  "coreml_conversion": {
+    "artifact_emitted": false,
+    "attempted": true,
+    "captured_model_kind": "TorchScript",
+    "compute_precision": "FLOAT32",
+    "compute_units": "CPU_ONLY",
+    "convert_to": "mlprogram",
+    "coreml_prediction_performed": false,
+    "failure": {
+      "error_message": "only 0-dimensional arrays can be converted to Python scalars",
+      "error_type": "TypeError",
+      "location": "model/encoder/0/0/self_attn/<graph-id>",
+      "op": "int"
+    },
+    "input_dtype": "float32",
+    "input_name": "pixels",
+    "input_shape": [
+      1,
+      3,
+      64,
+      64
+    ],
+    "minimum_deployment_target": "macOS12",
+    "output_dtype": "float32",
+    "output_names": [
+      "pred_logits",
+      "pred_boxes"
+    ],
+    "package_reload_performed": false,
+    "parity_measured": false,
+    "source": "pytorch",
+    "succeeded": false
+  },
+  "dataset_created": false,
+  "environment": {
+    "all_locked_distribution_versions_matched": true,
+    "coremltools": "9.0",
+    "device_used": "cpu",
+    "locked_distribution_count": 53,
+    "machine": "arm64",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.11",
+    "target_machine_enforced": "arm64",
+    "target_system_enforced": "Darwin",
+    "torch": "2.7.0",
+    "torchvision": "0.22.0"
+  },
+  "environment_input_sha256": "416be8eb4c580e793dffce729139cd72a30cd6d0630a332f8e90978853722aa9",
+  "environment_lock_sha256": "078e25f33937b65419511fd14bdb3965a05cbbfcc5bd088ddda25034bf8aaec6",
+  "evidence_kind": "synthetic-random-init-d-fine-n-direct-coreml-compatibility-contradiction-not-model-quality",
+  "guards": {
+    "audited_source_hashes_passed": true,
+    "checkpoint_load_attempt_count": 0,
+    "full_source_tree_hash_passed": true,
+    "network_attempt_count": 0,
+    "offline_environment_flags_set": true,
+    "source_archive_safe_extraction_passed": true
+  },
+  "harness_revision": "e35f34477d29a411a6afbc524c60e9c98df705f2",
+  "inputs": {
+    "check_input_sha256": "ec1ac22d6e3d911a86aabbf43a65bc0cd99bd0829b17e2ac3f48857eb743b296",
+    "trace_and_check_inputs_are_distinct": true,
+    "trace_input_sha256": "cd17e799f6622b1b86f2c528fe4ada84937743a38e811c4329669ceaf9501165"
+  },
+  "model": {
+    "parameter_count": 3723307,
+    "state_dict_sha256": "c144de9e7fb439748498eaba0e41addc6079c2e8598f1b47e812c28c9e7d9983"
+  },
+  "model_quality_measured": false,
+  "packaging_performed": false,
+  "product_revision": "c264a83ca6c3516d55c1711e5ef0cd175f9c4919",
+  "production_cutover_eligible": false,
+  "real_footage_accessed": false,
+  "recorded_at": "2026-07-25",
+  "result": {
+    "coreml_artifact_emitted": false,
+    "coreml_compatibility": "contradicted-for-tested-graph-boundary",
+    "tested_graph_boundary": "exact-upstream-deploy-graph-with-output-tuple-adapter",
+    "torch_export_succeeded": false,
+    "torchscript_capture_succeeded": true,
+    "torchscript_coreml_conversion_succeeded": false
+  },
+  "schema_version": 1,
+  "source_archive_sha256": "4b34b579e0318fa92e36195af57058f823017d08695862db758365b965697d61",
+  "source_file_content_map_sha256": "9a5bd279fb6afedddbb1f5935f0b8835cac67a538bed3ea650182c93efaf93eb",
+  "source_file_count": 150,
+  "source_git_tree_sha1": "bbe955d3b73f7d8e4e0875571c0040788bd0a869",
+  "source_provenance_sha256": "8277403654c47b5feae042846ac2e33613b4c7f0fc70f9ec0d5de10fa2489fa2",
+  "source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+  "torch_export_beta": {
+    "attempted": true,
+    "coreml_conversion_attempted": false,
+    "export_succeeded": false,
+    "failure": {
+      "actual_input_channels": 128,
+      "convolution_weight_shape": [
+        21,
+        21,
+        1,
+        1
+      ],
+      "error_message_excerpt": "weight of size [21, 21, 1, 1], expected input[1, 128, 4, 4] to have 21 channels, but got 128 channels instead",
+      "error_type": "TorchRuntimeError",
+      "expected_input_channels": 21,
+      "input_shape": [
+        1,
+        128,
+        4,
+        4
+      ]
+    },
+    "strict": true
+  },
+  "torchscript": {
+    "capture_path": "torch.jit.trace",
+    "capture_succeeded": true,
+    "check_trace": true,
+    "eager_output_sha256": [
+      "733ab1df67b48b7cd576941413ce04632c9b6c314a1eebcbc4178e171b9063c3",
+      "5e0848f753fd2474740f6a5956f36311d6af8c6cf4256e66a4a7509ac16503c8"
+    ],
+    "eager_to_trace_max_abs": [
+      0.0,
+      0.0
+    ],
+    "graph_aten_int_count": 42,
+    "independent_check_input_count": 1,
+    "raw_output_dtypes": [
+      "torch.float32",
+      "torch.float32"
+    ],
+    "raw_output_names": [
+      "pred_logits",
+      "pred_boxes"
+    ],
+    "raw_output_shapes": [
+      [
+        1,
+        10,
+        2
+      ],
+      [
+        1,
+        10,
+        4
+      ]
+    ],
+    "stable_path_per_apple": true,
+    "strict": true,
+    "trace_output_sha256": [
+      "733ab1df67b48b7cd576941413ce04632c9b6c314a1eebcbc4178e171b9063c3",
+      "5e0848f753fd2474740f6a5956f36311d6af8c6cf4256e66a4a7509ac16503c8"
+    ],
+    "warning_summary": {
+      "categories": [
+        "TracerWarning"
+      ],
+      "count": 62,
+      "unique_messages": [
+        "Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!",
+        "Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!"
+      ]
+    }
+  },
+  "vision_request_performed": false
+}

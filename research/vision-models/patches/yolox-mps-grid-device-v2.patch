@@ -1,0 +1,7 @@
+--- a/yolox/models/yolo_head.py
++++ b/yolox/models/yolo_head.py
+@@ -222,3 +222,3 @@ class YOLOXHead(nn.Module):
+             yv, xv = meshgrid([torch.arange(hsize), torch.arange(wsize)])
+-            grid = torch.stack((xv, yv), 2).view(1, 1, hsize, wsize, 2).type(dtype)
++            grid = torch.stack((xv, yv), 2).view(1, 1, hsize, wsize, 2).type_as(output)
+             self.grids[k] = grid

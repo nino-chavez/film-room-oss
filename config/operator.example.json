@@ -1,0 +1,6 @@
+{
+  "_comment": "Machine-local operator values (portability audit items 3/5/8). Copy to operator.json beside this file and fill in this machine's values; operator.json is gitignored. Every value has a CLI override on the stage that uses it.",
+  "archive_mount_base": "/Users/<you>/Library/CloudStorage/GoogleDrive-<account>/My Drive/<archive-root>",
+  "workbench_dest": "/Users/<you>/<path-to-edit-workbench>",
+  "raw_globs": ["*.MP4", "*.mp4"]
+}

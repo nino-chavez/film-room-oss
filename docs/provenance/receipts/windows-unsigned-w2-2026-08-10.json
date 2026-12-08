@@ -1,0 +1,234 @@
+{
+  "artifact": "film-room-windows-unsigned-w2",
+  "build_scope_attestation": {
+    "basis": "bounded W2 commands and declared build-input contract; not a machine-wide access audit",
+    "human_annotations_used_by_this_workflow": false,
+    "inputs": "repository source plus generated pinned public inputs",
+    "locked_test_opened_by_this_workflow": false,
+    "private_footage_used_by_this_workflow": false,
+    "production_analysis_mutated_by_this_workflow": false
+  },
+  "claims": {
+    "beta_ready": false,
+    "distribution_action_performed": false,
+    "exact_installer_matches_macos_cross_build_contract": true,
+    "external_distribution_state": "not_verified",
+    "native_windows_execution": false,
+    "release_ready": false,
+    "repository_portal_exact_filename_or_sha256_reference_absent": true,
+    "structural_verification_passed": true,
+    "unsigned": true,
+    "windows_supported": false
+  },
+  "evidence_class": "implementation-and-structural-build-evidence",
+  "generated_artifacts": {
+    "ffmpeg_receipt": {
+      "path": "apps/shell/vendor-windows/ffmpeg-bin/BUILD-RECEIPT.json",
+      "sha256": "48056f53a55f81a8b2b5ba00a757d513be1ce94097b7b73a3df05189071119e9"
+    },
+    "ffmpeg_source_manifest": {
+      "path": "apps/shell/legal/dist/ffmpeg-source-windows/SOURCE-MANIFEST.sha256",
+      "sha256": "abd027f07e3d131553c7c69dc14f7a9956a1735c2a4449f97bafd02f67103626",
+      "tree_sha256": "abd027f07e3d131553c7c69dc14f7a9956a1735c2a4449f97bafd02f67103626"
+    },
+    "installer": {
+      "authenticode_certificate_table": false,
+      "bytes": 243113645,
+      "file_classification": "PE32 executable (GUI) Intel 80386, for MS Windows, Nullsoft Installer self-extracting archive",
+      "path": "apps/shell/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/Film Room_0.1.0_x64-setup.exe",
+      "sha256": "73ebb4f0189775495cf3c0a3a1b44200d9854d6c0888a671fa90c393efb59876"
+    },
+    "python_runtime": {
+      "byte_count": 1075636388,
+      "file_count": 21496,
+      "native_pe_file_count": 118,
+      "non_windows_binary_magic_files": 0,
+      "package_versions": {
+        "numpy": "2.5.1",
+        "opencv_python": "5.0.0.93",
+        "pillow": "12.3.0",
+        "pyyaml": "6.0.3",
+        "torch": "2.13.0",
+        "torchvision": "0.28.0",
+        "ultralytics": "8.4.102"
+      },
+      "tree_sha256": "a635e734bd0e497cbd02a84d43c45beee4e52d5e67c428d4464fef2c3d0ae383"
+    },
+    "staged_pipeline": {
+      "file_count": 45,
+      "tree_sha256": "c8366e114dace5eaff59a1d2e490178874dafbab0214521ffb0a98b46fb3f22d"
+    },
+    "vendor_manifest": {
+      "path": "apps/shell/vendor-windows/BUILD-MANIFEST.sha256",
+      "sha256": "6df1fd4a5171959d1dd1c6a963bd6491c859eb91a74fe89236a7e2d345cc6aa0"
+    }
+  },
+  "inputs": {
+    "generated": {
+      "apps/shell/build/WINDOWS-TOOLCHAIN.json": "48ffb4ae77190899fa53cb5552ddbc5e1ab7b1c5c2d48c09a41e181ab3e19476",
+      "apps/shell/legal/dist/ffmpeg-source-windows/SOURCE-MANIFEST.sha256": "abd027f07e3d131553c7c69dc14f7a9956a1735c2a4449f97bafd02f67103626",
+      "apps/shell/vendor-windows/BUILD-MANIFEST.sha256": "6df1fd4a5171959d1dd1c6a963bd6491c859eb91a74fe89236a7e2d345cc6aa0",
+      "apps/shell/vendor-windows/ffmpeg-bin/BUILD-RECEIPT.json": "48056f53a55f81a8b2b5ba00a757d513be1ce94097b7b73a3df05189071119e9"
+    },
+    "release_manifest_schema": "film-room-windows-release-manifest-v2",
+    "release_manifest_sha256": "90d1c67a4f9cd9d80d733f385e081fec9be11a922ff0d5483e4f2dee0da4ae50",
+    "tracked": {
+      "apps/shell/legal/FFMPEG-NOTICE-WINDOWS.md": "a83860fc6cd2b0805ce748d9b702a1986929ea942b228c8397015b0ecea25e9c",
+      "apps/shell/release-profile.yml": "d4cf273c93ef37ff8e42edd9c80376bb25cba65b48c2eeed3efa6efdf7ba3bf4",
+      "apps/shell/scripts/build-ffmpeg-windows.sh": "3b426af0af4ed8c9e16acf35115aa961b056ec01b2e0bfc82de681fab8f6fb0a",
+      "apps/shell/scripts/build-release-windows.sh": "2055ad1fd7a925338d0f6fe545bd7275d1ceb4cc09acb71804ce764fa3f34383",
+      "apps/shell/scripts/fetch-vendor-windows.sh": "b147ede446e8d3f2879e1a2b355962b7a250560eaa4f71693003cf8235d59095",
+      "apps/shell/scripts/print_windows_w2_receipt.py": "730ce736c974acb5f57ca69745e4a3c81bdfc6cf66ad0332cd84f2e01a4d2e13",
+      "apps/shell/scripts/stage-release.py": "75ae396b387b1b9116e20737845815d2ff61a35e222ac4544a61bf6d36f09e63",
+      "apps/shell/scripts/verify-installer-windows.py": "09e37dd7eff1d44f405fa5a4e06c0182d569710dfe5b9825986c070aacec714e",
+      "apps/shell/scripts/verify-windows-sidecars.py": "a2c4410bbc680ccd20c6ae05ff414bfd0b33dd62101d5d618645a3f7aab08748",
+      "apps/shell/scripts/windows_build_lock.py": "a8b43fe5a91013e6ce0cfe0a3d84e60d7777a18c3143930cc697b3f796557e70",
+      "apps/shell/scripts/windows_w2_evidence.py": "8b6e14f153602f7641ff49f248aeea75aab347a7c9c57f0e427c81de81eb6ca2",
+      "apps/shell/scripts/write_windows_release_manifest.py": "5e526f5c17919e7e99a3df86a3231bef1d64b2c52dd3e37162999e899a7b396e",
+      "apps/shell/src-tauri/.gitignore": "b53ee26e6ff1da219b0563333a76d2c9ec19eec713d6ee54e11a1edacb0e9f3d",
+      "apps/shell/src-tauri/Cargo.lock": "1c8df603779ac73c39fc56c2bc12d6f7785415efddc308a1fde312c830cc0edd",
+      "apps/shell/src-tauri/Cargo.toml": "190b36107afd7a7f156974716c3bfc8fad7273ec9f3f0fa309595d19e19395bf",
+      "apps/shell/src-tauri/build.rs": "ad90d57c30d88bc687a5327b68cb430c6ed787b6e02ac967048333e5f0c42838",
+      "apps/shell/src-tauri/capabilities/console-remote.json": "f5c964387709c26ef81ae1cf3140328d7f9a2632da02adce35ede2095eb87f13",
+      "apps/shell/src-tauri/entitlements.plist": "4f44ef86d988fe1a98c8f0194ac3fd02a7f1073fcd31f4dd6bb35685941d508b",
+      "apps/shell/src-tauri/gen/schemas/acl-manifests.json": "89233d1886122b11c42da84e67486578f02708345683554551f275567dcb9cf0",
+      "apps/shell/src-tauri/gen/schemas/capabilities.json": "bb25fc5a91d9089abb44b59054e0afded6d63fc8e2d495d3bcfcc4a9a80d123b",
+      "apps/shell/src-tauri/gen/schemas/desktop-schema.json": "bffa050c4298ea8ff0cfb0b26e73c03da0f81fb147fcfade07b2d68af76b6633",
+      "apps/shell/src-tauri/gen/schemas/macOS-schema.json": "bffa050c4298ea8ff0cfb0b26e73c03da0f81fb147fcfade07b2d68af76b6633",
+      "apps/shell/src-tauri/gen/schemas/windows-schema.json": "bffa050c4298ea8ff0cfb0b26e73c03da0f81fb147fcfade07b2d68af76b6633",
+      "apps/shell/src-tauri/icons/128x128.png": "a656a4e11985bc8bb49f8476c2769f3bde917eb2c67ff1f7b8c087e590523e5a",
+      "apps/shell/src-tauri/icons/128x128@2x.png": "51034b7cbe7ee11e91ab5ff68b4279703d0f3a33e7b3d52255e8a9d947619182",
+      "apps/shell/src-tauri/icons/32x32.png": "6ff3fd454b2f4a94062d49fe860a15299e3dd088d04b8e4cb0a9cadbff24fe91",
+      "apps/shell/src-tauri/icons/64x64.png": "0187a299a3eee2cd0bfa1479dc4d178c1cce6647f9eb2980c3fd34220e894c71",
+      "apps/shell/src-tauri/icons/Square107x107Logo.png": "ed48cdae3265acbb8df44feedafe86d479187eabcb9fb30bf01d727adc710e1e",
+      "apps/shell/src-tauri/icons/Square142x142Logo.png": "2923c39249838c3a23f4a0db552b22d2212bc96fb77cde6d344a7b1ebfdda69f",
+      "apps/shell/src-tauri/icons/Square150x150Logo.png": "11b2423d8375d94492b7303075f4c5eb78d8ebfa7bab066b63e90e5309acb070",
+      "apps/shell/src-tauri/icons/Square284x284Logo.png": "30db4d48fcfbb0d89a47bd4551f8a7238c4ac23df654b57ea405068d0323d844",
+      "apps/shell/src-tauri/icons/Square30x30Logo.png": "a0a3aa9f8f8e704afca0b17bfced4fe1a75265813f8b9636c865c5c163e3b43c",
+      "apps/shell/src-tauri/icons/Square310x310Logo.png": "ff7130a18b6a73ff50cc33b406e1ce29cf54d689dfc9b47b2c9e476955689fdf",
+      "apps/shell/src-tauri/icons/Square44x44Logo.png": "826759cef1d6a16d97c3c63815a936f42e34a1a66155455b47b59ff60f061302",
+      "apps/shell/src-tauri/icons/Square71x71Logo.png": "a7efc71a25d8185135cd103a1f7f613538cb11305ee97a119785a73f7ffc6045",
+      "apps/shell/src-tauri/icons/Square89x89Logo.png": "a0767385db71d01ebec15b17f4765eddceda88603a9c3e65e22b9e6f77db358a",
+      "apps/shell/src-tauri/icons/StoreLogo.png": "bc4f225a639c9747e3d112a4eb41c3a5300fcd58b1f303b095340b6f68ad1502",
+      "apps/shell/src-tauri/icons/icon.icns": "9e7d086d5f03ac238c9b3d4f1c346207d54080182c61dd5babf3842fa49836c7",
+      "apps/shell/src-tauri/icons/icon.ico": "30e67abd70bd72f0d06d30e54df6ea9c078975aa3720b7011ebcc753177442e5",
+      "apps/shell/src-tauri/icons/icon.png": "e8916a0ee31bcfc3f33e128c38e3f0dfbc4f3f18f65a4e07720422a660c62af7",
+      "apps/shell/src-tauri/permissions/autogenerated/close_utility_window.toml": "17d8ceade81e8b09d81614ab0f987ecff4c8d5fca88b3b2732c4327cd8412c52",
+      "apps/shell/src-tauri/permissions/autogenerated/open_utility_window.toml": "dddcd5f313a8d4e9b131591a4c4c2ac3e6e0f0bbe94091ece668c07f069f43fa",
+      "apps/shell/src-tauri/src/main.rs": "3c8df59e6ff25090aae1a8a4477be5a3c66571d15e7d1c08de2c213466ed972f",
+      "apps/shell/src-tauri/tauri.audit.conf.json": "36288204c3ca739de5d0868cad98910f909a8588f202efb3b0a4e8ab07cb2d60",
+      "apps/shell/src-tauri/tauri.conf.json": "7ac801cca7c114a600da1c256db9b258b26069c6214c11ac64fa7e02fb692119",
+      "apps/shell/src-tauri/tauri.windows.conf.json": "90e6dbbd7038f15c3dfd6f1f60576efc1f9596d047bf624c784bf07aa2d2ef7c",
+      "apps/shell/ui/index.html": "ed247a8452daa682aaec4c0b04508674a7780a9b90a8f4d193625124fc36313e",
+      "apps/shell/ui/startup-error.html": "b546544aa6323376b96e8047cba1bdd4df4bd440923c1a63d5ba7421789bc9f3",
+      "docs/terminology.md": "ae3c0445f16161d5a7f583edfc96f2bdc3e378dba987325e8b0dece0a48a476b",
+      "package-lock.json": "c70a856a81ef3d1d908fe147319b7a38bcb332952d9e344acd0a703ed9241593",
+      "package.json": "ce37533bdfb0701cc821c9cfc3c8f9b18166c4c5a90e4d22b5723ceddc98bc80",
+      "packages/design-tokens/css/desktop.css": "21a7f8670b8f4c18bb7816d89eb35d6632a6f74954ce30b587e26b94810a6731",
+      "packages/design-tokens/css/variables.css": "3f37f5ccbf47ad6b5e7deec910fd705d24365d72bc632cb1024a1697528410b5",
+      "pyproject.toml": "c49b58e93e5cdd41d5b6bdb087bcc20c51e7becb391fed3e6ca8a9cf0f77683b",
+      "research/platform-publishing/policy-ledger.yml": "d6c4afcf412dc8190e0b2abd3eed8d8b9372264dc5870914b74d073376dbce5a",
+      "uv.lock": "24a86884d11c2d71af2c670f7f5a9745ae6e1eb6705f74ec466e86dca946c138"
+    }
+  },
+  "open_gates": [
+    "native Windows install and launch",
+    "Windows Python imports",
+    "Windows FFmpeg filters, libx264, and smoke render",
+    "folder picker and process-tree behavior",
+    "Ingest, Review, Deliver, and Handoff workflow encounters",
+    "interruption, recovery, uninstall, and performance",
+    "supported-window, accessibility, and native-feel encounters",
+    "detection-hint disposition and Windows-native model recovery",
+    "Authenticode signing and SmartScreen behavior",
+    "upload, public readback, distribution, and beta compatibility"
+  ],
+  "receipt_created_at_utc": "2026-08-10T20:23:06Z",
+  "schema": "film-room-windows-unsigned-w2-receipt-v1",
+  "source": {
+    "branch": "codex/film-room-internal-alpha-signed-release",
+    "clean": true,
+    "revision": "ee46629838cef3a019cc90413b34bfbc98e64708",
+    "tree": "60dfb9d24638884c9c56bc8fb222b93abc70e16b"
+  },
+  "target": {
+    "architecture": "x86_64",
+    "installer_format": "nsis",
+    "os": "windows",
+    "product_name": "Film Room",
+    "product_version": "0.1.0",
+    "triple": "x86_64-pc-windows-msvc",
+    "unsigned": true
+  },
+  "toolchain": {
+    "manifest_path": "apps/shell/build/WINDOWS-TOOLCHAIN.json",
+    "manifest_sha256": "48ffb4ae77190899fa53cb5552ddbc5e1ab7b1c5c2d48c09a41e181ab3e19476",
+    "record": {
+      "build_contract": {
+        "cargo_lock": "required",
+        "cargo_xwin_cache": "default macOS cache",
+        "signing": "disabled",
+        "tauri_cli_source": "local package-lock",
+        "windows_sdk": "10.0.26100",
+        "xwin_cross_compiler": "clang-cl",
+        "xwin_crt": "14.44.17.14",
+        "xwin_major": "17"
+      },
+      "cargo_xwin_sysroot": {
+        "cache_marker_sha256": "5d3b735b38755067f70680f50034bb48ca21ffe0d01754778f8867ce48bdefb7",
+        "crt": {
+          "byte_count": 335075270,
+          "file_count": 403,
+          "symlink_count": 0,
+          "tree_sha256": "47a67365fc1540330da1378ef41993462f9ebdd1ff67d498458126d560e6cb0b"
+        },
+        "sdk": {
+          "byte_count": 822821967,
+          "file_count": 5713,
+          "symlink_count": 2,
+          "tree_sha256": "d522a35424042a0e89bf310571e449c315d85e13fd120e4d5a1d78e2d14d6d9a"
+        }
+      },
+      "execution_evidence": {
+        "native_windows": "not_attempted",
+        "wine": "not_required_for_installer_build"
+      },
+      "host": {
+        "architecture": "arm64",
+        "os": "Darwin",
+        "os_version": "26.5.2"
+      },
+      "schema": "film-room-windows-toolchain-v1",
+      "source_revision": "ee46629838cef3a019cc90413b34bfbc98e64708",
+      "source_tree": "60dfb9d24638884c9c56bc8fb222b93abc70e16b",
+      "target": "x86_64-pc-windows-msvc",
+      "versions": {
+        "cargo_xwin": "cargo-xwin 0.23.0",
+        "clang_cl": "Homebrew clang version 22.1.8",
+        "lld_link": "Homebrew LLD 22.1.8",
+        "node": "v22.21.1",
+        "npm": "10.9.4",
+        "nsis": "v3.12",
+        "python": "Python 3.14.6",
+        "rust_toolchain": "stable-aarch64-apple-darwin (default)",
+        "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+        "seven_zip": "7-Zip (z) 26.02 (arm64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-06-25",
+        "tauri_cli": "tauri-cli 2.11.2"
+      }
+    }
+  },
+  "verification": {
+    "ffmpeg": {
+      "detail": "structural-only (wine absent; capability + smoke render deferred to a Windows machine \u2014 run docs/launch/windows-build.md \u00a7 On-Windows verification)",
+      "native_windows_execution": "not_attempted",
+      "structural": "passed",
+      "wine_execution": "not_available"
+    },
+    "forbidden_path_and_text_gates": "passed",
+    "installer_verifier": "installer verify: PASS \u2014 45 pipeline files and bytes, 21496 Python runtime files and bytes, 11 FFmpeg source files, receipt hashes, unsigned x86-64 app and NSIS uninstaller, sidecars, exact archive inventory, and legal evidence. Still on-Windows: install run, Python imports, FFmpeg capability, smoke render, analyze benchmark (docs/launch/windows-build.md \u00a7 On-Windows verification).",
+    "native_windows_execution": "not_attempted",
+    "pipeline_paths_and_bytes_match": true,
+    "python_runtime": "full packaged inventory and bytes matched the generated vendor manifest; imports not attempted",
+    "required_sidecars_and_legal_evidence": "present_and_hash_valid"
+  }
+}

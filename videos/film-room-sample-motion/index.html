@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>Film Room sample motion</title>
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+        background: #07111f;
+      }
+
+      body {
+        color: #dde8f5;
+        font-family: Arial, sans-serif;
+      }
+
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 73% 43%, rgba(98, 217, 245, 0.12), transparent 28%),
+          linear-gradient(135deg, #07111f 0%, #0b1b2f 100%);
+      }
+
+      .grainless-grid {
+        position: absolute;
+        inset: 0;
+        opacity: 0.16;
+        background-image:
+          linear-gradient(rgba(98, 217, 245, 0.14) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(98, 217, 245, 0.14) 1px, transparent 1px);
+        background-size: 120px 120px;
+      }
+
+      .meta {
+        position: absolute;
+        top: 92px;
+        right: 138px;
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        color: #62d9f5;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .meta-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ffb547;
+      }
+
+      .court {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+
+      #frm-court-lines {
+        fill: none;
+        stroke: #dde8f5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 4;
+      }
+
+      .court-muted {
+        opacity: 0.42;
+      }
+
+      #frm-approach-path {
+        fill: none;
+        stroke: #62d9f5;
+        stroke-dasharray: 12 20;
+        stroke-linecap: round;
+        stroke-width: 5;
+      }
+
+      #frm-handoff-rail {
+        fill: none;
+        stroke: #62d9f5;
+        stroke-linecap: round;
+        stroke-width: 8;
+      }
+
+      #frm-rail-fill {
+        transform-box: fill-box;
+        transform-origin: left center;
+      }
+
+      .title-block {
+        position: absolute;
+        top: 152px;
+        left: 160px;
+        max-width: 900px;
+      }
+
+      .eyebrow {
+        margin-bottom: 22px;
+        color: #62d9f5;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .word {
+        margin: 0;
+        color: #dde8f5;
+        font-size: 144px;
+        font-weight: 800;
+        letter-spacing: -0.075em;
+        line-height: 0.92;
+      }
+
+      .word-accent {
+        color: #ffb547;
+      }
+
+      .subtitle {
+        max-width: 610px;
+        margin-top: 34px;
+        color: rgba(221, 232, 245, 0.78);
+        font-size: 30px;
+        font-weight: 500;
+        letter-spacing: 0.015em;
+        line-height: 1.3;
+      }
+
+      .review-frame {
+        position: absolute;
+        top: 408px;
+        left: 843px;
+        width: 204px;
+        height: 204px;
+        border: 4px solid #62d9f5;
+        border-radius: 26px;
+      }
+
+      .review-frame::before,
+      .review-frame::after {
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        border-color: #ffb547;
+        content: "";
+      }
+
+      .review-frame::before {
+        top: -12px;
+        left: -12px;
+        border-top: 5px solid;
+        border-left: 5px solid;
+      }
+
+      .review-frame::after {
+        right: -12px;
+        bottom: -12px;
+        border-right: 5px solid;
+        border-bottom: 5px solid;
+      }
+
+      #frm-decision-node {
+        position: absolute;
+        top: 470px;
+        left: 905px;
+        width: 80px;
+        height: 80px;
+        border: 6px solid #ff6174;
+        border-radius: 50%;
+        box-shadow: 0 0 0 18px rgba(255, 97, 116, 0.14);
+      }
+
+      #frm-ball {
+        position: absolute;
+        top: 730px;
+        left: 350px;
+        width: 60px;
+        height: 60px;
+        border: 7px solid #07111f;
+        border-radius: 50%;
+        background: #ffb547;
+        box-shadow: 0 0 0 7px rgba(255, 181, 71, 0.18);
+        will-change: transform;
+      }
+
+      #frm-ball::before,
+      #frm-ball::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 42px;
+        height: 18px;
+        border: 3px solid rgba(7, 17, 31, 0.65);
+        border-radius: 50%;
+        content: "";
+        transform: translate(-50%, -50%) rotate(26deg);
+      }
+
+      #frm-ball::after {
+        transform: translate(-50%, -50%) rotate(-52deg);
+      }
+
+      .decision-tag {
+        position: absolute;
+        top: 590px;
+        left: 862px;
+        color: #ff6174;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .handoff-tag {
+        position: absolute;
+        top: 548px;
+        left: 1510px;
+        color: #62d9f5;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .progress {
+        position: absolute;
+        right: 160px;
+        bottom: 110px;
+        display: flex;
+        gap: 12px;
+      }
+
+      .progress-bar {
+        width: 70px;
+        height: 8px;
+        background: rgba(221, 232, 245, 0.22);
+      }
+
+      .progress-bar.active {
+        background: #62d9f5;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-pzj9" id="stage" data-composition-id="film-room-sample-motion" data-start="0" data-duration="6" data-fps="30" data-width="1920" data-height="1080">
+      <div data-hf-id="hf-j1s6" class="backdrop"></div>
+      <div data-hf-id="hf-cik7" class="grainless-grid"></div>
+      <div data-hf-id="hf-puvz" class="meta"><span data-hf-id="hf-y6kw" class="meta-dot"></span><span data-hf-id="hf-o9fz">Sample clip</span></div>
+
+      <svg data-hf-id="hf-iwal" class="court" viewBox="0 0 1920 1080" aria-hidden="true">
+        <g data-hf-id="hf-e394" id="frm-court-lines">
+          <path data-hf-id="hf-8jha" d="M250 860 L475 300 L1390 300 L1665 860 L250 860 Z" class="court-muted" />
+          <path data-hf-id="hf-5knx" d="M475 300 L720 860" />
+          <path data-hf-id="hf-ed1d" d="M1390 300 L1195 860" />
+          <path data-hf-id="hf-iki3" d="M610 580 L1480 580" />
+          <path data-hf-id="hf-wys2" d="M960 300 L960 860" class="court-muted" />
+        </g>
+        <path data-hf-id="hf-yni1" id="frm-approach-path" d="M380 760 L945 510" />
+        <g data-hf-id="hf-vbdh" id="frm-rail-fill">
+          <path data-hf-id="hf-zt8k" id="frm-handoff-rail" d="M945 510 L1540 510" />
+        </g>
+      </svg>
+
+      <section data-hf-id="hf-o2yl" id="frm-hook-review" class="clip" data-start="0" data-duration="1.8" data-track-index="0">
+        <div data-hf-id="hf-cgbe" class="title-block">
+          <div data-hf-id="hf-79l4" class="eyebrow">One clip. One clear call.</div>
+          <h1 data-hf-id="hf-w6te" id="frm-review-word" class="word">RE<span data-hf-id="hf-5v05" class="word-accent">VIEW</span></h1>
+          <p data-hf-id="hf-nyqe" class="subtitle">Watch the moment once before you decide what happens next.</p>
+        </div>
+      </section>
+
+      <section data-hf-id="hf-q1hn" id="frm-build-pause" class="clip" data-start="1.8" data-duration="1.6" data-track-index="0">
+        <div data-hf-id="hf-1xvi" class="title-block">
+          <div data-hf-id="hf-278z" class="eyebrow">Replay the moment</div>
+          <h1 data-hf-id="hf-m3xi" id="frm-pause-word" class="word">PA<span data-hf-id="hf-4zev" class="word-accent">USE</span></h1>
+          <p data-hf-id="hf-37ff" class="subtitle">Hold the frame at the point that matters.</p>
+        </div>
+        <div data-hf-id="hf-41sg" id="frm-review-frame" class="review-frame"></div>
+      </section>
+
+      <section data-hf-id="hf-b7sb" id="frm-punch-decide" class="clip" data-start="3.4" data-duration="1.4" data-track-index="0">
+        <div data-hf-id="hf-2c6j" class="title-block">
+          <div data-hf-id="hf-98pf" class="eyebrow">Make one operator call</div>
+          <h1 data-hf-id="hf-ezks" id="frm-decide-word" class="word">DE<span data-hf-id="hf-flo7" class="word-accent">CIDE</span></h1>
+          <p data-hf-id="hf-qv86" class="subtitle">Turn the replay into a clear decision.</p>
+        </div>
+        <div data-hf-id="hf-x1ki" id="frm-decision-node"></div>
+        <div data-hf-id="hf-edwl" class="decision-tag">Decision point</div>
+      </section>
+
+      <section data-hf-id="hf-tp56" id="frm-resolve-handoff" class="clip" data-start="4.8" data-duration="1.2" data-track-index="0">
+        <div data-hf-id="hf-2qhk" class="title-block">
+          <div data-hf-id="hf-dj1f" class="eyebrow">Keep the handoff usable</div>
+          <h1 data-hf-id="hf-c4r0" id="frm-handoff-word" class="word">HAND<span data-hf-id="hf-hr81" class="word-accent">OFF</span></h1>
+          <p data-hf-id="hf-dw7z" class="subtitle">Carry the call forward for delivery.</p>
+        </div>
+        <div data-hf-id="hf-ki7w" class="handoff-tag">Ready to deliver</div>
+      </section>
+
+      <div data-hf-id="hf-sdgj" id="frm-ball" aria-hidden="true"></div>
+      <div data-hf-id="hf-po2k" class="progress" aria-hidden="true">
+        <span data-hf-id="hf-s9ez" id="frm-progress-1" class="progress-bar"></span>
+        <span data-hf-id="hf-jlj4" id="frm-progress-2" class="progress-bar"></span>
+        <span data-hf-id="hf-kd6x" id="frm-progress-3" class="progress-bar"></span>
+        <span data-hf-id="hf-bpb2" id="frm-progress-4" class="progress-bar"></span>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#frm-court-lines", { autoAlpha: 0, scale: 0.985 }, { autoAlpha: 0.82, scale: 1, duration: 0.55, ease: "power2.out" }, 0);
+      tl.fromTo("#frm-approach-path", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.32, ease: "power1.out" }, 0.14);
+      tl.fromTo("#frm-review-word", { autoAlpha: 0, x: -48 }, { autoAlpha: 1, x: 0, duration: 0.46, ease: "power3.out" }, 0.16);
+      tl.fromTo("#frm-hook-review .eyebrow, #frm-hook-review .subtitle", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.08, ease: "power2.out" }, 0.26);
+      tl.to("#frm-ball", { x: 565, y: -250, duration: 1.42, ease: "power2.inOut" }, 0.1);
+      tl.to("#frm-progress-1", { backgroundColor: "#62d9f5", duration: 0.16 }, 0.08);
+
+      tl.fromTo("#frm-pause-word", { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.38, ease: "power2.out" }, 1.9);
+      tl.fromTo("#frm-build-pause .eyebrow, #frm-build-pause .subtitle", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.34, stagger: 0.08, ease: "power2.out" }, 1.98);
+      tl.fromTo("#frm-review-frame", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.32, ease: "power3.out" }, 2.06);
+      tl.to("#frm-progress-2", { backgroundColor: "#62d9f5", duration: 0.16 }, 1.84);
+
+      tl.fromTo("#frm-decide-word", { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: "power3.out" }, 3.4);
+      tl.fromTo("#frm-punch-decide .eyebrow, #frm-punch-decide .subtitle, #frm-punch-decide .decision-tag", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.2, stagger: 0.035, ease: "power2.out" }, 3.4);
+      tl.fromTo("#frm-decision-node", { autoAlpha: 0, scale: 0.58 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "back.out(1.8)" }, 3.42);
+      tl.to("#frm-decision-node", { scale: 1.08, duration: 0.24, ease: "power1.inOut", yoyo: true, repeat: 1 }, 3.68);
+      tl.to("#frm-progress-3", { backgroundColor: "#62d9f5", duration: 0.16 }, 3.4);
+
+      tl.fromTo("#frm-handoff-word", { autoAlpha: 0, x: -44 }, { autoAlpha: 1, x: 0, duration: 0.34, ease: "power3.out" }, 4.86);
+      tl.fromTo("#frm-resolve-handoff .eyebrow, #frm-resolve-handoff .subtitle, #frm-resolve-handoff .handoff-tag", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.06, ease: "power2.out" }, 4.96);
+      tl.fromTo("#frm-rail-fill", { autoAlpha: 0, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.46, ease: "power3.out" }, 4.84);
+      tl.to("#frm-ball", { x: 1160, y: -250, duration: 0.72, ease: "power2.inOut" }, 4.84);
+      tl.to("#frm-progress-4", { backgroundColor: "#62d9f5", duration: 0.16 }, 4.84);
+
+      window.__timelines["film-room-sample-motion"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

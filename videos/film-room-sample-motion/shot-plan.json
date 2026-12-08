@@ -1,0 +1,169 @@
+{
+  "category": "kinetic-type",
+  "duration_s": 6,
+  "fps": 30,
+  "canvas": {
+    "w": 1920,
+    "h": 1080,
+    "aspect": "16:9"
+  },
+  "style": "Film Room dark-interface rehearsal: near-black navy field, crisp off-white court geometry, cool-cyan operational rails, and one warm-orange ball-like accent. A single abstract ball travels diagonally across a simplified volleyball court, pauses cleanly at the review point, then its trajectory resolves into a forward handoff rail. No people, logos, footage, UI captures, texture assets, or audio.",
+  "palette": [
+    "#07111F",
+    "#DDE8F5",
+    "#62D9F5",
+    "#FFB547",
+    "#FF6174"
+  ],
+  "font": "Inter",
+  "beats": [15, 60, 108, 150],
+  "export": "mp4",
+  "asset_needs": [],
+  "shot_brief": "A first-time operator sees a ball-like accent cross an abstract volleyball court, then watches the action hold long enough to imply a replayable review moment. The court's route tightens into a single decision node and continues as a delivery rail, while sparse kinetic labels progress from REVIEW to PAUSE to DECIDE to HANDOFF. The dominant motion is one continuous diagonal trajectory that converts from play path to operator handoff, making the product job legible without real footage or a marketing claim.",
+  "content": {
+    "block": "caption-editorial-emphasis",
+    "customize": {
+      "words": [
+        "REVIEW",
+        "PAUSE",
+        "DECIDE",
+        "HANDOFF"
+      ],
+      "emphasis_words": [
+        "REVIEW",
+        "PAUSE",
+        "DECIDE",
+        "HANDOFF"
+      ],
+      "font": "Inter",
+      "palette": {
+        "background": "#07111F",
+        "ink": "#DDE8F5",
+        "rail": "#62D9F5",
+        "ball": "#FFB547",
+        "decision": "#FF6174"
+      },
+      "layout": "Keep the active word in the upper-left title-safe area (160px from the left and top). Draw the abstract court inside the 160px inset frame, leaving the center-right clear for the ball path and the final handoff rail.",
+      "catalog_use": "Add and customize caption-editorial-emphasis for the active word treatment. Hand-author only the abstract SVG court, one circle-like ball accent, review-frame marker, decision node, and route/rail because no catalog block covers that sport-geometry motif.",
+      "motion": "Use word_reveal for REVIEW, hold_breath for PAUSE, scale_pulse for DECIDE, and underline_sweep for HANDOFF. The ball follows one hand-authored deterministic SVG/GSAP path: enter at (380,760), reach and hold at review point (945,510), then depart horizontally along the handoff rail to (1540,510). Do not use particle, glow, noise, random, or shader effects."
+    },
+    "scenes": [
+      {
+        "id": "hook-review",
+        "role": "Hook",
+        "start": 0,
+        "end": 1.8,
+        "text": "REVIEW",
+        "emphasis_words": [
+          "REVIEW"
+        ],
+        "emotion": "focused, immediate",
+        "motion": "Court lines draw on as the warm ball-like accent enters on a diagonal; the word reveals in a precise lateral wipe.",
+        "beats": [15]
+      },
+      {
+        "id": "build-pause",
+        "role": "Build",
+        "start": 1.8,
+        "end": 3.4,
+        "text": "PAUSE",
+        "emphasis_words": [
+          "PAUSE"
+        ],
+        "emotion": "deliberate, inspectable",
+        "motion": "The accent holds at the review point while its trail compresses into a crisp frame marker; the label settles rather than exits.",
+        "beats": [60]
+      },
+      {
+        "id": "punch-decide",
+        "role": "Punch",
+        "start": 3.4,
+        "end": 4.8,
+        "text": "DECIDE",
+        "emphasis_words": [
+          "DECIDE"
+        ],
+        "emotion": "clear, singular",
+        "motion": "A cyan decision node locks onto the held accent with one restrained scale pulse; the court geometry simplifies to one chosen route.",
+        "beats": [108]
+      },
+      {
+        "id": "resolve-handoff",
+        "role": "Resolve",
+        "start": 4.8,
+        "end": 6,
+        "text": "HANDOFF",
+        "emphasis_words": [
+          "HANDOFF"
+        ],
+        "emotion": "confident, usable",
+        "motion": "The chosen route extends into a forward rail and the accent exits along it; preserve the final label and rail as a readable hold.",
+        "beats": [150]
+      }
+    ]
+  },
+  "builder_handoff": {
+    "composition_id": "film-room-sample-motion",
+    "audio": "none",
+    "root": {
+      "id": "stage",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 6,
+      "fps": 30
+    },
+    "timing": {
+      "scene_clips": [
+        {
+          "id": "hook-review",
+          "start_s": 0,
+          "duration_s": 1.8,
+          "track": 0
+        },
+        {
+          "id": "build-pause",
+          "start_s": 1.8,
+          "duration_s": 1.6,
+          "track": 0
+        },
+        {
+          "id": "punch-decide",
+          "start_s": 3.4,
+          "duration_s": 1.4,
+          "track": 0
+        },
+        {
+          "id": "resolve-handoff",
+          "start_s": 4.8,
+          "duration_s": 1.2,
+          "track": 0
+        }
+      ],
+      "proof_times_s": [0.5, 2.4, 3.6, 5.4]
+    },
+    "runtime": {
+      "timeline_count": 1,
+      "paused": true,
+      "register_on": "window.__timelines[\"film-room-sample-motion\"]",
+      "initial_seek_s": 0,
+      "later_entrances": "Use explicit GSAP fromTo on non-clip children with autoAlpha endpoints; never tween clip visibility."
+    },
+    "determinism": {
+      "allowed_inputs": [
+        "inline SVG geometry",
+        "CSS",
+        "GSAP"
+      ],
+      "prohibited": [
+        "external assets",
+        "network fetches",
+        "audio",
+        "Date.now",
+        "Math.random",
+        "timers",
+        "autoplay"
+      ],
+      "font_loading": "Use a project-local Inter WOFF2 if present; otherwise use the installed deterministic sans-serif fallback. Do not add a CDN font request."
+    }
+  }
+}

@@ -1,0 +1,714 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://filmroom.local/schemas/vision-annotation-v2.json",
+  "title": "Film Room Vision frame annotation v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "frame_id",
+    "revision",
+    "split",
+    "event_alias",
+    "source",
+    "policy_ref",
+    "authorization_ref",
+    "workflow",
+    "attempts",
+    "comparisons",
+    "resolutions",
+    "audit"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_id": {
+      "type": "string",
+      "pattern": "^frv-[a-f0-9]{20}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "event_alias": {
+      "type": "string",
+      "pattern": "^event-(train|validation|test)-[0-9]{2}$"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "policy_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ontology",
+        "iaa"
+      ],
+      "properties": {
+        "ontology": {
+          "const": "frv-ontology/2"
+        },
+        "iaa": {
+          "const": "frv-iaa/2"
+        }
+      }
+    },
+    "authorization_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorization_id",
+        "sha256"
+      ],
+      "properties": {
+        "authorization_id": {
+          "type": "string",
+          "pattern": "^auth-[a-z0-9-]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "round",
+        "blind_iaa_required",
+        "canonical_attempt_id"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "unreviewed",
+            "awaiting-blind-verification",
+            "awaiting-visible-verification",
+            "needs-adjudication",
+            "independently-verified",
+            "adjudicated",
+            "reopened"
+          ]
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "blind_iaa_required": {
+          "type": "boolean"
+        },
+        "canonical_attempt_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/attempt"
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/comparison"
+      }
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resolution"
+      }
+    },
+    "audit": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/audit_event"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clip_id",
+        "phase",
+        "time_s",
+        "frame_sha256",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "clip_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "enum": [
+            "apex",
+            "play-end",
+            "post",
+            "uniform"
+          ]
+        },
+        "time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frame_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "bbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "visibility"
+      ],
+      "properties": {
+        "x": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "visibility": {
+          "enum": [
+            "visible",
+            "occluded",
+            "outside-frame",
+            "not-assessable"
+          ]
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "bbox",
+        "box_basis",
+        "visibility",
+        "truncated"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "enum": [
+            "person",
+            "volleyball"
+          ]
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "box_basis": {
+          "const": "visible-extent"
+        },
+        "visibility": {
+          "enum": [
+            "clear",
+            "occluded",
+            "ambiguous"
+          ]
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "person_context": {
+          "enum": [
+            "participant-or-official",
+            "other-person",
+            "uncertain"
+          ]
+        },
+        "ball_motion": {
+          "enum": [
+            "airborne",
+            "ground-or-held",
+            "uncertain"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "label": {
+                "const": "person"
+              }
+            },
+            "required": [
+              "label"
+            ]
+          },
+          "then": {
+            "required": [
+              "person_context"
+            ],
+            "not": {
+              "required": [
+                "ball_motion"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "label": {
+                "const": "volleyball"
+              }
+            },
+            "required": [
+              "label"
+            ]
+          },
+          "then": {
+            "required": [
+              "ball_motion"
+            ],
+            "not": {
+              "required": [
+                "person_context"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "pose_label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "person_object_id",
+        "pose_evaluable",
+        "left_shoulder",
+        "right_shoulder",
+        "left_wrist",
+        "right_wrist",
+        "reason"
+      ],
+      "properties": {
+        "person_object_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pose_evaluable": {
+          "type": "boolean"
+        },
+        "left_shoulder": {
+          "$ref": "#/$defs/point"
+        },
+        "right_shoulder": {
+          "$ref": "#/$defs/point"
+        },
+        "left_wrist": {
+          "$ref": "#/$defs/point"
+        },
+        "right_wrist": {
+          "$ref": "#/$defs/point"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "non_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "subtype",
+        "bbox"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "volleyball-lookalike"
+        },
+        "subtype": {
+          "enum": [
+            "overhead-light",
+            "non-game-volleyball",
+            "printed-ball-or-graphic",
+            "clothing",
+            "sign-or-logo",
+            "bottle-or-equipment",
+            "round-background-object",
+            "other"
+          ]
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        }
+      }
+    },
+    "ignore_region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "applies_to",
+        "reason",
+        "bbox"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applies_to": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "person",
+              "volleyball"
+            ]
+          }
+        },
+        "reason": {
+          "enum": [
+            "below-minimum",
+            "ambiguous-identity",
+            "individuation-impossible",
+            "boundary-uncertain",
+            "crowd",
+            "frame-unreviewable"
+          ]
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_version",
+        "checked_all_people",
+        "checked_small_background_people",
+        "checked_ball_and_lookalikes",
+        "checked_pose_targets",
+        "checked_ignore_regions"
+      ],
+      "properties": {
+        "policy_version": {
+          "const": "frv-ontology/2"
+        },
+        "checked_all_people": {
+          "const": true
+        },
+        "checked_small_background_people": {
+          "const": true
+        },
+        "checked_ball_and_lookalikes": {
+          "const": true
+        },
+        "checked_pose_targets": {
+          "const": true
+        },
+        "checked_ignore_regions": {
+          "const": true
+        }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempt_id",
+        "kind",
+        "round",
+        "actor",
+        "submitted_at",
+        "objects",
+        "scene_state",
+        "ball_state",
+        "pose_labels",
+        "non_targets",
+        "ignore_regions",
+        "attestation",
+        "sealed"
+      ],
+      "properties": {
+        "attempt_id": {
+          "type": "string",
+          "pattern": "^attempt-[a-z0-9-]+$"
+        },
+        "kind": {
+          "enum": [
+            "annotation",
+            "blind-verification",
+            "visible-verification",
+            "adjudication"
+          ]
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "submitted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object"
+          }
+        },
+        "scene_state": {
+          "enum": [
+            "active-play",
+            "post-play",
+            "uncertain"
+          ]
+        },
+        "ball_state": {
+          "enum": [
+            "present",
+            "absent",
+            "uncertain"
+          ]
+        },
+        "pose_labels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pose_label"
+          }
+        },
+        "non_targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_target"
+          }
+        },
+        "ignore_regions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ignore_region"
+          }
+        },
+        "attestation": {
+          "$ref": "#/$defs/attestation"
+        },
+        "sealed": {
+          "const": true
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "comparison_id",
+        "policy_id",
+        "attempt_ids",
+        "computed_at",
+        "agreement",
+        "requires_adjudication",
+        "details"
+      ],
+      "properties": {
+        "comparison_id": {
+          "type": "string",
+          "pattern": "^comparison-[a-z0-9-]+$"
+        },
+        "policy_id": {
+          "const": "frv-iaa/2"
+        },
+        "attempt_ids": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "computed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agreement": {
+          "type": "boolean"
+        },
+        "requires_adjudication": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempt_id",
+        "resolved_at",
+        "resolved_by",
+        "reason"
+      ],
+      "properties": {
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolved_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "audit_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event",
+        "actor",
+        "at",
+        "revision",
+        "reason"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^event-[a-z0-9-]+$"
+        },
+        "event": {
+          "enum": [
+            "attempt-submitted",
+            "comparison-computed",
+            "resolution-submitted",
+            "reopened"
+          ]
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

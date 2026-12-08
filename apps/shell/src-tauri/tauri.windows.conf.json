@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": ["nsis"],
+    "resources": {
+      "../vendor/python-runtime": null,
+      "../vendor/ffmpeg-bin": null,
+      "../legal": null,
+      "../vendor-windows/python-runtime": "vendor/python-runtime",
+      "../vendor-windows/ffmpeg-bin": "vendor/ffmpeg-bin",
+      "../vendor-windows/BUILD-MANIFEST.sha256": "vendor/BUILD-MANIFEST.sha256",
+      "../build/pipeline-release": "pipeline",
+      "../build/RELEASE-BUILD-MANIFEST.sha256": "RELEASE-BUILD-MANIFEST.sha256",
+      "../build/WINDOWS-TOOLCHAIN.json": "WINDOWS-TOOLCHAIN.json",
+      "../legal/FFMPEG-NOTICE-WINDOWS.md": "legal/FFMPEG-NOTICE.md",
+      "../legal/dist/ffmpeg-source-windows": "legal/dist/ffmpeg-source-windows"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

@@ -1,0 +1,250 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { loadAdrCatalog, loadPendingReceipts, repoLink, type AdrStatus } from '@/lib/content';
+import { portalConfig } from '@/lib/portal-config';
+
+// DERIVED, not transcribed. Every entry on this page comes from a
+// decisions/NNNN-*.md file — its "In plain words" block for the reader-facing
+// title and summary, its `**Status:**` line for the pill and the date. The page
+// used to hold a hand-maintained copy of those summaries, which is exactly how
+// it went stale: decisions could be filed, ratified, or reversed with the page
+// still telling the old story (it was still promising a public web address
+// after ADR-0006 made this record an unlisted link, and three filed decisions
+// had no entry at all). Adding a decision now means writing the decision.
+// There is nowhere left to forget to update.
+const decisionsDir = portalConfig().decisions.dir;
+const adrs = loadAdrCatalog().slice().sort((a, b) => a.number - b.number);
+
+// "What is still open" splits in two, and only one half is a choice.
+//   - Choices still open = decisions filed but not settled. Derived from the
+//     same status line as the pills, so it can never disagree with them.
+//   - Proof still owed = outputs the manifest still marks unproven. Derived
+//     from actor-output.yml; clearing a receipt there clears it here.
+const openDecisions = adrs.filter((a) => a.status === 'proposed');
+const pendingReceipts = loadPendingReceipts();
+
+// The manifest names actors by id. Readers are not manifest authors, so give
+// each one a person. An unmapped id renders as itself — a visible gap, the
+// same convention the missing-plain-words notice uses below.
+const ACTOR_LABEL: Record<string, string> = {
+  maintainer: 'the operator',
+  'club-director': 'the club',
+  'next-agent': 'the next agent picking this up',
+};
+const actorLabel = (id: string): string => ACTOR_LABEL[id] ?? id;
+
+// What comes next, at the altitude that does not go stale: the shape of the
+// work, not the item list. The items live in prescription.yml and
+// docs/content/north-star-feature-plan.md, which are the source of authority —
+// this describes their three waves, and a wave changing shape is an ADR-sized
+// event, not a routine commit.
+const NEXT = [
+  {
+    when: 'In progress',
+    title: 'Make it something a second person can install',
+    body: 'The tool is packaged as a real Mac app that carries its own video and analysis pieces, so nothing has to be installed by hand. The steps that sign it as trusted software are written and tested with a stand-in certificate. Still to come: the real certificate from Apple, the installer, and a first-run setup screen that checks the machine and asks for the few settings that differ per person.',
+  },
+  {
+    when: 'Next',
+    title: 'Record more of the judgment while it is fresh',
+    body: 'During review, mark what each clip is for and who shot it, and check caption drafts against a list of phrases we do not want under a club\'s name. These are one-keystroke additions to a pass that already works — and if they slow that pass down, they move to the shorter pick pass instead.',
+  },
+  {
+    when: 'After that',
+    title: 'Report on a season, not just an event',
+    body: 'A season summary across every event: what was covered, how fast, what was delivered. Alongside it: reading the camera\'s own files for capture times, flagging approved work that has sat too long to still be worth sending, and letting one setup serve more than one club.',
+  },
+  {
+    when: 'Only when triggered',
+    title: 'Work held back on purpose',
+    body: 'An editing-timeline export waits until the clip map has been used on a real event. A cheaper first pass over footage waits until overnight processing stops finishing by morning. Both are specified and neither is being built, because building them earlier is a guess.',
+  },
+];
+
+// The ADR's own lifecycle word, mapped to the pill vocabulary readers see.
+// 'unknown' is deliberately NOT collapsed into "ratified" — an unreadable
+// status is a gap to show, not a green light to assume.
+const PILL: Record<AdrStatus, { label: string; tone: 'open' | 'ratified' | 'tracking' }> = {
+  accepted:   { label: 'ratified',      tone: 'ratified' },
+  proposed:   { label: 'open',          tone: 'open' },
+  superseded: { label: 'superseded',    tone: 'tracking' },
+  unknown:    { label: 'status unread', tone: 'tracking' },
+};
+
+const toneClass = (tone: 'open' | 'ratified' | 'tracking'): string =>
+  tone === 'open'
+    ? 'rounded-full bg-warning-background/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-warning-foreground'
+    : tone === 'ratified'
+      ? 'rounded-full bg-success-background/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-success-foreground'
+      : 'rounded-full bg-contrast-100 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-contrast-500';
+---
+<Layout title="Decisions" description="What we decided and why. Each choice is written down, with the reason behind it.">
+  <header class="mb-10 max-w-3xl">
+    <p class="mb-2 font-mono text-xs uppercase tracking-wide text-info">Decisions</p>
+    <h1 class="mb-3 font-heading text-4xl font-semibold leading-tight tracking-tight">
+      What was decided and why.
+    </h1>
+    <p class="text-lg leading-relaxed text-contrast-500">
+      The big choices we made, and the ones still open. Each one is written down
+      in <code class="font-mono text-sm">{decisionsDir}/</code>, and this page is
+      built from those files — so it says what they say. The proof behind them
+      lives in <code class="font-mono text-sm">experiments/</code> and
+      <code class="font-mono text-sm">research/</code>.
+    </p>
+  </header>
+
+  <section class="mt-6 space-y-3">
+    {adrs.map((adr) => {
+      const pill = PILL[adr.status];
+      const link = repoLink(`${decisionsDir}/${adr.filename}`);
+      return (
+        <article class="block rounded-lg border border-contrast-200 bg-background p-5">
+          <div class="mb-2 flex flex-wrap items-center gap-3">
+            <span class={toneClass(pill.tone)}>{pill.label}</span>
+            {adr.filed && (
+              <span class="font-mono text-[10px] uppercase tracking-wide text-contrast-400">
+                filed {adr.filed}
+              </span>
+            )}
+            <span class="font-mono text-[10px] uppercase tracking-wide text-contrast-400">
+              {adr.filename}
+            </span>
+          </div>
+          <h2 class="mb-1.5 font-heading text-xl font-semibold tracking-tight text-foreground">
+            {adr.plain ? adr.plain.title : adr.title}
+          </h2>
+          {adr.plain ? (
+            <p class="text-sm leading-relaxed text-contrast-500">{adr.plain.summary}</p>
+          ) : (
+            /* Shown, never hidden. A decision with no plain-language summary is
+               a decision the reader cannot use — surfacing it is what gets it
+               written, where dropping the entry would quietly lose it. */
+            <p class="text-sm leading-relaxed text-contrast-500">
+              <span class="font-medium text-warning-foreground">No plain-language summary yet.</span>
+              {' '}This decision is filed but has not been written up for a reader. Add an
+              <code class="font-mono text-xs"> ## In plain words </code> section to
+              <code class="font-mono text-xs"> {decisionsDir}/{adr.filename}</code> and it appears here.
+            </p>
+          )}
+          {link && (
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-block font-mono text-[11px] uppercase tracking-wide text-brand hover:underline"
+            >
+              read the decision →
+            </a>
+          )}
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="mt-16" aria-labelledby="still-open-heading">
+    <h2 id="still-open-heading" class="mb-2 font-heading text-2xl font-semibold tracking-tight">What's still open</h2>
+    <p class="mb-5 max-w-3xl text-sm leading-relaxed text-contrast-500">
+      Two different kinds of open. A choice nobody has made yet, and a claim
+      nobody has watched come true yet. Both are read from the files that hold
+      them, so this list shrinks when the work does — not when someone
+      remembers to edit this page.
+    </p>
+
+    <div class="mb-4 rounded-lg border border-contrast-200 bg-background p-5">
+      <h3 class="mb-2 font-heading text-base font-semibold tracking-tight">Choices waiting on an answer</h3>
+      {openDecisions.length > 0 ? (
+        <ul class="space-y-2">
+          {openDecisions.map((adr) => (
+            <li class="text-sm leading-relaxed text-contrast-500">
+              <span class="font-medium text-foreground">{adr.plain ? adr.plain.title : adr.title}</span>
+              {' — '}
+              <code class="font-mono text-xs">{adr.filename}</code>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="text-sm leading-relaxed text-contrast-500">
+          None right now. Every decision above has been settled. Some work is
+          still deliberately unbuilt, but that is a choice already made, not a
+          question outstanding — the last group below says which, and what has
+          to happen before it starts.
+        </p>
+      )}
+    </div>
+
+    <div class="rounded-lg border border-contrast-200 bg-background p-5">
+      <h3 class="mb-1 font-heading text-base font-semibold tracking-tight">Proof still owed</h3>
+      <p class="mb-3 text-sm leading-relaxed text-contrast-500">
+        These are built and handed over. What has not happened yet is someone
+        using one and it working. Until that is watched and written down, the
+        record says unproven — the tool being finished is not the same as the
+        job being done.
+      </p>
+      {pendingReceipts.length > 0 ? (
+        <ul class="space-y-3">
+          {pendingReceipts.map((r) => (
+            <li class="border-t border-contrast-100 pt-3 first:border-t-0 first:pt-0">
+              {/* The statement is printed as the manifest wrote it. An earlier
+                  draft wrapped it in "<actor> can <statement>" and produced
+                  "the club can can make a scope call" — the manifest's
+                  phrasing is not ours to conjugate. */}
+              {r.statements.length > 0 ? (
+                r.statements.map((s) => (
+                  <p class="text-sm leading-relaxed text-foreground">
+                    <span class="font-mono text-[10px] uppercase tracking-wide text-contrast-400">{r.actors.map(actorLabel).join(' / ')}</span>
+                    {' — '}{s}
+                  </p>
+                ))
+              ) : (
+                <p class="text-sm leading-relaxed text-warning-foreground">
+                  <span class="font-medium">No success statement recorded.</span>
+                  {' '}This output is marked unproven but does not say what proving it
+                  would look like.
+                </p>
+              )}
+              {r.artifact && (
+                <p class="mt-1 font-mono text-[10px] uppercase tracking-wide text-contrast-400">{r.artifact}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="text-sm leading-relaxed text-contrast-500">
+          Nothing outstanding — every output that was handed over has been
+          watched working.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="mt-16" aria-labelledby="whats-next-heading">
+    <h2 id="whats-next-heading" class="mb-2 font-heading text-2xl font-semibold tracking-tight">What happens next</h2>
+    <p class="mb-5 max-w-3xl text-sm leading-relaxed text-contrast-500">
+      The console is built and real tournaments have gone through it. The work
+      now is turning it into something that can leave this computer, and
+      recording more of what the operator already decides so the editor never
+      has to decide it twice. In
+      order, with the order itself being a decision: packaging finishes before
+      any new feature starts.
+    </p>
+    <ol class="space-y-3">
+      {NEXT.map((step) => (
+        <li class="rounded-lg border border-contrast-200 bg-background p-5">
+          <p class="mb-1 font-mono text-[10px] uppercase tracking-wide text-brand">{step.when}</p>
+          <h3 class="mb-1.5 font-heading text-lg font-semibold tracking-tight text-foreground">{step.title}</h3>
+          <p class="text-sm leading-relaxed text-contrast-500">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mt-12 rounded-lg border border-contrast-200 bg-contrast-100/30 p-5">
+    <h2 class="mb-2 font-heading text-base font-semibold tracking-tight">When a decision gets written down</h2>
+    <p class="text-sm leading-relaxed text-contrast-500">
+      We write a decision down when the answer isn't already in the code or an
+      earlier record. Things like what to deliver, where the limits are, and
+      build-versus-buy. Every entry shows its proof: real results measured on the
+      operator's own footage, never guesses.
+    </p>
+  </section>
+</Layout>

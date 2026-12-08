@@ -1,0 +1,231 @@
+{
+  "candidate": "yolox-tiny",
+  "candidate_selected": false,
+  "checkpoint_loaded": false,
+  "configuration": {
+    "check_input_seed": 7102,
+    "checkpoint": null,
+    "class_order": [
+      "person",
+      "volleyball"
+    ],
+    "depth": 0.33,
+    "enable_mixup": false,
+    "film_room_custom_model_graph_rewrite_performed": false,
+    "input_dtype": "float32",
+    "input_shape": [
+      1,
+      3,
+      416,
+      416
+    ],
+    "model_seed": 1103,
+    "nms_performed": false,
+    "num_classes": 2,
+    "output_boundary_adapter_used": false,
+    "postprocessing_performed": false,
+    "random_initialization": true,
+    "raw_decoding_performed": false,
+    "synthetic_input_distribution": "torch.rand-uniform-[0,1)-not-production-preprocessing",
+    "test_size": [
+      416,
+      416
+    ],
+    "trace_input_seed": 7101,
+    "trainer_invoked": false,
+    "training_performed": false,
+    "upstream_source_edited": false,
+    "upstream_torchscript_export_setting_applied": "model.head.decode_in_inference=False",
+    "width": 0.375
+  },
+  "coreml_artifact_available": false,
+  "coreml_conversion": {
+    "attempted": true,
+    "captured_model_kind": "TorchScript",
+    "compute_precision": "FLOAT32",
+    "compute_units": "CPU_ONLY",
+    "convert_to": "mlprogram",
+    "coreml_prediction_performed": true,
+    "disposable_artifact_existed_during_probe": true,
+    "disposable_artifact_removed_after_probe": true,
+    "file_layout": [
+      "Data/com.apple.CoreML/model.mlmodel",
+      "Data/com.apple.CoreML/weights/weight.bin",
+      "Manifest.json"
+    ],
+    "input_dtype": "float32",
+    "input_name": "pixels",
+    "input_shape": [
+      1,
+      3,
+      416,
+      416
+    ],
+    "manifest_semantics": {
+      "file_format_version": "1.0.0",
+      "generated_uuid_keys_excluded_from_reproducibility_hash": true,
+      "items": [
+        {
+          "author": "com.apple.CoreML",
+          "description": "CoreML Model Specification",
+          "name": "model.mlmodel",
+          "path": "com.apple.CoreML/model.mlmodel",
+          "root_model": true
+        },
+        {
+          "author": "com.apple.CoreML",
+          "description": "CoreML Model Weights",
+          "name": "weights",
+          "path": "com.apple.CoreML/weights",
+          "root_model": false
+        }
+      ]
+    },
+    "minimum_deployment_target": "macOS12",
+    "output_dtype": "float32",
+    "output_name": "raw_predictions",
+    "output_shape": [
+      1,
+      3549,
+      7
+    ],
+    "package_reload_performed": true,
+    "package_saved": true,
+    "parity": {
+      "allclose": true,
+      "atol": 1e-05,
+      "max_abs": 5.960464477539063e-08,
+      "mean_abs": 2.791943412572273e-11,
+      "rtol": 1e-05
+    },
+    "prediction_sha256": "370ab356a8c3614201ff36ced61918d1811f01a440234dff601e242ee54e3fa5",
+    "raw_model_spec_file_hash_excluded_from_reproducibility_claim": true,
+    "raw_model_spec_reason": "equivalent protobuf map fields serialize in non-stable order; parsed protobufs compare equal and deterministic serialization is the stable representation",
+    "repeated_prediction_count": 3,
+    "repeated_predictions_byte_identical": true,
+    "retained_artifact_path": null,
+    "source": "pytorch",
+    "stable_payload_content_map_sha256": "8de29ec0675f77cbbbcf125379441a782bc13310498a6efd2d68cfa465aa522d",
+    "stable_payload_files": [
+      {
+        "normalized_bytes": 122438,
+        "path": "Data/com.apple.CoreML/model.mlmodel",
+        "representation": "parsed-protobuf-deterministic-serialization",
+        "sha256": "eef52c964ccd0c7cea6560bdc03acf98f720f7ae9c538a23e60eee59ccd5bcfc",
+        "source_file_bytes": 122438
+      },
+      {
+        "bytes": 20091712,
+        "path": "Data/com.apple.CoreML/weights/weight.bin",
+        "representation": "raw-bytes",
+        "sha256": "67acc9c9352f3e11d148d3888ca22268aaaf1ccff13625c1340e59891bedb27c"
+      }
+    ],
+    "succeeded": true
+  },
+  "dataset_created": false,
+  "decoded_detection_parity_measured": false,
+  "environment": {
+    "all_locked_distribution_versions_matched": true,
+    "coremltools": "9.0",
+    "device_used": "cpu",
+    "locked_distribution_count": 25,
+    "machine": "arm64",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.11",
+    "target_machine_enforced": "arm64",
+    "target_system_enforced": "Darwin",
+    "torch": "2.7.0",
+    "torchvision": "0.22.0"
+  },
+  "environment_input_sha256": "d9c2eab3baec58934314518c25d748fbe3282294f7c6fbe7342605447bbabcd4",
+  "environment_lock_sha256": "9820b4d1371247e578779e45e0fa56ff00b1a7877bca2a209d1d420e4e2e0e87",
+  "evidence_kind": "synthetic-random-init-yolox-tiny-raw-graph-coreml-feasibility-not-model-quality",
+  "film_room_application_packaging_performed": false,
+  "guards": {
+    "audited_source_hashes_passed": true,
+    "checkpoint_load_attempt_count": 0,
+    "full_archive_regular_file_content_map_passed": true,
+    "guarded_checkpoint_loaders": [
+      "pickle.load",
+      "pickle.loads",
+      "torch.jit.load",
+      "torch.load",
+      "torch.serialization.load"
+    ],
+    "materialized_regular_file_count": 70,
+    "materialized_scope": "complete-yolox-and-exps-trees-plus-audited-external-files",
+    "network_attempt_count": 0,
+    "offline_environment_flags_set": true,
+    "source_archive_safe_extraction_passed": true,
+    "source_documentation_symlinks_validated_not_materialized": true
+  },
+  "harness_revision": "52f4b4c2e336102ae9a06a4b1e5fce88d2f9302f",
+  "inputs": {
+    "check_input_sha256": "078c113d2b45f5ce411f6a1dae21de2f0e0f091e84a1fff826b55e6e366d97f8",
+    "trace_and_check_inputs_are_distinct": true,
+    "trace_input_sha256": "eca2d0f9a8949267b7b83f3ce36996771fbe5ad74bff1d3bf50f6ddcde5d58ca"
+  },
+  "model": {
+    "parameter_count": 5033157,
+    "state_dict_sha256": "0baeb18f8a248c9ec1d6386255ee5318a37789332557ab640484c8a021485f34"
+  },
+  "model_quality_measured": false,
+  "performance_budget_measured": false,
+  "product_revision": "c264a83ca6c3516d55c1711e5ef0cd175f9c4919",
+  "production_cutover_eligible": false,
+  "production_preprocessing_dimensions_open": [
+    "color-order",
+    "letterbox-scaling",
+    "padding-value",
+    "value-range",
+    "dtype",
+    "tensor-layout"
+  ],
+  "production_preprocessing_parity_measured": false,
+  "real_footage_accessed": false,
+  "recorded_at": "2026-07-25",
+  "result": {
+    "coreml_cpu_prediction_succeeded": true,
+    "coreml_feasibility": "supported-for-tested-random-init-raw-graph-boundary",
+    "numerical_parity_passed": true,
+    "retained_coreml_artifact_emitted": false,
+    "saved_package_reload_succeeded": true,
+    "tested_graph_boundary": "exact-upstream-raw-undecoded-yolox-tiny-torchscript-export-graph",
+    "torchscript_capture_succeeded": true,
+    "torchscript_coreml_conversion_succeeded": true
+  },
+  "schema_version": 1,
+  "source_archive_sha256": "103b59b2d679f2ab829e7f7bf348242c400efa925a4adb262cbf3dd375c4ec0c",
+  "source_file_content_map_sha256": "3692b6e72bcd24d1f2751369919d1a7b8e140d57157c0d25085c29c8f27c1931",
+  "source_file_count": 161,
+  "source_git_tree_sha1": "af8a2d5d05d6989497f1eae2b4d4290eccbcc1db",
+  "source_provenance_sha256": "c238274add6dd1b0f9fd0853935af68f9da699be878cffcd650ad3855787941d",
+  "source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+  "source_symlink_count_validated_and_not_materialized": 9,
+  "torchscript": {
+    "capture_path": "torch.jit.trace",
+    "capture_succeeded": true,
+    "check_trace": true,
+    "eager_output_sha256": "7fd24f92e478c1b65fb075e952f005cb36b1a13a0a8dad30a4cddb5a93453901",
+    "eager_to_trace_exact_equal": true,
+    "eager_to_trace_max_abs": 0.0,
+    "independent_check_input_count": 1,
+    "raw_output_dtype": "torch.float32",
+    "raw_output_name": "raw_predictions",
+    "raw_output_shape": [
+      1,
+      3549,
+      7
+    ],
+    "stable_path_per_apple": true,
+    "strict": true,
+    "trace_output_sha256": "7fd24f92e478c1b65fb075e952f005cb36b1a13a0a8dad30a4cddb5a93453901",
+    "warning_summary": {
+      "categories": [],
+      "count": 0,
+      "unique_messages": []
+    }
+  },
+  "vision_request_performed": false
+}

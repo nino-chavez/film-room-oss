@@ -1,0 +1,109 @@
+{
+  "schema": "film-room-macos-unsigned-beta-test-candidate-v1",
+  "captured_at_utc": "2026-07-29T14:17:28Z",
+  "authority": {
+    "decision": "decisions/0055-unsigned-cross-platform-beta-test-distribution.md",
+    "scope": "exact unsigned public-with-link test candidate",
+    "signing_authorized": false,
+    "support_or_compatibility_approved": false
+  },
+  "source": {
+    "branch": "codex/film-room-vision-windows-rebaseline",
+    "clean_before_build": true,
+    "clean_after_build": true,
+    "revision": "310b7be6650e4eb6bc402cf11a2e03ce0b438a5c",
+    "tree": "98b98694a0675ed7e849962aea3c5baf944f2dc6"
+  },
+  "host": {
+    "os": "macOS",
+    "os_version": "26.5.2",
+    "build_version": "25F84",
+    "architecture": "arm64"
+  },
+  "toolchain": {
+    "node": "v22.21.1",
+    "npm": "10.9.4",
+    "tauri_cli": "tauri-cli 2.11.2",
+    "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+    "rust_llvm": "21.1.8",
+    "apple_clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "command_line_tools": "26.6.0.0.1781586589",
+    "full_xcode_selected": false
+  },
+  "release_stage": {
+    "path": "apps/shell/build/pipeline-release",
+    "file_count": 44,
+    "byte_count": 13867251,
+    "tree_sha256": "ae2b8e0a8cb7e226681f3617be9f12cd209dce7103aaea49b64e9a98de677936",
+    "release_build_manifest_path": "apps/shell/build/RELEASE-BUILD-MANIFEST.sha256",
+    "release_build_manifest_sha256": "9918e0efcab60fa3f1e67abf0025258f4f4904e6887a86d29afaad550024b8cc",
+    "bundle_pipeline_byte_equal": true,
+    "bundle_manifest_byte_equal": true
+  },
+  "application": {
+    "path": "apps/shell/src-tauri/target/release/bundle/macos/Film Room.app",
+    "file_count": 28165,
+    "byte_count": 1289008858,
+    "tree_sha256": "d048f8b124730f80eb1f7550b3c8982d0aab8f2d94d5cd11767c145f66953cb1",
+    "mounted_dmg_application_byte_equal": true,
+    "bundle_identifier": "com.filmroom.shell",
+    "product_version": "0.1.0",
+    "minimum_macos": "12.0",
+    "architecture": "arm64",
+    "executable_path": "Contents/MacOS/film-room-shell",
+    "executable_bytes": 11241168,
+    "executable_sha256": "23f3b82ae38bc6df071d186d384674edfdee8a6671279612d59035a75ef8bf33",
+    "executable_cdhash_sha256": "dc6ba9fbc42e4886c96ed69148e4e58449096320"
+  },
+  "packaged_runtime": {
+    "vendor_manifest_path": "apps/shell/vendor/BUILD-MANIFEST.sha256",
+    "vendor_manifest_sha256": "2d562bdddf9d24c4751c9ffc0f7a9e0c79520be8c417ced4708544cd27877e60",
+    "python_sha256": "14a89dcf7b45247a6effb38ef14815018e437936359ca3f5d697a25824f52e6c",
+    "ffmpeg_sha256": "90c54750cb6b3a61da9ce144c89815d572157f9fe269960cd7bb235d68b7613a",
+    "ffprobe_sha256": "aaad9099c2ed2ed87b1206a7d1810741c18aa71154114091c080ffd7a6a27e3a",
+    "packaged_binaries_equal_source_runtime": true,
+    "ffmpeg_corresponding_source_verification": "passed"
+  },
+  "dmg": {
+    "build_path": "apps/shell/src-tauri/target/release/bundle/macos/Film-Room.dmg",
+    "distribution_filename": "Film-Room-0.1.0-arm64-unsigned.dmg",
+    "created_at_utc": "2026-07-29T14:09:42Z",
+    "byte_count": 576186680,
+    "sha256": "be4c58a8c6e15df75ec20242ad65ceee2ecd448a7f20015732f29cd2e571402e",
+    "layout_verification": "passed",
+    "mounted_application_byte_equal": true
+  },
+  "trust": {
+    "signature": "ad-hoc linker signature only",
+    "developer_id_signed": false,
+    "team_identifier_present": false,
+    "sealed_resources_present": false,
+    "strict_codesign_verification": "failed as expected: resources are not sealed",
+    "notarization": "not attempted",
+    "stapling": "not attempted; no staple present",
+    "gatekeeper_accepted": false,
+    "manual_open_or_security_warning_expected": true
+  },
+  "verification": {
+    "release_build": "passed",
+    "bundle_inventory_and_bytes": "passed",
+    "stage_to_bundle_pipeline_diff": "passed",
+    "dmg_layout": "passed",
+    "mounted_app_to_built_app_diff": "passed",
+    "ffmpeg_compliance": "passed",
+    "private_footage_or_human_annotations_used": false
+  },
+  "claims": {
+    "public_transport_proven": false,
+    "clean_account_install_proven": false,
+    "gatekeeper_acceptance_proven": false,
+    "signed_or_notarized": false,
+    "same_revision_as_windows_candidate": false,
+    "supported": false,
+    "compatible": false,
+    "beta_ready": false,
+    "release_ready": false
+  },
+  "publication_evidence": "A separate immutable-object and public-readback receipt is required."
+}

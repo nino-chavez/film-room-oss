@@ -1,0 +1,73 @@
+{
+  "schema": "film-room-macos-signed-notarized-candidate-v1",
+  "captured_at_utc": "2026-08-10T20:16:18Z",
+  "evidence_class": "signed-and-notarized-macos-artifact-evidence",
+  "authority": {
+    "decision": "decisions/0064-internal-alpha-distribution.md",
+    "scope": "exact internal-alpha macOS artifact"
+  },
+  "source": {
+    "branch": "codex/film-room-internal-alpha-signed-release",
+    "revision": "ee46629838cef3a019cc90413b34bfbc98e64708",
+    "tree": "60dfb9d24638884c9c56bc8fb222b93abc70e16b",
+    "clean": true
+  },
+  "host": {
+    "os": "macOS",
+    "os_version": "26.5.2",
+    "build_version": "25F84",
+    "architecture": "arm64"
+  },
+  "toolchain": {
+    "node": "v22.21.1",
+    "tauri_cli": "tauri-cli 2.11.2",
+    "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)"
+  },
+  "application": {
+    "bundle_identifier": "com.filmroom.shell",
+    "product_version": "0.1.0",
+    "minimum_macos": "12.0",
+    "architecture": "arm64",
+    "executable_path": "Contents/MacOS/film-room-shell",
+    "executable_bytes": 11195200,
+    "executable_sha256": "21df9cb18d9a9f5c22efb92425b4420c9372140486b9e70d885b07f8d2f775b6"
+  },
+  "developer_id_signature": {
+    "team_identifier": "34VZ63G58M",
+    "hardened_runtime": true,
+    "app_cdhash_full_sha256": "fbb66c5e5217c9630722c213625efdad21a8d9d574ddc1f7223a90326961e394",
+    "dmg_cdhash_full_sha256": "37712a70e64699897d8ccff7f3172d14f152232e5ae0804c7895eda5d8060e3f",
+    "codesign_deep_strict_app": "passed",
+    "codesign_strict_dmg": "passed"
+  },
+  "notarization": {
+    "profile": "filmroom-notary",
+    "app": {
+      "submission_id": "b04d0640-07a6-4f9a-bc74-2cf152b9b28b",
+      "status": "Accepted",
+      "staple_validation": "passed",
+      "gatekeeper_assessment": "accepted; source=Notarized Developer ID"
+    },
+    "dmg": {
+      "submission_id": "d95fcb0c-64e3-4f98-afec-ae4947fdb190",
+      "status": "Accepted",
+      "staple_validation": "passed",
+      "gatekeeper_assessment": "accepted; source=Notarized Developer ID"
+    }
+  },
+  "dmg": {
+    "build_path": "apps/shell/src-tauri/target/release/bundle/macos/Film-Room.dmg",
+    "distribution_filename": "Film-Room-0.1.0-arm64-signed-notarized.dmg",
+    "byte_count": 558939943,
+    "sha256": "e4001db834248e00a57938a3b1b23bb70bbdda9292a0fdecc4148ce085cb4676",
+    "layout_verification": "passed; app plus drag-to-Applications link"
+  },
+  "verification": {
+    "signed_release_verifier": "passed on 2026-08-10",
+    "bundle_inventory": "passed; 45 pipeline files",
+    "dmg_layout": "passed",
+    "ffmpeg_corresponding_source": "passed"
+  },
+  "scope_note": "This receipt proves the named macOS artifact's signing, notarization, stapling, Gatekeeper assessment, and local mechanical verification. Public transport is recorded separately in the internal-alpha publication receipt."
+}

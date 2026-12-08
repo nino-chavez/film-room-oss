@@ -1,0 +1,14 @@
+{
+  "grid": [
+    96,
+    54
+  ],
+  "otsu_thr": 2.06732,
+  "n_frames": 1207,
+  "split_row": 30,
+  "split_row_frac": 0.556,
+  "mask_cells": 449,
+  "near_cells": 248,
+  "far_cells": 201,
+  "method": "play_score = log1p(per-cell turnover, empty->occupied arrivals); Otsu on nonzero log-turnover cells; largest-area CC; near/far = density-weighted-median foot-row within mask"
+}

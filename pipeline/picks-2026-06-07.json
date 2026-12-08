@@ -1,0 +1,21 @@
+{
+  "_provenance": "Operator (Nino) reel picks from the 2026-06-07 grass-tournament corpus, stated in session 2026-07-16. Rationales marked pending are unknown — do not backfill with observed characteristics (that mistake already cost Exp 2d a fold).",
+  "queue": "reel",
+  "picks": [
+    {
+      "label": "C1870",
+      "decision": "pick",
+      "rationale": "Operator verbatim: \"it shows a solo block (high value play) with an intense celebration after the play.\""
+    },
+    {
+      "label": "C1964",
+      "decision": "pick",
+      "rationale": null
+    },
+    {
+      "label": "C1955",
+      "decision": "pick",
+      "rationale": null
+    }
+  ]
+}

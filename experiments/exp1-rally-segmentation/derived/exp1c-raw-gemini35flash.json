@@ -1,0 +1,1205 @@
+{
+ "meta": {
+  "model": "google/gemini-3.5-flash",
+  "date": "2026-07-17",
+  "source_candidates": "derived/segments-exp1b.json via exp1c-manifest.json",
+  "n_candidates": 41,
+  "refined": 38,
+  "no_rally": 3,
+  "fallback": 0,
+  "n_multi_rally": 2,
+  "n_segments_premerge": 40,
+  "n_segments": 37,
+  "cost_usd": 2.9262,
+  "tokens_in": 1713936,
+  "tokens_out": 39480,
+  "wall_s": 125.6
+ },
+ "records": [
+  {
+   "cand_idx": 0,
+   "orig_window": [
+    9.75,
+    17.25
+   ],
+   "extract_window": [
+    3.75,
+    23.25
+   ],
+   "n_frames": 30,
+   "attempts": [
+    {
+     "text": "```json\n{\"no_rally\": true}\n```",
+     "parse": "no_rally"
+    }
+   ],
+   "cost": 0.0560775,
+   "tokens_in": 33413,
+   "tokens_out": 662,
+   "status": "no_rally",
+   "rallies": []
+  },
+  {
+   "cand_idx": 1,
+   "orig_window": [
+    20.75,
+    30.5
+   ],
+   "extract_window": [
+    14.75,
+    36.5
+   ],
+   "n_frames": 33,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 22.08, \"end_s\": 27.41, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.067962,
+   "tokens_in": 36716,
+   "tokens_out": 1432,
+   "status": "refined",
+   "rallies": [
+    [
+     22.08,
+     27.41,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 2,
+   "orig_window": [
+    44.75,
+    52.75
+   ],
+   "extract_window": [
+    38.75,
+    58.75
+   ],
+   "n_frames": 31,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 51.0, \"end_s\": 58.75, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.062511,
+   "tokens_in": 34516,
+   "tokens_out": 1193,
+   "status": "refined",
+   "rallies": [
+    [
+     51.0,
+     58.75,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 3,
+   "orig_window": [
+    64.25,
+    79.25
+   ],
+   "extract_window": [
+    58.25,
+    85.25
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 66.0, \"end_s\": 73.1, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.073698,
+   "tokens_in": 44416,
+   "tokens_out": 786,
+   "status": "refined",
+   "rallies": [
+    [
+     66.0,
+     73.1,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 4,
+   "orig_window": [
+    95.5,
+    122.75
+   ],
+   "extract_window": [
+    89.5,
+    128.75
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 94.2, \"end_s\": 112.5, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.0750345,
+   "tokens_in": 44419,
+   "tokens_out": 934,
+   "status": "refined",
+   "rallies": [
+    [
+     94.2,
+     112.5,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 5,
+   "orig_window": [
+    127.0,
+    140.5
+   ],
+   "extract_window": [
+    121.0,
+    146.5
+   ],
+   "n_frames": 39,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 126.5, \"end_s\": 129.0, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.073227,
+   "tokens_in": 43322,
+   "tokens_out": 916,
+   "status": "refined",
+   "rallies": [
+    [
+     126.5,
+     129.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 6,
+   "orig_window": [
+    147.75,
+    165.25
+   ],
+   "extract_window": [
+    141.75,
+    171.25
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 147.65, \"end_s\": 155.4, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.072825,
+   "tokens_in": 44422,
+   "tokens_out": 688,
+   "status": "refined",
+   "rallies": [
+    [
+     147.65,
+     155.4,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 7,
+   "orig_window": [
+    173.5,
+    181.5
+   ],
+   "extract_window": [
+    167.5,
+    187.5
+   ],
+   "n_frames": 31,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 172.0, \"end_s\": 176.0, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.06045,
+   "tokens_in": 34522,
+   "tokens_out": 963,
+   "status": "refined",
+   "rallies": [
+    [
+     172.0,
+     176.0,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 8,
+   "orig_window": [
+    193.75,
+    218.0
+   ],
+   "extract_window": [
+    187.75,
+    224.0
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 193.5, \"end_s\": 212.0, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.074796,
+   "tokens_in": 44422,
+   "tokens_out": 907,
+   "status": "refined",
+   "rallies": [
+    [
+     193.5,
+     212.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 9,
+   "orig_window": [
+    230.5,
+    242.5
+   ],
+   "extract_window": [
+    224.5,
+    248.5
+   ],
+   "n_frames": 37,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 226.5, \"end_s\": 237.83, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.069342,
+   "tokens_in": 41122,
+   "tokens_out": 851,
+   "status": "refined",
+   "rallies": [
+    [
+     226.5,
+     237.83,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 10,
+   "orig_window": [
+    255.25,
+    262.5
+   ],
+   "extract_window": [
+    249.25,
+    268.5
+   ],
+   "n_frames": 29,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 254.8, \"end_s\": 257.6, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.057942,
+   "tokens_in": 32322,
+   "tokens_out": 1051,
+   "status": "refined",
+   "rallies": [
+    [
+     254.8,
+     257.6,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 11,
+   "orig_window": [
+    276.5,
+    286.75
+   ],
+   "extract_window": [
+    270.5,
+    292.75
+   ],
+   "n_frames": 34,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 277.5, \"end_s\": 281.1, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.062457,
+   "tokens_in": 37822,
+   "tokens_out": 636,
+   "status": "refined",
+   "rallies": [
+    [
+     277.5,
+     281.1,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 12,
+   "orig_window": [
+    294.25,
+    305.5
+   ],
+   "extract_window": [
+    288.25,
+    311.5
+   ],
+   "n_frames": 35,
+   "attempts": [
+    {
+     "text": "```json\n{\"no_rally\": true}\n```",
+     "parse": "no_rally"
+    }
+   ],
+   "cost": 0.067797,
+   "tokens_in": 38922,
+   "tokens_out": 1046,
+   "status": "no_rally",
+   "rallies": []
+  },
+  {
+   "cand_idx": 13,
+   "orig_window": [
+    314.25,
+    327.5
+   ],
+   "extract_window": [
+    308.25,
+    333.5
+   ],
+   "n_frames": 38,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 313.58, \"end_s\": 318.5, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.071442,
+   "tokens_in": 42222,
+   "tokens_out": 901,
+   "status": "refined",
+   "rallies": [
+    [
+     313.58,
+     318.5,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 14,
+   "orig_window": [
+    336.75,
+    352.0
+   ],
+   "extract_window": [
+    330.75,
+    358.0
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 335.51, \"end_s\": 346.0, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.072897,
+   "tokens_in": 44422,
+   "tokens_out": 696,
+   "status": "refined",
+   "rallies": [
+    [
+     335.51,
+     346.0,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 15,
+   "orig_window": [
+    359.25,
+    371.0
+   ],
+   "extract_window": [
+    353.25,
+    377.0
+   ],
+   "n_frames": 36,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 357.92, \"end_s\": 370.25, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.064857,
+   "tokens_in": 40022,
+   "tokens_out": 536,
+   "status": "refined",
+   "rallies": [
+    [
+     357.92,
+     370.25,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 16,
+   "orig_window": [
+    408.0,
+    411.0
+   ],
+   "extract_window": [
+    402.0,
+    417.0
+   ],
+   "n_frames": 23,
+   "attempts": [
+    {
+     "text": "```json\n{\"no_rally\": true}\n```",
+     "parse": "no_rally"
+    }
+   ],
+   "cost": 0.042642,
+   "tokens_in": 25722,
+   "tokens_out": 451,
+   "status": "no_rally",
+   "rallies": []
+  },
+  {
+   "cand_idx": 17,
+   "orig_window": [
+    420.5,
+    430.0
+   ],
+   "extract_window": [
+    414.5,
+    436.0
+   ],
+   "n_frames": 33,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 433.83, \"end_s\": 436.0, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.059259,
+   "tokens_in": 36722,
+   "tokens_out": 464,
+   "status": "refined",
+   "rallies": [
+    [
+     433.83,
+     436.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 18,
+   "orig_window": [
+    434.0,
+    445.5
+   ],
+   "extract_window": [
+    428.0,
+    451.5
+   ],
+   "n_frames": 36,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 433.33, \"end_s\": 439.33, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.06438,
+   "tokens_in": 40022,
+   "tokens_out": 483,
+   "status": "refined",
+   "rallies": [
+    [
+     433.33,
+     439.33,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 19,
+   "orig_window": [
+    450.0,
+    466.5
+   ],
+   "extract_window": [
+    444.0,
+    472.5
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 452.4, \"end_s\": 455.6, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.072429,
+   "tokens_in": 44422,
+   "tokens_out": 644,
+   "status": "refined",
+   "rallies": [
+    [
+     452.4,
+     455.6,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 20,
+   "orig_window": [
+    469.75,
+    516.0
+   ],
+   "extract_window": [
+    463.75,
+    522.0
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 469.0, \"end_s\": 492.0, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.079584,
+   "tokens_in": 44422,
+   "tokens_out": 1439,
+   "status": "refined",
+   "rallies": [
+    [
+     469.0,
+     492.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 21,
+   "orig_window": [
+    527.25,
+    566.5
+   ],
+   "extract_window": [
+    521.25,
+    572.5
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 528.5, \"end_s\": 539.8, \"confidence\": 0.95}, {\"start_s\": 554.56, \"end_s\": 560.3, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.077244,
+   "tokens_in": 44422,
+   "tokens_out": 1179,
+   "status": "refined",
+   "rallies": [
+    [
+     528.5,
+     539.8,
+     0.95
+    ],
+    [
+     554.56,
+     560.3,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 22,
+   "orig_window": [
+    582.75,
+    617.5
+   ],
+   "extract_window": [
+    576.75,
+    623.5
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 584.5, \"end_s\": 605.0, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.076884,
+   "tokens_in": 44422,
+   "tokens_out": 1139,
+   "status": "refined",
+   "rallies": [
+    [
+     584.5,
+     605.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 23,
+   "orig_window": [
+    617.75,
+    632.25
+   ],
+   "extract_window": [
+    611.75,
+    638.25
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 617.75, \"end_s\": 622.8, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.072555,
+   "tokens_in": 44422,
+   "tokens_out": 658,
+   "status": "refined",
+   "rallies": [
+    [
+     617.75,
+     622.8,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 24,
+   "orig_window": [
+    642.75,
+    661.5
+   ],
+   "extract_window": [
+    636.75,
+    667.5
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 642.13, \"end_s\": 644.8, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.075309,
+   "tokens_in": 44422,
+   "tokens_out": 964,
+   "status": "refined",
+   "rallies": [
+    [
+     642.13,
+     644.8,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 25,
+   "orig_window": [
+    665.5,
+    693.5
+   ],
+   "extract_window": [
+    659.5,
+    699.5
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\n  \"rallies\": [\n    {\n      \"start_s\": 663.5,\n      \"end_s\": 679.0,\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.072555,
+   "tokens_in": 44422,
+   "tokens_out": 658,
+   "status": "refined",
+   "rallies": [
+    [
+     663.5,
+     679.0,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 26,
+   "orig_window": [
+    711.75,
+    724.0
+   ],
+   "extract_window": [
+    705.75,
+    730.0
+   ],
+   "n_frames": 37,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 711.75, \"end_s\": 714.8, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.068253,
+   "tokens_in": 41122,
+   "tokens_out": 730,
+   "status": "refined",
+   "rallies": [
+    [
+     711.75,
+     714.8,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 27,
+   "orig_window": [
+    735.25,
+    750.25
+   ],
+   "extract_window": [
+    729.25,
+    756.25
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 733.0, \"end_s\": 738.0, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.084183,
+   "tokens_in": 44422,
+   "tokens_out": 1950,
+   "status": "refined",
+   "rallies": [
+    [
+     733.0,
+     738.0,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 28,
+   "orig_window": [
+    756.25,
+    767.75
+   ],
+   "extract_window": [
+    750.25,
+    773.75
+   ],
+   "n_frames": 36,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 757.0, \"end_s\": 761.8, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.070572,
+   "tokens_in": 40022,
+   "tokens_out": 1171,
+   "status": "refined",
+   "rallies": [
+    [
+     757.0,
+     761.8,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 30,
+   "orig_window": [
+    793.0,
+    827.5
+   ],
+   "extract_window": [
+    787.0,
+    833.5
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 795.8, \"end_s\": 821.0, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.077109,
+   "tokens_in": 44422,
+   "tokens_out": 1164,
+   "status": "refined",
+   "rallies": [
+    [
+     795.8,
+     821.0,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 31,
+   "orig_window": [
+    887.0,
+    912.0
+   ],
+   "extract_window": [
+    881.0,
+    918.0
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 893.0, \"end_s\": 903.2, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.074562,
+   "tokens_in": 44422,
+   "tokens_out": 881,
+   "status": "refined",
+   "rallies": [
+    [
+     893.0,
+     903.2,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 32,
+   "orig_window": [
+    918.25,
+    934.75
+   ],
+   "extract_window": [
+    912.25,
+    940.75
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 918.0, \"end_s\": 926.5, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.075012,
+   "tokens_in": 44422,
+   "tokens_out": 931,
+   "status": "refined",
+   "rallies": [
+    [
+     918.0,
+     926.5,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 33,
+   "orig_window": [
+    943.25,
+    953.25
+   ],
+   "extract_window": [
+    937.25,
+    959.25
+   ],
+   "n_frames": 34,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 943.91, \"end_s\": 947.5, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.062088,
+   "tokens_in": 37822,
+   "tokens_out": 595,
+   "status": "refined",
+   "rallies": [
+    [
+     943.91,
+     947.5,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 34,
+   "orig_window": [
+    961.0,
+    972.25
+   ],
+   "extract_window": [
+    955.0,
+    978.25
+   ],
+   "n_frames": 35,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 961.67, \"end_s\": 969.67, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.065853,
+   "tokens_in": 38922,
+   "tokens_out": 830,
+   "status": "refined",
+   "rallies": [
+    [
+     961.67,
+     969.67,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 35,
+   "orig_window": [
+    993.0,
+    1002.0
+   ],
+   "extract_window": [
+    987.0,
+    1008.0
+   ],
+   "n_frames": 32,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 994.33, \"end_s\": 995.67, \"confidence\": 0.9}]}\n```",
+     "parse": "too short (1.3s)"
+    },
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 993.0, \"end_s\": 995.67, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.124434,
+   "tokens_in": 71250,
+   "tokens_out": 1951,
+   "status": "refined",
+   "rallies": [
+    [
+     993.0,
+     995.67,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 36,
+   "orig_window": [
+    1011.25,
+    1023.0
+   ],
+   "extract_window": [
+    1005.25,
+    1029.0
+   ],
+   "n_frames": 36,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 1012.3, \"end_s\": 1023.9, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.072597,
+   "tokens_in": 40028,
+   "tokens_out": 1395,
+   "status": "refined",
+   "rallies": [
+    [
+     1012.3,
+     1023.9,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 37,
+   "orig_window": [
+    1030.0,
+    1040.75
+   ],
+   "extract_window": [
+    1024.0,
+    1046.75
+   ],
+   "n_frames": 35,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 1035.8, \"end_s\": 1046.75, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.06723,
+   "tokens_in": 38928,
+   "tokens_out": 982,
+   "status": "refined",
+   "rallies": [
+    [
+     1035.8,
+     1046.75,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 38,
+   "orig_window": [
+    1041.5,
+    1064.5
+   ],
+   "extract_window": [
+    1035.5,
+    1070.5
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 1044.25, \"end_s\": 1053.5, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.07575,
+   "tokens_in": 44428,
+   "tokens_out": 1012,
+   "status": "refined",
+   "rallies": [
+    [
+     1044.25,
+     1053.5,
+     0.95
+    ]
+   ]
+  },
+  {
+   "cand_idx": 39,
+   "orig_window": [
+    1068.5,
+    1082.75
+   ],
+   "extract_window": [
+    1062.5,
+    1088.75
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 1069.16, \"end_s\": 1073.0, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.073428,
+   "tokens_in": 44428,
+   "tokens_out": 754,
+   "status": "refined",
+   "rallies": [
+    [
+     1069.16,
+     1073.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 40,
+   "orig_window": [
+    1084.75,
+    1114.5
+   ],
+   "extract_window": [
+    1078.75,
+    1120.5
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 1087.1, \"end_s\": 1107.5, \"confidence\": 0.95}, {\"start_s\": 1117.37, \"end_s\": 1119.46, \"confidence\": 0.9}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.082905,
+   "tokens_in": 44428,
+   "tokens_out": 1807,
+   "status": "refined",
+   "rallies": [
+    [
+     1087.1,
+     1107.5,
+     0.95
+    ],
+    [
+     1117.37,
+     1119.46,
+     0.9
+    ]
+   ]
+  },
+  {
+   "cand_idx": 41,
+   "orig_window": [
+    1118.5,
+    1151.5
+   ],
+   "extract_window": [
+    1112.5,
+    1157.5
+   ],
+   "n_frames": 40,
+   "attempts": [
+    {
+     "text": "```json\n{\"rallies\": [{\"start_s\": 1117.0, \"end_s\": 1144.5, \"confidence\": 0.95}]}\n```",
+     "parse": "ok"
+    }
+   ],
+   "cost": 0.076092,
+   "tokens_in": 44428,
+   "tokens_out": 1050,
+   "status": "refined",
+   "rallies": [
+    [
+     1117.0,
+     1144.5,
+     0.95
+    ]
+   ]
+  }
+ ]
+}

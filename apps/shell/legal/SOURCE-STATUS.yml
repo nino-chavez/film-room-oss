@@ -1,0 +1,61 @@
+status: ready
+scope: technical-corresponding-source-evidence
+component: ffmpeg-with-libx264-and-libvidstab
+binary_provider: film-room-owned-source-build
+target: macos-arm64
+ffmpeg_version: 8.0.1
+reason: >-
+  Cutting Board builds ffmpeg and ffprobe from the exact pinned sources below. The
+  generated source bundle travels inside the app with the build recipe,
+  applicable license texts, hash manifest, and unsigned-binary receipt. The
+  verifier still fails closed when any generated artifact is absent or differs.
+required:
+  source_bundle: legal/dist/ffmpeg-source
+  source_manifest: legal/dist/ffmpeg-source/SOURCE-MANIFEST.sha256
+  build_receipt: legal/dist/ffmpeg-source/BUILD-RECEIPT.json
+  build_recipe: legal/dist/ffmpeg-source/BUILD-RECIPE.sh
+  source_readme: legal/dist/ffmpeg-source/SOURCE-README.md
+  binary_paths:
+    ffmpeg: vendor/ffmpeg-bin/ffmpeg
+    ffprobe: vendor/ffmpeg-bin/ffprobe
+  license_texts:
+    - legal/dist/ffmpeg-source/licenses/FFmpeg-COPYING.GPLv2
+    - legal/dist/ffmpeg-source/licenses/x264-COPYING
+    - legal/dist/ffmpeg-source/licenses/vid.stab-LICENSE
+  source_archives:
+    - name: ffmpeg
+      path: legal/dist/ffmpeg-source/sources/ffmpeg-8.0.1.tar.xz
+      sha256: 05ee0b03119b45c0bdb4df654b96802e909e0a752f72e4fe3794f487229e5a41
+      upstream: https://ffmpeg.org/releases/ffmpeg-8.0.1.tar.xz
+    - name: x264
+      path: legal/dist/ffmpeg-source/sources/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2
+      sha256: 6eeb82934e69fd51e043bd8c5b0d152839638d1ce7aa4eea65a3fedcf83ff224
+      upstream: https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2
+    - name: vid.stab
+      path: legal/dist/ffmpeg-source/sources/vid.stab-v1.1.1.tar.gz
+      sha256: 9001b6df73933555e56deac19a0f225aae152abbc0e97dc70034814a1943f3d4
+      upstream: https://github.com/georgmartius/vid.stab/archive/refs/tags/v1.1.1.tar.gz
+    - name: pkgconf-build-tool
+      path: legal/dist/ffmpeg-source/sources/pkgconf-2.5.1.tar.xz
+      sha256: cd05c9589b9f86ecf044c10a2269822bc9eb001eced2582cfffd658b0a50c243
+      upstream: https://distfiles.ariadne.space/pkgconf/pkgconf-2.5.1.tar.xz
+  configure_flags:
+    - --disable-shared
+    - --enable-static
+    - --disable-autodetect
+    - --enable-gpl
+    - --enable-libx264
+    - --enable-libvidstab
+    - --enable-zlib
+    - --enable-videotoolbox
+    - --enable-audiotoolbox
+disclaimer: >-
+  This gate verifies Cutting Board's technical source and build evidence. It is not
+  legal advice and does not decide codec-patent obligations or distribution
+  requirements in a particular territory.
+references:
+  - https://ffmpeg.org/legal.html
+  - https://ffmpeg.org/doxygen/trunk/md_LICENSE.html
+  - https://www.videolan.org/developers/x264.html
+  - https://github.com/georgmartius/vid.stab
+  - https://www.gnu.org/licenses/old-licenses/gpl-2.0.html

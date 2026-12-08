@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutting Board — startup problem</title>
+<style>
+  :root { color-scheme:dark; --bg:#101216; --panel:#171a20; --line:#2a2f3a;
+    --text:#d6dae2; --dim:#8b93a1; --accent:#5aa9e6; --fail:#c96a6a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.55 -apple-system,"SF Pro Text",Helvetica,sans-serif; }
+  main { width:min(640px,calc(100% - 40px)); margin:64px auto; }
+  .mark { width:42px; height:4px; background:var(--fail); border-radius:2px;
+    margin-bottom:24px; }
+  h1 { margin:0 0 10px; font-size:24px; }
+  .lead { color:var(--text); font-size:16px; }
+  .card { margin-top:24px; padding:18px 20px; background:var(--panel);
+    border:1px solid var(--line); border-radius:10px; }
+  h2 { margin:0 0 8px; font-size:15px; }
+  p,li { color:var(--dim); }
+  ol { margin:8px 0; padding-left:22px; }
+  code { color:var(--text); background:#090b0e; border:1px solid var(--line);
+    border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
+</style>
+<main>
+  <div class="mark"></div>
+  <h1>Cutting Board couldn’t start its local service</h1>
+  <p class="lead">Your footage, settings, and editorial decisions were not changed.</p>
+  <div class="card">
+    <h2>Try this</h2>
+    <ol>
+      <li>Quit Cutting Board and open it once more.</li>
+      <li>If it still stops here, reinstall from the original disk image.</li>
+      <li>Send the diagnostic below with your support request.</li>
+    </ol>
+    <p><code>~/Library/Application Support/com.filmroom.shell/startup-error.txt</code></p>
+  </div>
+</main>

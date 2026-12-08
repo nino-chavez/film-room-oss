@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "console-remote",
+  "description": "Film Room's console and utility windows load serve.py from a dynamic loopback port rather than a bundled asset. This capability grants that trusted 127.0.0.1 origin on any port only the native affordances it uses: the bounded Settings and Help window commands, folder pickers, drag-and-drop event listening, and window-state restore.",
+  "windows": ["console", "settings", "help"],
+  "remote": {
+    "urls": ["http://127.0.0.1:*"]
+  },
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:default",
+    "dialog:default",
+    "window-state:default",
+    "allow-open-utility-window",
+    "allow-close-utility-window"
+  ]
+}

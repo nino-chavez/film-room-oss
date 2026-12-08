@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Desktop Review prototype</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body data-view="grid" data-adjusting="false">
+    <a class="skip-link" href="#workspace">Skip to review workspace</a>
+
+    <div class="app-shell">
+      <header class="toolbar" aria-label="Review toolbar">
+        <div class="toolbar-leading">
+          <span class="section-name">Review</span>
+          <label class="event-field">
+            <span class="sr-only">Current event</span>
+            <select id="event-select" aria-label="Current event"></select>
+          </label>
+        </div>
+
+        <div class="view-switch" role="group" aria-label="Review view">
+          <button type="button" data-view-target="grid" aria-pressed="true">
+            Grid <kbd>G</kbd>
+          </button>
+          <button type="button" data-view-target="detail" aria-pressed="false">
+            Detail <kbd>D</kbd>
+          </button>
+        </div>
+
+        <div class="progress-cluster" aria-label="Event review progress">
+          <progress id="review-progress" value="0" max="1"></progress>
+          <span id="progress-label">0 of 0 reviewed</span>
+        </div>
+      </header>
+
+      <section class="context-bar" aria-label="Current review task">
+        <p class="task-copy" id="task-copy">
+          Review clips in suggested order. Choose Keep, Highlight, or Reject.
+        </p>
+        <div class="context-meta">
+          <span class="order-label">Suggested order</span>
+          <span id="context-progress">0 left</span>
+          <button class="quiet-button keys-button" id="open-keys" type="button">
+            <kbd>?</kbd> Keys
+          </button>
+        </div>
+      </section>
+
+      <main id="workspace" tabindex="-1">
+        <section class="grid-view" id="grid-view" aria-label="Event clip grid">
+          <div
+            class="clip-grid"
+            id="clip-grid"
+            role="grid"
+            aria-label="Clips in suggested review order"
+          ></div>
+        </section>
+
+        <section
+          class="detail-view"
+          id="detail-view"
+          aria-label="Selected clip detail"
+          hidden
+        >
+          <div class="detail-canvas" id="detail-canvas">
+            <aside class="filmstrip" aria-label="Nearby clips">
+              <header>
+                <span>Nearby</span>
+                <span id="filmstrip-position">1 / 1</span>
+              </header>
+              <div class="filmstrip-list" id="filmstrip-list"></div>
+            </aside>
+
+            <section class="monitor-shell" aria-label="Source monitor">
+              <header class="monitor-header">
+                <div>
+                  <strong id="monitor-clip">Clip</strong>
+                  <span id="monitor-event">Event</span>
+                </div>
+                <div class="monitor-state">
+                  <span id="monitor-decision">Undecided</span>
+                  <span id="monitor-duration">00:00.00</span>
+                </div>
+              </header>
+
+              <div class="video-stage" id="video-stage">
+                <video
+                  id="review-video"
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="Selected clip"
+                ></video>
+                <div class="trim-overlay" aria-hidden="true">
+                  <span class="trim-shade trim-shade-in"></span>
+                  <span class="trim-shade trim-shade-out"></span>
+                  <span class="trim-mark trim-mark-in">I</span>
+                  <span class="trim-mark trim-mark-out">O</span>
+                </div>
+                <button
+                  class="stage-play"
+                  id="stage-play"
+                  type="button"
+                  aria-label="Play selected clip"
+                >
+                  <span aria-hidden="true">▶</span>
+                </button>
+              </div>
+
+              <div class="transport" aria-label="Playback controls">
+                <button type="button" data-move="-1" aria-label="Previous clip">
+                  <kbd>↑</kbd><span class="transport-label">Previous</span>
+                </button>
+                <div class="shuttle-controls">
+                  <button type="button" data-transport="reverse" aria-label="Reverse shuttle">
+                    <kbd>J</kbd><span aria-hidden="true">◀</span>
+                  </button>
+                  <button type="button" data-transport="stop" aria-label="Stop">
+                    <kbd>K</kbd><span aria-hidden="true">■</span>
+                  </button>
+                  <button type="button" data-transport="play" aria-label="Play or pause">
+                    <kbd>Space</kbd><span id="play-icon" aria-hidden="true">▶</span>
+                  </button>
+                  <button type="button" data-transport="forward" aria-label="Forward shuttle">
+                    <span aria-hidden="true">▶</span><kbd>L</kbd>
+                  </button>
+                </div>
+                <output id="time-display" aria-live="off">00:00.00 / 00:00.00</output>
+                <button type="button" data-move="1" aria-label="Next clip">
+                  <span class="transport-label">Next</span><kbd>↓</kbd>
+                </button>
+              </div>
+            </section>
+
+            <aside class="adjust-panel" id="adjust-panel" aria-label="Trim and color" hidden>
+              <header class="adjust-header">
+                <div>
+                  <strong>Trim &amp; Color</strong>
+                  <span id="adjust-clip">Clip</span>
+                </div>
+                <button
+                  class="icon-button"
+                  id="close-adjust"
+                  type="button"
+                  aria-label="Close Trim and Color"
+                >
+                  ×
+                </button>
+              </header>
+
+              <p class="boundary-note">Clip-only, nondestructive. Source footage stays untouched.</p>
+
+              <section class="adjust-section" aria-labelledby="trim-heading">
+                <div class="adjust-section-heading">
+                  <h2 id="trim-heading">Trim</h2>
+                  <output id="trim-summary">Full clip</output>
+                </div>
+                <div class="trim-track" id="trim-track" aria-hidden="true">
+                  <span class="trim-range"></span>
+                  <span class="trim-handle trim-handle-in"></span>
+                  <span class="trim-handle trim-handle-out"></span>
+                </div>
+                <div class="trim-actions">
+                  <button type="button" id="set-in"><kbd>I</kbd> Set in</button>
+                  <button type="button" id="set-out"><kbd>O</kbd> Set out</button>
+                  <button class="quiet-button" type="button" id="clear-trim">Clear</button>
+                </div>
+              </section>
+
+              <section class="adjust-section" aria-labelledby="color-heading">
+                <div class="adjust-section-heading">
+                  <h2 id="color-heading">Color</h2>
+                  <button class="quiet-button" type="button" id="reset-color">Reset</button>
+                </div>
+
+                <label class="field-row preset-field">
+                  <span>Preset</span>
+                  <select id="color-preset">
+                    <option value="neutral">Neutral</option>
+                    <option value="field">Warm field</option>
+                    <option value="shadows">Lift shadows</option>
+                    <option value="gym">Cool gym</option>
+                  </select>
+                </label>
+
+                <label class="field-row">
+                  <span>Exposure <output id="exposure-value">0</output></span>
+                  <input id="exposure" type="range" min="-40" max="40" step="1" value="0">
+                </label>
+                <label class="field-row">
+                  <span>Temperature <output id="temperature-value">0</output></span>
+                  <input id="temperature" type="range" min="-40" max="40" step="1" value="0">
+                </label>
+                <label class="field-row">
+                  <span>Saturation <output id="saturation-value">0</output></span>
+                  <input id="saturation" type="range" min="-40" max="40" step="1" value="0">
+                </label>
+                <label class="field-row">
+                  <span>Contrast <output id="contrast-value">0</output></span>
+                  <input id="contrast" type="range" min="-40" max="40" step="1" value="0">
+                </label>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <section class="decision-dock" aria-label="Current clip decision">
+        <div class="decision-context">
+          <span id="selected-position">Clip 1 of 1</span>
+          <strong id="selected-clip">Clip</strong>
+          <span class="decision-instruction" id="decision-instruction">
+            Undecided · a choice moves to the next clip
+          </span>
+        </div>
+
+        <div class="decision-actions" role="group" aria-label="Clip decision">
+          <button type="button" data-decision="keep">
+            <span class="decision-mark" aria-hidden="true">✓</span>
+            <span>Keep</span>
+            <kbd>P</kbd>
+          </button>
+          <button type="button" data-decision="highlight">
+            <span class="decision-mark" aria-hidden="true">★</span>
+            <span>Highlight</span>
+            <kbd>H</kbd>
+          </button>
+          <button type="button" data-decision="reject">
+            <span class="decision-mark" aria-hidden="true">×</span>
+            <span>Reject</span>
+            <kbd>X</kbd>
+          </button>
+        </div>
+
+        <div class="decision-followup">
+          <span id="next-action">Next: first undecided</span>
+          <button
+            class="adjust-toggle"
+            id="open-adjust"
+            type="button"
+            aria-controls="adjust-panel"
+            aria-expanded="false"
+          >
+            Trim &amp; Color <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="status-bar">
+        <span class="save-state" aria-hidden="true">●</span>
+        <p id="status-message" role="status" aria-live="polite">
+          Ready. Select a clip, then choose Keep, Highlight, or Reject.
+        </p>
+        <span class="status-hint">
+          <kbd>N</kbd> next undecided · <kbd>U</kbd> clear · <kbd>⌘Z</kbd>/<kbd>Ctrl Z</kbd> undo
+        </span>
+      </footer>
+    </div>
+
+    <dialog class="keys-dialog" id="keys-dialog" aria-labelledby="keys-title">
+      <header>
+        <div>
+          <span class="dialog-kicker">Desktop Review</span>
+          <h1 id="keys-title">Keyboard reference</h1>
+        </div>
+        <button class="icon-button" id="close-keys" type="button" aria-label="Close keyboard reference">×</button>
+      </header>
+
+      <div class="key-groups">
+        <section>
+          <h2>Decide</h2>
+          <dl>
+            <div><dt><kbd>P</kbd></dt><dd>Keep and advance</dd></div>
+            <div><dt><kbd>H</kbd></dt><dd>Highlight and advance</dd></div>
+            <div><dt><kbd>X</kbd></dt><dd>Reject and advance</dd></div>
+            <div><dt><kbd>U</kbd></dt><dd>Return to undecided</dd></div>
+            <div><dt><kbd>⌘Z</kbd> <kbd>Ctrl Z</kbd></dt><dd>Undo last decision</dd></div>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Move &amp; view</h2>
+          <dl>
+            <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Previous / next clip</dd></div>
+            <div><dt><kbd>N</kbd></dt><dd>Next undecided</dd></div>
+            <div><dt><kbd>G</kbd> <kbd>D</kbd></dt><dd>Grid / Detail</dd></div>
+            <div><dt><kbd>Enter</kbd></dt><dd>Open selected clip</dd></div>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Playback</h2>
+          <dl>
+            <div><dt><kbd>Space</kbd></dt><dd>Play / pause at 1×</dd></div>
+            <div><dt><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></dt><dd>Reverse / stop / forward</dd></div>
+            <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step one frame</dd></div>
+            <div><dt><kbd>M</kbd></dt><dd>Mute / unmute</dd></div>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Trim</h2>
+          <dl>
+            <div><dt><kbd>I</kbd></dt><dd>Set delivery in</dd></div>
+            <div><dt><kbd>O</kbd></dt><dd>Set delivery out</dd></div>
+            <div><dt><kbd>?</kbd></dt><dd>Open this reference</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Close a disclosure</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <p class="dialog-note">
+        Decisions are yours. Suggested order only changes where review starts.
+      </p>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

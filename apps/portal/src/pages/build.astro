@@ -1,0 +1,119 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { loadAdrCatalog, repoLink } from '@/lib/content';
+import { portalConfig } from '@/lib/portal-config';
+
+const cfg = portalConfig();
+const adrs = loadAdrCatalog();
+const recentAdrs = adrs.slice(0, 8);
+// Every filed decision used to be labelled "agreed" here regardless of its
+// actual status line, which read as a claim the record did not support (0006
+// sat at `proposed` for a day while this page called it agreed). Count instead.
+const openAdrs = adrs.filter((a) => a.status === 'proposed').length;
+const decisionsDir = cfg.decisions.dir;
+const decisionsIndexLink = repoLink(decisionsDir);
+
+// The integration story is the portability seams ADR-0001 keeps deliberately
+// open — the boundaries that make the local-first bet reversible. Static by
+// design: these are commitments from the decision record, not live endpoints
+// (the console's own URLs are on-machine only and belong to /try).
+const SEAMS = [
+  {
+    title: 'Plain files and a timeline database',
+    description:
+      'The tool can rebuild every clip from your video. The event timeline lives in a small database on your computer, and you can export it to a plain file. No online service holds your data. The saved event data leaves with its files.',
+    meta: 'ADR-0001 · move it anytime',
+  },
+  {
+    title: 'Runs from the command line too',
+    description:
+      'Everything you can do in the tool\'s screens can also run from the command line: loading video, analysis, making clips, and the report. The screens are there to watch and guide the work, not to do it.',
+    meta: 'ADR-0001 · move it anytime',
+  },
+  {
+    title: 'A record of how each clip was found',
+    description:
+      'When the tool finds a play, it tags the result with the version that found it. So you can compare old and new runs, and a software update never erases a choice a person already confirmed. (Borrowed from the photography tool, ADR-0002.)',
+    meta: 'ADR-0002 · borrowed idea',
+  },
+  {
+    title: 'Your decisions leave as a file the editor can open',
+    description:
+      'Review once. The clips you kept, the trims you set, and the reasons you wrote export as a spreadsheet an editor imports — so nobody re-watches the footage to rebuild judgments you already made. It is treated as a promise, not a convenience: the file has a version, a test guards its shape, and the tool exports its own decisions rather than taking anyone else\'s back in as fact.',
+    meta: 'ADR-0009 · a promise, not a convenience',
+  },
+];
+---
+<Layout title="Under the hood" description="How the parts fit together, and why the tool is built to stay on one computer and be easy to move.">
+  <header class="mb-10 max-w-3xl">
+    <p class="mb-2 font-mono text-xs uppercase tracking-wide text-info">Under the hood</p>
+    <h1 class="mb-3 font-heading text-4xl font-semibold leading-tight tracking-tight">
+      How it fits together.
+    </h1>
+    <p class="text-lg leading-relaxed text-contrast-500">
+      How the tool is built, and why. These choices keep everything on one
+      computer and easy to pack up and move. Each one comes from a written
+      decision.
+    </p>
+  </header>
+
+  <section class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {SEAMS.map((s) => (
+      <div class="rounded-lg border border-contrast-200 bg-background p-5">
+        <h3 class="mb-1 font-heading text-base font-semibold tracking-tight text-foreground">
+          {s.title}
+        </h3>
+        <p class="mb-3 text-sm leading-relaxed text-contrast-500">{s.description}</p>
+        <p class="font-mono text-[10px] uppercase tracking-wide text-contrast-400">{s.meta}</p>
+      </div>
+    ))}
+  </section>
+
+  {recentAdrs.length > 0 && (
+    <section class="mt-12">
+      <header class="mb-4 flex items-end justify-between">
+        <div>
+          <h2 class="font-heading text-2xl font-semibold tracking-tight">Latest decisions</h2>
+          <p class="mt-1 text-sm text-contrast-500">
+            {adrs.length} {adrs.length === 1 ? 'decision' : 'decisions'} on file
+            {openAdrs > 0 && <> · {openAdrs} still open</>} · newest first
+          </p>
+        </div>
+        {decisionsIndexLink && (
+          <a
+            href={decisionsIndexLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-[11px] uppercase tracking-wide text-brand hover:underline"
+          >
+            full index →
+          </a>
+        )}
+      </header>
+      <ol class="divide-y divide-contrast-100 rounded-lg border border-contrast-200 bg-background">
+        {recentAdrs.map((adr) => {
+          const adrLink = repoLink(`${decisionsDir}/${adr.filename}`);
+          return (
+            <li class="flex items-center gap-4 px-4 py-3 transition-colors duration-fast ease-standard hover:bg-contrast-100/40">
+              <span class="w-14 shrink-0 font-mono text-xs font-medium uppercase tracking-wide text-contrast-400">
+                ADR-{String(adr.number).padStart(4, '0')}
+              </span>
+              {adrLink ? (
+                <a
+                  href={adrLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 text-sm text-foreground hover:text-brand"
+                >
+                  {adr.title}
+                </a>
+              ) : (
+                <span class="flex-1 text-sm text-foreground">{adr.title}</span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  )}
+</Layout>

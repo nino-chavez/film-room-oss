@@ -1,0 +1,92 @@
+{
+  "schema": "film-room-macos-signed-notarized-candidate-v1",
+  "captured_at_utc": "2026-08-11T18:00:12Z",
+  "evidence_class": "signed-and-notarized-macos-artifact-evidence",
+  "authority": {
+    "decision": "decisions/0067-adopt-cutting-board.md",
+    "scope": "phase 6 — the first artifact built, signed, and notarized under the name Cutting Board"
+  },
+  "source": {
+    "branch": "main",
+    "revision": "3e497cdb2a30594858f69fd2e17d51b58bcac418",
+    "tree": "557ecdde4c4017f802b4e3839a95fdcdf3486d3a",
+    "compiled_at_revision": "c52d40bc3f19667e796dc6c7c21ad3a573bdda43",
+    "compiled_at_note": "the bundle was compiled before PR #17 merged. That PR changed only apps/shell/scripts/* and tauri.audit.conf.json — no pipeline source, no tauri.conf.json, nothing inside the main bundle — so the artifact is what 3e497cd produces. Recorded rather than smoothed over.",
+    "clean": false,
+    "clean_note": "tests/visual baselines and receipts were uncommitted at receipt time from the phase 5 recapture, plus two unrelated feedback files. None are build inputs; RELEASE-BUILD-MANIFEST.sha256 covers the inputs that are."
+  },
+  "host": {
+    "os": "macOS",
+    "os_version": "26.5.2",
+    "build_version": "25F84",
+    "architecture": "arm64"
+  },
+  "toolchain": {
+    "node": "v22.21.1",
+    "tauri_cli": "tauri-cli 2.11.2",
+    "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)"
+  },
+  "application": {
+    "product_name": "Cutting Board",
+    "previous_product_name": "Film Room",
+    "bundle_identifier": "com.filmroom.shell",
+    "executable_name": "film-room-shell",
+    "note": "identifier and executable keep the old slug deliberately. Decision 0067 holds com.filmroom.shell as persisted identity — changing it orphans every installed library — and film-room-shell is the internal crate name.",
+    "team_id": "34VZ63G58M",
+    "gatekeeper": "accepted — source=Notarized Developer ID",
+    "stapled": true
+  },
+  "developer_id_signature": {
+    "identity": "Developer ID Application: Abelino Chavez (34VZ63G58M)",
+    "deep_strict_verify": "OK",
+    "team_identifier": "34VZ63G58M",
+    "mach_os_signed": 202
+  },
+  "notarization": {
+    "app": {
+      "submission_id": "a994b7ee-54fe-4ff4-ad73-b58449f0b2f6",
+      "status": "Accepted"
+    },
+    "dmg": {
+      "submission_id": "a9ebb4c4-76a2-4369-acf5-e8dec3d1d82d",
+      "status": "Accepted"
+    },
+    "stapled": true,
+    "keychain_profile": "filmroom-notary"
+  },
+  "dmg": {
+    "build_path": "apps/shell/src-tauri/target/release/bundle/macos/Cutting-Board.dmg",
+    "distribution_filename": "Cutting-Board-0.1.0-arm64-signed-notarized.dmg",
+    "byte_count": 568348301,
+    "sha256": "585bcfd8b556ee5f2a0b7f09325f15b1857fe75ae7693d649f8f2094d58772c3",
+    "layout_verification": "PASS — app plus drag-to-Applications link"
+  },
+  "signed_component_digests": {
+    "app_executable": "b92a16a104421f431a516753d41056548c23bde9b18a22a3a56067fd12e744ea",
+    "ffmpeg": "fb89d9f4aa870d021ed8f21fc3d5a5a7e992effc4cb2e99a90399b7b68741a23",
+    "ffprobe": "36d8c2aab9666aaac78b1334d748aa91d97ceb5f01d61d579298f80a2788776d"
+  },
+  "verification": {
+    "signed_release_verification": "PASS",
+    "dmg_layout": "PASS — app plus drag-to-Applications link",
+    "bundle_verify": "PASS — 45 pipeline files",
+    "ffmpeg_corresponding_source": "PASS — 4 pinned inputs, macOS arm64, Developer ID Team 34VZ63G58M"
+  },
+  "licensing": {
+    "project_license": "AGPL-3.0-only",
+    "bundled_license_path": "Contents/Resources/legal/LICENSE",
+    "bundled_notice_path": "Contents/Resources/legal/NOTICE.md",
+    "in_app_notice_names_ultralytics": true
+  },
+  "publication": {
+    "state": "not-published",
+    "note": "built, signed, notarized, and stapled locally. Nothing was uploaded to R2 and no download page was changed — distribution is a separate decision, and the prior Film Room 0.1.0 artifact remains the published one at its own hash-bound key."
+  },
+  "open_gates": {
+    "visual_system": "RED. Decision 0067 phase 5 is not discharged. 15 baselines and 3 receipts were re-captured at this revision but the bundle is still unbound and awaits the operator's visual verdict; no manifest re-hash was performed.",
+    "capture_blocker": "tests/capture_look_feel_documents.cjs fails on pipeline/help.html — .doc-page contains no h1, so the title computes at 15px against an expected 30px. Pre-existing: the rename touched neither the heading nor the font-size tokens.",
+    "windows": "unchanged — the Windows installer remains unsigned and has never been run on Windows."
+  },
+  "scope_note": "This receipt proves the named macOS artifact's signing, notarization, stapling, Gatekeeper assessment, and local mechanical verification under the new product name. It is not a release approval and does not discharge phase 5."
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Film Room — Desktop Stylebook</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to stylebook</a>
+    <header class="topbar">
+      <div class="brand"><span class="mark">CB</span><span>Cutting Board</span></div>
+      <div class="title-lockup"><span>DESIGN SYSTEM</span><strong>Desktop stylebook</strong></div>
+      <p>Candidate reference · graphite / amber</p>
+    </header>
+
+    <div class="shell">
+      <nav class="side-nav" aria-label="Stylebook sections">
+        <a class="active" href="#foundation">01 Foundation</a>
+        <a href="#type">02 Type &amp; rhythm</a>
+        <a href="#components">03 Components</a>
+        <a href="#states">04 State language</a>
+        <a href="#layouts">05 Layout rules</a>
+        <a href="#authority">06 Authority</a>
+      </nav>
+
+      <main id="content">
+        <section class="intro">
+          <p class="eyebrow">LOCAL MEDIA WORKSTATION</p>
+          <h1>One calm visual language<br />for long review sessions.</h1>
+          <p class="lede">Film Room keeps footage and editorial decisions dominant. The interface names the current task, next action, consequence, and recovery path without turning operational color into decoration.</p>
+          <div class="pill-row"><span class="pill accent">Approved shell direction</span><span class="pill">Native system type</span><span class="pill">Text + color states</span></div>
+        </section>
+
+        <section id="foundation" class="section">
+          <div class="section-heading"><p class="eyebrow">01 · FOUNDATION</p><h2>Color has a job.</h2><p>Graphite holds the work surface. Amber identifies where attention and interaction belong. Green, amber, and red only reinforce plainly named operational states.</p></div>
+          <div class="swatches" aria-label="Color roles">
+            <article class="swatch canvas"><span>Canvas</span><code>--bg</code></article>
+            <article class="swatch surface"><span>Surface</span><code>--surface</code></article>
+            <article class="swatch raised"><span>Raised / input</span><code>--raised</code></article>
+            <article class="swatch line"><span>Boundary</span><code>--line</code></article>
+            <article class="swatch text"><span>Primary text</span><code>--text</code></article>
+            <article class="swatch accent"><span>Focus / action</span><code>--accent</code></article>
+            <article class="swatch keep"><span>Positive</span><code>--keep</code></article>
+            <article class="swatch reject"><span>Failure</span><code>--reject</code></article>
+          </div>
+          <aside class="rule"><strong>Never color-only:</strong> status words remain visible; editorial Keep, Highlight, and Reject do not become decorative shell colors.</aside>
+        </section>
+
+        <section id="type" class="section split">
+          <div class="section-heading"><p class="eyebrow">02 · TYPE &amp; RHYTHM</p><h2>System type, restrained hierarchy.</h2><p>The UI uses the native system stack. Mono is reserved for data that benefits from scanning: keys, time, paths, IDs, and logs.</p></div>
+          <div class="type-scale panel">
+            <div><code>11 px · metadata</code><span class="meta">SOURCE · 04:16 · 9:16</span></div>
+            <div><code>13 px · body / controls</code><span>Review copies are ready for inspection.</span></div>
+            <div><code>15 px · pane title</code><strong>Preparation detail</strong></div>
+            <div><code>20 px · task title</code><b>Build the review queue</b></div>
+            <div class="mono-row"><kbd>⌘</kbd><kbd>2</kbd><code>ui-monospace only</code><span>/Volumes/CARD_01/C2450.MP4</span></div>
+          </div>
+          <div class="rhythm panel"><p class="eyebrow">SPACING SCALE</p><div><i style="width:4px"></i><span>4</span><i style="width:8px"></i><span>8</span><i style="width:12px"></i><span>12</span><i style="width:16px"></i><span>16</span><i style="width:24px"></i><span>24</span></div><p>8px-derived rhythm. Compact operational groups, breathing room between tasks.</p></div>
+        </section>
+
+        <section id="components" class="section">
+          <div class="section-heading"><p class="eyebrow">03 · COMPONENTS</p><h2>Controls explain their consequence.</h2></div>
+          <div class="component-grid">
+            <article class="panel"><p class="label">PRIMARY / SECONDARY ACTION</p><h3>Prepare locally</h3><p>Creates review copies on this Mac. Originals remain unchanged.</p><div class="actions"><button class="primary" type="button" data-toast="Preparation starts locally; source footage stays unchanged.">Prepare footage</button><button type="button" data-toast="Source choice is an explicit, reversible step.">Choose source</button></div></article>
+            <article class="panel"><p class="label">DECISION CONTROL</p><h3>Selected clip</h3><p>Decision saves before moving forward.</p><div class="decisions" role="group" aria-label="Editorial decision"><button data-decision="Keep">Keep <kbd>P</kbd></button><button class="selected" data-decision="Highlight">Highlight <kbd>H</kbd></button><button data-decision="Reject">Reject <kbd>X</kbd></button></div></article>
+            <article class="panel"><p class="label">FORM + PREREQUISITE</p><label for="event">Event name</label><input id="event" value="Poblano Open 2026" /><p class="quiet">A source folder is required before preparation can start.</p><button disabled>Prepare footage</button></article>
+          </div>
+          <p class="toast" id="toast" role="status" aria-live="polite">Choose a component to see its local feedback.</p>
+        </section>
+
+        <section id="states" class="section">
+          <div class="section-heading"><p class="eyebrow">04 · STATE LANGUAGE</p><h2>Failure belongs beside recovery.</h2><p>Use color as reinforcement, then state the condition, consequence, and safe next action in plain language.</p></div>
+          <div class="state-board">
+            <div class="state ready"><span class="state-mark">●</span><div><b>Ready</b><p>5 clips matched the selected camera pattern.</p></div><button type="button" data-toast="Ready state: preparation can begin.">Prepare</button></div>
+            <div class="state running"><span class="state-mark">●</span><div><b>Preparing · 2 of 5</b><p>Creating playback-ready local copies.</p></div><code>40%</code></div>
+            <div class="state attention"><span class="state-mark">!</span><div><b>Needs attention</b><p>One source file could not be read. Completed work is preserved.</p></div><button type="button" data-toast="Retry should first verify the unavailable source file.">Review problem</button></div>
+            <div class="state failed"><span class="state-mark">×</span><div><b>Preparation interrupted</b><p>No source footage was changed. Correct the issue and retry.</p></div><button type="button" data-toast="Retry is a new auditable job, not a hidden continuation.">Retry</button></div>
+          </div>
+        </section>
+
+        <section id="layouts" class="section split layouts">
+          <div class="section-heading"><p class="eyebrow">05 · LAYOUT RULES</p><h2>Workspace first. Cards only when the task is discrete.</h2><ul><li>1440 × 900 primary workspace; 800 × 600 supported minimum.</li><li>Flat adjoining panes and one-pixel boundaries for sustained work.</li><li>Portrait media stays uncropped; letterboxing beats ambiguity.</li><li>At compact widths, stack tasks rather than squeeze parallel panels.</li></ul></div>
+          <div class="workspace" aria-label="Representative workspace layout"><div class="workbar"><span>02 Review</span><span>Event One 2026</span></div><div class="workbody"><div class="rail"><i></i><i class="active"></i><i></i><i></i></div><div class="monitor"><span>FOOTAGE REMAINS DOMINANT</span><b>9:16</b></div><div class="inspector"><p>DECISION</p><strong>C2450</strong><span>Why this clip is here</span><button>Highlight</button></div></div></div>
+        </section>
+
+        <section id="authority" class="section authority">
+          <p class="eyebrow">06 · WHAT THIS REVIEW MEANS</p><h2>Approved shared direction, not a shortcut around screen-specific review.</h2>
+          <div class="authority-grid"><p><strong>Applied now</strong><br />Graphite and amber shell roles, native type, navigation, scope, utility placement, Library.</p><p><strong>Preserved</strong><br />The approved Review appearance and behavior remain fingerprinted and distinct.</p><p><strong>Still open</strong><br />Ingest and Deliver operator encounters; Handoff implementation; Activity, Settings, and Help interiors.</p></div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

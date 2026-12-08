@@ -1,0 +1,355 @@
+{
+  "_meta": {
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "mode": "frames",
+    "n_frames": 8,
+    "max_tokens": 512,
+    "frame_max_edge_px": 640,
+    "load_seconds": 1.6,
+    "total_footage_seconds": 189.2
+  },
+  "C1870": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"hit\", \"block\", \"spike\", \"receive\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player in the black shirt spikes the ball, and the opposing team members react with surprise and effort to block it.\",\n  \"caption\": \"Volleyball Action at the Grass Court Tournament\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "hit",
+        "block",
+        "spike",
+        "receive"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player in the black shirt spikes the ball, and the opposing team members react with surprise and effort to block it.",
+      "caption": "Volleyball Action at the Grass Court Tournament"
+    },
+    "wall_seconds": 16.48,
+    "clip_seconds": 6.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 36.18,
+    "generation_tokens": 91,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 10.967
+  },
+  "C1893": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"catch\", \"block\", \"rebound\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player in the blue shirt successfully catches the ball and prepares to throw it back, showcasing a key moment in the rally.\",\n  \"caption\": \"A thrilling moment in the volleyball game, where skill and teamwork come together!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "catch",
+        "block",
+        "rebound"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player in the blue shirt successfully catches the ball and prepares to throw it back, showcasing a key moment in the rally.",
+      "caption": "A thrilling moment in the volleyball game, where skill and teamwork come together!"
+    },
+    "wall_seconds": 17.33,
+    "clip_seconds": 11.51,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 34.4,
+    "generation_tokens": 94,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  },
+  "C1898": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"hit\", \"block\", \"catch\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player in the red shirt jumps to catch the ball, showcasing a dynamic and exciting moment in the game.\",\n  \"caption\": \"Volleyball Action at the Grass Tournament: Jump, Catch, and Win!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "hit",
+        "block",
+        "catch"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player in the red shirt jumps to catch the ball, showcasing a dynamic and exciting moment in the game.",
+      "caption": "Volleyball Action at the Grass Tournament: Jump, Catch, and Win!"
+    },
+    "wall_seconds": 17.5,
+    "clip_seconds": 6.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 37.11,
+    "generation_tokens": 91,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  },
+  "C1911": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"hit\", \"block\", \"rebound\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player in the white tank top jumps to block the ball, showcasing a moment of high action and skill.\",\n  \"caption\": \"Volleyball Action at the Grass Court Tournament\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "hit",
+        "block",
+        "rebound"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player in the white tank top jumps to block the ball, showcasing a moment of high action and skill.",
+      "caption": "Volleyball Action at the Grass Court Tournament"
+    },
+    "wall_seconds": 18.29,
+    "clip_seconds": 15.02,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 32.51,
+    "generation_tokens": 86,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  },
+  "C1913": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"hit\", \"block\", \"spike\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player in the green shirt diving to save the ball\",\n  \"caption\": \"A thrilling dive saves the game in this outdoor volleyball match!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "hit",
+        "block",
+        "spike"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player in the green shirt diving to save the ball",
+      "caption": "A thrilling dive saves the game in this outdoor volleyball match!"
+    },
+    "wall_seconds": 19.21,
+    "clip_seconds": 10.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 30.39,
+    "generation_tokens": 78,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  },
+  "C1918": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"hit\", \"block\", \"missed shot\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player in the green tank top making a powerful serve.\",\n  \"caption\": \"Volleyball rally in progress, showcasing teamwork and skill!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "hit",
+        "block",
+        "missed shot"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player in the green tank top making a powerful serve.",
+      "caption": "Volleyball rally in progress, showcasing teamwork and skill!"
+    },
+    "wall_seconds": 18.52,
+    "clip_seconds": 26.53,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 32.71,
+    "generation_tokens": 79,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  },
+  "C1921": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\n    \"man in shorts catching frisbee\",\n    \"man in shorts jumping to catch frisbee\",\n    \"man in white shirt diving for frisbee\",\n    \"man in red shirt running towards frisbee\",\n    \"man in green shirt and sunglasses reaching out\"\n  ],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"'Man in shorts jumping to catch the frisbee'\",\n  \"caption\": \"Action-packed moment at a grass volleyball tournament!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "man in shorts catching frisbee",
+        "man in shorts jumping to catch frisbee",
+        "man in white shirt diving for frisbee",
+        "man in red shirt running towards frisbee",
+        "man in green shirt and sunglasses reaching out"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "'Man in shorts jumping to catch the frisbee'",
+      "caption": "Action-packed moment at a grass volleyball tournament!"
+    },
+    "wall_seconds": 32.61,
+    "clip_seconds": 20.53,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 14.79,
+    "generation_tokens": 121,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 10.967,
+    "note": "retried with repetition_penalty=1.15 (greedy decode looped on first pass)"
+  },
+  "C1927": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"man throws ball\", \"man jumps to catch ball\", \"man hits ball over net\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"'Man jumps and catches the ball in mid-air, showcasing a thrilling moment of athleticism.'\",\n  \"caption\": \"Thrilling Mid-Air Catch: A Moment of Athleticism at the Grass Volleyball Tournament!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "man throws ball",
+        "man jumps to catch ball",
+        "man hits ball over net"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "'Man jumps and catches the ball in mid-air, showcasing a thrilling moment of athleticism.'",
+      "caption": "Thrilling Mid-Air Catch: A Moment of Athleticism at the Grass Volleyball Tournament!"
+    },
+    "wall_seconds": 29.23,
+    "clip_seconds": 11.51,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 17.69,
+    "generation_tokens": 97,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246,
+    "note": "retried with repetition_penalty=1.15 (greedy decode looped on first pass)"
+  },
+  "C1935": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\n    \"serve\",\n    \"hit\",\n    \"block\",\n    \"rebound\",\n    \"walk\"\n  ],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player in the blue shirt serves the ball, and the opposing team attempts to block it. The ball is then hit back and forth, with one player diving to make a save. The rally continues with players moving around the court, preparing for the next play.\",\n  \"caption\": \"Volleyball Action at the Grass Court Tournament\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "hit",
+        "block",
+        "rebound",
+        "walk"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player in the blue shirt serves the ball, and the opposing team attempts to block it. The ball is then hit back and forth, with one player diving to make a save. The rally continues with players moving around the court, preparing for the next play.",
+      "caption": "Volleyball Action at the Grass Court Tournament"
+    },
+    "wall_seconds": 31.23,
+    "clip_seconds": 15.52,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 14.88,
+    "generation_tokens": 128,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  },
+  "C1943": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"catch\", \"serve\", \"block\", \"pass\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player in the green shirt making a diving catch\",\n  \"caption\": \"A thrilling moment in the volleyball game as a player dives to catch the ball!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "catch",
+        "serve",
+        "block",
+        "pass"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player in the green shirt making a diving catch",
+      "caption": "A thrilling moment in the volleyball game as a player dives to catch the ball!"
+    },
+    "wall_seconds": 38.41,
+    "clip_seconds": 8.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 7.47,
+    "generation_tokens": 80,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  },
+  "C1955": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"hit\", \"miss\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player in the white tank top hits the ball, but it goes out of bounds.\",\n  \"caption\": \"A thrilling moment in the volleyball game as the team tries to keep the rally going!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "hit",
+        "miss"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player in the white tank top hits the ball, but it goes out of bounds.",
+      "caption": "A thrilling moment in the volleyball game as the team tries to keep the rally going!"
+    },
+    "wall_seconds": 45.16,
+    "clip_seconds": 16.02,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 6.51,
+    "generation_tokens": 85,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  },
+  "C1964": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"jump\", \"catch\", \"block\", \"pass\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player in the black tank top jumps to catch the ball, showcasing a dynamic and exciting moment in the game.\",\n  \"caption\": \"Dynamic Action in the Grass: Jump, Catch, and Block in Volleyball!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "jump",
+        "catch",
+        "block",
+        "pass"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player in the black tank top jumps to catch the ball, showcasing a dynamic and exciting moment in the game.",
+      "caption": "Dynamic Action in the Grass: Jump, Catch, and Block in Volleyball!"
+    },
+    "wall_seconds": 60.15,
+    "clip_seconds": 14.51,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 5.37,
+    "generation_tokens": 95,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  },
+  "C1973": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"catching\", \"throwing\", \"jumping\", \"diving\", \"waiting\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"The player diving to catch the ball\",\n  \"caption\": \"The perfect dive to save the game!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "catching",
+        "throwing",
+        "jumping",
+        "diving",
+        "waiting"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "The player diving to catch the ball",
+      "caption": "The perfect dive to save the game!"
+    },
+    "wall_seconds": 48.53,
+    "clip_seconds": 14.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 7.11,
+    "generation_tokens": 76,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  },
+  "C1979": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"man holding ball\", \"man preparing to throw ball\", \"man throwing ball\", \"man jumping to catch ball\", \"man catching ball\", \"man standing near net\", \"man clapping hands\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"man catching the ball\",\n  \"caption\": \"Action-packed moment in the volleyball game!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "man holding ball",
+        "man preparing to throw ball",
+        "man throwing ball",
+        "man jumping to catch ball",
+        "man catching ball",
+        "man standing near net",
+        "man clapping hands"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "man catching the ball",
+      "caption": "Action-packed moment in the volleyball game!"
+    },
+    "wall_seconds": 41.12,
+    "clip_seconds": 14.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 8.39,
+    "generation_tokens": 95,
+    "prompt_tokens": 2500,
+    "peak_memory_gb": 11.246
+  }
+}

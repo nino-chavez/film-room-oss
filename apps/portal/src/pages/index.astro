@@ -1,0 +1,362 @@
+---
+import BetaKitLayout from '@/layouts/BetaKitLayout.astro';
+import { betaRelease } from '@/lib/beta-release';
+
+const title = 'Cutting Board — Free video prep for sports and event footage';
+const description =
+  'Free, local video prep for sports and event footage. Cutting Board turns a camera card into an ordered review queue — you sort, trim, and label before anything reaches your editor. Open source, AGPL-3.0.';
+---
+<BetaKitLayout title={title} description={description}>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#main" aria-label="Cutting Board home">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span class="brand-wordmark">
+          <strong>Cutting Board</strong>
+          <span>{betaRelease.channel}</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Cutting Board alpha">
+        <a href="#workflow">How it works</a>
+        <a href="#review">Review</a>
+        <a href="#install">Downloads</a>
+      </nav>
+      <details class="site-menu">
+        <summary>On this page</summary>
+        <nav aria-label="Compact Cutting Board alpha navigation">
+          <a href="#workflow">How it works</a>
+          <a href="#review">Review</a>
+          <a href="#install">Downloads</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="release-band" aria-label="Current release status">
+      <div class="release-band-inner">
+        <div class="release-state available">
+          <span class="status-dot" aria-hidden="true"></span>
+          <strong>Free to download. Alpha — expect rough edges.</strong>
+        </div>
+        <span>{betaRelease.platformSummary}</span>
+      </div>
+    </section>
+
+    <section class="hero page-shell" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow">The prep station between your camera and your editor</p>
+        <h1 id="hero-heading">Review the video. Make every call.</h1>
+        <p class="hero-lead">
+          Cutting Board turns a camera card into an ordered review queue. The
+          editor is the kitchen. This is the board you work on first — where
+          the day's video gets screened, sorted, trimmed, and labelled before
+          anything reaches a timeline.
+        </p>
+        <p class="hero-boundary">
+          <strong>Built because the sorting was the slow part.</strong> A
+          weekend of event video is hours of scrubbing before a single cut gets
+          made, and no tool owned that hour. Analysis accelerates attention,
+          and stops there. It does not edit automatically. It does not decide
+          what is good, identify athletes, coach players, or replace editorial
+          taste.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#review">See the review surface</a>
+          <a class="button button-secondary" href="#install">Download it</a>
+        </div>
+        <dl class="hero-facts" aria-label="Product boundaries">
+          <div>
+            <dt>Footage</dt>
+            <dd>Stays local and unchanged</dd>
+          </div>
+          <div>
+            <dt>Decisions</dt>
+            <dd>Made by you</dd>
+          </div>
+          <div>
+            <dt>Next step</dt>
+            <dd>Prepared for editing</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="app-figure">
+        <div class="app-window">
+          <img
+            src="/beta/cutting-board-review-current.jpg"
+            alt="Cutting Board Review board with playable portrait clips and operator-owned Keep, Highlight, and Reject controls"
+            width="1440"
+            height="900"
+          />
+        </div>
+        <figcaption>
+          <span>Current Review board · source e032fb9</span>
+          <span>Disposable synthetic fixture · no imported footage</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="workflow" class="section page-shell" aria-labelledby="workflow-heading">
+      <header class="section-heading section-heading-compact">
+        <div>
+          <p class="section-kicker">Before the editor</p>
+          <h2 id="workflow-heading">Everything in place before the edit begins.</h2>
+        </div>
+        <p>
+          Untouched footage does not need rescuing. It needs a clear review
+          pass, a record of your decisions, and an organized next step.
+        </p>
+      </header>
+
+      <ol class="workflow">
+        <li>
+          <span class="workflow-index">01</span>
+          <div>
+            <p class="workflow-label">Ingest</p>
+            <h3>Bring in the event.</h3>
+            <p>Choose a camera card or local folder. Cutting Board prepares review copies and thumbnails locally while your source footage stays unchanged.</p>
+          </div>
+        </li>
+        <li>
+          <span class="workflow-index">02</span>
+          <div>
+            <p class="workflow-label">Review</p>
+            <h3>Sort what you see.</h3>
+            <p>Play each clip, flag and tag what matters, then mark it Keep, Highlight, Reject, or Undecided. Add a note when the reason matters later.</p>
+          </div>
+        </li>
+        <li>
+          <span class="workflow-index">03</span>
+          <div>
+            <p class="workflow-label">Deliver and Handoff</p>
+            <h3>Prepare the next edit.</h3>
+            <p>Use saved decisions and confirmed tags to create local deliverables or an organized package for continued manual editing.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="review" class="section review-section" aria-labelledby="review-heading">
+      <div class="page-shell">
+        <header class="section-heading section-heading-compact">
+          <div>
+            <p class="section-kicker">The human review loop</p>
+            <h2 id="review-heading">The app points. You decide.</h2>
+          </div>
+          <p>
+            Cutting Board gives you a useful starting order. The final decisions,
+            tags, rationale, trims, and corrections remain yours.
+          </p>
+        </header>
+
+        <div class="review-grid">
+          <article class="review-panel review-panel-primary">
+            <p class="mode-label">Default workspace</p>
+            <h3>Review board</h3>
+            <p>
+              Work directly on playable cards. Keep a clip, highlight it,
+              reject it, or leave it undecided without losing your place in the
+              event.
+            </p>
+            <ul class="feature-list">
+              <li>Suggested order or capture order</li>
+              <li>Operator-owned flags, tags, and rationale</li>
+              <li>Keep, Highlight, Reject, and Undecided</li>
+            </ul>
+          </article>
+          <article class="review-panel">
+            <p class="mode-label">When you need a closer look</p>
+            <h3>Inspect</h3>
+            <p>
+              Open a selected clip larger for frame-accurate playback, bounded
+              trims, and corrections. Then return to the same place on the
+              Review board.
+            </p>
+            <ul class="feature-list">
+              <li>Frame step and shuttle</li>
+              <li>Timeline-based in and out markers</li>
+              <li>Analysis guidance kept separate from your rationale</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="keyboard-reference" aria-label="Core Review keyboard controls">
+          <span>Optional review keys</span>
+          <div class="keyboard-keys">
+            <div><kbd>Space</kbd><small>Play</small></div>
+            <div><kbd>P</kbd><small>Keep</small></div>
+            <div><kbd>H</kbd><small>Highlight</small></div>
+            <div><kbd>X</kbd><small>Reject</small></div>
+            <div><kbd>Enter</kbd><small>Inspect</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section page-shell" aria-labelledby="boundary-heading">
+      <header class="section-heading section-heading-compact">
+        <div>
+          <p class="section-kicker">What remains yours</p>
+          <h2 id="boundary-heading">Useful structure without an automatic editor.</h2>
+        </div>
+        <p>
+          Cutting Board organizes the work around your decisions. It does not turn a
+          queue order into a creative verdict.
+        </p>
+      </header>
+
+      <div class="truth-grid">
+        <article>
+          <span>01</span>
+          <h3>Footage stays where you chose it.</h3>
+          <p>Sources stay unchanged. Cutting Board works locally and does not upload footage on its own.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Your decisions stay yours.</h3>
+          <p>Analysis can suggest an order or explain a signal. Your decisions remain operator-authored: you decide what to keep, why, and what needs more work.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Work is prepared, not sent.</h3>
+          <p>Cutting Board prepares local work; nothing uploads, publishes, or reaches an editor automatically. You choose when and where the organized work goes next.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="section install-section" aria-labelledby="install-heading">
+      <div class="page-shell">
+        <header class="section-heading section-heading-compact">
+          <div>
+            <p class="section-kicker">Download</p>
+            <h2 id="install-heading">Download Cutting Board and start reviewing.</h2>
+          </div>
+          <p>
+            Free, and open source under AGPL-3.0. Choose your platform, verify
+            the checksum if you need it, and keep the creative calls in your
+            hands. This is an alpha, not a support promise.
+          </p>
+        </header>
+
+        <div class="install-layout">
+          {betaRelease.artifacts.map((artifact) => (
+            <article class="artifact-panel">
+              <div class="artifact-status available">
+                <span class="status-dot" aria-hidden="true"></span>
+                Available to download
+              </div>
+              <h3>{artifact.packageLabel}</h3>
+              <p class="artifact-platform">{artifact.platformLabel}</p>
+              {artifact.platform === 'macos-arm64' ? (
+                <p class="artifact-warning">
+                  <strong>Signed and notarized for macOS.</strong> Developer ID
+                  signing, Apple notarization, stapling, and Gatekeeper checks
+                  all passed on the build Mac.
+                </p>
+              ) : (
+                <p class="artifact-warning">
+                  <strong>Unsigned Windows installer.</strong> It has structural
+                  build evidence only and has not run on Windows. It is not
+                  Authenticode signed.
+                </p>
+              )}
+              <a class="button button-primary" href={artifact.downloadUrl}>
+                {artifact.platform === 'macos-arm64'
+                  ? 'Download macOS DMG'
+                  : 'Download Windows EXE'}
+              </a>
+              <div class="integrity-box" data-integrity-box>
+                <div>
+                  <strong>SHA-256</strong>
+                  <button
+                    class="copy-button"
+                    type="button"
+                    data-copy-checksum
+                    aria-label={`Copy ${artifact.platformLabel} SHA-256`}
+                  >
+                    Copy checksum
+                  </button>
+                </div>
+                <code data-checksum>{artifact.sha256}</code>
+              </div>
+              <details class="evidence-details artifact-details">
+                <summary>View artifact facts</summary>
+                <dl>
+                  <div><dt>File</dt><dd>{artifact.filename}</dd></div>
+                  <div><dt>Available</dt><dd>{artifact.availableOn}</dd></div>
+                  <div><dt>Size</dt><dd>{(artifact.bytes / (1024 * 1024)).toFixed(1)} MiB · {artifact.bytes.toLocaleString()} bytes</dd></div>
+                  <div><dt>Source</dt><dd>{artifact.sourceRevision}</dd></div>
+                  <div><dt>Receipt</dt><dd>{artifact.receiptPath}</dd></div>
+                  <div><dt>Receipt SHA-256</dt><dd>{artifact.receiptSha256}</dd></div>
+                </dl>
+              </details>
+            </article>
+          ))}
+        </div>
+
+        <details class="evidence-details">
+          <summary>View publication facts</summary>
+          <dl>
+            <div><dt>Publication receipt</dt><dd>{betaRelease.publicationReceiptPath}</dd></div>
+            <div><dt>Publication receipt SHA-256</dt><dd>{betaRelease.publicationReceiptSha256}</dd></div>
+          </dl>
+          <p>
+            The per-artifact receipts above record how each build was signed and
+            notarized. This one records how it reached you: the exact object key,
+            and a full byte-for-byte readback from both the authenticated and the
+            public URL.
+          </p>
+        </details>
+
+        <aside class="beta-boundary">
+          <strong>What to expect</strong>
+          <p>
+            The Mac build is for Apple silicon on macOS 12 or later. The Windows
+            build is an unsigned x64 alpha installer. MP4 is the first intended
+            test container. There is no support channel or response schedule.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="beta" class="closing page-shell" aria-labelledby="closing-heading">
+      <div>
+        <p class="section-kicker">Cutting Board</p>
+        <h2 id="closing-heading">Review first. Make the call. Keep editing on your terms.</h2>
+      </div>
+      <a class="button button-secondary" href="#install">View downloads</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Cutting Board</strong> · {betaRelease.channel} · {betaRelease.platformSummary}</p>
+      <p class="source-offer">Free software under AGPL-3.0. The complete source for this build is at <a href="https://github.com/nino-chavez/film-room-oss">github.com/nino-chavez/film-room-oss</a>. It bundles Ultralytics and YOLO weights, which is why the licence is AGPL rather than one of our choosing.</p>
+      <p>Alpha software, given away. If you try it, tell me what it gets wrong.</p>
+    </div>
+  </footer>
+
+  <script is:inline>
+    const siteMenu = document.querySelector('.site-menu');
+    siteMenu?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => siteMenu.removeAttribute('open'));
+    });
+    document.querySelectorAll('[data-copy-checksum]').forEach((copyButton) => {
+      const integrityBox = copyButton.closest('[data-integrity-box]');
+      const checksum = integrityBox?.querySelector('[data-checksum]');
+      copyButton.addEventListener('click', async () => {
+        if (!checksum) return;
+        try {
+          await navigator.clipboard.writeText(checksum.textContent?.trim() ?? '');
+          copyButton.textContent = 'Copied';
+          window.setTimeout(() => {
+            copyButton.textContent = 'Copy checksum';
+          }, 1800);
+        } catch {
+          copyButton.textContent = 'Select checksum to copy';
+        }
+      });
+    });
+  </script>
+</BetaKitLayout>

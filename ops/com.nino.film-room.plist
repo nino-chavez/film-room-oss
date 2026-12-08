@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- film-room launchd agent: the console is up at login and resurrects on
+     crash. serve.sh is idempotent (port-kills first), so KeepAlive restarts
+     and manual boots never fight over the port.
+
+     install    cp ops/com.nino.film-room.plist ~/Library/LaunchAgents/ &&
+                launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.nino.film-room.plist
+     restart    launchctl kickstart -k gui/$(id -u)/com.nino.film-room
+     stop       launchctl bootout gui/$(id -u)/com.nino.film-room   (NOT kill — KeepAlive fights kill)
+     logs       data/serve.log
+
+     PATH note: jobs shell out to ffmpeg + python3 (homebrew), uv (~/.local/bin),
+     and npx (nvm-pinned — update the node path here after an nvm upgrade). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.nino.film-room</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/operator/Workspace/dev/wip/film-room/serve.sh</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/operator/Workspace/dev/wip/film-room</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/Users/operator/Workspace/dev/wip/film-room/data/serve.log</string>
+  <key>StandardErrorPath</key><string>/Users/operator/Workspace/dev/wip/film-room/data/serve.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/Users/operator/.nvm/versions/node/v22.21.1/bin:/Users/operator/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+</dict>
+</plist>

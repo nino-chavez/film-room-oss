@@ -1,0 +1,86 @@
+--- a/yolox/evaluators/coco_evaluator.py
++++ b/yolox/evaluators/coco_evaluator.py
+@@ -6,6 +6,7 @@
+ import io
+ import itertools
+ import json
++import os
+ import tempfile
+ import time
+ from collections import ChainMap, defaultdict
+@@ -131,9 +132,13 @@
+             ap50 (float) : COCO AP of IoU=50
+             summary (sr): summary info of evaluation.
+         """
+-        # TODO half to amp_test
+-        tensor_type = torch.cuda.HalfTensor if half else torch.cuda.FloatTensor
+         model = model.eval()
++        try:
++            device = next(model.parameters()).device
++        except StopIteration as error:
++            raise ValueError(
++                "evaluation model must expose its device"
++            ) from error
+         if half:
+             model = model.half()
+         ids = []
+@@ -161,4 +166,12 @@
+             with torch.no_grad():
+-                imgs = imgs.type(tensor_type)
++                imgs = imgs.to(
++                    device=device,
++                    dtype=(
++                        torch.float16
++                        if half
++                        else torch.float32
++                    ),
++                    non_blocking=False,
++                )
+-
++
+                 # skip the last iters since batchsize might be not enough for batch inference
+@@ -187,4 +200,8 @@
+             output_data.update(image_wise_data)
+-
++
+-        statistics = torch.cuda.FloatTensor([inference_time, nms_time, n_samples])
++        statistics = torch.tensor(
++            [inference_time, nms_time, n_samples],
++            dtype=torch.float32,
++            device=device,
++        )
+         if distributed:
+@@ -289,12 +306,23 @@
+             else:
+-                _, tmp = tempfile.mkstemp()
+-                json.dump(data_dict, open(tmp, "w"))
+-                cocoDt = cocoGt.loadRes(tmp)
+-            try:
+-                from yolox.layers import COCOeval_opt as COCOeval
+-            except ImportError:
+-                from pycocotools.cocoeval import COCOeval
++                descriptor, tmp = tempfile.mkstemp(
++                    prefix="yolox-coco-evaluator-",
++                    suffix=".json",
++                )
++                try:
++                    with os.fdopen(
++                        descriptor,
++                        "w",
++                        encoding="utf-8",
++                    ) as stream:
++                        json.dump(data_dict, stream)
++                    cocoDt = cocoGt.loadRes(tmp)
++                finally:
++                    try:
++                        os.unlink(tmp)
++                    except FileNotFoundError:
++                        pass
++            from pycocotools.cocoeval import COCOeval
+-
++
+-                logger.warning("Use standard COCOeval.")
++            logger.warning("Use standard COCOeval.")
+-
++
+             cocoEval = COCOeval(cocoGt, cocoDt, annType[1])

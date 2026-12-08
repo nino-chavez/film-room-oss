@@ -1,0 +1,2085 @@
+{
+  "universe_n": 113,
+  "base_rate": 0.407,
+  "rung0": {
+    "celebration": {
+      "positives": [
+        "C1823",
+        "C1824",
+        "C1870",
+        "C1916"
+      ],
+      "positive_values": {
+        "C1823": 0.053,
+        "C1824": 0.036,
+        "C1870": 0.25,
+        "C1916": 0.0
+      },
+      "positive_ranks": {
+        "C1823": 57,
+        "C1824": 65,
+        "C1870": 36,
+        "C1916": 95
+      },
+      "rank_n": 113,
+      "best_threshold": {
+        "thr": 0.0,
+        "n_fires": 113,
+        "recall": "4/4",
+        "verified_precision": "4/113",
+        "pick_rate_firing": 0.407,
+        "unverified": [
+          "C1786",
+          "C1788",
+          "C1792",
+          "C1796",
+          "C1798",
+          "C1800",
+          "C1801",
+          "C1803",
+          "C1804",
+          "C1806",
+          "C1807",
+          "C1808",
+          "C1809",
+          "C1812",
+          "C1814",
+          "C1816",
+          "C1817",
+          "C1821",
+          "C1822",
+          "C1827",
+          "C1830",
+          "C1831",
+          "C1833",
+          "C1834",
+          "C1835",
+          "C1839",
+          "C1840",
+          "C1841",
+          "C1843",
+          "C1845",
+          "C1846",
+          "C1848",
+          "C1849",
+          "C1850",
+          "C1852",
+          "C1853",
+          "C1854",
+          "C1856",
+          "C1857",
+          "C1858",
+          "C1859",
+          "C1860",
+          "C1861",
+          "C1862",
+          "C1863",
+          "C1864",
+          "C1866",
+          "C1867",
+          "C1869",
+          "C1871",
+          "C1872",
+          "C1873",
+          "C1875",
+          "C1877",
+          "C1878",
+          "C1879",
+          "C1884",
+          "C1888",
+          "C1889",
+          "C1891",
+          "C1892",
+          "C1893",
+          "C1896",
+          "C1898",
+          "C1901",
+          "C1902",
+          "C1903",
+          "C1910",
+          "C1911",
+          "C1912",
+          "C1913",
+          "C1914",
+          "C1915",
+          "C1918",
+          "C1920",
+          "C1921",
+          "C1924",
+          "C1925",
+          "C1926",
+          "C1927",
+          "C1928",
+          "C1929",
+          "C1932",
+          "C1935",
+          "C1938",
+          "C1941",
+          "C1943",
+          "C1946",
+          "C1949",
+          "C1953",
+          "C1954",
+          "C1955",
+          "C1956",
+          "C1960",
+          "C1961",
+          "C1963",
+          "C1964",
+          "C1965",
+          "C1966",
+          "C1968",
+          "C1969",
+          "C1971",
+          "C1972",
+          "C1973",
+          "C1974",
+          "C1975",
+          "C1976",
+          "C1977",
+          "C1979"
+        ]
+      }
+    },
+    "too_short": {
+      "positives": [
+        "C1892"
+      ],
+      "positive_durations": {
+        "C1892": 2.5
+      },
+      "best_threshold": {
+        "thr": 2.5,
+        "n_fires": 1,
+        "recall": "1/1",
+        "verified_precision": "1/1",
+        "pick_rate_firing": 0.0,
+        "unverified": []
+      },
+      "sorted_shortest": [
+        [
+          "C1892",
+          2.5
+        ],
+        [
+          "C1824",
+          4.0
+        ],
+        [
+          "C1925",
+          5.0
+        ],
+        [
+          "C1926",
+          5.0
+        ],
+        [
+          "C1786",
+          5.5
+        ],
+        [
+          "C1822",
+          5.5
+        ]
+      ]
+    }
+  },
+  "rung1": {
+    "sky_ball": {
+      "tag": "sky_ball",
+      "positives": [
+        "C1848",
+        "C1849",
+        "C1850",
+        "C1853"
+      ],
+      "n_positive": 4,
+      "n_fires": 86,
+      "recall": "2/4",
+      "verified_fires": [
+        "C1850",
+        "C1853"
+      ],
+      "unverified_fires": [
+        {
+          "clip": "C1788",
+          "picked": true
+        },
+        {
+          "clip": "C1792",
+          "picked": true
+        },
+        {
+          "clip": "C1796",
+          "picked": false
+        },
+        {
+          "clip": "C1798",
+          "picked": false
+        },
+        {
+          "clip": "C1800",
+          "picked": true
+        },
+        {
+          "clip": "C1801",
+          "picked": true
+        },
+        {
+          "clip": "C1804",
+          "picked": true
+        },
+        {
+          "clip": "C1806",
+          "picked": true
+        },
+        {
+          "clip": "C1808",
+          "picked": false
+        },
+        {
+          "clip": "C1809",
+          "picked": false
+        },
+        {
+          "clip": "C1812",
+          "picked": true
+        },
+        {
+          "clip": "C1817",
+          "picked": false
+        },
+        {
+          "clip": "C1821",
+          "picked": false
+        },
+        {
+          "clip": "C1830",
+          "picked": true
+        },
+        {
+          "clip": "C1831",
+          "picked": false
+        },
+        {
+          "clip": "C1833",
+          "picked": false
+        },
+        {
+          "clip": "C1834",
+          "picked": false
+        },
+        {
+          "clip": "C1835",
+          "picked": true
+        },
+        {
+          "clip": "C1839",
+          "picked": false
+        },
+        {
+          "clip": "C1840",
+          "picked": false
+        },
+        {
+          "clip": "C1841",
+          "picked": true
+        },
+        {
+          "clip": "C1843",
+          "picked": true
+        },
+        {
+          "clip": "C1846",
+          "picked": true
+        },
+        {
+          "clip": "C1852",
+          "picked": false
+        },
+        {
+          "clip": "C1857",
+          "picked": false
+        },
+        {
+          "clip": "C1858",
+          "picked": false
+        },
+        {
+          "clip": "C1860",
+          "picked": false
+        },
+        {
+          "clip": "C1861",
+          "picked": true
+        },
+        {
+          "clip": "C1862",
+          "picked": false
+        },
+        {
+          "clip": "C1864",
+          "picked": false
+        },
+        {
+          "clip": "C1866",
+          "picked": false
+        },
+        {
+          "clip": "C1869",
+          "picked": false
+        },
+        {
+          "clip": "C1873",
+          "picked": false
+        },
+        {
+          "clip": "C1875",
+          "picked": true
+        },
+        {
+          "clip": "C1877",
+          "picked": false
+        },
+        {
+          "clip": "C1878",
+          "picked": false
+        },
+        {
+          "clip": "C1879",
+          "picked": true
+        },
+        {
+          "clip": "C1884",
+          "picked": true
+        },
+        {
+          "clip": "C1889",
+          "picked": false
+        },
+        {
+          "clip": "C1893",
+          "picked": false
+        },
+        {
+          "clip": "C1896",
+          "picked": false
+        },
+        {
+          "clip": "C1898",
+          "picked": false
+        },
+        {
+          "clip": "C1901",
+          "picked": true
+        },
+        {
+          "clip": "C1902",
+          "picked": false
+        },
+        {
+          "clip": "C1910",
+          "picked": true
+        },
+        {
+          "clip": "C1911",
+          "picked": false
+        },
+        {
+          "clip": "C1913",
+          "picked": false
+        },
+        {
+          "clip": "C1914",
+          "picked": true
+        },
+        {
+          "clip": "C1916",
+          "picked": true
+        },
+        {
+          "clip": "C1918",
+          "picked": false
+        },
+        {
+          "clip": "C1920",
+          "picked": true
+        },
+        {
+          "clip": "C1921",
+          "picked": false
+        },
+        {
+          "clip": "C1924",
+          "picked": true
+        },
+        {
+          "clip": "C1925",
+          "picked": false
+        },
+        {
+          "clip": "C1926",
+          "picked": false
+        },
+        {
+          "clip": "C1927",
+          "picked": false
+        },
+        {
+          "clip": "C1928",
+          "picked": false
+        },
+        {
+          "clip": "C1929",
+          "picked": false
+        },
+        {
+          "clip": "C1932",
+          "picked": false
+        },
+        {
+          "clip": "C1935",
+          "picked": false
+        },
+        {
+          "clip": "C1938",
+          "picked": false
+        },
+        {
+          "clip": "C1941",
+          "picked": false
+        },
+        {
+          "clip": "C1943",
+          "picked": false
+        },
+        {
+          "clip": "C1946",
+          "picked": false
+        },
+        {
+          "clip": "C1949",
+          "picked": false
+        },
+        {
+          "clip": "C1953",
+          "picked": true
+        },
+        {
+          "clip": "C1954",
+          "picked": true
+        },
+        {
+          "clip": "C1955",
+          "picked": true
+        },
+        {
+          "clip": "C1956",
+          "picked": true
+        },
+        {
+          "clip": "C1960",
+          "picked": true
+        },
+        {
+          "clip": "C1961",
+          "picked": false
+        },
+        {
+          "clip": "C1963",
+          "picked": false
+        },
+        {
+          "clip": "C1964",
+          "picked": true
+        },
+        {
+          "clip": "C1965",
+          "picked": false
+        },
+        {
+          "clip": "C1966",
+          "picked": false
+        },
+        {
+          "clip": "C1968",
+          "picked": true
+        },
+        {
+          "clip": "C1969",
+          "picked": false
+        },
+        {
+          "clip": "C1971",
+          "picked": false
+        },
+        {
+          "clip": "C1972",
+          "picked": false
+        },
+        {
+          "clip": "C1973",
+          "picked": false
+        },
+        {
+          "clip": "C1975",
+          "picked": false
+        },
+        {
+          "clip": "C1976",
+          "picked": false
+        },
+        {
+          "clip": "C1977",
+          "picked": false
+        },
+        {
+          "clip": "C1979",
+          "picked": false
+        }
+      ],
+      "n_unverified": 84,
+      "decision_value": "31/86 = 36%  (base 41%, -5%)",
+      "pick_rate_firing": 0.36,
+      "rank_signal": "apex_frac",
+      "rank_direction": "lo",
+      "rank_n": 113,
+      "positive_ranks": {
+        "C1848": {
+          "rank": 105,
+          "apex_frac": 0.294
+        },
+        "C1849": {
+          "rank": 110,
+          "apex_frac": 0.348
+        },
+        "C1850": {
+          "rank": 16,
+          "apex_frac": 0.008
+        },
+        "C1853": {
+          "rank": 89,
+          "apex_frac": 0.177
+        }
+      },
+      "missed": [
+        "C1848",
+        "C1849"
+      ]
+    },
+    "clean_camera": {
+      "tag": "clean_camera",
+      "positives": [
+        "C1788",
+        "C1800",
+        "C1806",
+        "C1901",
+        "C1960"
+      ],
+      "n_positive": 5,
+      "n_fires": 71,
+      "recall": "5/5",
+      "verified_fires": [
+        "C1788",
+        "C1800",
+        "C1806",
+        "C1901",
+        "C1960"
+      ],
+      "unverified_fires": [
+        {
+          "clip": "C1786",
+          "picked": true
+        },
+        {
+          "clip": "C1792",
+          "picked": true
+        },
+        {
+          "clip": "C1796",
+          "picked": false
+        },
+        {
+          "clip": "C1798",
+          "picked": false
+        },
+        {
+          "clip": "C1804",
+          "picked": true
+        },
+        {
+          "clip": "C1807",
+          "picked": false
+        },
+        {
+          "clip": "C1812",
+          "picked": true
+        },
+        {
+          "clip": "C1814",
+          "picked": true
+        },
+        {
+          "clip": "C1816",
+          "picked": true
+        },
+        {
+          "clip": "C1817",
+          "picked": false
+        },
+        {
+          "clip": "C1830",
+          "picked": true
+        },
+        {
+          "clip": "C1833",
+          "picked": false
+        },
+        {
+          "clip": "C1834",
+          "picked": false
+        },
+        {
+          "clip": "C1835",
+          "picked": true
+        },
+        {
+          "clip": "C1839",
+          "picked": false
+        },
+        {
+          "clip": "C1840",
+          "picked": false
+        },
+        {
+          "clip": "C1845",
+          "picked": true
+        },
+        {
+          "clip": "C1846",
+          "picked": true
+        },
+        {
+          "clip": "C1852",
+          "picked": false
+        },
+        {
+          "clip": "C1853",
+          "picked": true
+        },
+        {
+          "clip": "C1856",
+          "picked": false
+        },
+        {
+          "clip": "C1857",
+          "picked": false
+        },
+        {
+          "clip": "C1858",
+          "picked": false
+        },
+        {
+          "clip": "C1859",
+          "picked": false
+        },
+        {
+          "clip": "C1860",
+          "picked": false
+        },
+        {
+          "clip": "C1861",
+          "picked": true
+        },
+        {
+          "clip": "C1862",
+          "picked": false
+        },
+        {
+          "clip": "C1863",
+          "picked": true
+        },
+        {
+          "clip": "C1864",
+          "picked": false
+        },
+        {
+          "clip": "C1866",
+          "picked": false
+        },
+        {
+          "clip": "C1867",
+          "picked": false
+        },
+        {
+          "clip": "C1869",
+          "picked": false
+        },
+        {
+          "clip": "C1870",
+          "picked": true
+        },
+        {
+          "clip": "C1872",
+          "picked": true
+        },
+        {
+          "clip": "C1873",
+          "picked": false
+        },
+        {
+          "clip": "C1875",
+          "picked": true
+        },
+        {
+          "clip": "C1877",
+          "picked": false
+        },
+        {
+          "clip": "C1878",
+          "picked": false
+        },
+        {
+          "clip": "C1879",
+          "picked": true
+        },
+        {
+          "clip": "C1884",
+          "picked": true
+        },
+        {
+          "clip": "C1888",
+          "picked": true
+        },
+        {
+          "clip": "C1889",
+          "picked": false
+        },
+        {
+          "clip": "C1893",
+          "picked": false
+        },
+        {
+          "clip": "C1896",
+          "picked": false
+        },
+        {
+          "clip": "C1903",
+          "picked": false
+        },
+        {
+          "clip": "C1910",
+          "picked": true
+        },
+        {
+          "clip": "C1911",
+          "picked": false
+        },
+        {
+          "clip": "C1913",
+          "picked": false
+        },
+        {
+          "clip": "C1915",
+          "picked": true
+        },
+        {
+          "clip": "C1918",
+          "picked": false
+        },
+        {
+          "clip": "C1924",
+          "picked": true
+        },
+        {
+          "clip": "C1926",
+          "picked": false
+        },
+        {
+          "clip": "C1927",
+          "picked": false
+        },
+        {
+          "clip": "C1928",
+          "picked": false
+        },
+        {
+          "clip": "C1929",
+          "picked": false
+        },
+        {
+          "clip": "C1938",
+          "picked": false
+        },
+        {
+          "clip": "C1946",
+          "picked": false
+        },
+        {
+          "clip": "C1953",
+          "picked": true
+        },
+        {
+          "clip": "C1963",
+          "picked": false
+        },
+        {
+          "clip": "C1965",
+          "picked": false
+        },
+        {
+          "clip": "C1968",
+          "picked": true
+        },
+        {
+          "clip": "C1969",
+          "picked": false
+        },
+        {
+          "clip": "C1971",
+          "picked": false
+        },
+        {
+          "clip": "C1972",
+          "picked": false
+        },
+        {
+          "clip": "C1976",
+          "picked": false
+        },
+        {
+          "clip": "C1977",
+          "picked": false
+        }
+      ],
+      "n_unverified": 66,
+      "decision_value": "29/71 = 41%  (base 41%, +0%)",
+      "pick_rate_firing": 0.408,
+      "rank_signal": "jitter",
+      "rank_direction": "lo",
+      "rank_n": 113,
+      "positive_ranks": {
+        "C1788": {
+          "rank": 25,
+          "jitter": 1.364
+        },
+        "C1800": {
+          "rank": 34,
+          "jitter": 1.626
+        },
+        "C1806": {
+          "rank": 85,
+          "jitter": 3.397
+        },
+        "C1901": {
+          "rank": 74,
+          "jitter": 2.882
+        },
+        "C1960": {
+          "rank": 35,
+          "jitter": 1.663
+        }
+      },
+      "missed": []
+    },
+    "camera_issues": {
+      "tag": "camera_issues",
+      "positives": [
+        "C1821",
+        "C1823"
+      ],
+      "n_positive": 2,
+      "n_fires": 15,
+      "recall": "2/2",
+      "verified_fires": [
+        "C1821",
+        "C1823"
+      ],
+      "unverified_fires": [
+        {
+          "clip": "C1801",
+          "picked": true
+        },
+        {
+          "clip": "C1809",
+          "picked": false
+        },
+        {
+          "clip": "C1822",
+          "picked": false
+        },
+        {
+          "clip": "C1827",
+          "picked": false
+        },
+        {
+          "clip": "C1831",
+          "picked": false
+        },
+        {
+          "clip": "C1848",
+          "picked": true
+        },
+        {
+          "clip": "C1849",
+          "picked": true
+        },
+        {
+          "clip": "C1850",
+          "picked": true
+        },
+        {
+          "clip": "C1871",
+          "picked": false
+        },
+        {
+          "clip": "C1892",
+          "picked": false
+        },
+        {
+          "clip": "C1912",
+          "picked": false
+        },
+        {
+          "clip": "C1914",
+          "picked": true
+        },
+        {
+          "clip": "C1966",
+          "picked": false
+        }
+      ],
+      "n_unverified": 13,
+      "decision_value": "6/15 = 40%  (base 41%, -1%)",
+      "pick_rate_firing": 0.4,
+      "rank_signal": "jitter",
+      "rank_direction": "hi",
+      "rank_n": 113,
+      "positive_ranks": {
+        "C1821": {
+          "rank": 6,
+          "jitter": 6.479
+        },
+        "C1823": {
+          "rank": 8,
+          "jitter": 6.166
+        }
+      },
+      "missed": []
+    },
+    "unusable": {
+      "tag": "unusable",
+      "positives": [
+        "C1831",
+        "C1859",
+        "C1871",
+        "C1893",
+        "C1902",
+        "C1903",
+        "C1912"
+      ],
+      "n_positive": 7,
+      "n_fires": 1,
+      "recall": "1/7",
+      "verified_fires": [
+        "C1871"
+      ],
+      "unverified_fires": [],
+      "n_unverified": 0,
+      "decision_value": "0/1 = 0%  (base 41%, -41%)",
+      "pick_rate_firing": 0.0,
+      "rank_signal": "person_frac",
+      "rank_direction": "lo",
+      "rank_n": 113,
+      "positive_ranks": {
+        "C1831": {
+          "rank": 37,
+          "person_frac": 0.997
+        },
+        "C1859": {
+          "rank": 65,
+          "person_frac": 1.0
+        },
+        "C1871": {
+          "rank": 1,
+          "person_frac": 0.116
+        },
+        "C1893": {
+          "rank": 29,
+          "person_frac": 0.994
+        },
+        "C1902": {
+          "rank": 83,
+          "person_frac": 1.0
+        },
+        "C1903": {
+          "rank": 84,
+          "person_frac": 1.0
+        },
+        "C1912": {
+          "rank": 10,
+          "person_frac": 0.976
+        }
+      },
+      "missed": [
+        "C1831",
+        "C1859",
+        "C1893",
+        "C1902",
+        "C1903",
+        "C1912"
+      ]
+    },
+    "bounce_kill": {
+      "tag": "bounce_kill",
+      "positives": [
+        "C1884",
+        "C1956"
+      ],
+      "n_positive": 2,
+      "n_fires": 74,
+      "recall": "2/2",
+      "verified_fires": [
+        "C1884",
+        "C1956"
+      ],
+      "unverified_fires": [
+        {
+          "clip": "C1786",
+          "picked": true
+        },
+        {
+          "clip": "C1788",
+          "picked": true
+        },
+        {
+          "clip": "C1792",
+          "picked": true
+        },
+        {
+          "clip": "C1798",
+          "picked": false
+        },
+        {
+          "clip": "C1800",
+          "picked": true
+        },
+        {
+          "clip": "C1808",
+          "picked": false
+        },
+        {
+          "clip": "C1812",
+          "picked": true
+        },
+        {
+          "clip": "C1814",
+          "picked": true
+        },
+        {
+          "clip": "C1816",
+          "picked": true
+        },
+        {
+          "clip": "C1817",
+          "picked": false
+        },
+        {
+          "clip": "C1821",
+          "picked": false
+        },
+        {
+          "clip": "C1827",
+          "picked": false
+        },
+        {
+          "clip": "C1830",
+          "picked": true
+        },
+        {
+          "clip": "C1831",
+          "picked": false
+        },
+        {
+          "clip": "C1833",
+          "picked": false
+        },
+        {
+          "clip": "C1839",
+          "picked": false
+        },
+        {
+          "clip": "C1840",
+          "picked": false
+        },
+        {
+          "clip": "C1841",
+          "picked": true
+        },
+        {
+          "clip": "C1846",
+          "picked": true
+        },
+        {
+          "clip": "C1848",
+          "picked": true
+        },
+        {
+          "clip": "C1849",
+          "picked": true
+        },
+        {
+          "clip": "C1850",
+          "picked": true
+        },
+        {
+          "clip": "C1852",
+          "picked": false
+        },
+        {
+          "clip": "C1853",
+          "picked": true
+        },
+        {
+          "clip": "C1860",
+          "picked": false
+        },
+        {
+          "clip": "C1861",
+          "picked": true
+        },
+        {
+          "clip": "C1862",
+          "picked": false
+        },
+        {
+          "clip": "C1863",
+          "picked": true
+        },
+        {
+          "clip": "C1864",
+          "picked": false
+        },
+        {
+          "clip": "C1866",
+          "picked": false
+        },
+        {
+          "clip": "C1867",
+          "picked": false
+        },
+        {
+          "clip": "C1869",
+          "picked": false
+        },
+        {
+          "clip": "C1870",
+          "picked": true
+        },
+        {
+          "clip": "C1872",
+          "picked": true
+        },
+        {
+          "clip": "C1873",
+          "picked": false
+        },
+        {
+          "clip": "C1875",
+          "picked": true
+        },
+        {
+          "clip": "C1877",
+          "picked": false
+        },
+        {
+          "clip": "C1878",
+          "picked": false
+        },
+        {
+          "clip": "C1879",
+          "picked": true
+        },
+        {
+          "clip": "C1888",
+          "picked": true
+        },
+        {
+          "clip": "C1889",
+          "picked": false
+        },
+        {
+          "clip": "C1891",
+          "picked": false
+        },
+        {
+          "clip": "C1892",
+          "picked": false
+        },
+        {
+          "clip": "C1893",
+          "picked": false
+        },
+        {
+          "clip": "C1896",
+          "picked": false
+        },
+        {
+          "clip": "C1898",
+          "picked": false
+        },
+        {
+          "clip": "C1902",
+          "picked": false
+        },
+        {
+          "clip": "C1910",
+          "picked": true
+        },
+        {
+          "clip": "C1911",
+          "picked": false
+        },
+        {
+          "clip": "C1914",
+          "picked": true
+        },
+        {
+          "clip": "C1915",
+          "picked": true
+        },
+        {
+          "clip": "C1916",
+          "picked": true
+        },
+        {
+          "clip": "C1918",
+          "picked": false
+        },
+        {
+          "clip": "C1920",
+          "picked": true
+        },
+        {
+          "clip": "C1925",
+          "picked": false
+        },
+        {
+          "clip": "C1926",
+          "picked": false
+        },
+        {
+          "clip": "C1927",
+          "picked": false
+        },
+        {
+          "clip": "C1928",
+          "picked": false
+        },
+        {
+          "clip": "C1932",
+          "picked": false
+        },
+        {
+          "clip": "C1935",
+          "picked": false
+        },
+        {
+          "clip": "C1941",
+          "picked": false
+        },
+        {
+          "clip": "C1953",
+          "picked": true
+        },
+        {
+          "clip": "C1954",
+          "picked": true
+        },
+        {
+          "clip": "C1955",
+          "picked": true
+        },
+        {
+          "clip": "C1960",
+          "picked": true
+        },
+        {
+          "clip": "C1964",
+          "picked": true
+        },
+        {
+          "clip": "C1966",
+          "picked": false
+        },
+        {
+          "clip": "C1968",
+          "picked": true
+        },
+        {
+          "clip": "C1969",
+          "picked": false
+        },
+        {
+          "clip": "C1974",
+          "picked": true
+        },
+        {
+          "clip": "C1975",
+          "picked": false
+        },
+        {
+          "clip": "C1977",
+          "picked": false
+        }
+      ],
+      "n_unverified": 72,
+      "decision_value": "35/74 = 47%  (base 41%, +7%)",
+      "pick_rate_firing": 0.473,
+      "rank_signal": "bounce_speed",
+      "rank_direction": "hi",
+      "rank_n": 113,
+      "positive_ranks": {
+        "C1884": {
+          "rank": 63,
+          "bounce_speed": 91.6
+        },
+        "C1956": {
+          "rank": 51,
+          "bounce_speed": 171.5
+        }
+      },
+      "missed": []
+    },
+    "rally": {
+      "tag": "rally",
+      "positives": [
+        "C1792",
+        "C1812",
+        "C1817",
+        "C1821",
+        "C1831",
+        "C1839",
+        "C1852",
+        "C1935",
+        "C1956",
+        "C1964",
+        "C1968"
+      ],
+      "n_positive": 11,
+      "n_fires": 43,
+      "recall": "11/11",
+      "verified_fires": [
+        "C1792",
+        "C1812",
+        "C1817",
+        "C1821",
+        "C1831",
+        "C1839",
+        "C1852",
+        "C1935",
+        "C1956",
+        "C1964",
+        "C1968"
+      ],
+      "unverified_fires": [
+        {
+          "clip": "C1798",
+          "picked": false
+        },
+        {
+          "clip": "C1800",
+          "picked": true
+        },
+        {
+          "clip": "C1823",
+          "picked": true
+        },
+        {
+          "clip": "C1830",
+          "picked": true
+        },
+        {
+          "clip": "C1833",
+          "picked": false
+        },
+        {
+          "clip": "C1840",
+          "picked": false
+        },
+        {
+          "clip": "C1846",
+          "picked": true
+        },
+        {
+          "clip": "C1849",
+          "picked": true
+        },
+        {
+          "clip": "C1850",
+          "picked": true
+        },
+        {
+          "clip": "C1875",
+          "picked": true
+        },
+        {
+          "clip": "C1877",
+          "picked": false
+        },
+        {
+          "clip": "C1879",
+          "picked": true
+        },
+        {
+          "clip": "C1889",
+          "picked": false
+        },
+        {
+          "clip": "C1893",
+          "picked": false
+        },
+        {
+          "clip": "C1910",
+          "picked": true
+        },
+        {
+          "clip": "C1911",
+          "picked": false
+        },
+        {
+          "clip": "C1914",
+          "picked": true
+        },
+        {
+          "clip": "C1915",
+          "picked": true
+        },
+        {
+          "clip": "C1916",
+          "picked": true
+        },
+        {
+          "clip": "C1918",
+          "picked": false
+        },
+        {
+          "clip": "C1920",
+          "picked": true
+        },
+        {
+          "clip": "C1921",
+          "picked": false
+        },
+        {
+          "clip": "C1927",
+          "picked": false
+        },
+        {
+          "clip": "C1938",
+          "picked": false
+        },
+        {
+          "clip": "C1949",
+          "picked": false
+        },
+        {
+          "clip": "C1955",
+          "picked": true
+        },
+        {
+          "clip": "C1966",
+          "picked": false
+        },
+        {
+          "clip": "C1973",
+          "picked": false
+        },
+        {
+          "clip": "C1974",
+          "picked": true
+        },
+        {
+          "clip": "C1975",
+          "picked": false
+        },
+        {
+          "clip": "C1977",
+          "picked": false
+        },
+        {
+          "clip": "C1979",
+          "picked": false
+        }
+      ],
+      "n_unverified": 32,
+      "decision_value": "20/43 = 47%  (base 41%, +6%)",
+      "pick_rate_firing": 0.465,
+      "rank_signal": "duration_s",
+      "rank_direction": "hi",
+      "rank_n": 113,
+      "positive_ranks": {
+        "C1792": {
+          "rank": 4,
+          "duration_s": 23.0
+        },
+        "C1812": {
+          "rank": 27,
+          "duration_s": 12.47
+        },
+        "C1817": {
+          "rank": 40,
+          "duration_s": 10.93
+        },
+        "C1821": {
+          "rank": 7,
+          "duration_s": 22.0
+        },
+        "C1831": {
+          "rank": 10,
+          "duration_s": 19.0
+        },
+        "C1839": {
+          "rank": 25,
+          "duration_s": 12.93
+        },
+        "C1852": {
+          "rank": 3,
+          "duration_s": 23.47
+        },
+        "C1935": {
+          "rank": 17,
+          "duration_s": 15.47
+        },
+        "C1956": {
+          "rank": 38,
+          "duration_s": 11.47
+        },
+        "C1964": {
+          "rank": 20,
+          "duration_s": 14.47
+        },
+        "C1968": {
+          "rank": 12,
+          "duration_s": 18.47
+        }
+      },
+      "missed": []
+    },
+    "was_it_in": {
+      "tag": "was_it_in",
+      "positives": [
+        "C1801",
+        "C1830",
+        "C1846",
+        "C1872",
+        "C1955"
+      ],
+      "n_positive": 5,
+      "n_fires": 25,
+      "recall": "2/5",
+      "verified_fires": [
+        "C1846",
+        "C1955"
+      ],
+      "unverified_fires": [
+        {
+          "clip": "C1788",
+          "picked": true
+        },
+        {
+          "clip": "C1814",
+          "picked": true
+        },
+        {
+          "clip": "C1835",
+          "picked": true
+        },
+        {
+          "clip": "C1839",
+          "picked": false
+        },
+        {
+          "clip": "C1840",
+          "picked": false
+        },
+        {
+          "clip": "C1843",
+          "picked": true
+        },
+        {
+          "clip": "C1845",
+          "picked": true
+        },
+        {
+          "clip": "C1849",
+          "picked": true
+        },
+        {
+          "clip": "C1854",
+          "picked": true
+        },
+        {
+          "clip": "C1862",
+          "picked": false
+        },
+        {
+          "clip": "C1888",
+          "picked": true
+        },
+        {
+          "clip": "C1891",
+          "picked": false
+        },
+        {
+          "clip": "C1892",
+          "picked": false
+        },
+        {
+          "clip": "C1914",
+          "picked": true
+        },
+        {
+          "clip": "C1921",
+          "picked": false
+        },
+        {
+          "clip": "C1928",
+          "picked": false
+        },
+        {
+          "clip": "C1943",
+          "picked": false
+        },
+        {
+          "clip": "C1946",
+          "picked": false
+        },
+        {
+          "clip": "C1953",
+          "picked": true
+        },
+        {
+          "clip": "C1972",
+          "picked": false
+        },
+        {
+          "clip": "C1973",
+          "picked": false
+        },
+        {
+          "clip": "C1975",
+          "picked": false
+        },
+        {
+          "clip": "C1976",
+          "picked": false
+        }
+      ],
+      "n_unverified": 23,
+      "decision_value": "12/25 = 48%  (base 41%, +7%)",
+      "pick_rate_firing": 0.48,
+      "rank_signal": "wasitin_edge",
+      "rank_direction": "lo",
+      "rank_n": 113,
+      "positive_ranks": {
+        "C1801": {
+          "rank": 46,
+          "wasitin_edge": 0.232
+        },
+        "C1830": {
+          "rank": 42,
+          "wasitin_edge": 0.219
+        },
+        "C1846": {
+          "rank": 8,
+          "wasitin_edge": 0.027
+        },
+        "C1872": {
+          "rank": 35,
+          "wasitin_edge": 0.178
+        },
+        "C1955": {
+          "rank": 1,
+          "wasitin_edge": 0.004
+        }
+      },
+      "missed": [
+        "C1801",
+        "C1830",
+        "C1872"
+      ]
+    },
+    "ace_serve": {
+      "tag": "ace_serve",
+      "positives": [
+        "C1807",
+        "C1816",
+        "C1848",
+        "C1854",
+        "C1913",
+        "C1915",
+        "C1974"
+      ],
+      "n_positive": 7,
+      "n_fires": 66,
+      "recall": "5/7",
+      "verified_fires": [
+        "C1807",
+        "C1816",
+        "C1854",
+        "C1915",
+        "C1974"
+      ],
+      "unverified_fires": [
+        {
+          "clip": "C1786",
+          "picked": true
+        },
+        {
+          "clip": "C1788",
+          "picked": true
+        },
+        {
+          "clip": "C1796",
+          "picked": false
+        },
+        {
+          "clip": "C1803",
+          "picked": false
+        },
+        {
+          "clip": "C1804",
+          "picked": true
+        },
+        {
+          "clip": "C1806",
+          "picked": true
+        },
+        {
+          "clip": "C1808",
+          "picked": false
+        },
+        {
+          "clip": "C1809",
+          "picked": false
+        },
+        {
+          "clip": "C1814",
+          "picked": true
+        },
+        {
+          "clip": "C1817",
+          "picked": false
+        },
+        {
+          "clip": "C1822",
+          "picked": false
+        },
+        {
+          "clip": "C1824",
+          "picked": true
+        },
+        {
+          "clip": "C1834",
+          "picked": false
+        },
+        {
+          "clip": "C1835",
+          "picked": true
+        },
+        {
+          "clip": "C1840",
+          "picked": false
+        },
+        {
+          "clip": "C1841",
+          "picked": true
+        },
+        {
+          "clip": "C1843",
+          "picked": true
+        },
+        {
+          "clip": "C1845",
+          "picked": true
+        },
+        {
+          "clip": "C1857",
+          "picked": false
+        },
+        {
+          "clip": "C1858",
+          "picked": false
+        },
+        {
+          "clip": "C1859",
+          "picked": false
+        },
+        {
+          "clip": "C1860",
+          "picked": false
+        },
+        {
+          "clip": "C1862",
+          "picked": false
+        },
+        {
+          "clip": "C1863",
+          "picked": true
+        },
+        {
+          "clip": "C1864",
+          "picked": false
+        },
+        {
+          "clip": "C1869",
+          "picked": false
+        },
+        {
+          "clip": "C1870",
+          "picked": true
+        },
+        {
+          "clip": "C1872",
+          "picked": true
+        },
+        {
+          "clip": "C1873",
+          "picked": false
+        },
+        {
+          "clip": "C1884",
+          "picked": true
+        },
+        {
+          "clip": "C1891",
+          "picked": false
+        },
+        {
+          "clip": "C1892",
+          "picked": false
+        },
+        {
+          "clip": "C1893",
+          "picked": false
+        },
+        {
+          "clip": "C1896",
+          "picked": false
+        },
+        {
+          "clip": "C1898",
+          "picked": false
+        },
+        {
+          "clip": "C1901",
+          "picked": true
+        },
+        {
+          "clip": "C1902",
+          "picked": false
+        },
+        {
+          "clip": "C1914",
+          "picked": true
+        },
+        {
+          "clip": "C1924",
+          "picked": true
+        },
+        {
+          "clip": "C1925",
+          "picked": false
+        },
+        {
+          "clip": "C1926",
+          "picked": false
+        },
+        {
+          "clip": "C1927",
+          "picked": false
+        },
+        {
+          "clip": "C1928",
+          "picked": false
+        },
+        {
+          "clip": "C1929",
+          "picked": false
+        },
+        {
+          "clip": "C1938",
+          "picked": false
+        },
+        {
+          "clip": "C1941",
+          "picked": false
+        },
+        {
+          "clip": "C1943",
+          "picked": false
+        },
+        {
+          "clip": "C1946",
+          "picked": false
+        },
+        {
+          "clip": "C1953",
+          "picked": true
+        },
+        {
+          "clip": "C1954",
+          "picked": true
+        },
+        {
+          "clip": "C1956",
+          "picked": true
+        },
+        {
+          "clip": "C1960",
+          "picked": true
+        },
+        {
+          "clip": "C1961",
+          "picked": false
+        },
+        {
+          "clip": "C1963",
+          "picked": false
+        },
+        {
+          "clip": "C1965",
+          "picked": false
+        },
+        {
+          "clip": "C1966",
+          "picked": false
+        },
+        {
+          "clip": "C1969",
+          "picked": false
+        },
+        {
+          "clip": "C1971",
+          "picked": false
+        },
+        {
+          "clip": "C1975",
+          "picked": false
+        },
+        {
+          "clip": "C1976",
+          "picked": false
+        },
+        {
+          "clip": "C1977",
+          "picked": false
+        }
+      ],
+      "n_unverified": 61,
+      "decision_value": "25/66 = 38%  (base 41%, -3%)",
+      "pick_rate_firing": 0.379,
+      "rank_signal": "early_ball_rate",
+      "rank_direction": "hi",
+      "rank_n": 113,
+      "positive_ranks": {
+        "C1807": {
+          "rank": 84,
+          "early_ball_rate": 0.578
+        },
+        "C1816": {
+          "rank": 85,
+          "early_ball_rate": 0.571
+        },
+        "C1848": {
+          "rank": 2,
+          "early_ball_rate": 1.0
+        },
+        "C1854": {
+          "rank": 51,
+          "early_ball_rate": 0.809
+        },
+        "C1913": {
+          "rank": 108,
+          "early_ball_rate": 0.14
+        },
+        "C1915": {
+          "rank": 18,
+          "early_ball_rate": 0.962
+        },
+        "C1974": {
+          "rank": 99,
+          "early_ball_rate": 0.433
+        }
+      },
+      "missed": [
+        "C1848",
+        "C1913"
+      ]
+    },
+    "service_error": {
+      "tag": "service_error",
+      "positives": [
+        "C1859",
+        "C1867",
+        "C1903"
+      ],
+      "n_positive": 3,
+      "n_fires": 9,
+      "recall": "3/3",
+      "verified_fires": [
+        "C1859",
+        "C1867",
+        "C1903"
+      ],
+      "unverified_fires": [
+        {
+          "clip": "C1807",
+          "picked": false
+        },
+        {
+          "clip": "C1822",
+          "picked": false
+        },
+        {
+          "clip": "C1824",
+          "picked": true
+        },
+        {
+          "clip": "C1843",
+          "picked": true
+        },
+        {
+          "clip": "C1856",
+          "picked": false
+        },
+        {
+          "clip": "C1913",
+          "picked": false
+        }
+      ],
+      "n_unverified": 6,
+      "decision_value": "2/9 = 22%  (base 41%, -18%)",
+      "pick_rate_firing": 0.222,
+      "rank_signal": "reversals",
+      "rank_direction": "lo",
+      "rank_n": 113,
+      "positive_ranks": {
+        "C1859": {
+          "rank": 3,
+          "reversals": 3
+        },
+        "C1867": {
+          "rank": 16,
+          "reversals": 8
+        },
+        "C1903": {
+          "rank": 8,
+          "reversals": 5
+        }
+      },
+      "missed": []
+    }
+  }
+}

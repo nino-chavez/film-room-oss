@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-07-25",
+  "evidence_kind": "exact-upstream-git-tree-to-github-revision-archive-content-verification",
+  "repository": "https://github.com/Peterande/D-FINE.git",
+  "source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+  "source_git_tree_sha1": "bbe955d3b73f7d8e4e0875571c0040788bd0a869",
+  "commit_signature_status": "signature-present-not-authenticated-by-this-proof",
+  "revision_archive_url": "https://github.com/Peterande/D-FINE/archive/7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6.tar.gz",
+  "revision_archive_sha256": "4b34b579e0318fa92e36195af57058f823017d08695862db758365b965697d61",
+  "upstream_archive_digest_published": false,
+  "verification": {
+    "clone_remote": "https://github.com/Peterande/D-FINE.git",
+    "clone_head": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+    "clone_clean": true,
+    "git_archive_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+    "git_archive_prefix": "D-FINE-7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6/",
+    "git_archive_file_count": 150,
+    "git_archive_file_content_map_sha256": "9a5bd279fb6afedddbb1f5935f0b8835cac67a538bed3ea650182c93efaf93eb",
+    "github_archive_file_count": 150,
+    "github_archive_file_content_map_sha256": "9a5bd279fb6afedddbb1f5935f0b8835cac67a538bed3ea650182c93efaf93eb",
+    "recursive_file_diff_exit_code": 0,
+    "result": "all-paths-and-file-bytes-identical"
+  },
+  "limitations": [
+    "the upstream commit object contains a PGP signature but this proof does not authenticate its signing key or signature",
+    "GitHub does not publish an independent digest for its generated revision archive",
+    "this proves source identity and content equivalence, not source safety or model quality"
+  ]
+}

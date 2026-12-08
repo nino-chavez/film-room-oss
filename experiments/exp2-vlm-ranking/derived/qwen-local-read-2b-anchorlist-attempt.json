@@ -1,0 +1,374 @@
+{
+  "_meta": {
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "mode": "frames",
+    "experiment": "2b",
+    "n_frames": 8,
+    "frame_max_edge_px": 896,
+    "repetition_penalty": 1.15,
+    "max_tokens": 512,
+    "rubric_anchored": true,
+    "load_seconds": 1.5,
+    "total_footage_seconds": 189.2
+  },
+  "C1870": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"volley\", \"block\"],\n  \"rally_complete\": false,\n  \"excitement\": 5,\n  \"best_moment\": \"'The player in the black shirt executes a powerful block, sending the ball flying back over the net.'\",\n  \"caption\": \"Volleyball rally with dynamic play and teamwork.\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "volley",
+        "block"
+      ],
+      "rally_complete": false,
+      "excitement": 5,
+      "best_moment": "'The player in the black shirt executes a powerful block, sending the ball flying back over the net.'",
+      "caption": "Volleyball rally with dynamic play and teamwork."
+    },
+    "wall_seconds": 32.01,
+    "clip_seconds": 6.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 39.94,
+    "generation_tokens": 82,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 11.922
+  },
+  "C1893": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"jump catch\", \"block attempt\"],\n  \"rally_complete\": false,\n  \"excitement\": [5, 7, 3],\n  \"best_moment\": \"'Block Attempt'\",\n  \"caption\": \"A thrilling moment in the volleyball game as a player leaps to block an incoming ball!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "jump catch",
+        "block attempt"
+      ],
+      "rally_complete": false,
+      "excitement": [
+        5,
+        7,
+        3
+      ],
+      "best_moment": "'Block Attempt'",
+      "caption": "A thrilling moment in the volleyball game as a player leaps to block an incoming ball!"
+    },
+    "wall_seconds": 30.72,
+    "clip_seconds": 11.51,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 40.08,
+    "generation_tokens": 78,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.593
+  },
+  "C1898": {
+    "raw_output": "### Play Sequence:\n1. **Serve**: A player in the foreground serves the ball over the net.\n2. **First Contact (Rally)**: The opposing team returns the serve, and a clean rally ensues with both teams hitting the ball back and forth across the net without any significant errors or dramatic plays.\n3. **Second Contact (Rally)**: After several exchanges, one player in red makes an attempt to spike but misses; another player in white also tries to hit it but fails as well.\n4. **Third Contact**: The opposing team successfully returns a shot that lands within bounds and is not immediately returned by the serving team.\n\n### JSON:\n```json\n{\n  \"action_tags\": [\"serve\", \"rally\", \"missed spike\"],\n  \"rally_complete\": false,\n  \"excitement\": 3.5,\n  \"best_moment\": \"'Second Contact (Rally)'\",\n  \"caption\": \"A casual game of beach volleyball with a friendly rally, showcasing teamwork and skill.\"\n}\n```\n\n### Explanation:\n- **Serve**: The initial action is the serve which sets up the rally.\n- **First Contact**: Cleanly executed hits without any errors or dramatic plays. \n- **Second Contact (Rally)**: Both teams make attempts to spike but miss their shots. This adds a bit of tension and excitement, making it slightly more engaging than just serving and returning.\n- **Third Contact**: The opposing team successfully returns the ball after several exchanges, indicating that this rally is not over yet.\n\nThe overall excitement level is moderate due to the lack of dramatic plays or errors in execution but still keeps viewers engaged.",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "rally",
+        "missed spike"
+      ],
+      "rally_complete": false,
+      "excitement": 3.5,
+      "best_moment": "'Second Contact (Rally)'",
+      "caption": "A casual game of beach volleyball with a friendly rally, showcasing teamwork and skill."
+    },
+    "wall_seconds": 37.78,
+    "clip_seconds": 6.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 38.35,
+    "generation_tokens": 337,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.593
+  },
+  "C1911": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"block attempt\", \"rebound\"],\n  \"rally_complete\": false,\n  \"excitement\": [3, 5, 1],\n  \"best_moment\": \"'Serve'\",\n  \"caption\": \"Volleyball rally in progress with a serve and block attempt.\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "block attempt",
+        "rebound"
+      ],
+      "rally_complete": false,
+      "excitement": [
+        3,
+        5,
+        1
+      ],
+      "best_moment": "'Serve'",
+      "caption": "Volleyball rally in progress with a serve and block attempt."
+    },
+    "wall_seconds": 31.22,
+    "clip_seconds": 15.02,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 40.54,
+    "generation_tokens": 74,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.593
+  },
+  "C1913": {
+    "raw_output": "### Action Sequence:\n1. **Frame 1**: A player in green prepares to hit the ball over the net.\n2. **Frame 2**: The same player in green hits the ball, and it goes over the net towards another team's side of the court.\n3. **Frame 3**: The opposing team member in a white shirt attempts to return the ball but misses; the ball lands out-of-bounds on their side.\n\n### JSON Output:\n```json\n{\n    \"action_tags\": [\"serve\", \"hit\", \"miss\"],\n    \"rally_complete\": false,\n    \"excitement\": 3,\n    \"best_moment\": \"'The player in green hits a clean serve, and the opposing team member misses it'\",\n    \"caption\": \"A clean serve attempt leads to an easy point for one side.\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "hit",
+        "miss"
+      ],
+      "rally_complete": false,
+      "excitement": 3,
+      "best_moment": "'The player in green hits a clean serve, and the opposing team member misses it'",
+      "caption": "A clean serve attempt leads to an easy point for one side."
+    },
+    "wall_seconds": 35.13,
+    "clip_seconds": 10.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 37.45,
+    "generation_tokens": 173,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.593
+  },
+  "C1918": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"volley\", \"block\"],\n  \"rally_complete\": false,\n  \"excitement\": [3, 5, 7],\n  \"best_moment\": \"'Block attempt'\",\n  \"caption\": \"Volleyball rally in progress with a block attempt\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "volley",
+        "block"
+      ],
+      "rally_complete": false,
+      "excitement": [
+        3,
+        5,
+        7
+      ],
+      "best_moment": "'Block attempt'",
+      "caption": "Volleyball rally in progress with a block attempt"
+    },
+    "wall_seconds": 33.41,
+    "clip_seconds": 26.53,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 35.86,
+    "generation_tokens": 71,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.616
+  },
+  "C1921": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"man catching frisbee\", \"man diving to catch frisbee\", \"man running towards net\"],\n  \"rally_complete\": false,\n  \"excitement\": 7,\n  \"best_moment\": \"'Man diving to catch the frisbee'\",\n  \"caption\": \"Action-packed moment in a friendly outdoor volleyball game!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "man catching frisbee",
+        "man diving to catch frisbee",
+        "man running towards net"
+      ],
+      "rally_complete": false,
+      "excitement": 7,
+      "best_moment": "'Man diving to catch the frisbee'",
+      "caption": "Action-packed moment in a friendly outdoor volleyball game!"
+    },
+    "wall_seconds": 36.19,
+    "clip_seconds": 20.53,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 33.25,
+    "generation_tokens": 82,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.616
+  },
+  "C1927": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"jump and catch ball\", \"pass to teammate\"],\n  \"rally_complete\": false,\n  \"excitement\": [5, 7],\n  \"best_moment\": \"'Jumping and catching the ball in mid-air'\",\n  \"caption\": \"A thrilling moment of teamwork and skill during an outdoor volleyball game!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "jump and catch ball",
+        "pass to teammate"
+      ],
+      "rally_complete": false,
+      "excitement": [
+        5,
+        7
+      ],
+      "best_moment": "'Jumping and catching the ball in mid-air'",
+      "caption": "A thrilling moment of teamwork and skill during an outdoor volleyball game!"
+    },
+    "wall_seconds": 36.5,
+    "clip_seconds": 11.51,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 33.19,
+    "generation_tokens": 81,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.616
+  },
+  "C1935": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"jump and catch\", \"reception\"],\n  \"rally_complete\": false,\n  \"excitement\": [7, 5, 3],\n  \"best_moment\": \"'Jumping to catch the ball in mid-air'\",\n  \"caption\": \"Volleyball rally with a high jump catch\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "jump and catch",
+        "reception"
+      ],
+      "rally_complete": false,
+      "excitement": [
+        7,
+        5,
+        3
+      ],
+      "best_moment": "'Jumping to catch the ball in mid-air'",
+      "caption": "Volleyball rally with a high jump catch"
+    },
+    "wall_seconds": 35.67,
+    "clip_seconds": 15.52,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 33.28,
+    "generation_tokens": 79,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.616
+  },
+  "C1943": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"jump and catch\", \"block attempt\"],\n  \"rally_complete\": false,\n  \"excitement\": [5, 7, 3],\n  \"best_moment\": \"'Jumping to catch the ball in mid-air'\",\n  \"caption\": \"A thrilling moment of teamwork and athleticism during a friendly volleyball match!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "jump and catch",
+        "block attempt"
+      ],
+      "rally_complete": false,
+      "excitement": [
+        5,
+        7,
+        3
+      ],
+      "best_moment": "'Jumping to catch the ball in mid-air'",
+      "caption": "A thrilling moment of teamwork and athleticism during a friendly volleyball match!"
+    },
+    "wall_seconds": 36.21,
+    "clip_seconds": 8.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 33.8,
+    "generation_tokens": 82,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.616
+  },
+  "C1955": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"volley\", \"block\"],\n  \"rally_complete\": false,\n  \"excitement\": [3, 5, 7],\n  \"best_moment\": \"'Block attempt'\",\n  \"caption\": \"Volleyball rally in progress with a block attempt\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "volley",
+        "block"
+      ],
+      "rally_complete": false,
+      "excitement": [
+        3,
+        5,
+        7
+      ],
+      "best_moment": "'Block attempt'",
+      "caption": "Volleyball rally in progress with a block attempt"
+    },
+    "wall_seconds": 34.72,
+    "clip_seconds": 16.02,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 35.8,
+    "generation_tokens": 71,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.616
+  },
+  "C1964": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"jump catch\", \"block attempt\"],\n  \"rally_complete\": false,\n  \"excitement\": [5, 7, 3],\n  \"best_moment\": \"'Jump Catch'\",\n  \"caption\": \"Action-packed moment in the grass volleyball tournament!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "jump catch",
+        "block attempt"
+      ],
+      "rally_complete": false,
+      "excitement": [
+        5,
+        7,
+        3
+      ],
+      "best_moment": "'Jump Catch'",
+      "caption": "Action-packed moment in the grass volleyball tournament!"
+    },
+    "wall_seconds": 34.29,
+    "clip_seconds": 14.51,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 35.89,
+    "generation_tokens": 70,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.616
+  },
+  "C1973": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serving\", \"jumping to catch ball\", \"diving for the ball\"],\n  \"rally_complete\": false,\n  \"excitement\": [3, 7, 5],\n  \"best_moment\": \"'Jumping to Catch Ball'\",\n  \"caption\": \"Volleyball rally in progress - diving save or match point with visible celebration\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serving",
+        "jumping to catch ball",
+        "diving for the ball"
+      ],
+      "rally_complete": false,
+      "excitement": [
+        3,
+        7,
+        5
+      ],
+      "best_moment": "'Jumping to Catch Ball'",
+      "caption": "Volleyball rally in progress - diving save or match point with visible celebration"
+    },
+    "wall_seconds": 34.78,
+    "clip_seconds": 14.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 35.6,
+    "generation_tokens": 87,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.616
+  },
+  "C1979": {
+    "raw_output": "```json\n{\n  \"action_tags\": [\"serve\", \"jump and catch ball\", \"pass to teammate\"],\n  \"rally_complete\": false,\n  \"excitement\": [5, 7],\n  \"best_moment\": \"'Jumping and catching the ball in mid-air'\",\n  \"caption\": \"Volleyball rally with a big spike!\"\n}\n```",
+    "parsed": {
+      "action_tags": [
+        "serve",
+        "jump and catch ball",
+        "pass to teammate"
+      ],
+      "rally_complete": false,
+      "excitement": [
+        5,
+        7
+      ],
+      "best_moment": "'Jumping and catching the ball in mid-air'",
+      "caption": "Volleyball rally with a big spike!"
+    },
+    "wall_seconds": 34.64,
+    "clip_seconds": 14.01,
+    "n_frames": 8,
+    "mode": "frames",
+    "model": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "generation_tps": 35.95,
+    "generation_tokens": 77,
+    "prompt_tokens": 4779,
+    "peak_memory_gb": 15.616
+  }
+}

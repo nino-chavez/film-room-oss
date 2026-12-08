@@ -1,0 +1,111 @@
+{
+  "schema": "film-room-macos-signed-notarized-candidate-v1",
+  "captured_at_utc": "2026-08-12T05:28:04Z",
+  "evidence_class": "signed-and-notarized-macos-artifact-evidence",
+  "authority": {
+    "decision": "decisions/0067-adopt-cutting-board.md",
+    "scope": "rebuild to repair the in-bundle legal notices the phase 6 rename invalidated (e5172dd); supersedes the 585bcfd8 artifact"
+  },
+  "source": {
+    "branch": "main",
+    "revision": "b97eec6cdaefdd1ce56faba6039b734feeb33faa",
+    "tree": "da6627ab87ed0aee743b0612a461ab256a027902",
+    "clean": true,
+    "clean_note": "built with .gitignore uncommitted (adding .artifacts-published/, not a build input); committed immediately after as 8ab8fd6",
+    "build_cache": "cold. cargo clean --release removed 32,534 files / 2.3GiB first \u2014 the cache held 670 files referencing /Users/operator/Workspace/dev/wip/film-room, the pre-rename path, and the build panicked once that path stopped resolving. This artifact is compiled from nothing cached.",
+    "revision_note": "the revision the bundle was compiled at. HEAD moved to 8ab8fd6 between the build and this receipt \u2014 that commit only adds .artifacts-published/ to .gitignore and is not a build input. Recorded rather than smoothed over.",
+    "receipt_revision": "8ab8fd66d6a5"
+  },
+  "host": {
+    "os": "macOS",
+    "os_version": "26.5.2",
+    "build_version": "25F84",
+    "architecture": "arm64"
+  },
+  "toolchain": {
+    "node": "v22.21.1",
+    "tauri_cli": "tauri-cli 2.11.2",
+    "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)"
+  },
+  "application": {
+    "product_name": "Cutting Board",
+    "bundle_identifier": "com.filmroom.shell",
+    "executable_name": "film-room-shell",
+    "note": "identifier and executable keep the old slug deliberately. Decision 0067 holds com.filmroom.shell as persisted identity; film-room-shell is the internal crate name.",
+    "team_id": "34VZ63G58M",
+    "stapled": true
+  },
+  "notarization": {
+    "app": {
+      "submission_id": "ff5c76f9-d8c1-4e4e-8bdd-4fdf8659cade",
+      "status": "Accepted"
+    },
+    "dmg": {
+      "submission_id": "fb35ae1a-2d2a-4676-86fd-461bccf5ab5e",
+      "status": "Accepted"
+    },
+    "stapled": true,
+    "keychain_profile": "filmroom-notary",
+    "order_note": "recovered from the signing log in submission order. The generator had collected the ids with sorted(set(...)), which is order-destroying \u2014 fb35ae1a sorts first but is the DMG. The app is notarized and stapled before the DMG is built, deliberately, so the app passes Gatekeeper offline."
+  },
+  "dmg": {
+    "build_path": "apps/shell/src-tauri/target/release/bundle/macos/Cutting-Board.dmg",
+    "distribution_filename": "Cutting-Board-0.1.0-arm64-signed-notarized.dmg",
+    "byte_count": 559209668,
+    "sha256": "0a98722c8f6eef34d2450520badbbcdf07f8d472aae967cdb62d6947e7f26125"
+  },
+  "publication": {
+    "state": "not-published-at-capture",
+    "note": "built, signed, notarized, stapled locally. Upload and download-page change are recorded in the sibling artifact-publication receipt."
+  },
+  "verification": {
+    "signed": "PASS \u2014 Developer ID Application: Abelino Chavez (34VZ63G58M), --deep --strict OK",
+    "notarized": "PASS \u2014 app and DMG both Accepted by Apple",
+    "stapled": "PASS \u2014 stapler validate worked on both",
+    "gatekeeper": "PASS \u2014 spctl accepted, source=Notarized Developer ID",
+    "dmg_layout": "PASS \u2014 app plus drag-to-Applications link",
+    "bundle_verify": "PASS \u2014 45 pipeline files",
+    "ffmpeg_corresponding_source": "PASS \u2014 4 pinned inputs, macOS arm64",
+    "in_bundle_notices": "PASS \u2014 the defect this rebuild exists for is repaired. NOTICE.md line 32 names 'Cutting Board.app/Contents/Resources/legal/dist/ffmpeg-source' and that directory exists in the mounted bundle. All four top-level compliance files carry zero occurrences of the old product name. Checked by mounting the stapled DMG read-only, not by reading the commit that fixed it."
+  },
+  "verification_gap_note": "No release gate covers in-bundle notice content. spctl, stapler validate, and verify-dmg-layout.sh check signature, notarization, and installer shape; the 585bcfd8 defect would pass all three. The notice check above is manual. A property check \u2014 the path NOTICE.md names must exist inside the bundle \u2014 belongs in verify-bundle.py.",
+  "what_changed_since_585bcfd8": {
+    "files_differing": 7,
+    "files_total": 28169,
+    "app_payload_delta_bytes": 3119,
+    "dmg_size_delta_bytes": -9138633,
+    "size_note": "the DMG is 9,138,633 bytes smaller while the .app payload is 3,119 bytes larger, and the two bundles have identical file lists with nothing dropped. The difference is DMG compression and layout from a cold build, not payload. Verified by mounting both and diffing.",
+    "legal_notices": {
+      "files": [
+        "NOTICE.md",
+        "FFMPEG-NOTICE.md",
+        "FFMPEG-NOTICE-WINDOWS.md",
+        "SOURCE-STATUS.yml"
+      ],
+      "commit": "e5172dd",
+      "effect": "the intended fix"
+    },
+    "missing_asset_placeholder": {
+      "files": [
+        "pipeline/deliver-v2.js",
+        "pipeline/deliver-v2.css",
+        "pipeline/handoff-v2.js"
+      ],
+      "commit": "a2139f7",
+      "effect": "unintended but wanted. a2139f7 is not an ancestor of 3e497cd, so the published artifact never carried it: 585bcfd8 still paints the browser's raw broken-image glyph on Handoff and Deliver tiles where Library degrades gracefully. That is the defect the operator found by opening a capture on 2026-08-11. This rebuild repairs two defects, not one."
+    }
+  },
+  "deliberate_non_changes": [
+    {
+      "item": "legal/dist/ffmpeg-source/SOURCE-README.md and ffmpeg-source-windows/SOURCE-README.md",
+      "state": "still name the product 'Film Room' \u2014 6 lines across 2 files",
+      "reason": "hash-bound and historical. The chain README -> SOURCE-MANIFEST.sha256 -> BUILD-RECEIPT.json.source_manifest_sha256 was verified intact; editing the prose would mean recomputing two hashes so the evidence agrees with a rename, which Decision 0067 names as an error in its own words and which Decision 0069 retired an entire gate over. These files describe an FFmpeg source build that genuinely happened under the old name, and they misdirect no one \u2014 unlike NOTICE.md line 31, they name no path. Repairing them means rebuilding the corresponding source, which is a separate job."
+    }
+  ],
+  "developer_id_signature": {
+    "identity": "Developer ID Application: Abelino Chavez (34VZ63G58M)",
+    "deep_strict_verify": "OK",
+    "team_identifier": "34VZ63G58M"
+  }
+}

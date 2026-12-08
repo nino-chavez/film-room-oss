@@ -1,0 +1,248 @@
+{
+  "env": {
+    "ffmpeg": "ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "git_rev": "87badc5"
+  },
+  "subset": [
+    "C2260",
+    "C2262",
+    "C2263",
+    "C2265",
+    "C2266",
+    "C2268",
+    "C2269",
+    "C2271",
+    "C2398",
+    "C2399"
+  ],
+  "manifest": {
+    "event": "jpo",
+    "settings": {
+      "fps": 30,
+      "fade_s": 0.5,
+      "crf": 19,
+      "graded": true,
+      "grade_params": null,
+      "skip_qa": false
+    },
+    "assets": {
+      "watermark-reel.png": "aa88e99c3c1e7c17",
+      "wordmark-play-white.png": "6cedf2151643925b"
+    },
+    "provenance": "deliver_album.py@v1",
+    "clips": [
+      {
+        "label": "C2260",
+        "file": "C2260.mp4",
+        "duration_s": 4.0,
+        "frame": "1080:1920",
+        "overlay": "watermark-reel.png",
+        "grade": {
+          "mode": "auto",
+          "measured_luma": 113.8,
+          "exposure_stops": 0.446,
+          "saturation": 1.13,
+          "temperature": 6900
+        },
+        "qa": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 4.0,
+          "mid_luma": 138.4
+        },
+        "sha256_full": "0a6b7c790922515369b2f86347d677a0e31b4fb1a4b79551c19eb403af76fe4e"
+      },
+      {
+        "label": "C2262",
+        "file": "C2262.mp4",
+        "duration_s": 12.01,
+        "frame": "1080:1920",
+        "overlay": "watermark-reel.png",
+        "grade": {
+          "mode": "auto",
+          "measured_luma": 155.8,
+          "exposure_stops": -0.007,
+          "saturation": 1.13,
+          "temperature": 6900
+        },
+        "qa": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 12.01,
+          "mid_luma": 141.6
+        },
+        "sha256_full": "0877fc35e576e8e3c82b3d4906fe1322e2cd796e2dac5dc7a2ac92fe055ce4f5"
+      },
+      {
+        "label": "C2263",
+        "file": "C2263.mp4",
+        "duration_s": 13.51,
+        "frame": "1080:1920",
+        "overlay": "watermark-reel.png",
+        "grade": {
+          "mode": "auto",
+          "measured_luma": 165.4,
+          "exposure_stops": -0.093,
+          "saturation": 1.13,
+          "temperature": 6900
+        },
+        "qa": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 13.51,
+          "mid_luma": 145.6
+        },
+        "sha256_full": "8ac4fd266ad34d464f79d7a133b06b92106ee40c3a95bfefc530a43c8a4306ab"
+      },
+      {
+        "label": "C2265",
+        "file": "C2265.mp4",
+        "duration_s": 8.01,
+        "frame": "1080:1920",
+        "overlay": "watermark-reel.png",
+        "grade": {
+          "mode": "auto",
+          "measured_luma": 130.3,
+          "exposure_stops": 0.251,
+          "saturation": 1.13,
+          "temperature": 6900
+        },
+        "qa": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 8.01,
+          "mid_luma": 145.9
+        },
+        "sha256_full": "d32e854ce770d4dadb73ce79bf29dd19673a8f0efc01d1cb2394799720b41e68"
+      },
+      {
+        "label": "C2266",
+        "file": "C2266.mp4",
+        "duration_s": 9.51,
+        "frame": "1080:1920",
+        "overlay": "watermark-reel.png",
+        "grade": {
+          "mode": "auto",
+          "measured_luma": 128.2,
+          "exposure_stops": 0.274,
+          "saturation": 1.13,
+          "temperature": 6900
+        },
+        "qa": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 9.51,
+          "mid_luma": 145.4
+        },
+        "sha256_full": "32d10aa22c9244001ba89ea63a91bed3479e1a2556ef7804c901a1cd6df8f3bc"
+      },
+      {
+        "label": "C2268",
+        "file": "C2268.mp4",
+        "duration_s": 8.01,
+        "frame": "1080:1920",
+        "overlay": "watermark-reel.png",
+        "grade": {
+          "mode": "auto",
+          "measured_luma": 130.8,
+          "exposure_stops": 0.245,
+          "saturation": 1.13,
+          "temperature": 6900
+        },
+        "qa": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 8.01,
+          "mid_luma": 146.6
+        },
+        "sha256_full": "a13b1951a0dee82c05df5ef996dfb3ff1a2e1faed13a140aa41cb2648ea5977d"
+      },
+      {
+        "label": "C2269",
+        "file": "C2269.mp4",
+        "duration_s": 9.01,
+        "frame": "1080:1920",
+        "overlay": "watermark-reel.png",
+        "grade": {
+          "mode": "auto",
+          "measured_luma": 124.9,
+          "exposure_stops": 0.312,
+          "saturation": 1.13,
+          "temperature": 6900
+        },
+        "qa": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 9.01,
+          "mid_luma": 141.3
+        },
+        "sha256_full": "b31f22ab00872ea05a302978e64b28b078d7ff0f62229ca972c31757d29fef93"
+      },
+      {
+        "label": "C2271",
+        "file": "C2271.mp4",
+        "duration_s": 8.51,
+        "frame": "1080:1920",
+        "overlay": "watermark-reel.png",
+        "grade": {
+          "mode": "auto",
+          "measured_luma": 140.8,
+          "exposure_stops": 0.139,
+          "saturation": 1.13,
+          "temperature": 6900
+        },
+        "qa": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 8.51,
+          "mid_luma": 143.6
+        },
+        "sha256_full": "466647090f3f160bc94a333a68961f2a97bc5402b21d165cf4c78c11d1160f7c"
+      },
+      {
+        "label": "C2398",
+        "file": "C2398.mp4",
+        "duration_s": 3.5,
+        "frame": "1080:1920",
+        "overlay": "watermark-reel.png",
+        "grade": {
+          "mode": "auto",
+          "measured_luma": 128.4,
+          "exposure_stops": 0.271,
+          "saturation": 1.13,
+          "temperature": 6900
+        },
+        "qa": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 3.5,
+          "mid_luma": 149.8
+        },
+        "sha256_full": "256da43439b21fe5a3243aa7b691a15d17350459c56c21e6902305c37444fa30"
+      },
+      {
+        "label": "C2399",
+        "file": "C2399.mp4",
+        "duration_s": 20.02,
+        "frame": "1080:1920",
+        "overlay": "watermark-reel.png",
+        "grade": {
+          "mode": "auto",
+          "measured_luma": 129.1,
+          "exposure_stops": 0.264,
+          "saturation": 1.13,
+          "temperature": 6900
+        },
+        "qa": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 20.03,
+          "mid_luma": 144.5
+        },
+        "sha256_full": "d50c56bdb1e0054c2a9353a2fff446f60eb5445ddd1319144f8c84340697b9fa"
+      }
+    ]
+  }
+}

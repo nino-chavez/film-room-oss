@@ -1,0 +1,35 @@
+{
+  "schema": "portal-views/1",
+  "initiative": "film-room",
+  "as_of": "ab42564",
+  "views": [
+    {
+      "path": "/try",
+      "label": "The console",
+      "presents": "console",
+      "output": "provenance-portal",
+      "clearance": "internal"
+    },
+    {
+      "path": "/operate",
+      "label": "Running it",
+      "presents": "event-runbook",
+      "output": "provenance-portal",
+      "clearance": "internal"
+    },
+    {
+      "path": "/strategy",
+      "label": "Decisions",
+      "presents": "decisions",
+      "output": "provenance-portal",
+      "clearance": "internal"
+    },
+    {
+      "path": "/build",
+      "label": "Under the hood",
+      "presents": "decisions",
+      "output": "provenance-portal",
+      "clearance": "internal"
+    }
+  ]
+}

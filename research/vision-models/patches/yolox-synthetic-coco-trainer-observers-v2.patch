@@ -1,0 +1,236 @@
+diff --git a/yolox/core/trainer.py b/yolox/core/trainer.py
+index faeac64..c52289c 100644
+--- a/yolox/core/trainer.py
++++ b/yolox/core/trainer.py
+@@ -42,18 +42,24 @@ class Trainer:
+ 
+         # training related attr
+         self.synthetic_probe = getattr(args, "synthetic_probe", False)
+-        if self.synthetic_probe:
++        self.synthetic_coco_probe = getattr(
++            args,
++            "synthetic_coco_probe",
++            False,
++        )
++        self.probe_mode = self.synthetic_probe or self.synthetic_coco_probe
++        if self.probe_mode:
+             if args.fp16:
+-                raise ValueError("synthetic_probe does not authorize AMP")
++                raise ValueError("probe mode does not authorize AMP")
+             if not callable(
+                 getattr(args, "synthetic_step_observer", None)
+             ):
+                 raise ValueError(
+-                    "synthetic_probe requires a step observer"
++                    "probe mode requires a step observer"
+                 )
+             if get_world_size() != 1:
+                 raise ValueError(
+-                    "synthetic_probe requires one local process"
++                    "probe mode requires one local process"
+                 )
+             if (
+                 args.resume
+@@ -65,14 +71,14 @@ class Trainer:
+                 or args.logger != "none"
+             ):
+                 raise ValueError(
+-                    "synthetic_probe forbids checkpoints, cache, occupy, "
++                    "probe mode forbids checkpoints, cache, occupy, "
+                     "EMA, history, and external loggers"
+                 )
+         self.max_epoch = exp.max_epoch
+         self.amp_training = args.fp16
+         self.scaler = (
+             torch.amp.GradScaler("cuda", enabled=False)
+-            if self.synthetic_probe
++            if self.probe_mode
+             else torch.cuda.amp.GradScaler(enabled=args.fp16)
+         )
+         self.is_distributed = get_world_size() > 1
+@@ -80,7 +86,7 @@ class Trainer:
+         self.local_rank = get_local_rank()
+         self.device = (
+             args.device
+-            if self.synthetic_probe
++            if self.probe_mode
+             else "cuda:{}".format(self.local_rank)
+         )
+         self.use_model_ema = exp.ema
+@@ -95,10 +101,10 @@ class Trainer:
+         self.meter = MeterBuffer(window_size=exp.print_interval)
+         self.file_name = os.path.join(exp.output_dir, args.experiment_name)
+ 
+-        if self.rank == 0 and not self.synthetic_probe:
++        if self.rank == 0 and not self.probe_mode:
+             os.makedirs(self.file_name, exist_ok=True)
+ 
+-        if self.synthetic_probe:
++        if self.probe_mode:
+             return
+         setup_logger(
+             self.file_name,
+@@ -141,7 +147,7 @@ class Trainer:
+ 
+         autocast = (
+             contextlib.nullcontext()
+-            if self.synthetic_probe
++            if self.probe_mode
+             else torch.cuda.amp.autocast(enabled=self.amp_training)
+         )
+         with autocast:
+@@ -151,13 +157,28 @@ class Trainer:
+ 
+         self.optimizer.zero_grad()
+         self.scaler.scale(loss).backward()
+-        if self.synthetic_probe:
++        if self.probe_mode:
+             self.args.synthetic_step_observer(
+                 self.model,
+                 self.optimizer,
+             )
++            batch_observer = getattr(
++                self.args,
++                "synthetic_batch_observer",
++                None,
++            )
++            if batch_observer is not None:
++                batch_observer(self, inps, targets, outputs)
+         self.scaler.step(self.optimizer)
+         self.scaler.update()
++        if self.probe_mode:
++            post_step_observer = getattr(
++                self.args,
++                "synthetic_post_step_observer",
++                None,
++            )
++            if post_step_observer is not None:
++                post_step_observer(self.model, self.optimizer)
+ 
+         if self.use_model_ema:
+             self.ema_model.update(self.model)
+@@ -176,14 +197,14 @@ class Trainer:
+ 
+     def before_train(self):
+         logger.info("args: {}".format(self.args))
+-        if not self.synthetic_probe:
++        if not self.probe_mode:
+             logger.info("exp value:\n{}".format(self.exp))
+ 
+         # model related init
+-        if not self.synthetic_probe:
++        if not self.probe_mode:
+             torch.cuda.set_device(self.local_rank)
+         model = self.exp.get_model()
+-        if not self.synthetic_probe:
++        if not self.probe_mode:
+             logger.info(
+                 "Model Summary: {}".format(
+                     get_model_info(model, self.exp.test_size)
+@@ -225,8 +246,8 @@ class Trainer:
+ 
+         self.model = model
+ 
+-        if self.synthetic_probe:
+-            logger.info("Synthetic single-device Trainer probe start...")
++        if self.probe_mode:
++            logger.info("Single-device Trainer probe start...")
+             return
+         self.evaluator = self.exp.get_evaluator(
+             batch_size=self.args.batch_size, is_distributed=self.is_distributed
+@@ -253,6 +274,8 @@ class Trainer:
+         logger.info("\n{}".format(model))
+ 
+     def after_train(self):
++        if self.probe_mode:
++            return
+         logger.info(
+             "Training of experiment is done and the best AP is {:.2f}".format(self.best_ap * 100)
+         )
+@@ -272,7 +295,7 @@ class Trainer:
+ 
+     def before_epoch(self):
+         logger.info("---> start train epoch{}".format(self.epoch + 1))
+-        if self.synthetic_probe:
++        if self.probe_mode:
+             return
+ 
+         if self.epoch + 1 == self.max_epoch - self.exp.no_aug_epochs or self.no_aug:
+@@ -288,7 +311,7 @@ class Trainer:
+                 self.save_ckpt(ckpt_name="last_mosaic_epoch")
+ 
+     def after_epoch(self):
+-        if self.synthetic_probe:
++        if self.probe_mode:
+             return
+         self.save_ckpt(ckpt_name="latest")
+ 
+@@ -359,7 +382,7 @@ class Trainer:
+             self.meter.clear_meters()
+ 
+         # random resizing
+-        if self.synthetic_probe:
++        if self.probe_mode:
+             return
+         if (self.progress_in_iter + 1) % 10 == 0:
+             self.input_size = self.exp.random_resize(
+diff --git a/yolox/exp/yolox_base.py b/yolox/exp/yolox_base.py
+index b19b944..3533ab8 100644
+--- a/yolox/exp/yolox_base.py
++++ b/yolox/exp/yolox_base.py
+@@ -31,6 +31,7 @@ class Exp(BaseExp):
+         # set worker to 4 for shorter dataloader init time
+         # If your training process cost many memory, reduce this value.
+         self.data_num_workers = 4
++        self.data_loader_pin_memory = True
+         self.input_size = (640, 640)  # (height, width)
+         # Actual multiscale ranges: [640 - 5 * 32, 640 + 5 * 32].
+         # To disable multiscale training, set the value to 0.
+@@ -39,6 +40,7 @@ class Exp(BaseExp):
+         # self.random_size = (14, 26)
+         # dir of dataset images, if data_dir is None, this project will use `datasets` dir
+         self.data_dir = None
++        self.train_name = "train2017"
+         # name of annotation file for training
+         self.train_ann = "instances_train2017.json"
+         # name of annotation file for evaluation
+@@ -142,6 +144,7 @@ class Exp(BaseExp):
+         return COCODataset(
+             data_dir=self.data_dir,
+             json_file=self.train_ann,
++            name=self.train_name,
+             img_size=self.input_size,
+             preproc=TrainTransform(
+                 max_labels=50,
+@@ -210,7 +213,10 @@ class Exp(BaseExp):
+             mosaic=not no_aug,
+         )
+ 
+-        dataloader_kwargs = {"num_workers": self.data_num_workers, "pin_memory": True}
++        dataloader_kwargs = {
++            "num_workers": self.data_num_workers,
++            "pin_memory": self.data_loader_pin_memory,
++        }
+         dataloader_kwargs["batch_sampler"] = batch_sampler
+ 
+         # Make sure each process has different random seed, especially for 'fork' method.
+diff --git a/yolox/models/yolo_head.py b/yolox/models/yolo_head.py
+index d0c65d2..97d60bc 100644
+--- a/yolox/models/yolo_head.py
++++ b/yolox/models/yolo_head.py
+@@ -440,9 +440,13 @@ class YOLOXHead(nn.Module):
+ 
+         if mode == "cpu":
+             self.synthetic_cpu_fallback_attempts += 1
+-            if os.environ.get("YOLOX_SYNTHETIC_TRAINER_PROBE") == "1":
++            if os.environ.get(
++                "YOLOX_SYNTHETIC_TRAINER_PROBE"
++            ) == "1" or os.environ.get(
++                "YOLOX_SYNTHETIC_COCO_TRAINER_PROBE"
++            ) == "1":
+                 raise RuntimeError(
+-                    "synthetic Trainer probe forbids CPU assignment fallback"
++                    "Trainer probe forbids CPU assignment fallback"
+                 )
+             print("-----------Using CPU for the Current Batch-------------")
+             gt_bboxes_per_image = gt_bboxes_per_image.cpu().float()

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "authorization_id": "auth-example-not-authorizing",
+  "dataset_id": "film-room-owned-court-pilot-v2",
+  "asserted_by": "operator-required",
+  "asserted_at": "1970-01-01T00:00:00Z",
+  "scopes": {
+    "local_analysis": "undecided",
+    "human_annotation": "undecided",
+    "model_training": "undecided",
+    "validation_test_evaluation": "undecided",
+    "third_party_transfer": "denied",
+    "derived_weight_distribution": "undecided"
+  },
+  "evidence_ref": "operator-held record required",
+  "expires_at": null,
+  "note": "Example structure only. This file grants no rights."
+}

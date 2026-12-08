@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://filmroom.local/schemas/calibration-approval-v1.json",
+  "title": "Film Room Vision ontology calibration approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "dataset_id",
+    "ontology_sha256",
+    "calibration_frames",
+    "calibration_workspace_manifest_path",
+    "calibration_workspace_manifest_sha256",
+    "computed_calibration_receipt_path",
+    "computed_calibration_receipt_sha256",
+    "worked_examples_path",
+    "worked_examples_sha256",
+    "human_reviewed",
+    "approved_by",
+    "approved_at",
+    "note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "receipt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ontology_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "calibration_frames": {
+      "const": 30
+    },
+    "calibration_workspace_manifest_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calibration_workspace_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "computed_calibration_receipt_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "computed_calibration_receipt_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "worked_examples_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "worked_examples_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "human_reviewed": {
+      "const": true
+    },
+    "approved_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

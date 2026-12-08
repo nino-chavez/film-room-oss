@@ -1,0 +1,172 @@
+{
+  "candidate": "yolox-tiny",
+  "candidate_selected": false,
+  "checkpoint_loaded": false,
+  "configuration": {
+    "batch_size": 1,
+    "checkpoint": null,
+    "class_order": [
+      "person",
+      "volleyball"
+    ],
+    "cpu_deterministic_algorithms_required": true,
+    "cpu_repetitions": 2,
+    "depth": 0.33,
+    "input_size": [
+      416,
+      416
+    ],
+    "mixup_enabled": false,
+    "model_seed": 1103,
+    "mps_deterministic_algorithms_required": false,
+    "num_classes": 2,
+    "pixel_seed": 8201,
+    "random_initialization": true,
+    "synthetic_targets_cxcywh": [
+      [
+        0.0,
+        104.0,
+        120.0,
+        56.0,
+        80.0
+      ],
+      [
+        1.0,
+        300.0,
+        300.0,
+        40.0,
+        40.0
+      ]
+    ],
+    "upstream_optimizer_factory_used": true,
+    "upstream_trainer_invoked": false,
+    "width": 0.375
+  },
+  "dataset_created": false,
+  "environment": {
+    "all_locked_distribution_versions_matched": true,
+    "locked_distribution_count": 25,
+    "machine": "arm64",
+    "mps_available": true,
+    "mps_built": true,
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.11",
+    "pytorch_mps_cpu_fallback_disabled_before_torch_import": true,
+    "torch": "2.7.0",
+    "torchvision": "0.22.0"
+  },
+  "environment_input_sha256": "d9c2eab3baec58934314518c25d748fbe3282294f7c6fbe7342605447bbabcd4",
+  "environment_lock_sha256": "9820b4d1371247e578779e45e0fa56ff00b1a7877bca2a209d1d420e4e2e0e87",
+  "evidence_kind": "synthetic-random-init-yolox-tiny-local-optimizer-step-not-trainer-or-model-quality",
+  "guards": {
+    "checkpoint_load_attempt_count": 0,
+    "materialized_regular_file_count": 70,
+    "network_attempt_count": 0,
+    "offline_environment_flags_set": true,
+    "source_archive_safe_extraction_passed": true,
+    "source_documentation_symlinks_validated_not_materialized": true,
+    "source_symlink_count": 9
+  },
+  "harness_revision": "295cc2360b4f93512cf953d5e1d972b4185da627",
+  "human_annotation_used": false,
+  "model_quality_measured": false,
+  "production_cutover_eligible": false,
+  "real_footage_accessed": false,
+  "real_training_run_performed": false,
+  "recorded_at": "2026-07-25",
+  "repository_base_revision": "46943a5027f9df6576cf2b4c8eb2dbce845b0345",
+  "result": {
+    "cpu": {
+      "byte_reproducible_across_repetitions": true,
+      "repetitions": [
+        {
+          "device": "cpu",
+          "elapsed_seconds_observed": 0.250154,
+          "finite_losses_and_gradients": true,
+          "gradient_l2_norm": 1549.7715935026517,
+          "gradient_parameter_count": 240,
+          "initial_parameter_sha256": "32206600758b08e80628b0f4cdccb90a975e8ded6690a6ca964ac51e107c180b",
+          "input_shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "learning_rate": 0.00015625,
+          "losses": {
+            "cls_loss": 1.572715401649475,
+            "conf_loss": 25.48491668701172,
+            "iou_loss": 4.465432643890381,
+            "num_fg": 1.0,
+            "total_loss": 31.5230655670166
+          },
+          "nonzero_gradient_parameter_count": 220,
+          "optimizer": "torch.optim.SGD",
+          "optimizer_group_count": 3,
+          "parameter_update_observed": true,
+          "post_step_parameter_sha256": "999eeef82fee2f74485d61be28c8b66ece9e009bf1fb4aab5f474c6298cf4604",
+          "pre_step_parameter_sha256": "32206600758b08e80628b0f4cdccb90a975e8ded6690a6ca964ac51e107c180b",
+          "status": "supported",
+          "target_shape": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "device": "cpu",
+          "elapsed_seconds_observed": 0.184461,
+          "finite_losses_and_gradients": true,
+          "gradient_l2_norm": 1549.7715935026517,
+          "gradient_parameter_count": 240,
+          "initial_parameter_sha256": "32206600758b08e80628b0f4cdccb90a975e8ded6690a6ca964ac51e107c180b",
+          "input_shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "learning_rate": 0.00015625,
+          "losses": {
+            "cls_loss": 1.572715401649475,
+            "conf_loss": 25.48491668701172,
+            "iou_loss": 4.465432643890381,
+            "num_fg": 1.0,
+            "total_loss": 31.5230655670166
+          },
+          "nonzero_gradient_parameter_count": 220,
+          "optimizer": "torch.optim.SGD",
+          "optimizer_group_count": 3,
+          "parameter_update_observed": true,
+          "post_step_parameter_sha256": "999eeef82fee2f74485d61be28c8b66ece9e009bf1fb4aab5f474c6298cf4604",
+          "pre_step_parameter_sha256": "32206600758b08e80628b0f4cdccb90a975e8ded6690a6ca964ac51e107c180b",
+          "status": "supported",
+          "target_shape": [
+            1,
+            2,
+            5
+          ]
+        }
+      ],
+      "status": "supported"
+    },
+    "cpu_local_backward_boundary": "supported",
+    "full_upstream_trainer_port": "not-attempted",
+    "mps": {
+      "error": "invalid type: 'torch.mps.FloatTensor'",
+      "error_type": "ValueError",
+      "status": "contradicted"
+    },
+    "mps_local_backward_boundary": "contradicted"
+  },
+  "schema_version": 1,
+  "source_archive_sha256": "103b59b2d679f2ab829e7f7bf348242c400efa925a4adb262cbf3dd375c4ec0c",
+  "source_file_content_map_sha256": "3692b6e72bcd24d1f2751369919d1a7b8e140d57157c0d25085c29c8f27c1931",
+  "source_file_count": 161,
+  "source_git_tree_sha1": "af8a2d5d05d6989497f1eae2b4d4290eccbcc1db",
+  "source_provenance_sha256": "c238274add6dd1b0f9fd0853935af68f9da699be878cffcd650ad3855787941d",
+  "source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+  "synthetic_optimizer_step_performed": true,
+  "trained_weights_retained": false,
+  "trainer_manifest_sha256": "7316f5174cdc2c30fc6f1e9545d0556d01770c65a695db5c25475ef50f92ab86"
+}

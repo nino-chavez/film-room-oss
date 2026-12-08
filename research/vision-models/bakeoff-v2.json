@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "bakeoff_id": "film-room-owned-detector-bakeoff-v2",
+  "status": "blocked-zero-eligible-candidates-plus-human-calibration-rights-and-resolved-labels",
+  "dataset_id": "film-room-owned-court-pilot-v2",
+  "selection_question": "Which rights-reviewed pipeline explicitly authorized for the intended use and distribution scope best preserves Film Room product behavior under the frozen local runtime budget?",
+  "classes": [
+    "person",
+    "volleyball"
+  ],
+  "shared_inputs": {
+    "training_split": "train",
+    "selection_split": "validation",
+    "locked_final_split": "test",
+    "historical_ultralytics_labels_allowed": false,
+    "test_labels_available_to_training": false,
+    "test_labels_available_to_hyperparameter_selection": false,
+    "identical_human_resolutions": true,
+    "independent_runs_per_candidate": 5,
+    "search_budget": "freeze exact accelerator-hours, wall time, and trial count before any candidate trains",
+    "score_policy": "frv-detector-score-policy/2; exact bytes in score-policy-v2.json"
+  },
+  "candidate_eligibility": {
+    "rule": "A source license does not make a checkpoint deployable. Source, checkpoint, pretraining data, conversion chain, and final weights each require an exact record.",
+    "unreviewed_checkpoint_behavior": "candidate is ineligible, not silently switched to random initialization",
+    "comparison_unit": "best rights-reviewed pipeline explicitly authorized for the intended use and distribution scope for each architecture",
+    "eligible_candidate_count": 0,
+    "current_state": "Exact D-FINE-N source built a random-init two-class model and passed one synthetic CPU inference/postprocessing mechanism smoke, but a separate Core ML Tools 9 probe contradicted its tested upstream deploy conversion path. Exact YOLOX-Tiny source at 416x416 passed raw undecoded Core ML graph save/reload/parity plus generated-fixture CPU/MPS training, production-like COCO loader and augmentation, safe epoch-boundary recovery, Mosaic/L1 and fixed-choice resize lifecycle, EMA execution/recovery, and COCO evaluator mechanics in a locked local environment. A separate fail-closed generated-only pre-training publication mechanism now binds the proposed source, mechanism, dependency, detector-arm, and budget contract and proves deterministic atomic no-overwrite receipt publication. These are synthetic mechanism proofs only. No accepted checkpoint, real detector arm, human-authenticated product budget, installed real-training environment, actual Film Room training freeze, real training, decoded trained-detector parity, model-quality result, eligible arm, retained Core ML artifact, or runtime model exists."
+  },
+  "runtime_budget": {
+    "status": "open-must-be-measured-and-frozen-before-any-candidate-trains",
+    "representative_event": null,
+    "maximum_packaged_wall_clock_seconds": null,
+    "maximum_peak_memory_bytes": null,
+    "maximum_native_model_bytes": null,
+    "gate_active": false
+  },
+  "candidates": [
+    {
+      "id": "create-ml-object-detector",
+      "trainer": "Apple Create ML",
+      "runtime_target": "Core ML through Vision",
+      "source_revision": "local feasibility snapshot records macOS 26.5.2 and Swift 6.3.3; full Xcode is not installed",
+      "checkpoint_record": "Apple-managed transfer base; tool and terms receipt required",
+      "input_semantics": "requires a reviewed converter proving that COCO ignore regions, class IDs, and train/validation membership survive Create ML ingestion",
+      "status": "ineligible until full Xcode is installed, exact Apple tool and transfer-base terms are recorded, and semantics-preserving Create ML conversion is implemented and reviewed"
+    },
+    {
+      "id": "d-fine-n",
+      "trainer": "D-FINE-N",
+      "runtime_target": "Core ML requires a separately authorized conversion-adapter or architecture path; conversion of the exact-source upstream deploy graph with the output-only tuple adapter is contradicted, and upstream ONNX remains only a possible parity oracle",
+      "source_license_mechanically_verified": "Apache-2.0; no legal conclusion implied",
+      "source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+      "source_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "checkpoint_record": "exact public asset bytes mechanically inspected; checkpoint-specific license, training-data rights, compatibility, and acceptance remain open",
+      "input_semantics": "COCO with explicit iscrowd/ignore behavior; exact loader behavior must be pinned and tested",
+      "status": "synthetic random-init CPU mechanism passed, but Core ML conversion of the tested upstream deploy graph plus output-only adapter is contradicted and the candidate remains ineligible; automatic HGNetv2 checkpoint download is forbidden until acceptance, and training data, human labels, runtime budget, safe loading, model quality, conversion architecture, native runtime, and packaging gates remain open"
+    },
+    {
+      "id": "d-fine-s",
+      "trainer": "D-FINE-S research arm; the official Objects365-to-custom config still requires a tested Film Room two-class head mapping",
+      "runtime_target": "Core ML through an unproven direct PyTorch conversion; upstream ONNX is a separate parity oracle",
+      "source_license_mechanically_verified": "Apache-2.0; no legal conclusion implied",
+      "source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+      "source_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "checkpoint_record": "exact public Objects365 asset bytes mechanically inspected; checkpoint-specific license, training-data rights, two-class head mapping, compatibility, and acceptance remain open",
+      "input_semantics": "COCO with full-image ambiguity exclusion and contiguous zero-based category remapping for D-FINE custom mode",
+      "status": "deferred and ineligible until checkpoint and pretraining-data rights, exact Person 0 and Volleyball 239 head transfer, dependency, runtime, safe-loading, and Core ML conversion gates are reviewed"
+    },
+    {
+      "id": "yolox-tiny",
+      "trainer": "YOLOX-Tiny",
+      "runtime_target": "Core ML raw undecoded graph mechanism passed at random initialization and 416x416; trained-weight, decode, NMS, postprocessing, Vision, performance, and product parity remain unproven",
+      "source_license_mechanically_verified": "Apache-2.0; no legal conclusion implied",
+      "source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+      "source_license_sha256": "0ec3668d3274bcf29e8a29e9576d5a2cd96fc78d3c5bec4387355a796e5d9088",
+      "checkpoint_record": "exact public asset bytes mechanically inspected; checkpoint-specific license, training-data rights, source compatibility, and acceptance remain open",
+      "input_semantics": "COCO with explicit iscrowd/ignore behavior; exact loader behavior must be pinned and tested",
+      "mechanism_evidence": {
+        "revision": "a2644bcd64fd3972ac759abc68a331ea00dc5519",
+        "index_path": "research/vision-models/yolox-training-mechanism-index-v2.json",
+        "index_sha256": "423677ede7923561111d87061af62b595ac0665436159cca075a5a2cfe8ad02b",
+        "latest_receipt_path": "research/vision-models/yolox-evaluator-conformance-v2.json",
+        "latest_receipt_sha256": "ece9096441ea0ff289a23e90d9552c03f2c3a087b8bbe195c191fd64f8ec7b16",
+        "cpu_mps_generated_training": "supported",
+        "safe_single_worker_epoch_boundary_checkpoint_recovery": "supported",
+        "atomic_no_overwrite_checkpoint_publication": "supported",
+        "training_lifecycle": "supported",
+        "ema_execution_and_recovery": "supported",
+        "cpu_mps_generated_evaluator": "supported",
+        "real_training": "not-attempted",
+        "model_quality": "not-measured"
+      },
+      "pretraining_freeze_contract": {
+        "policy_path": "research/vision-models/yolox-pretraining-freeze-v2.json",
+        "policy_sha256": "b2bd9e11b06cd77866c144c70ece29370f4c64482907c1c9233781dfec6158bc",
+        "status": "contract-implemented-generated-fixture-only-product-runtime-freeze-not-emitted",
+        "pretraining_freeze_receipt_emitted": false,
+        "real_training_authorized_by_this_policy": false,
+        "windows_native_recovery_supported": false
+      },
+      "status": "random-init raw Core ML graph plus generated-fixture CPU/MPS trainer, bounded recovery, lifecycle, EMA, evaluator, and pre-training receipt-publication mechanics passed, but the candidate remains ineligible; private-data campaign readiness and exact export, a third independent training-side event, human calibration/IAA/adjudication, an accepted starting checkpoint or explicit from-scratch decision, a real detector arm, human-authenticated product/search budgets, an installed and verified real-training environment, five-run validation evidence, trained-weight conversion and decoded parity, broader and Windows-native recovery, product shadow parity, and distribution rights remain open"
+    }
+  ],
+  "common_evaluation": {
+    "prediction_contract": "exact stable dataset definition, model, inference config, and score policy hashes",
+    "validation_outputs": [
+      "score sweeps and selected operating points",
+      "AP50 and precision, recall, and F1 by class",
+      "phase and absolute pixel-size strata",
+      "tiny-ball center-distance behavior",
+      "false positives on ball-absent and localized-lookalike frames",
+      "fixed-seed clip-cluster bootstrap intervals",
+      "contributing event, clip, frame, and instance counts"
+    ],
+    "product_outputs": [
+      "primary-subject agreement",
+      "play-end agreement",
+      "raised-wrist agreement for the separately retained pose provider",
+      "ranked-queue overlap and action-tag agreement",
+      "packaged event runtime, peak memory, and model size"
+    ],
+    "event_generalization_rule": "No event-generalization interval with one event per evaluation split",
+    "selection_rule": "Select on validation only. Then the chosen pipeline and frozen incumbent comparator each open test once."
+  },
+  "promotion_gates": [
+    "human calibration and frozen worked examples",
+    "blind IAA passes the frozen v2 policy",
+    "all required frames have canonical human resolutions",
+    "uniform incumbent-independent evaluation controls are complete",
+    "exact source, dependency, checkpoint, dataset, config, and weight hashes recorded",
+    "converted runtime agrees with trainer output on a fixed conversion set",
+    "shadow product behavior passes before any production dependency is removed",
+    "packaged local runtime and recovery gates pass",
+    "derived-weight distribution rights are explicitly allowed"
+  ],
+  "model_selected": false,
+  "production_cutover_eligible": false
+}

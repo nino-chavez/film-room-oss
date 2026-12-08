@@ -1,0 +1,194 @@
+{
+  "schema": "film-room-macos-signed-notarized-candidate-v1",
+  "captured_at_utc": "2026-08-03T00:46:59Z",
+  "evidence_class": "signed-artifact-and-local-package-process-evidence",
+  "evidence_boundary": "Exact local Developer ID, Apple notarization, stapling, Gatekeeper, DMG-layout, mounted-byte, and synthetic package-process evidence. It is not public-distribution, clean-account, human-install, support, compatibility, license-disposition, beta-readiness, model-quality, or release-readiness evidence.",
+  "authority": {
+    "decision": "decisions/0059-exact-signing-and-publication-boundary.md",
+    "scope": "sign, notarize, staple, and locally verify one exact current-source macOS candidate",
+    "apple_submission_authorized": true,
+    "replacement_publication_authorized": false,
+    "support_or_compatibility_approved": false
+  },
+  "source": {
+    "branch": "codex/film-room-vision-windows-rebaseline",
+    "revision": "5b197678acc779110f1a5f34c117384269f93447",
+    "tree": "481cf9d781c5022d41ad40735774b187cc129385",
+    "clean_before_build": true,
+    "required_gates_passed_before_build": true,
+    "tracked_product_source_changed_after_build": false,
+    "untracked_records_added_after_build": [
+      "decisions/0059-exact-signing-and-publication-boundary.md",
+      "docs/provenance/receipts/macos-signed-notarized-2026-08-02.json",
+      "docs/provenance/receipts/windows-unsigned-w2-2026-08-02.json"
+    ]
+  },
+  "host": {
+    "os": "macOS",
+    "os_version": "26.5.2",
+    "build_version": "25F84",
+    "architecture": "arm64"
+  },
+  "toolchain": {
+    "node": "v22.21.1",
+    "npm": "10.9.4",
+    "tauri_cli": "tauri-cli 2.11.2",
+    "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+    "apple_clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "developer_directory": "/Library/Developer/CommandLineTools"
+  },
+  "tree_hash_contract": "sha256(kind NUL relative_path NUL file_sha256_or_symlink_target LF) in relative-path order",
+  "release_stage": {
+    "path": "apps/shell/build/pipeline-release",
+    "file_count": 45,
+    "symlink_count": 0,
+    "byte_count": 13970908,
+    "tree_sha256": "3441b07ac064ff0a5e191cd67162b2c239b6b8363f5042a5749ac9e11c818c05",
+    "bundle_pipeline_byte_equal": true,
+    "release_profile_sha256": "d4cf273c93ef37ff8e42edd9c80376bb25cba65b48c2eeed3efa6efdf7ba3bf4"
+  },
+  "application": {
+    "path": "apps/shell/src-tauri/target/release/bundle/macos/Film Room.app",
+    "file_count": 28167,
+    "symlink_count": 2,
+    "byte_count": 1259978047,
+    "tree_sha256": "47060c8a1eee85f0aab1dd751a371525db69d8233f6887fb2c60de48d5352472",
+    "bundle_identifier": "com.filmroom.shell",
+    "product_version": "0.1.0",
+    "minimum_macos": "12.0",
+    "architecture": "arm64",
+    "executable_path": "Contents/MacOS/film-room-shell",
+    "executable_bytes": 11195312,
+    "executable_sha256": "2b51e705936c624204a0c14746f29048fd66f7cc51b4b8bea5235d25b7f0fea6"
+  },
+  "packaged_runtime": {
+    "vendor_manifest_path": "apps/shell/vendor/BUILD-MANIFEST.sha256",
+    "vendor_manifest_sha256": "2d562bdddf9d24c4751c9ffc0f7a9e0c79520be8c417ced4708544cd27877e60",
+    "python_bytes": 18578000,
+    "python_sha256": "17775fe8f5edb41f97e1a35f9e6228be185dcdbc70a367ece3c503bda75dcac2",
+    "ffmpeg_bytes": 23280512,
+    "ffmpeg_sha256": "61d98e5e011e6691d3d4a389e3a6ff10d30606fbb6cce251d7858046062c62e9",
+    "ffprobe_bytes": 23106864,
+    "ffprobe_sha256": "cad33fcbe075e10e263a92f6c3bd25ecaba02a80553c600b306c69f6c8c2ec09",
+    "ffmpeg_corresponding_source_verification": "passed for the signed Developer ID Team 34VZ63G58M"
+  },
+  "developer_id_signature": {
+    "identity": "Developer ID Application: Abelino Chavez (34VZ63G58M)",
+    "team_identifier": "34VZ63G58M",
+    "nested_macho_count_signed": 202,
+    "hardened_runtime": true,
+    "sealed_resource_file_count": 28165,
+    "app_cdhash_sha256": "adcb37e89d4b27ca6a31d59d0e9f0cdf53cb0114",
+    "app_cdhash_full_sha256": "adcb37e89d4b27ca6a31d59d0e9f0cdf53cb0114ac2778cb88c50f103f432c32",
+    "app_timestamp_output": "Aug 2, 2026 at 7:30:40 PM",
+    "dmg_cdhash_sha256": "32cb3e9ee1d3c0f34785b20bbf2e9a341dd229de",
+    "dmg_cdhash_full_sha256": "32cb3e9ee1d3c0f34785b20bbf2e9a341dd229de9a7da47258f8e70494f83f3a",
+    "dmg_timestamp_output": "Aug 2, 2026 at 7:37:37 PM",
+    "codesign_deep_strict_app": "passed",
+    "codesign_strict_dmg": "passed"
+  },
+  "notarization": {
+    "profile": "filmroom-notary",
+    "app": {
+      "submission_id": "99aa57e7-5af9-460b-b493-a42f00b4e704",
+      "submitted_name": "app.zip",
+      "created_at_utc": "2026-08-03T00:31:19.663Z",
+      "status": "Accepted",
+      "staple_validation": "passed",
+      "gatekeeper_assessment": "accepted; source=Notarized Developer ID"
+    },
+    "dmg": {
+      "submission_id": "05c1c7bc-5baf-4b4e-ab18-b4e247ad827c",
+      "submitted_name": "Film-Room.dmg",
+      "created_at_utc": "2026-08-03T00:37:39.151Z",
+      "status": "Accepted",
+      "staple_validation": "passed",
+      "gatekeeper_assessment": "accepted; source=Notarized Developer ID"
+    }
+  },
+  "dmg": {
+    "build_path": "apps/shell/src-tauri/target/release/bundle/macos/Film-Room.dmg",
+    "proposed_distribution_filename": "Film-Room-0.1.0-arm64-signed-notarized.dmg",
+    "published": false,
+    "byte_count": 565178995,
+    "sha256": "0e155e587f9d82d6799f1a2f218b4cd4a5493474a2600b25bc9f3935cbf36443",
+    "layout_verification": "passed; app plus drag-to-Applications link",
+    "mounted_application_tree_sha256": "47060c8a1eee85f0aab1dd751a371525db69d8233f6887fb2c60de48d5352472",
+    "mounted_application_byte_equal": true,
+    "temporary_mount_removed": true
+  },
+  "same_source_windows_candidate": {
+    "receipt": "docs/provenance/receipts/windows-unsigned-w2-2026-08-02.json",
+    "receipt_sha256": "a75656d70b757cfcca9250e9f96cfed3e3188247f4ff65d29e5f3dca729acc0a",
+    "installer_sha256": "7839f4baf219d5f91278e4d63091fd4fba6e433bc98dba15032116173e5ab19d",
+    "installer_bytes": 243158451,
+    "unsigned": true,
+    "native_windows_execution": false
+  },
+  "verification": {
+    "required_source_gates": {
+      "vision_v2_check": "passed",
+      "full_repository_contracts": "passed; 67 test files, 0 orphaned",
+      "typecheck": "passed with 0 hints",
+      "copy_check": "passed; 7 rendered files, 0 findings",
+      "launch_contract": "passed; 10 lifecycle states owned and gated",
+      "portal_build": "passed",
+      "windows_structural_contract": "passed; native Windows encounter remains open"
+    },
+    "signed_release_verifier": "passed after notarization and stapling",
+    "bundle_inventory_and_bytes": "passed; 45 pipeline files",
+    "post_sign_package_readiness": "passed; doctor, analysis stack, empty jobs, clean listener teardown, lifecycle/restore, and startup-resource diagnostics",
+    "private_footage_used": false,
+    "vision_private_data_used": false,
+    "human_annotations_used": false,
+    "locked_test_opened": false,
+    "authorization_scope_mutated": false,
+    "existing_production_analysis_mutated": false
+  },
+  "license_boundary": {
+    "status": "unresolved release control; this receipt is not legal advice or a license conclusion",
+    "packaged_dependency": "ultralytics 8.4.102",
+    "installed_metadata_license": "AGPL-3.0",
+    "packaged_model_weights": [
+      "pipeline/models/yolo11n.pt",
+      "pipeline/models/yolo11n-pose.pt"
+    ],
+    "current_product_direction": "replace the incumbent with the Film Room-owned engine under Decision 0050",
+    "replacement_publication_withheld": true,
+    "required_before_public_replacement": "record reviewed authority covering the shipped code and weights, or complete the approved owned-engine cutover"
+  },
+  "claims": {
+    "developer_id_signed": true,
+    "apple_notarization_accepted": true,
+    "stapled": true,
+    "gatekeeper_accepted_on_build_machine": true,
+    "post_sign_synthetic_package_process_passed": true,
+    "same_product_source_as_windows_candidate": true,
+    "public_transport_proven": false,
+    "new_public_beta_download_available": false,
+    "clean_account_install_proven": false,
+    "human_install_proven": false,
+    "windows_native_execution_proven": false,
+    "license_disposition_proven": false,
+    "supported": false,
+    "compatible": false,
+    "beta_ready": false,
+    "release_ready": false
+  },
+  "open_gates": [
+    "reviewed license disposition or approved Film Room-owned engine cutover before replacement publication",
+    "hash-bound no-overwrite artifact publication and authenticated plus public full-byte readback",
+    "clean-account macOS install and first-run encounter",
+    "native Windows install, launch, sidecar, workflow, recovery, uninstall, and performance evidence",
+    "Windows signing and SmartScreen behavior",
+    "human accessibility, native-feel, support, compatibility, and beta-test dispositions"
+  ],
+  "external_transfer": {
+    "apple_notarization_submissions": true,
+    "r2_upload": false,
+    "cloudflare_pages_update": false,
+    "github_hosted_windows_artifact": false,
+    "live_beta_site_changed": false
+  }
+}

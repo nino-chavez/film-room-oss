@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "score_policy_id": "frv-detector-score-policy/2",
+  "minimum_emitted_score": 0.01,
+  "sweep_thresholds": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "ap_iou_threshold": 0.5,
+  "ap_interpolation_points": 101,
+  "operating_point_matching": "IoU >= 0.5, plus an <=8 px center exception only for volleyball truth and predictions no larger than 24 px with area ratio >=0.5",
+  "threshold_selection_rule": "Select one listed threshold per class from validation evidence before authorizing either locked-test slot.",
+  "status": "frozen-before-training"
+}

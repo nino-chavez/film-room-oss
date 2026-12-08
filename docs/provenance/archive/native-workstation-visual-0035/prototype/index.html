@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film Room — Studio Graphite prototype</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif;
+      --review-bg: #080a0d;
+      --review-panel: #11141a;
+      --canvas: #0d0f13;
+      --chrome: #15171c;
+      --pane: #191c22;
+      --raised: #23262e;
+      --hover: #2a2e37;
+      --line: #30343d;
+      --line-strong: #444a56;
+      --text: #f2f4f7;
+      --muted: #a8afb9;
+      --tertiary: #777f8b;
+      --accent: #0a84ff;
+      --accent-hover: #3694ff;
+      --accent-field: rgb(10 132 255 / 18%);
+      --positive: #32d583;
+      --warning: #f5a524;
+      --negative: #ff5d5d;
+      --support: #a78bfa;
+      --media: #000;
+      --shadow: 0 26px 80px rgb(0 0 0 / 52%);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--review-bg); color: var(--text); }
+    body { padding: 16px; }
+    button, select, input { font: inherit; }
+    button, select { color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    [hidden] { display: none !important; }
+
+    .prototype-shell {
+      width: min(1540px, 100%);
+      margin: 0 auto;
+    }
+
+    .prototype-bar {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      padding: 7px 10px;
+      background: #14171d;
+      border: 1px solid #2d323b;
+      border-radius: 9px;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+    }
+    .prototype-title { min-width: 190px; }
+    .prototype-title strong { display: block; font-size: 13px; }
+    .prototype-title span { color: #8992a0; font-size: 11px; }
+    .prototype-controls { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .review-segment {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      background: #242831;
+      border: 1px solid #353a45;
+      border-radius: 7px;
+    }
+    .review-segment button {
+      min-height: 27px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: #aeb5c0;
+      font-size: 12px;
+    }
+    .review-segment button[aria-pressed="true"] {
+      background: #444b58;
+      color: #fff;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+    }
+    .prototype-select {
+      min-height: 30px;
+      padding: 0 28px 0 9px;
+      background: #242831;
+      border: 1px solid #353a45;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .prototype-note {
+      margin-left: auto;
+      color: #8b94a2;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .current-surface {
+      min-height: 600px;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+      background: #0b0d11;
+      border: 1px solid #2c313a;
+      border-radius: 12px;
+    }
+    .current-surface img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: calc(100vh - 104px);
+      object-fit: contain;
+    }
+
+    .window {
+      min-width: 0;
+      height: min(900px, calc(100vh - 88px));
+      min-height: 600px;
+      display: grid;
+      grid-template-rows: 34px 48px minmax(0, 1fr) 24px;
+      overflow: hidden;
+      background: var(--canvas);
+      border: 1px solid #343943;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .titlebar {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 13px;
+      background: #121419;
+      border-bottom: 1px solid #252931;
+      user-select: none;
+    }
+    .traffic { display: flex; gap: 8px; }
+    .traffic i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+    .traffic i:nth-child(1) { background: #ff5f57; }
+    .traffic i:nth-child(2) { background: #febc2e; }
+    .traffic i:nth-child(3) { background: #28c840; }
+    .window-title {
+      color: #c8cdd5;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .titlebar-note {
+      justify-self: end;
+      color: #6f7783;
+      font-size: 10px;
+    }
+
+    .app-toolbar {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px;
+      background: var(--chrome);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 132px;
+    }
+    .brand-mark {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #63adff, #1679dd);
+      color: #071422;
+      font-size: 11px;
+      font-weight: 760;
+      letter-spacing: .02em;
+    }
+    .brand strong { font-size: 13px; }
+
+    .stage-control {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      padding: 2px;
+      background: #20232a;
+      border: 1px solid #333842;
+      border-radius: 6px;
+    }
+    .stage-control button {
+      min-height: 27px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .stage-control button[aria-current="page"] {
+      background: #3a404b;
+      color: #fff;
+      box-shadow: inset 0 -2px var(--accent), 0 1px 2px rgb(0 0 0 / 35%);
+    }
+
+    .event-context {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: 2px;
+    }
+    .event-context label {
+      color: var(--tertiary);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .event-context select {
+      width: 154px;
+      min-height: 28px;
+      padding: 0 26px 0 8px;
+      background: var(--raised);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    .utility-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: auto;
+      padding-left: 10px;
+      border-left: 1px solid var(--line);
+    }
+    .utility-nav button {
+      min-height: 28px;
+      padding: 0 9px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .utility-nav button:hover { background: var(--raised); color: var(--text); }
+    .utility-nav button[aria-current="page"] { background: var(--raised); color: #fff; }
+
+    .workspace {
+      min-width: 0;
+      min-height: 0;
+      display: none;
+      overflow: hidden;
+      background: var(--canvas);
+    }
+    body[data-view="review"] .workspace-review,
+    body[data-view="library"] .workspace-library,
+    body[data-view="ingest"] .workspace-ingest,
+    body[data-view="deliver"] .workspace-deliver { display: grid; }
+
+    .pane-label {
+      color: #70b7ff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .pane-title { color: var(--text); font-size: 14px; font-weight: 650; }
+    .meta { color: var(--tertiary); font-size: 11px; }
+    .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot.positive { background: var(--positive); }
+    .dot.warning { background: var(--warning); }
+    .dot.negative { background: var(--negative); }
+    .dot.accent { background: var(--accent); }
+    .quiet-button, .secondary-button, .primary-button, .danger-button {
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .quiet-button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+    .quiet-button:hover { background: var(--raised); color: var(--text); }
+    .secondary-button {
+      border: 1px solid var(--line-strong);
+      background: var(--raised);
+      color: var(--text);
+    }
+    .secondary-button:hover { background: var(--hover); }
+    .primary-button {
+      border: 1px solid #147be1;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: inset 0 1px rgb(255 255 255 / 18%);
+    }
+    .primary-button:hover { background: var(--accent-hover); }
+    .danger-button {
+      border: 1px solid rgb(255 93 93 / 50%);
+      background: rgb(255 93 93 / 10%);
+      color: #ff9a9a;
+    }
+
+    /* Review */
+    .workspace-review { grid-template-rows: 38px minmax(0, 1fr); }
+    .context-strip {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      overflow-x: auto;
+      background: #13161b;
+      border-bottom: 1px solid var(--line);
+    }
+    .context-strip .label { color: var(--tertiary); font-size: 11px; }
+    .context-strip .spacer { flex: 1; }
+    .context-strip .count { color: var(--muted); font-size: 11px; }
+    .mini-segments { display: inline-flex; padding: 2px; background: var(--raised); border-radius: 5px; }
+    .mini-segments button {
+      min-height: 24px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--tertiary);
+      font-size: 11px;
+    }
+    .mini-segments button.is-on { background: #454b56; color: #fff; }
+    .review-grid {
+      min-width: 0;
+      min-height: 0;
+      display: none;
+      grid-template-columns: 220px minmax(300px, 1fr) 316px;
+    }
+    body[data-review-mode="detail"] .review-grid { display: grid; }
+    .review-browser {
+      min-width: 0;
+      min-height: 0;
+      display: none;
+      grid-template-rows: 48px minmax(0, 1fr);
+      background: #0b0d11;
+    }
+    body[data-review-mode="grid"] .review-browser { display: grid; }
+    .review-browser-head {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px;
+      background: var(--pane);
+      border-bottom: 1px solid var(--line);
+    }
+    .review-browser-head > div { min-width: 0; }
+    .review-browser-head .review-browser-action { margin-left: auto; }
+    .review-browser-head .meta {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .review-media-grid {
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      align-content: start;
+    }
+    .review-media-grid .practice-strip {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+    .review-clip-cell .media {
+      aspect-ratio: 16 / 10;
+    }
+    .review-clip-cell .review-clip-context {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .review-clip-cell .review-clip-context span:last-child {
+      color: var(--tertiary);
+      font-size: 9px;
+    }
+    .review-clip-cell.is-selected .review-clip-context span:last-child {
+      color: #94caff;
+    }
+    .clip-rail, .inspector, .collection-rail, .event-rail, .deliver-rail {
+      min-width: 0;
+      min-height: 0;
+      overflow: auto;
+      background: var(--pane);
+    }
+    .clip-rail { border-right: 1px solid var(--line); }
+    .rail-head, .inspector-head {
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .rail-head > div, .inspector-head > div { min-width: 0; }
+    .clip-list { padding: 5px; }
+    .clip-row {
+      width: 100%;
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) 8px;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 3px;
+      padding: 4px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+    }
+    .clip-row:hover { background: #20242b; }
+    .clip-row.is-selected {
+      background: var(--accent-field);
+      border-color: rgb(10 132 255 / 58%);
+      box-shadow: inset 2px 0 var(--accent);
+    }
+    .clip-thumb, .media-cell .media {
+      background:
+        linear-gradient(rgb(5 8 12 / 15%), rgb(5 8 12 / 20%)),
+        url("../../../../content/assets/review-queue-rally.png") center / cover;
+    }
+    .clip-thumb {
+      height: 38px;
+      border-radius: 3px;
+      background-size: 260%;
+      background-position: 52% 78%;
+    }
+    .clip-name { display: block; overflow: hidden; color: var(--text); font-size: 12px; font-weight: 620; text-overflow: ellipsis; }
+    .clip-state { display: block; margin-top: 2px; color: var(--tertiary); font-size: 10px; }
+    .practice-strip {
+      display: none;
+      margin: 7px;
+      padding: 8px;
+      background: rgb(50 213 131 / 8%);
+      border: 1px solid rgb(50 213 131 / 30%);
+      border-radius: 6px;
+      color: #b9f5d6;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    body[data-event="sample"] .practice-strip { display: block; }
+
+    .monitor-pane {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 50px minmax(0, 1fr) 70px;
+      background: var(--media);
+    }
+    .monitor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      background: var(--pane);
+      border-bottom: 1px solid var(--line);
+    }
+    .monitor-viewport {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, #121923 0, #030405 72%);
+    }
+    .monitor-viewport video {
+      display: block;
+      width: min(100%, 860px);
+      height: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+    .transport {
+      display: grid;
+      grid-template-rows: 18px 1fr;
+      padding: 6px 10px 7px;
+      background: #121419;
+      border-top: 1px solid var(--line);
+    }
+    .timeline {
+      position: relative;
+      height: 4px;
+      align-self: center;
+      background: #3c424c;
+      border-radius: 999px;
+    }
+    .timeline::before { content: ""; position: absolute; inset: 0 18% 0 0; background: var(--accent); border-radius: inherit; }
+    .timeline::after { content: ""; position: absolute; top: -4px; left: 81%; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #000; }
+    .transport-row { display: flex; align-items: center; gap: 5px; }
+    .transport-row button {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      background: var(--raised);
+      color: var(--text);
+    }
+    .transport-row button.play { border-color: var(--accent); background: var(--accent-field); }
+    .timecode { margin-left: 5px; color: var(--muted); font-size: 11px; }
+    .delivery-range { margin-left: auto; color: var(--muted); font-size: 11px; }
+
+    .inspector { border-left: 1px solid var(--line); }
+    .inspector-head { align-items: end; }
+    .inspector-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 34px;
+      background: #16191f;
+      border-bottom: 1px solid var(--line);
+    }
+    .inspector-tabs button {
+      position: relative;
+      border: 0;
+      background: transparent;
+      color: var(--tertiary);
+      font-size: 12px;
+    }
+    .inspector-tabs button[aria-selected="true"] { color: #fff; }
+    .inspector-tabs button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+    .inspector-panel { padding: 10px; }
+    .decision-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .decision-buttons button {
+      min-height: 31px;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      background: var(--raised);
+      color: var(--text);
+      font-size: 12px;
+    }
+    .decision-buttons button.keep:hover { border-color: var(--positive); }
+    .decision-buttons button.highlight:hover { border-color: var(--warning); }
+    .decision-buttons button.reject:hover { border-color: var(--negative); }
+    .inspector-section { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .section-heading strong { font-size: 12px; }
+    .section-heading span { color: var(--tertiary); font-size: 10px; }
+    .edit-summary {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #15181e;
+      color: inherit;
+      text-align: left;
+    }
+    .edit-summary strong { font-size: 12px; }
+    .edit-summary span { color: var(--muted); font-size: 10px; }
+    .edit-summary b { color: var(--accent); font-size: 11px; font-weight: 600; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 54px;
+      align-items: center;
+      gap: 8px;
+      min-height: 30px;
+      font-size: 11px;
+    }
+    .form-row label { color: var(--muted); }
+    .form-row input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .form-row output { color: var(--text); text-align: right; }
+    .inspector-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 12px; }
+
+    /* Library */
+    .workspace-library { grid-template-columns: 216px minmax(0, 1fr); }
+    .collection-rail { border-right: 1px solid var(--line); }
+    .collection-group { padding: 10px 7px; border-bottom: 1px solid var(--line); }
+    .collection-group h3 { margin: 0 5px 6px; color: var(--tertiary); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .source-row {
+      width: 100%;
+      min-height: 31px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 7px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: left;
+    }
+    .source-row:hover { background: var(--raised); color: #fff; }
+    .source-row.is-selected { background: var(--accent-field); color: #fff; }
+    .source-row .source-count { margin-left: auto; color: var(--tertiary); font-size: 10px; }
+    .library-main { min-width: 0; min-height: 0; display: grid; grid-template-rows: 42px minmax(0, 1fr); }
+    .query-toolbar {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 9px;
+      background: #14171c;
+      border-bottom: 1px solid var(--line);
+    }
+    .query-toolbar select, .query-toolbar input {
+      min-height: 28px;
+      padding: 0 8px;
+      background: var(--raised);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      color: var(--text);
+      font-size: 11px;
+    }
+    .query-toolbar input { min-width: 150px; flex: 1; }
+    .query-toolbar .result-count { color: var(--tertiary); font-size: 10px; white-space: nowrap; }
+    .media-grid {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      align-content: start;
+      gap: 5px;
+      padding: 7px;
+      overflow: auto;
+      background: #0b0d11;
+    }
+    .media-cell {
+      min-width: 0;
+      padding: 3px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+    }
+    .media-cell:hover { background: #1c2026; }
+    .media-cell.is-selected { background: var(--accent-field); border-color: rgb(10 132 255 / 55%); }
+    .media-cell .media {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 3px;
+      background-size: 210%;
+      background-position: 50% 78%;
+    }
+    .media-cell:nth-child(3n + 1) .media { background-position: 20% 62%; }
+    .media-cell:nth-child(3n + 2) .media { background-position: 48% 55%; }
+    .media-cell:nth-child(3n) .media { background-position: 78% 60%; }
+    .media-cell .duration {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      padding: 2px 4px;
+      border-radius: 3px;
+      background: rgb(0 0 0 / 74%);
+      color: #fff;
+      font-size: 9px;
+    }
+    .media-cell .decision-dot { position: absolute; top: 5px; right: 5px; }
+    .media-meta { min-width: 0; padding: 5px 3px 3px; }
+    .media-meta strong { display: block; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .media-meta span { display: block; margin-top: 2px; overflow: hidden; color: var(--tertiary); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Ingest */
+    .workspace-ingest { grid-template-columns: 224px minmax(0, 1fr); }
+    .event-rail { border-right: 1px solid var(--line); }
+    .event-row {
+      margin: 5px;
+      padding: 8px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      background: transparent;
+    }
+    .event-row.is-selected { background: var(--accent-field); border-color: rgb(10 132 255 / 35%); }
+    .event-row strong { display: block; font-size: 12px; }
+    .event-row span { display: block; margin-top: 3px; color: var(--tertiary); font-size: 10px; }
+    .ingest-main {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(390px, 46%) minmax(0, 1fr);
+      overflow: hidden;
+    }
+    .source-pane, .activity-pane { min-width: 0; min-height: 0; overflow: auto; }
+    .source-pane { padding: 16px; border-right: 1px solid var(--line); }
+    .activity-pane { background: var(--pane); }
+    .workspace-heading { margin: 0 0 5px; font-size: 20px; line-height: 1.16; }
+    .workspace-lead { max-width: 580px; margin: 0 0 16px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .field-group { margin: 0 0 12px; }
+    .field-group label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 550; }
+    .field-with-action { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+    .text-field {
+      width: 100%;
+      min-height: 32px;
+      padding: 0 9px;
+      background: var(--raised);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      color: var(--text);
+      font-size: 12px;
+    }
+    .source-summary {
+      margin: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .summary-row {
+      min-height: 34px;
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #252932;
+      font-size: 11px;
+    }
+    .summary-row:last-child { border-bottom: 0; }
+    .summary-row span:first-child { color: var(--tertiary); }
+    .source-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .source-actions .safety { color: var(--tertiary); font-size: 10px; }
+    .activity-head { min-height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+    .activity-list { padding: 5px 0; }
+    .activity-row {
+      min-height: 50px;
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border-bottom: 1px solid #252932;
+    }
+    .activity-icon { width: 16px; height: 16px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--tertiary); font-size: 9px; }
+    .activity-row.is-done .activity-icon { border-color: var(--positive); color: var(--positive); }
+    .activity-row.is-active .activity-icon { border-color: var(--accent); color: var(--accent); }
+    .activity-row.is-warning .activity-icon { border-color: var(--warning); color: var(--warning); }
+    .activity-row strong { display: block; font-size: 12px; }
+    .activity-row span { display: block; margin-top: 2px; color: var(--tertiary); font-size: 10px; }
+    .activity-row time { color: var(--tertiary); font-size: 10px; }
+    .state-panel { display: none; padding: 12px; border-top: 1px solid var(--line); }
+    body[data-ingest-state="ready"] .state-ready,
+    body[data-ingest-state="running"] .state-running,
+    body[data-ingest-state="interrupted"] .state-interrupted,
+    body[data-ingest-state="done"] .state-done { display: block; }
+    .state-panel strong { display: block; margin-bottom: 5px; font-size: 12px; }
+    .state-panel p { margin: 0 0 10px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .state-running { background: rgb(10 132 255 / 7%); }
+    .state-interrupted { background: rgb(245 165 36 / 8%); }
+    .state-done { background: rgb(50 213 131 / 7%); }
+
+    /* Deliver */
+    .workspace-deliver { grid-template-columns: 216px minmax(0, 1fr) 290px; }
+    .deliver-rail { border-right: 1px solid var(--line); }
+    .deliver-stage {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 44px minmax(0, 1fr);
+      border-right: 1px solid var(--line);
+    }
+    .deliver-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 11px; background: #14171c; border-bottom: 1px solid var(--line); }
+    .output-list { overflow: auto; }
+    .output-row {
+      min-height: 66px;
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr) 110px auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-bottom: 1px solid #262a32;
+    }
+    .output-row:hover { background: #171a20; }
+    .output-icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; background: var(--raised); color: var(--muted); font-size: 12px; }
+    .output-copy strong { display: block; font-size: 12px; }
+    .output-copy span { display: block; margin-top: 3px; color: var(--tertiary); font-size: 10px; }
+    .output-state { color: var(--muted); font-size: 10px; }
+    .deliver-detail { min-width: 0; overflow: auto; padding: 12px; background: var(--pane); }
+    .detail-location { margin: 10px 0; padding: 8px; overflow-wrap: anywhere; background: #111419; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-size: 10px; }
+    .detail-list { margin: 12px 0; padding: 0; list-style: none; }
+    .detail-list li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #282c34; color: var(--muted); font-size: 11px; }
+
+    .statusbar {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      overflow: hidden;
+      background: #15171c;
+      border-top: 1px solid var(--line);
+      color: var(--tertiary);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .statusbar strong { color: var(--muted); font-weight: 600; }
+    .statusbar .status-right { margin-left: auto; }
+
+    @media (max-width: 1100px) {
+      body { padding: 8px; }
+      .prototype-bar { flex-wrap: wrap; }
+      .prototype-note { display: none; }
+      .brand { min-width: auto; }
+      .brand strong { display: none; }
+      .review-grid { grid-template-columns: 176px minmax(260px, 1fr) 278px; }
+      .review-media-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .workspace-library, .workspace-ingest { grid-template-columns: 184px minmax(0, 1fr); }
+      .workspace-deliver { grid-template-columns: 180px minmax(0, 1fr) 255px; }
+      .event-context label { display: none; }
+      .event-context select { width: 130px; }
+      .utility-nav button span { display: none; }
+      .query-toolbar select:nth-of-type(2) { display: none; }
+    }
+
+    @media (max-width: 840px) {
+      .window { min-height: 600px; border-radius: 8px; }
+      .prototype-controls { flex-wrap: wrap; }
+      .prototype-select { max-width: 150px; }
+      .app-toolbar { gap: 7px; padding-inline: 7px; }
+      .stage-control button { padding: 0 6px; }
+      .stage-control button span { display: none; }
+      .event-context select { width: 112px; }
+      .utility-nav { padding-left: 5px; }
+      .review-grid { grid-template-columns: 148px minmax(250px, 1fr) 252px; }
+      .clip-row { grid-template-columns: 42px minmax(0, 1fr) 7px; }
+      .clip-thumb { height: 32px; }
+      .form-row { grid-template-columns: 64px minmax(0, 1fr) 44px; gap: 5px; }
+      .review-media-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+      .workspace-library { grid-template-columns: 164px minmax(0, 1fr); }
+      .query-toolbar select { max-width: 92px; }
+      .media-grid { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
+      .workspace-ingest { grid-template-columns: 160px minmax(0, 1fr); }
+      .ingest-main { grid-template-columns: minmax(340px, 45%) minmax(0, 1fr); }
+      .source-pane { padding: 12px; }
+      .workspace-deliver { grid-template-columns: 158px minmax(0, 1fr) 230px; }
+      .output-row { grid-template-columns: 26px minmax(0, 1fr) auto; }
+      .output-state { display: none; }
+    }
+  </style>
+</head>
+<body data-mode="proposed" data-view="review" data-review-mode="detail" data-event="real" data-ingest-state="running">
+  <div class="prototype-shell">
+    <header class="prototype-bar">
+      <div class="prototype-title">
+        <strong>Studio Graphite</strong>
+        <span>Decision 0035 · visual prototype only</span>
+      </div>
+      <div class="prototype-controls">
+        <div class="review-segment" aria-label="Comparison mode">
+          <button type="button" data-mode-target="current" aria-pressed="false">Current</button>
+          <button type="button" data-mode-target="proposed" aria-pressed="true">Native proposal</button>
+        </div>
+        <div class="review-segment" aria-label="Prototype destination">
+          <button type="button" data-review-view="ingest" aria-pressed="false">Ingest</button>
+          <button type="button" data-review-view="review" aria-pressed="true">Review</button>
+          <button type="button" data-review-view="deliver" aria-pressed="false">Deliver</button>
+          <button type="button" data-review-view="library" aria-pressed="false">Library</button>
+        </div>
+        <select class="prototype-select" id="prototype-event" aria-label="Prototype event">
+          <option value="real">jpo · real event</option>
+          <option value="sample">Film Room Sample</option>
+        </select>
+        <select class="prototype-select" id="ingest-state" aria-label="Prototype Ingest state">
+          <option value="ready">Ingest · ready</option>
+          <option value="running" selected>Ingest · running</option>
+          <option value="interrupted">Ingest · interrupted</option>
+          <option value="done">Ingest · completed</option>
+        </select>
+      </div>
+      <span class="prototype-note">No production UI changed</span>
+    </header>
+
+    <section class="current-surface" id="current-surface" hidden aria-label="Current Film Room reference">
+      <img data-current-view="review" src="current-state/native-editor-workspace-1440x900.jpg" alt="Current Film Room Review workspace">
+      <img data-current-view="library" src="current-state/library-large-adversarial-1440x900.jpg" alt="Current Film Room Library" hidden>
+      <img data-current-view="ingest" src="current-state/ux-ingest-workspace-1440x900.jpg" alt="Current Film Room Ingest workspace" hidden>
+      <img data-current-view="deliver" src="current-state/ia-shared-event-deliver-1440x900.jpg" alt="Current Film Room Deliver workspace" hidden>
+    </section>
+
+    <section class="window" id="proposed-surface" aria-label="Proposed Film Room native workstation">
+      <div class="titlebar" aria-label="Review-only representation of the real macOS title bar">
+        <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="window-title">Film Room — <span data-event-text>jpo</span></div>
+        <div class="titlebar-note">prototype frame · production keeps system chrome</div>
+      </div>
+
+      <div class="app-toolbar">
+        <div class="brand"><span class="brand-mark">FR</span><strong>Film Room</strong></div>
+        <nav class="stage-control" aria-label="Film Room workflow">
+          <button type="button" data-view-target="ingest"><b>01</b> <span>Ingest</span></button>
+          <button type="button" data-view-target="review" aria-current="page"><b>02</b> <span>Review</span></button>
+          <button type="button" data-view-target="deliver"><b>03</b> <span>Deliver</span></button>
+          <button type="button" data-view-target="handoff"><b>04</b> <span>Handoff</span></button>
+        </nav>
+        <div class="event-context">
+          <label for="app-event">Working event</label>
+          <select id="app-event">
+            <option value="real">jpo</option>
+            <option value="sample">Film Room Sample</option>
+          </select>
+        </div>
+        <nav class="utility-nav" aria-label="Film Room utilities">
+          <button type="button" data-view-target="library"><span>Library</span></button>
+          <button type="button"><span>Settings</span></button>
+          <button type="button"><span>Help</span></button>
+        </nav>
+      </div>
+
+      <main class="workspace workspace-review">
+        <div class="context-strip">
+          <span class="label">View</span>
+          <div class="mini-segments" aria-label="Review view">
+            <button type="button" data-review-mode-target="grid" aria-pressed="false">Grid <span class="mono">G</span></button>
+            <button type="button" class="is-on" data-review-mode-target="detail" aria-pressed="true">Detail <span class="mono">D</span></button>
+          </div>
+          <span class="label">Sort</span>
+          <div class="mini-segments" aria-label="Review order">
+            <button type="button" class="is-on">Capture</button>
+            <button type="button">Analysis</button>
+            <button type="button">Story</button>
+          </div>
+          <span class="label">Pass</span>
+          <div class="mini-segments" aria-label="Review pass">
+            <button type="button" class="is-on">Triage</button>
+            <button type="button">Curate</button>
+            <button type="button">QA</button>
+          </div>
+          <span class="spacer"></span>
+          <span class="count"><span class="dot positive"></span> <span data-event-text>jpo</span> · 138 clips · 1 decided</span>
+        </div>
+
+        <section class="review-browser" aria-label="Current event clip grid">
+          <div class="review-browser-head">
+            <div>
+              <span class="pane-label">Review grid · <span data-event-text>jpo</span></span>
+              <div class="pane-title">Scan and compare this event</div>
+            </div>
+            <span class="meta">Current event only · editorial decisions · selection stays with Detail</span>
+            <button class="primary-button review-browser-action" type="button" data-open-selected-detail>Open <span data-selected-clip>C2261</span> in Detail</button>
+          </div>
+          <div class="media-grid review-media-grid" aria-label="Current event clips">
+            <div class="practice-strip">
+              <strong>Practice loop</strong><br>
+              Play the sample, decide, then follow the saved result.
+            </div>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2260"><span class="media"><span class="dot positive decision-dot"></span><span class="duration mono">00:06</span></span><span class="media-meta"><strong>C2260</strong><span class="review-clip-context"><span>keep</span><span>rank 92</span></span></span></button>
+            <button class="media-cell review-clip-cell is-selected" type="button" data-review-clip="C2261"><span class="media"><span class="dot accent decision-dot"></span><span class="duration mono">00:06</span></span><span class="media-meta"><strong>C2261</strong><span class="review-clip-context"><span>undecided</span><span>selected</span></span></span></button>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2262"><span class="media"><span class="duration mono">00:07</span></span><span class="media-meta"><strong>C2262</strong><span class="review-clip-context"><span>undecided</span><span>rank 81</span></span></span></button>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2263"><span class="media"><span class="duration mono">00:05</span></span><span class="media-meta"><strong>C2263</strong><span class="review-clip-context"><span>undecided</span><span>rank 78</span></span></span></button>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2265"><span class="media"><span class="dot warning decision-dot"></span><span class="duration mono">00:08</span></span><span class="media-meta"><strong>C2265</strong><span class="review-clip-context"><span>highlight</span><span>rank 74</span></span></span></button>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2266"><span class="media"><span class="dot positive decision-dot"></span><span class="duration mono">00:06</span></span><span class="media-meta"><strong>C2266</strong><span class="review-clip-context"><span>keep</span><span>rank 71</span></span></span></button>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2268"><span class="media"><span class="duration mono">00:09</span></span><span class="media-meta"><strong>C2268</strong><span class="review-clip-context"><span>undecided</span><span>rank 69</span></span></span></button>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2269"><span class="media"><span class="duration mono">00:05</span></span><span class="media-meta"><strong>C2269</strong><span class="review-clip-context"><span>undecided</span><span>rank 65</span></span></span></button>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2271"><span class="media"><span class="dot positive decision-dot"></span><span class="duration mono">00:07</span></span><span class="media-meta"><strong>C2271</strong><span class="review-clip-context"><span>keep</span><span>rank 61</span></span></span></button>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2273"><span class="media"><span class="duration mono">00:06</span></span><span class="media-meta"><strong>C2273</strong><span class="review-clip-context"><span>undecided</span><span>rank 57</span></span></span></button>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2274"><span class="media"><span class="duration mono">00:08</span></span><span class="media-meta"><strong>C2274</strong><span class="review-clip-context"><span>undecided</span><span>rank 54</span></span></span></button>
+            <button class="media-cell review-clip-cell" type="button" data-review-clip="C2276"><span class="media"><span class="dot warning decision-dot"></span><span class="duration mono">00:06</span></span><span class="media-meta"><strong>C2276</strong><span class="review-clip-context"><span>highlight</span><span>rank 51</span></span></span></button>
+          </div>
+        </section>
+
+        <div class="review-grid">
+          <aside class="clip-rail" aria-label="Event clips">
+            <div class="rail-head">
+              <div><span class="pane-label">Clips</span><div class="pane-title" data-event-text>jpo</div></div>
+              <span class="meta">138</span>
+            </div>
+            <div class="practice-strip">
+              <strong>Practice loop</strong><br>
+              Play the sample, decide, then follow the saved result.
+            </div>
+            <div class="clip-list">
+              <button class="clip-row" type="button" data-review-clip="C2260">
+                <span class="clip-thumb"></span>
+                <span><span class="clip-name">C2260</span><span class="clip-state">keep</span></span>
+                <span class="dot positive"></span>
+              </button>
+              <button class="clip-row is-selected" type="button" data-review-clip="C2261">
+                <span class="clip-thumb"></span>
+                <span><span class="clip-name">C2261</span><span class="clip-state">undecided · selected</span></span>
+                <span class="dot accent"></span>
+              </button>
+              <button class="clip-row" type="button" data-review-clip="C2262">
+                <span class="clip-thumb"></span>
+                <span><span class="clip-name">C2262</span><span class="clip-state">undecided</span></span>
+                <span></span>
+              </button>
+              <button class="clip-row" type="button" data-review-clip="C2263">
+                <span class="clip-thumb"></span>
+                <span><span class="clip-name">C2263</span><span class="clip-state">undecided</span></span>
+                <span></span>
+              </button>
+              <button class="clip-row" type="button" data-review-clip="C2265">
+                <span class="clip-thumb"></span>
+                <span><span class="clip-name">C2265</span><span class="clip-state">highlight</span></span>
+                <span class="dot warning"></span>
+              </button>
+              <button class="clip-row" type="button" data-review-clip="C2266">
+                <span class="clip-thumb"></span>
+                <span><span class="clip-name">C2266</span><span class="clip-state">undecided</span></span>
+                <span></span>
+              </button>
+              <button class="clip-row" type="button" data-review-clip="C2268">
+                <span class="clip-thumb"></span>
+                <span><span class="clip-name">C2268</span><span class="clip-state">undecided</span></span>
+                <span></span>
+              </button>
+            </div>
+          </aside>
+
+          <section class="monitor-pane" aria-label="Source monitor">
+            <div class="monitor-head">
+              <div><span class="pane-label">Source monitor</span><div class="pane-title" data-selected-clip>C2261</div></div>
+              <span class="meta"><span data-event-text>jpo</span> · source unchanged</span>
+            </div>
+            <div class="monitor-viewport">
+              <video src="../../../../../pipeline/sample/film-room-sample.mp4" muted loop playsinline aria-label="Selected synthetic clip preview"></video>
+            </div>
+            <div class="transport">
+              <div class="timeline" aria-hidden="true"></div>
+              <div class="transport-row">
+                <button type="button" aria-label="Set in point">In</button>
+                <button type="button" aria-label="Shuttle reverse">J</button>
+                <button type="button" class="play" aria-label="Play selected clip">▶</button>
+                <button type="button" aria-label="Shuttle forward">L</button>
+                <button type="button" aria-label="Set out point">Out</button>
+                <span class="timecode mono">00:05.50 / 00:06.00</span>
+                <span class="delivery-range mono">delivery 00:00.00–00:05.50</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="inspector" aria-label="Selected clip inspector">
+            <div class="inspector-head">
+              <div><span class="pane-label">Selected clip</span><div class="pane-title" data-selected-clip>C2261</div></div>
+              <span class="meta">undecided</span>
+            </div>
+            <div class="inspector-tabs" role="tablist" aria-label="Selected clip tools">
+              <button type="button" role="tab" aria-selected="true" data-inspector-tab="decision">Decision</button>
+              <button type="button" role="tab" aria-selected="false" data-inspector-tab="adjust">Trim &amp; Color</button>
+            </div>
+            <div class="inspector-panel" data-inspector-panel="decision">
+              <div class="decision-buttons">
+                <button type="button" class="keep">Keep <span class="mono">P</span></button>
+                <button type="button" class="highlight">Highlight <span class="mono">H</span></button>
+                <button type="button" class="reject">Reject <span class="mono">R</span></button>
+              </div>
+              <button type="button" class="edit-summary" data-open-adjust>
+                <span><strong>Trim &amp; Color</strong><br><span>This clip · nondestructive</span></span>
+                <b>Open</b>
+                <span class="mono">In 00:00.00 · Out 00:05.50</span>
+                <span class="mono">Exposure +0.00 · Temp 6500K</span>
+              </button>
+              <div class="inspector-section">
+                <div class="section-heading"><strong>Why?</strong><span>optional in triage</span></div>
+                <input class="text-field" aria-label="Decision rationale" placeholder="Add a short reason">
+              </div>
+              <div class="inspector-section">
+                <div class="section-heading"><strong>Analysis context</strong><span>not a verdict</span></div>
+                <div class="form-row"><label>Queue</label><span>Visual signal</span><output>87</output></div>
+                <div class="form-row"><label>Motion</label><span>Player convergence</span><output>high</output></div>
+                <div class="form-row"><label>Tags</label><span>rally · ball visible</span><output>2</output></div>
+              </div>
+            </div>
+            <div class="inspector-panel" data-inspector-panel="adjust" hidden>
+              <div class="section-heading"><strong>Trim</strong><span>This clip · reversible</span></div>
+              <div class="form-row"><label>In</label><input class="text-field mono" value="00:00.00"><output>I</output></div>
+              <div class="form-row"><label>Out</label><input class="text-field mono" value="00:05.50"><output>O</output></div>
+              <div class="inspector-section">
+                <div class="section-heading"><strong>Color &amp; exposure</strong><span>quick correction</span></div>
+                <div class="form-row"><label>Exposure</label><input type="range" min="-2" max="2" step=".1" value="0"><output>0.0</output></div>
+                <div class="form-row"><label>Temp</label><input type="range" min="3000" max="9000" value="6500"><output>6500K</output></div>
+                <div class="form-row"><label>Saturation</label><input type="range" min="0" max="2" step=".1" value="1"><output>1.0</output></div>
+                <div class="form-row"><label>Contrast</label><input type="range" min="0" max="2" step=".1" value="1"><output>1.0</output></div>
+              </div>
+              <div class="inspector-actions">
+                <button class="secondary-button" type="button">Reset</button>
+                <button class="primary-button" type="button">Save clip edits</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <main class="workspace workspace-library">
+        <aside class="collection-rail" aria-label="Library sources">
+          <div class="rail-head">
+            <div><span class="pane-label">Library</span><div class="pane-title">Collections</div></div>
+            <button class="quiet-button" type="button">＋</button>
+          </div>
+          <div class="collection-group">
+            <h3>Sources</h3>
+            <button class="source-row is-selected" type="button"><span>▦</span> All clips <span class="source-count">139</span></button>
+            <button class="source-row" type="button"><span>◫</span> jpo <span class="source-count">138</span></button>
+            <button class="source-row" type="button"><span>◫</span> Film Room Sample <span class="source-count">1</span></button>
+          </div>
+          <div class="collection-group">
+            <h3>Decisions</h3>
+            <button class="source-row" type="button"><span class="dot positive"></span> Keep <span class="source-count">42</span></button>
+            <button class="source-row" type="button"><span class="dot warning"></span> Highlight <span class="source-count">11</span></button>
+            <button class="source-row" type="button"><span class="dot negative"></span> Reject <span class="source-count">18</span></button>
+            <button class="source-row" type="button"><span>○</span> Undecided <span class="source-count">68</span></button>
+          </div>
+          <div class="collection-group">
+            <h3>Saved selections</h3>
+            <button class="source-row" type="button"><span>◇</span> Best rallies <span class="source-count">14</span></button>
+            <button class="source-row" type="button"><span>◇</span> Client review <span class="source-count">9</span></button>
+          </div>
+        </aside>
+        <section class="library-main">
+          <div class="query-toolbar">
+            <select aria-label="Library date"><option>Any date</option></select>
+            <select aria-label="Library tag"><option>Any tag</option></select>
+            <input aria-label="Search Library" placeholder="Search clips, tags, or rationale">
+            <button class="secondary-button" type="button">Save selection</button>
+            <span class="result-count">139 clips</span>
+          </div>
+          <div class="media-grid" aria-label="Library clips">
+            <button class="media-cell is-selected" type="button"><span class="media"><span class="dot positive decision-dot"></span><span class="duration mono">00:06</span></span><span class="media-meta"><strong>C2260</strong><span>jpo · keep</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="dot accent decision-dot"></span><span class="duration mono">00:06</span></span><span class="media-meta"><strong>C2261</strong><span>jpo · undecided</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="duration mono">00:07</span></span><span class="media-meta"><strong>C2262</strong><span>jpo · rally</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="duration mono">00:05</span></span><span class="media-meta"><strong>C2263</strong><span>jpo · rally</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="dot warning decision-dot"></span><span class="duration mono">00:08</span></span><span class="media-meta"><strong>C2265</strong><span>jpo · highlight</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="dot positive decision-dot"></span><span class="duration mono">00:06</span></span><span class="media-meta"><strong>C2266</strong><span>jpo · keep</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="duration mono">00:09</span></span><span class="media-meta"><strong>C2268</strong><span>jpo · ball visible</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="duration mono">00:05</span></span><span class="media-meta"><strong>C2269</strong><span>jpo · rally</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="dot positive decision-dot"></span><span class="duration mono">00:07</span></span><span class="media-meta"><strong>C2271</strong><span>jpo · keep</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="duration mono">00:06</span></span><span class="media-meta"><strong>C2273</strong><span>jpo · undecided</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="duration mono">00:08</span></span><span class="media-meta"><strong>C2274</strong><span>jpo · rally</span></span></button>
+            <button class="media-cell" type="button"><span class="media"><span class="dot warning decision-dot"></span><span class="duration mono">00:06</span></span><span class="media-meta"><strong>C2276</strong><span>jpo · highlight</span></span></button>
+          </div>
+        </section>
+      </main>
+
+      <main class="workspace workspace-ingest">
+        <aside class="event-rail" aria-label="Recent events">
+          <div class="rail-head">
+            <div><span class="pane-label">Ingest</span><div class="pane-title">Recent events</div></div>
+          </div>
+          <div class="event-row is-selected"><strong>New camera card</strong><span>Draft · source selected</span></div>
+          <div class="event-row"><strong>jpo</strong><span>138 clips · analysis complete</span></div>
+          <div class="event-row"><strong>Film Room Sample</strong><span>1 clip · practice</span></div>
+        </aside>
+        <section class="ingest-main">
+          <div class="source-pane">
+            <span class="pane-label">01 · Ingest</span>
+            <h1 class="workspace-heading">Import a camera card</h1>
+            <p class="workspace-lead">Choose the folder that contains camera footage. Film Room prepares local review copies, measures useful signals, and builds a first-pass queue. You still make every creative decision.</p>
+            <div class="field-group">
+              <label for="camera-card">Camera-card folder</label>
+              <div class="field-with-action">
+                <input class="text-field mono" id="camera-card" value="/Volumes/CAMERA/jpo">
+                <button class="secondary-button" type="button">Choose…</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="event-name">Footage batch / event name</label>
+              <input class="text-field" id="event-name" value="jpo">
+            </div>
+            <div class="source-summary">
+              <div class="summary-row"><span>Source</span><strong>Camera card · referenced, never changed</strong></div>
+              <div class="summary-row"><span>Review copies</span><strong>Local Film Room application data</strong></div>
+              <div class="summary-row"><span>Matching files</span><strong>C*.MP4, C*.mp4</strong></div>
+              <div class="summary-row"><span>Setup</span><strong><span class="dot positive"></span> Ready</strong></div>
+            </div>
+            <div class="source-actions">
+              <span class="safety">Nothing uploads. Originals stay untouched.</span>
+              <button class="primary-button" type="button">Analyze footage</button>
+            </div>
+          </div>
+          <div class="activity-pane">
+            <div class="activity-head">
+              <div><span class="pane-label">Analysis activity</span><div class="pane-title">jpo</div></div>
+              <span class="meta">local · resumable</span>
+            </div>
+            <div class="activity-list">
+              <div class="activity-row is-done"><span class="activity-icon">✓</span><div><strong>Review copies</strong><span>Lightweight local media for playback</span></div><time>done</time></div>
+              <div class="activity-row is-done"><span class="activity-icon">✓</span><div><strong>Visual scan</strong><span>Motion, subject prominence, and image signals</span></div><time>done</time></div>
+              <div class="activity-row is-active"><span class="activity-icon">●</span><div><strong>Queue order</strong><span>Prioritizing likely moments; not making decisions</span></div><time>01:14</time></div>
+              <div class="activity-row"><span class="activity-icon">4</span><div><strong>Library</strong><span>Save results and searchable metadata</span></div><time>waiting</time></div>
+              <div class="activity-row"><span class="activity-icon">5</span><div><strong>Thumbnails</strong><span>Generate quick visual references</span></div><time>waiting</time></div>
+              <div class="activity-row"><span class="activity-icon">6</span><div><strong>Action hints</strong><span>Supporting tags for faster review</span></div><time>waiting</time></div>
+            </div>
+            <div class="state-panel state-ready"><strong>Ready to analyze</strong><p>Source and setup checks passed. Analyze when you are ready.</p><button class="primary-button" type="button">Analyze footage</button></div>
+            <div class="state-panel state-running"><strong>Analysis is running</strong><p>2 of 6 stages complete. You can leave this screen; Film Room keeps durable progress.</p><button class="danger-button" type="button">Cancel analysis</button></div>
+            <div class="state-panel state-interrupted"><strong>Analysis was interrupted</strong><p>Completed stages are preserved. Resume from Queue order without rebuilding review copies.</p><button class="primary-button" type="button">Resume analysis</button></div>
+            <div class="state-panel state-done"><strong>138 clips are ready for review</strong><p>The queue is a starting point, not a verdict. Play each clip and decide what matters.</p><button class="primary-button" type="button" data-view-target="review">Open Review</button></div>
+          </div>
+        </section>
+      </main>
+
+      <main class="workspace workspace-deliver">
+        <aside class="deliver-rail" aria-label="Deliver events">
+          <div class="rail-head"><div><span class="pane-label">Deliver</span><div class="pane-title">Events</div></div></div>
+          <div class="event-row is-selected"><strong>jpo</strong><span>53 reviewed · 42 kept · 11 highlights</span></div>
+          <div class="event-row"><strong>Film Room Sample</strong><span>1 kept · practice</span></div>
+        </aside>
+        <section class="deliver-stage">
+          <div class="deliver-toolbar">
+            <div><span class="pane-label">Recipient-ready outputs</span> <span class="meta">· jpo</span></div>
+            <button class="primary-button" type="button">Build selected outputs</button>
+          </div>
+          <div class="output-list">
+            <div class="output-row"><span class="output-icon">▶</span><div class="output-copy"><strong>Reviewed clips</strong><span>42 kept clips with saved trim and correction</span></div><span class="output-state"><span class="dot positive"></span> ready</span><button class="secondary-button" type="button">Build</button></div>
+            <div class="output-row"><span class="output-icon">★</span><div class="output-copy"><strong>Highlight reel</strong><span>11 highlighted moments in review order</span></div><span class="output-state"><span class="dot warning"></span> stale</span><button class="secondary-button" type="button">Rebuild</button></div>
+            <div class="output-row"><span class="output-icon">▤</span><div class="output-copy"><strong>Private event report</strong><span>Decisions, clips, and local output references</span></div><span class="output-state"><span class="dot positive"></span> ready</span><button class="secondary-button" type="button">Open</button></div>
+            <div class="output-row"><span class="output-icon">“</span><div class="output-copy"><strong>Caption drafts</strong><span>Reviewed local drafts; nothing posts automatically</span></div><span class="output-state"><span class="dot accent"></span> 11 drafts</span><button class="secondary-button" type="button">Review</button></div>
+          </div>
+        </section>
+        <aside class="deliver-detail" aria-label="Selected output details">
+          <span class="pane-label">Selected output</span>
+          <h2 class="pane-title">Reviewed clips</h2>
+          <p class="meta">Local files created from your Keep decisions. Source media remains unchanged.</p>
+          <div class="detail-location mono">~/Movies/Film Room/jpo/reviewed-clips</div>
+          <ul class="detail-list">
+            <li><span>Members</span><strong>42 clips</strong></li>
+            <li><span>Trim</span><strong>Saved per clip</strong></li>
+            <li><span>Correction</span><strong>Clip + event look</strong></li>
+            <li><span>Upload</span><strong>Never automatic</strong></li>
+          </ul>
+          <button class="secondary-button" type="button">Reveal in Finder</button>
+        </aside>
+      </main>
+
+      <footer class="statusbar">
+        <span class="dot positive"></span>
+        <strong>Idle</strong>
+        <span>last: editor handoff · jpo · complete</span>
+        <span class="status-right">Local only · source unchanged</span>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const body = document.body;
+    const currentSurface = document.querySelector('#current-surface');
+    const proposedSurface = document.querySelector('#proposed-surface');
+    const prototypeEvent = document.querySelector('#prototype-event');
+    const appEvent = document.querySelector('#app-event');
+    const ingestState = document.querySelector('#ingest-state');
+
+    function setMode(mode) {
+      body.dataset.mode = mode;
+      currentSurface.hidden = mode !== 'current';
+      proposedSurface.hidden = mode !== 'proposed';
+      document.querySelectorAll('[data-mode-target]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.modeTarget === mode));
+      });
+    }
+
+    function setView(view) {
+      if (view === 'handoff') return;
+      body.dataset.view = view;
+      document.querySelectorAll('[data-view-target]').forEach((button) => {
+        if (button.closest('.stage-control') || button.closest('.utility-nav')) {
+          if (button.dataset.viewTarget === view) button.setAttribute('aria-current', 'page');
+          else button.removeAttribute('aria-current');
+        }
+      });
+      document.querySelectorAll('[data-review-view]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.reviewView === view));
+      });
+      document.querySelectorAll('[data-current-view]').forEach((image) => {
+        image.hidden = image.dataset.currentView !== view;
+      });
+      ingestState.hidden = view !== 'ingest';
+    }
+
+    function setEvent(event) {
+      body.dataset.event = event;
+      prototypeEvent.value = event;
+      appEvent.value = event;
+      const label = event === 'sample' ? 'Film Room Sample' : 'jpo';
+      document.querySelectorAll('[data-event-text]').forEach((node) => { node.textContent = label; });
+    }
+
+    function setReviewMode(mode) {
+      body.dataset.reviewMode = mode;
+      document.querySelectorAll('[data-review-mode-target]').forEach((button) => {
+        const selected = button.dataset.reviewModeTarget === mode;
+        button.setAttribute('aria-pressed', String(selected));
+        button.classList.toggle('is-on', selected);
+      });
+    }
+
+    function setSelectedClip(clip) {
+      document.querySelectorAll('[data-review-clip]').forEach((button) => {
+        button.classList.toggle('is-selected', button.dataset.reviewClip === clip);
+      });
+      document.querySelectorAll('[data-selected-clip]').forEach((node) => {
+        node.textContent = clip;
+      });
+    }
+
+    function setInspector(panel) {
+      document.querySelectorAll('[data-inspector-tab]').forEach((button) => {
+        button.setAttribute('aria-selected', String(button.dataset.inspectorTab === panel));
+      });
+      document.querySelectorAll('[data-inspector-panel]').forEach((node) => {
+        node.hidden = node.dataset.inspectorPanel !== panel;
+      });
+    }
+
+    document.querySelectorAll('[data-mode-target]').forEach((button) => {
+      button.addEventListener('click', () => setMode(button.dataset.modeTarget));
+    });
+    document.querySelectorAll('[data-review-view], [data-view-target]').forEach((button) => {
+      button.addEventListener('click', () => setView(button.dataset.reviewView || button.dataset.viewTarget));
+    });
+    document.querySelectorAll('[data-review-mode-target]').forEach((button) => {
+      button.addEventListener('click', () => setReviewMode(button.dataset.reviewModeTarget));
+    });
+    document.querySelectorAll('[data-review-clip]').forEach((button) => {
+      button.addEventListener('click', () => setSelectedClip(button.dataset.reviewClip));
+      button.addEventListener('dblclick', () => setReviewMode('detail'));
+    });
+    document.querySelector('[data-open-selected-detail]').addEventListener('click', () => setReviewMode('detail'));
+    document.querySelectorAll('[data-inspector-tab]').forEach((button) => {
+      button.addEventListener('click', () => setInspector(button.dataset.inspectorTab));
+    });
+    document.querySelector('[data-open-adjust]').addEventListener('click', () => setInspector('adjust'));
+    prototypeEvent.addEventListener('change', () => setEvent(prototypeEvent.value));
+    appEvent.addEventListener('change', () => setEvent(appEvent.value));
+    ingestState.addEventListener('change', () => { body.dataset.ingestState = ingestState.value; });
+    document.querySelector('.transport-row .play').addEventListener('click', async () => {
+      const video = document.querySelector('.monitor-viewport video');
+      if (video.paused) await video.play();
+      else video.pause();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target;
+      if (target.matches('input, select, textarea')) return;
+      const map = { '1': 'ingest', '2': 'review', '3': 'deliver' };
+      if (map[event.key]) setView(map[event.key]);
+      if (body.dataset.view === 'review' && event.key.toLowerCase() === 'g') setReviewMode('grid');
+      if (body.dataset.view === 'review' && event.key.toLowerCase() === 'd') setReviewMode('detail');
+      if (event.key === ' ') {
+        event.preventDefault();
+        document.querySelector('.transport-row .play').click();
+      }
+    });
+
+    setMode('proposed');
+    setView('review');
+    setReviewMode('detail');
+    setSelectedClip('C2261');
+    setEvent('real');
+    setInspector('decision');
+  </script>
+</body>
+</html>

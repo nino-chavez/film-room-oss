@@ -1,0 +1,180 @@
+# Film Room launch-lifecycle contract
+#
+# This contract is deliberately separate from the footage-to-delivery funnel.
+# It answers whether a second operator can discover, install, activate, trust,
+# update, and leave the product—not whether an event moved through the product.
+
+initiative: film-room
+trigger: distributable-second-person
+release_stage: assisted-design-partner-beta
+serves_jtbd:
+  - solo-media-operator/J6-day-one
+  - solo-media-operator/J3-deliver
+  - solo-media-operator/J9-renewal-proof
+
+north_star:
+  statement: >-
+    A second solo sports-media operator installs a trusted Mac app on a clean
+    machine, configures it without a terminal, reaches useful sample output in
+    20 minutes or less, completes a real event, understands where their data
+    lives, and can recover or export it without the founder.
+  activation_budget_minutes: 20
+  engineer_intervention: 0
+
+distribution:
+  channel: direct-notarized-dmg
+  platform: macos-arm64
+  minimum_system: macos-12
+  owner: maintainer
+  profile: release
+  executable_supply_chain:
+    ffmpeg_provider: film-room-owned-source-build
+    technical_evidence: apps/shell/legal/SOURCE-STATUS.yml
+    generated_bundle: apps/shell/legal/dist/ffmpeg-source
+    gate: scripts/release-check.sh license
+    scope: technical-corresponding-source-evidence-not-legal-or-patent-clearance
+  scope_exclusions:
+    - mac-app-store-until-gpl-stabilizer-swap
+    - auto-publishing
+    - hosted-substrate
+    - founder-gallery-and-photography-repository
+    - founder-launchd-and-browser-wrapper
+
+activation_asset:
+  purpose: teach-review-pause-decide-handoff-without-real-footage
+  source: videos/film-room-sample-motion
+  approval_contract: videos/film-room-sample-motion/approval-candidate.yml
+  approval_packet: docs/launch/receipts/sample/2026-07-22-pre-render-approval.md
+  installed_path: pipeline/sample/film-room-sample.mp4
+  source_gate: scripts/release-check.sh sample-source
+  asset_gate: scripts/release-check.sh sample
+  invariants:
+    - explicit-human-approval-precedes-render
+    - exact-hashed-source-and-proof-frames
+    - synthetic-no-third-party-media-or-performance-claim
+    - silent-six-second-h264-1920x1080-30fps
+    - render-output-hash-recorded-before-staging
+    - exact-stage-encounter-crosses-visible-trigger-pending-route-media-decision-and-feedback
+
+data_boundary:
+  immutable:
+    - signed-app-resources
+  mutable:
+    - per-user-app-data/database
+    - per-user-app-data/config
+    - per-user-app-data/generated-media
+    - operator-selected-source-and-destination-folders
+  invariants:
+    - no-runtime-write-under-signed-app-resources
+    - no-founder-path-or-brand-default-in-release-artifact
+    - export-before-destructive-exit
+    - pre-migration-recovery-and-atomic-schema-version-advance
+    - newer-store-version-refuses-without-modification
+    - local-files-restores-database-and-operator-text-are-untrusted-at-render
+
+experience_quality:
+  reader: solo-sports-media-operator-new-to-film-room
+  primary_window: 1440x900
+  minimum_window: 800x600
+  audit:
+    evidence: docs/launch/visual-system-audit-plan.md
+    gate: scripts/release-check.sh visual-system
+    required_before: second-operator-cold-walk
+  invariants:
+    - every-critical-state-has-one-clear-primary-action-or-intentional-fork
+    - every-control-state-is-defined-and-consistent
+    - progress-failure-and-recovery-are-distinguishable-without-color-alone
+    - critical-path-is-keyboard-operable-with-visible-focus
+    - no-clipped-primary-action-at-supported-window-sizes
+    - long-and-markup-shaped-local-values-neither-execute-nor-expand-the-document
+    - shipped-script-policy-allows-no-generic-inline-execution
+    - destructive-upload-and-posting-consequences-are-explicit
+
+lifecycle:
+  discover:
+    owner: club-director.decide-scope
+    outcome: understand-the-job-boundary-and-who-film-room-is-for
+    evidence: docs/content/product-requirements.md
+    gate: npm run lint:portal && npm run walk:portal
+    disposition: required-before-unassisted-launch
+  evaluate:
+    owner: club-director.verify-event-value
+    outcome: judge-a-concrete-event-delivery-without-internal-context
+    evidence: pipeline/report.py
+    gate: python3 pipeline/report.py --help
+    disposition: required
+  install:
+    owner: maintainer.run-next-event
+    outcome: install-a-trusted-self-contained-app-without-a-source-checkout
+    evidence: docs/launch/receipts/distribution/2026-07-23-signed-notarized-dmg.md
+    gate: scripts/release-check.sh signed-artifact
+    disposition: required
+  configure:
+    owner: maintainer.run-next-event
+    outcome: choose-storage-brand-and-camera-inputs-without-a-terminal
+    evidence: pipeline/setup.html
+    gate: scripts/release-check.sh first-run
+    disposition: required
+  activate:
+    owner: maintainer.run-next-event
+    outcome: reach-the-first-useful-review-and-render-from-a-clean-profile
+    evidence: docs/launch/receipts/sample/2026-07-22-pre-render-approval.md
+    gate: scripts/release-check.sh cold-walk
+    disposition: required
+  operate:
+    owner: maintainer.run-next-event
+    outcome: complete-a-real-event-with-visible-progress-and-recovery
+    evidence: docs/event-day-runbook.md
+    gate: npm run smoke && python3 tools/capture_golden.py check --event jpo
+    disposition: required
+  recover:
+    owner: maintainer.recover-context
+    outcome: restore-database-config-and-decisions-after-loss-or-migration
+    evidence: docs/distribution-runbook.md
+    gate: scripts/release-check.sh backup-restore
+    disposition: required
+  update:
+    owner: maintainer
+    outcome: upgrade-and-roll-back-without-losing-operator-data
+    evidence: docs/distribution-runbook.md
+    gate: scripts/release-check.sh upgrade-rollback
+    disposition: required-before-second-release
+  renew:
+    owner: solo-media-operator/J9-renewal-proof
+    outcome: show-season-value-from-the-substrate
+    evidence: docs/content/north-star-feature-plan.md
+    gate: scripts/release-check.sh season-report
+    disposition: deferred-until-real-season-trigger
+  exit:
+    owner: maintainer
+    outcome: export-readable-data-before-confirmed-local-deletion
+    evidence: docs/distribution-runbook.md
+    gate: scripts/release-check.sh export-delete-confirm
+    disposition: required
+
+release:
+  required_gates:
+    - contract
+    - mutable-data-boundary
+    - release-profile-integrity
+    - self-contained-vendor-runtime
+    - package-integrity
+    - third-party-license-compliance
+    - notarization-and-gatekeeper
+    - clean-profile-first-run
+    - visual-and-interaction-system
+    - beta-release-information
+    - cold-activation-walk
+    - migration-backup-restore
+    - data-export
+  launch_receipt:
+    environment: clean-macos-account-or-vm
+    observer: second-operator
+    measurements:
+      - minutes-to-first-useful-output
+      - engineer-interventions
+      - setup-refusals-and-recoveries
+      - visual-hierarchy-or-layout-failures
+      - keyboard-or-focus-blockers
+      - design-explanations-required
+      - real-event-completion

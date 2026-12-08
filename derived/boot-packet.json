@@ -1,0 +1,459 @@
+{
+  "schema": "actor-output-boot/1",
+  "initiative": "film-room",
+  "generated_at": "2026-09-25T14:05:04.662Z",
+  "as_of": "db86fadc",
+  "refresh": "npm run derive",
+  "recent": [
+    "Merge pull request #23 from nino-chavez/fix/macos27-rust-toolchain",
+    "docs(decisions): accept 0072 by explicit operator direction",
+    "Merge pull request #22 from nino-chavez/fix/provenance-unindexed-receipts",
+    "docs(decisions): 0072 notes the local path the pin puts in W2 receipts",
+    "release: pin Rust 1.98.1 so macOS 27 builds produce apps that load"
+  ],
+  "account": {
+    "decisions": [
+      {
+        "path": "decisions/",
+        "exists": true,
+        "entries": 71
+      }
+    ],
+    "research": [
+      {
+        "path": "research/",
+        "exists": true,
+        "entries": 12
+      }
+    ],
+    "state": [
+      {
+        "path": "data/filmroom.db",
+        "exists": false
+      }
+    ],
+    "demand": [
+      {
+        "path": "research/current-state/club-one-director-interest.md",
+        "exists": false
+      }
+    ]
+  },
+  "actors": [
+    {
+      "id": "maintainer",
+      "kind": "human",
+      "evidence": "intrinsic",
+      "outcomes": [
+        "recover-context",
+        "run-next-event",
+        "explain-initiative"
+      ]
+    },
+    {
+      "id": "next-agent",
+      "kind": "agent",
+      "evidence": "intrinsic",
+      "outcomes": [
+        "bootstrap"
+      ]
+    },
+    {
+      "id": "club-director",
+      "kind": "human",
+      "evidence": "observed",
+      "outcomes": [
+        "verify-event-value",
+        "decide-scope"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "id": "console",
+      "type": "live-surface",
+      "status": "ready",
+      "serves": [
+        "maintainer.run-next-event"
+      ]
+    },
+    {
+      "id": "event-runbook",
+      "type": "runbook",
+      "status": "ready",
+      "serves": [
+        "maintainer.run-next-event"
+      ]
+    },
+    {
+      "id": "distribution-runbook",
+      "type": "runbook",
+      "status": "ready",
+      "serves": [
+        "maintainer.run-next-event",
+        "maintainer.recover-context"
+      ]
+    },
+    {
+      "id": "product-baseline",
+      "type": "orientation-brief",
+      "status": "ready",
+      "serves": [
+        "maintainer.recover-context",
+        "next-agent.bootstrap"
+      ]
+    },
+    {
+      "id": "recovery-brief",
+      "type": "recovery-brief",
+      "status": "draft",
+      "serves": [
+        "maintainer.recover-context"
+      ]
+    },
+    {
+      "id": "boot-packet",
+      "type": "agent-boot-packet",
+      "status": "draft",
+      "serves": [
+        "next-agent.bootstrap"
+      ]
+    },
+    {
+      "id": "operator-index",
+      "type": "operator-dashboard",
+      "status": "draft",
+      "serves": [
+        "maintainer.recover-context"
+      ]
+    },
+    {
+      "id": "provenance-portal",
+      "type": "harness-views",
+      "status": "issued",
+      "serves": [
+        "maintainer.recover-context",
+        "maintainer.explain-initiative"
+      ]
+    },
+    {
+      "id": "scope-decision-aid",
+      "type": "steering-packet",
+      "status": "issued",
+      "serves": [
+        "club-director.decide-scope"
+      ]
+    },
+    {
+      "id": "event-delivery-report",
+      "type": "issued-package",
+      "status": "issued",
+      "serves": [
+        "club-director.verify-event-value"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "file": "decisions/0001-solo-first-local-first.md",
+      "title": "ADR-0001 — Solo-first, local-first; multi-user SaaS out of scope for the pilot"
+    },
+    {
+      "file": "decisions/0002-photography-repo-reference.md",
+      "title": "ADR-0002 — Photography repo as internal reference: four adoptions, one deliberate divergence"
+    },
+    {
+      "file": "decisions/0003-output-layer-shape.md",
+      "title": "ADR-0003 — Output layer ships in the local web app; native and hosted are trigger-gated"
+    },
+    {
+      "file": "decisions/0004-console-ia-pipeline-page-bar.md",
+      "title": "ADR-0004 — The page bar IS the pipeline; jobs demote to an ambient rail"
+    },
+    {
+      "file": "decisions/0005-publishing-scope-and-consent.md",
+      "title": "ADR-0005 — Publishing stays review-gated; the consent model is a named gap"
+    },
+    {
+      "file": "decisions/0006-portal-authority-exception-or-retire.md",
+      "title": "ADR-0006 — Disposition of the provenance portal: keep it, and re-actor it to the operator"
+    },
+    {
+      "file": "decisions/0007-midstream-redeclaration.md",
+      "title": "ADR-0007 — Variant re-declaration: greenfield → midstream for the commercialization effort"
+    },
+    {
+      "file": "decisions/0008-north-star-decided-substrate-hub.md",
+      "title": "ADR-0008 — North star: the Decided-Substrate Hub (candidate B, four grafts)"
+    },
+    {
+      "file": "decisions/0009-interchange-contract.md",
+      "title": "ADR-0009 — Substrate exports are a versioned public contract"
+    },
+    {
+      "file": "decisions/0010-desktop-design-pass.md",
+      "title": "ADR-0010 — The desktop design pass runs now: its trigger fired"
+    },
+    {
+      "file": "decisions/0010-windows-port-scope.md",
+      "title": "ADR-0010 — Windows port scoped: the second design partner runs Windows"
+    },
+    {
+      "file": "decisions/0011-native-blueprint-pilot.md",
+      "title": "Decision 0011 — run the Film Room native Blueprint pilot"
+    },
+    {
+      "file": "decisions/0012-first-run-real-footage-entry.md",
+      "title": "Decision 0012 — repair first-run real-footage entry"
+    },
+    {
+      "file": "decisions/0013-native-ingest-entry-and-picker.md",
+      "title": "Decision 0013 — make native Ingest entry operational"
+    },
+    {
+      "file": "decisions/0014-operator-config-onboarding.md",
+      "title": "Decision 0014 — keep operator configuration inside Film Room"
+    },
+    {
+      "file": "decisions/0015-operator-visible-continuity-and-task-hierarchy.md",
+      "title": "Decision 0015 — make the current job and return path visible"
+    },
+    {
+      "file": "decisions/0016-semantic-task-context.md",
+      "title": "Decision 0016 — make task context native, concise, and skippable"
+    },
+    {
+      "file": "decisions/0017-packaged-sample-thumbnail-path.md",
+      "title": "Decision 0017 — resolve sample thumbnails in packaged and staged profiles"
+    },
+    {
+      "file": "decisions/0018-look-and-feel-closure.md",
+      "title": "Decision 0018 — close the look-and-feel foundation without hiding evidence gaps"
+    },
+    {
+      "file": "decisions/0019-dynamic-work-state-closure.md",
+      "title": "Decision 0019 — make durable work state legible at its point of action"
+    },
+    {
+      "file": "decisions/0020-native-content-zoom.md",
+      "title": "Decision 0020 — make desktop content zoom an operable native command"
+    },
+    {
+      "file": "decisions/0021-exact-package-readiness-closure.md",
+      "title": "Decision 0021 — Exact-package readiness closure"
+    },
+    {
+      "file": "decisions/0022-destination-entry-continuity.md",
+      "title": "Decision 0022 — Destination entry continuity"
+    },
+    {
+      "file": "decisions/0023-assisted-beta-launch-kit.md",
+      "title": "Decision 0023 — Assisted-beta launch kit and installer boundary"
+    },
+    {
+      "file": "decisions/0024-recipient-report-delivery-honesty.md",
+      "title": "Decision 0024 — Recipient report delivery honesty"
+    },
+    {
+      "file": "decisions/0025-signed-sidecar-source-verification.md",
+      "title": "Decision 0025 — Signed-sidecar corresponding-source verification"
+    },
+    {
+      "file": "decisions/0026-unlisted-assisted-beta-distribution-kit.md",
+      "title": "Decision 0026 — Unlisted assisted-beta distribution kit"
+    },
+    {
+      "file": "decisions/0027-analysis-guidance-and-editorial-affordance.md",
+      "title": "Decision 0027 — make analysis legible as preparation, not judgment"
+    },
+    {
+      "file": "decisions/0028-native-editor-workspace-and-light-edits.md",
+      "title": "Decision 0028 — make Review a desktop editing workspace"
+    },
+    {
+      "file": "decisions/0029-editor-discoverability-and-native-settings.md",
+      "title": "Decision 0029 — reveal bounded editing and honor native Settings"
+    },
+    {
+      "file": "decisions/0030-native-macos-polish.md",
+      "title": "Decision 0030 — close corroborated native-macOS leaks"
+    },
+    {
+      "file": "decisions/0031-configured-camera-filenames-through-analysis.md",
+      "title": "Decision 0031 — carry configured camera filenames through analysis"
+    },
+    {
+      "file": "decisions/0032-official-codex-plugin-collaboration.md",
+      "title": "Decision 0032 — use the official Codex plugin for Claude collaboration"
+    },
+    {
+      "file": "decisions/0033-shared-event-scope-and-output-ownership.md",
+      "title": "Decision 0033 — shared event scope and output ownership"
+    },
+    {
+      "file": "decisions/0034-core-main-consolidation.md",
+      "title": "Decision 0034 — consolidate active product work on one main baseline"
+    },
+    {
+      "file": "decisions/0035-native-workstation-visual-direction.md",
+      "title": "Decision 0035 — make Film Room read as a native media workstation"
+    },
+    {
+      "file": "decisions/0036-studio-graphite-production-adoption.md",
+      "title": "Decision 0036 — adopt Studio Graphite and selectable Review views"
+    },
+    {
+      "file": "decisions/0037-review-grid-webkit-cell-sizing.md",
+      "title": "Decision 0037 — contain Review Grid cells in the native WebKit window"
+    },
+    {
+      "file": "decisions/0038-editor-playback-keyboard-contract.md",
+      "title": "Decision 0038 — make editor playback keys own a real shuttle contract"
+    },
+    {
+      "file": "decisions/0039-bounded-temperature-preview.md",
+      "title": "Decision 0039 — bound the selected-clip temperature preview"
+    },
+    {
+      "file": "decisions/0040-desktop-review-approved-direction.md",
+      "title": "Decision 0040 — record the first approved Desktop Review direction"
+    },
+    {
+      "file": "decisions/0041-append-only-undecided-review-state.md",
+      "title": "Decision 0041 — record Undecided without deleting review history"
+    },
+    {
+      "file": "decisions/0042-product-and-desktop-review-rebaseline.md",
+      "title": "Decision 0042 — rebaseline product authority and Desktop Review"
+    },
+    {
+      "file": "decisions/0043-desktop-review-direct-board-implementation.md",
+      "title": "Decision 0043 — approve the direct Review board for implementation"
+    },
+    {
+      "file": "decisions/0044-desktop-ingest-source-preparation.md",
+      "title": "Decision 0044 — approve source-general Desktop Ingest for implementation"
+    },
+    {
+      "file": "decisions/0045-desktop-deliver-manifest-workspace.md",
+      "title": "Decision 0045 — approve manifest-first Desktop Deliver for implementation"
+    },
+    {
+      "file": "decisions/0046-desktop-handoff-approved-direction.md",
+      "title": "Decision 0046 — approve target-aware Desktop Handoff direction"
+    },
+    {
+      "file": "decisions/0047-desktop-shell-library-native-review-candidate.md",
+      "title": "Decision 0047 — approve Desktop shell and Library for a native review candidate"
+    },
+    {
+      "file": "decisions/0048-desktop-handoff-production-implementation.md",
+      "title": "Decision 0048 — authorize bounded Desktop Handoff production implementation"
+    },
+    {
+      "file": "decisions/0049-desktop-settings-help-native-utilities.md",
+      "title": "Decision 0049 — make Settings and Help native secondary utilities"
+    },
+    {
+      "file": "decisions/0050-film-room-vision-and-windows-rebaseline.md",
+      "title": "Decision 0050 — rebaseline Film Room Vision and the Windows continuation"
+    },
+    {
+      "file": "decisions/0051-yolox-tiny-safe-checkpoint-recovery.md",
+      "title": "Decision 0051 — prove safe epoch-boundary YOLOX recovery"
+    },
+    {
+      "file": "decisions/0052-yolox-tiny-lifecycle-transitions.md",
+      "title": "Decision 0052 — prove exact YOLOX lifecycle transitions"
+    },
+    {
+      "file": "decisions/0053-yolox-tiny-ema-recovery.md",
+      "title": "Decision 0053 — prove exact YOLOX EMA recovery"
+    },
+    {
+      "file": "decisions/0054-yolox-tiny-evaluator-conformance.md",
+      "title": "Decision 0054 — prove generated YOLOX evaluator conformance"
+    },
+    {
+      "file": "decisions/0055-unsigned-cross-platform-beta-test-distribution.md",
+      "title": "Decision 0055 — distribute exact unsigned cross-platform beta-test candidates"
+    },
+    {
+      "file": "decisions/0056-yolox-tiny-pretraining-freeze.md",
+      "title": "Decision 0056 — define a fail-closed YOLOX pre-training freeze"
+    },
+    {
+      "file": "decisions/0057-incremental-local-vision-feedback.md",
+      "title": "Decision 0057 — separate incremental local feedback from Vision ground truth"
+    },
+    {
+      "file": "decisions/0058-local-analysis-feedback-production-contract.md",
+      "title": "Decision 0058 — ship bounded local analysis feedback without creating ground truth"
+    },
+    {
+      "file": "decisions/0059-exact-signing-and-publication-boundary.md",
+      "title": "Decision 0059 — authorize exact macOS signing while withholding replacement publication"
+    },
+    {
+      "file": "decisions/0060-yolox-training-environment-execution.md",
+      "title": "Decision 0060 — execute the frozen YOLOX training environment on generated data"
+    },
+    {
+      "file": "decisions/0061-hosted-human-calibration-integration.md",
+      "title": "Decision 0061 — integrate hosted human calibration without restoring the divergent product line"
+    },
+    {
+      "file": "decisions/0062-event-scoped-library-cleanup.md",
+      "title": "Decision 0062 — make completed-event Library cleanup explicit and recoverable"
+    },
+    {
+      "file": "decisions/0063-current-beta-surface-and-signed-candidate-hold.md",
+      "title": "Decision 0063 — refresh the beta surface while preserving the signed-candidate hold"
+    },
+    {
+      "file": "decisions/0064-internal-alpha-distribution.md",
+      "title": "Decision 0064 — publish the current internal alpha"
+    },
+    {
+      "file": "decisions/0065-no-buyer-posture-and-agpl-publication-path.md",
+      "title": "Decision 0065 — no-buyer utility posture, and AGPL publication gated on redaction"
+    },
+    {
+      "file": "decisions/0066-naming-hold-and-buyer-evidence-route.md",
+      "title": "Decision 0066 — hold the Film Room codename and move naming to the buyer conversation"
+    },
+    {
+      "file": "decisions/0067-adopt-cutting-board.md",
+      "title": "Decision 0067 — adopt Cutting Board as the product name"
+    },
+    {
+      "file": "decisions/0068-public-alpha-distribution.md",
+      "title": "Decision 0068 — drop the invite gate; distribute the alpha publicly"
+    },
+    {
+      "file": "decisions/0069-retire-the-hash-bound-visual-evidence-bundle.md",
+      "title": "Decision 0069 — retire the hash-bound visual evidence bundle"
+    },
+    {
+      "file": "decisions/0072-pin-rust-for-macos-27-builds.md",
+      "title": "Decision 0072 — pin Rust 1.98.1 so macOS 27 builds produce apps that load"
+    }
+  ],
+  "verdict": {
+    "state": "BLOCKED",
+    "route": "actor-output",
+    "errors": [
+      "[R7-paths] actor club-director evidence source does not resolve: research/current-state/club-one-director-interest.md",
+      "[R7-paths] output scope-decision-aid (status issued) artifact does not resolve: data/reports/decision-aid.html",
+      "[R7-paths] output event-delivery-report (status issued) artifact does not resolve: data/reports",
+      "[R7-paths] account.state does not resolve: data/filmroom.db",
+      "[R7-paths] account.demand does not resolve: research/current-state/club-one-director-interest.md"
+    ],
+    "pendings": [
+      "[R4-receipts] output provenance-portal human_validation is pending — outcome success unproven",
+      "[R4-receipts] output scope-decision-aid human_validation is pending — outcome success unproven",
+      "[R4-receipts] output event-delivery-report human_validation is pending — outcome success unproven"
+    ],
+    "warns": []
+  }
+}

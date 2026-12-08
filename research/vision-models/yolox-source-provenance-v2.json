@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-07-25",
+  "evidence_kind": "exact-upstream-git-tree-to-github-revision-archive-content-verification",
+  "repository": "https://github.com/Megvii-BaseDetection/YOLOX.git",
+  "source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+  "source_git_tree_sha1": "af8a2d5d05d6989497f1eae2b4d4290eccbcc1db",
+  "commit_signature_status": "not-authenticated-by-this-proof",
+  "revision_archive_url": "https://github.com/Megvii-BaseDetection/YOLOX/archive/6ddff4824372906469a7fae2dc3206c7aa4bbaee.tar.gz",
+  "revision_archive_sha256": "103b59b2d679f2ab829e7f7bf348242c400efa925a4adb262cbf3dd375c4ec0c",
+  "upstream_archive_digest_published": false,
+  "verification": {
+    "clone_remote": "https://github.com/Megvii-BaseDetection/YOLOX.git",
+    "clone_head": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+    "clone_clean": true,
+    "git_archive_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+    "git_archive_prefix": "YOLOX-6ddff4824372906469a7fae2dc3206c7aa4bbaee/",
+    "git_archive_sha256": "30c8c50fbf730f360ab8e204daed79e5f494df0083a079142772ee9b1672bd35",
+    "git_archive_file_count": 161,
+    "git_archive_file_content_map_sha256": "3692b6e72bcd24d1f2751369919d1a7b8e140d57157c0d25085c29c8f27c1931",
+    "github_archive_file_count": 161,
+    "github_archive_file_content_map_sha256": "3692b6e72bcd24d1f2751369919d1a7b8e140d57157c0d25085c29c8f27c1931",
+    "recursive_file_diff_exit_code": 0,
+    "result": "all-paths-and-file-bytes-identical"
+  },
+  "limitations": [
+    "this proof does not authenticate an upstream commit signer or signing key",
+    "GitHub does not publish an independent digest for its generated revision archive",
+    "the recorded Apache-2.0 source license does not decide checkpoint binary rights, training-data rights, derived-weight distribution rights, or legal suitability",
+    "this proves source identity and content equivalence, not source safety, trainer executability, Core ML compatibility, or model quality"
+  ]
+}

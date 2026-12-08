@@ -1,0 +1,74 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { LiveIframe, StatusBadge, type Status } from '@blueprint/ui';
+import { portalConfig } from '@/lib/portal-config';
+
+const { surfaces, features } = portalConfig();
+
+// Surfaces are declared in blueprint.yml's portal.surfaces and resolved to a
+// generic shape here. film-room ships one: the DP-3 review queue (local-first —
+// the embed goes live when pipeline/serve.py is running on this machine).
+const VALID_STATUS: Status[] = ['ready', 'partial', 'missing', 'not-applicable', 'planned'];
+const SURFACES = surfaces.map((s: any, i: number) => ({
+  id: typeof s?.id === 'string' && s.id.length > 0 ? s.id : `surface-${i}`,
+  label: typeof s?.label === 'string' ? s.label : '',
+  src: typeof s?.src === 'string' ? s.src : '',
+  note: typeof s?.note === 'string' ? s.note : '',
+  status: (VALID_STATUS.includes(s?.status) ? s.status : 'planned') as Status,
+  description: typeof s?.description === 'string' ? s.description : '',
+}));
+---
+<Layout title="The console" description="A tour of the tool, screen by screen. What each screen does, and what was built. The live tool only runs on the operator's own computer.">
+  <header class="mb-6 max-w-3xl">
+    <p class="mb-2 font-mono text-xs uppercase tracking-wide text-success">The console</p>
+    <h1 class="mb-3 font-heading text-4xl font-semibold leading-tight tracking-tight">
+      What was built.
+    </h1>
+    <p class="text-lg leading-relaxed text-contrast-500">
+      This is the tool and the approved design it was built to match. It runs
+      only on the operator's computer, so the live screens don't load here.
+      This page instead explains what each screen does, whether it is ready,
+      and why it looks the way it does.
+    </p>
+  </header>
+
+  {features.surfaces ? (
+    <section class="grid gap-8">
+      {SURFACES.map((surface) => (
+        <article aria-labelledby={`surface-${surface.id}-heading`} class="flex flex-col gap-3">
+          <header class="flex items-end justify-between gap-3">
+            <div>
+              <h2
+                id={`surface-${surface.id}-heading`}
+                class="font-heading text-xl font-semibold tracking-tight"
+              >
+                {surface.label || surface.id}
+              </h2>
+              {surface.description && (
+                <p class="mt-1 max-w-3xl text-sm leading-relaxed text-contrast-500">{surface.description}</p>
+              )}
+              {surface.note && (
+                <p class="mt-1 max-w-3xl text-sm text-contrast-400">{surface.note}</p>
+              )}
+            </div>
+            <StatusBadge status={surface.status} />
+          </header>
+          <LiveIframe src={surface.src} title={surface.label || surface.id} height="540px" />
+        </article>
+      ))}
+    </section>
+  ) : (
+    <section class="rounded-lg border border-contrast-200 bg-contrast-100/30 p-5">
+      <p class="text-sm leading-relaxed text-contrast-500">
+        No live demo is set up here yet. Add entries under
+        <code class="font-mono text-[13px]">portal.surfaces</code> in
+        <code class="font-mono text-[13px]">blueprint.yml</code>. Give each one an
+        <code class="font-mono text-[13px]">id</code>,
+        <code class="font-mono text-[13px]">label</code>,
+        <code class="font-mono text-[13px]">src</code>, and optional
+        <code class="font-mono text-[13px]">status</code>. Then the built
+        screens show up here.
+      </p>
+    </section>
+  )}
+</Layout>

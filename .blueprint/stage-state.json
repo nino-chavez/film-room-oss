@@ -1,0 +1,41 @@
+{
+  "cursor": 6,
+  "advancedTo": "Deploy",
+  "assertions": {
+    "sensor-wired": {
+      "evidence": "browse-tool (headless, profile film-room-blueprint) drove the running review queue at 127.0.0.1:8765 on 2026-07-16: enumerated 14 ranked reel cards + 42 rally rows via browse-eval, exercised tab switch + row expand + lazy video load, captured docs/content/assets/review-queue-{reel,rally}.png as evidence",
+      "at": "2026-07-16T19:58:27.151Z"
+    },
+    "claims-verified": {
+      "evidence": "2026-07-16 mechanical fact-check per solo degrade-path: every prototype claim re-executed (DB counts, idempotency, hash-dedupe rename test, taxonomy drift negative test, trim round-trip, proxy geometry ffprobe) and every cited experiment metric re-derived from raw artifacts (exp1b_coverage.py + score.py re-runs exact; 2e ranks, Qwen flat-7, audio rho=-0.14, Gemini 21,812 tokens recomputed). Two probe bugs found and disclosed; no claim adjusted. Judgment claims carried forward in docs/content/validation-script.md §end",
+      "at": "2026-07-16T20:38:32.455Z"
+    },
+    "live-url": {
+      "evidence": "https://film-room-portal.pages.dev/ live on Cloudflare Pages 2026-07-16 (project film-room-portal, wrangler pages deploy of apps/portal/dist): / and /strategy/ return 200, strategy page verified to carry the ratified deploy decision; content scanned for private strings before publish",
+      "at": "2026-07-16T22:59:50.876Z"
+    }
+  },
+  "reviews": {
+    "pilot-profile": {
+      "reviewer": "pilot-profile-lock-reviewer",
+      "reviewerHash": "d1de14eef777b1a1e06b00568033014249371d482418d757b2f7352f10b00e3d",
+      "fingerprint": "0d610e0c7e5b1394efe66a515167b16170256a076fd8d4ba5b3bdad9a24c3453",
+      "status": "PASS",
+      "at": "2026-07-16T19:58:27.151Z"
+    }
+  },
+  "history": [
+    {
+      "stage": 0,
+      "at": "2026-07-16T19:58:27.151Z"
+    },
+    {
+      "stage": 4,
+      "at": "2026-07-16T20:38:32.455Z"
+    },
+    {
+      "stage": 6,
+      "at": "2026-07-16T22:59:50.876Z"
+    }
+  ]
+}

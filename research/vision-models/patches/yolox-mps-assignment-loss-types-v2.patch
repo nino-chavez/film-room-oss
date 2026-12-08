@@ -1,0 +1,13 @@
+--- a/yolox/utils/boxes.py
++++ b/yolox/utils/boxes.py
+@@ -99,3 +99,3 @@ def bboxes_iou(bboxes_a, bboxes_b, xyxy=True):
+         area_b = torch.prod(bboxes_b[:, 2:], 1)
+-    en = (tl < br).type(tl.type()).prod(dim=2)
++    en = (tl < br).type_as(tl).prod(dim=2)
+     area_i = torch.prod(br - tl, 2) * en  # * ((tl < br).all())
+--- a/yolox/models/losses.py
++++ b/yolox/models/losses.py
+@@ -30,2 +30,2 @@ class IOUloss(nn.Module):
+-        en = (tl < br).type(tl.type()).prod(dim=1)
++        en = (tl < br).type_as(tl).prod(dim=1)
+         area_i = torch.prod(br - tl, 1) * en

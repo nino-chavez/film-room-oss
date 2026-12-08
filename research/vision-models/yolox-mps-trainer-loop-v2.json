@@ -1,0 +1,228 @@
+{
+  "assignment_loss_receipt_sha256": "9bcc273bd4d94fd8a3993f1eca05fadbf4118946acfdef48f457f8dc488e202b",
+  "candidate": "yolox-tiny",
+  "candidate_selected": false,
+  "checkpoint_loaded": false,
+  "dataset_created": false,
+  "environment": {
+    "all_locked_distribution_versions_matched": true,
+    "dataset_dependencies_skipped_only_in_synthetic_probe": true,
+    "locked_distribution_count": 25,
+    "machine": "arm64",
+    "mps_available": true,
+    "mps_built": true,
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.11",
+    "python_bytecode_output_disabled": true,
+    "pytorch_mps_cpu_fallback_disabled_before_torch_import": true,
+    "torch": "2.7.0",
+    "torchvision": "0.22.0"
+  },
+  "evidence_kind": "synthetic-yolox-tiny-hash-pinned-single-device-trainer-loop-not-production-training-or-model-quality",
+  "executed_source_modules": {
+    "yolox": "yolox/__init__.py",
+    "yolox.core.trainer": "yolox/core/trainer.py",
+    "yolox.data": "yolox/data/__init__.py",
+    "yolox.data.data_prefetcher": "yolox/data/data_prefetcher.py",
+    "yolox.exp.yolox_base": "yolox/exp/yolox_base.py",
+    "yolox.models.losses": "yolox/models/losses.py",
+    "yolox.models.yolo_head": "yolox/models/yolo_head.py",
+    "yolox.utils.boxes": "yolox/utils/boxes.py",
+    "yolox_tiny": "exps/default/yolox_tiny.py"
+  },
+  "guards": {
+    "checkpoint_load_attempt_count": 0,
+    "exact_unpatched_source_verified_before_ports": true,
+    "materialized_regular_file_count": 70,
+    "network_attempt_count": 0,
+    "source_archive_safe_extraction_passed": true,
+    "source_cpu_assignment_fallback_attempt_count": 0,
+    "source_symlink_count": 9,
+    "trainer_output_attempt_count": 0
+  },
+  "harness_revision": "b22513f72ae1724e1668bb159f78876303e03677",
+  "human_annotation_used": false,
+  "model_quality_measured": false,
+  "ports": {
+    "assignment_loss": [
+      {
+        "original_sha256": "564fc1605b14ebe7414c42f7098adb70647e27f3d796df8dc4611795e78e3a86",
+        "patched_sha256": "4093c208d17dd771bb60a007c30bc05ec7b3eb875556f1cfae214a2ea28a5eea",
+        "replacement_count": 1,
+        "target": "yolox/utils/boxes.py",
+        "temporary_extracted_source_only": true
+      },
+      {
+        "original_sha256": "7fa685fb4653bab69d5880c3f749edeb8a4cabfe71fadf0acc5151c2eaa75702",
+        "patched_sha256": "f0379a4e6d6b637b79035cb6579834123e169ce9ecd264d1ed8e57e58d65887d",
+        "replacement_count": 1,
+        "target": "yolox/models/losses.py",
+        "temporary_extracted_source_only": true
+      }
+    ],
+    "assignment_loss_patch_sha256": "ea42d9744a62231ec760e70f0f0fabc1a2e4f75b259cf51bad870651c33d1ec5",
+    "grid": {
+      "original_sha256": "0275bcdeb1b1d5dbd3172fc4897c75cb161f707843983bf582fb087676f969c2",
+      "patch_sha256": "2d09fb7c6cd07fc532aa561ca11aed505965d673e60cd4bd5abbcb755e0f59dc",
+      "patched_sha256": "a0b13ef37fb17e802cd7ac3a1ef40b1aeb5b296a636cee1c9df69a7769c19bb6",
+      "replacement_count": 1,
+      "target": "yolox/models/yolo_head.py",
+      "temporary_extracted_source_only": true
+    },
+    "single_device_trainer": [
+      {
+        "original_sha256": "70582ffa9bd084ccd43b2f4cc12f8313a33339a2b8d4b4b80da12b2b2472c41d",
+        "patched_sha256": "ac960b0b9e84402aae6ded23b27e1cfe12123e4968e296a15030a76a1418d474",
+        "path": "yolox/core/trainer.py",
+        "temporary_extracted_source_only": true
+      },
+      {
+        "original_sha256": "397dc999e094620a9ebcc4c87554522138aea449a98c3bc8b5563843530b4f47",
+        "patched_sha256": "76b4d6768ac69a21448a6bd16ddc27d0ba2959d5e5a8fb8b0d123462a166b270",
+        "path": "yolox/data/__init__.py",
+        "temporary_extracted_source_only": true
+      },
+      {
+        "original_sha256": "37f3040017e2dace43072aa14ea3457a9d374c825a43cc02c09f6fa0ee576942",
+        "patched_sha256": "2e55c7b97c4cfce18c0746cbd6892e311cf50de9b847d96a89e6b99ccb60dc29",
+        "path": "yolox/data/data_prefetcher.py",
+        "temporary_extracted_source_only": true
+      },
+      {
+        "original_sha256": "09044d977cb729f42a4a123f6b37c46a8dfeab7e2cc6ba200cbfec4b883fe73c",
+        "patched_sha256": "9a27f56aed24e6504417b64d2f00cb4005382df333b15da79cfd211d0b46fd5e",
+        "path": "yolox/exp/yolox_base.py",
+        "temporary_extracted_source_only": true
+      },
+      {
+        "original_sha256": "a0b13ef37fb17e802cd7ac3a1ef40b1aeb5b296a636cee1c9df69a7769c19bb6",
+        "patched_sha256": "ad65749783f888f967b989f2545c48190b5eb2cc08b8e099aa210c861ff3ebf6",
+        "path": "yolox/models/yolo_head.py",
+        "temporary_extracted_source_only": true
+      }
+    ],
+    "single_device_trainer_patch_sha256": "980746e0eea405d5593fa7bb9a828f0aec3ce3ce62bdedfb3917a4f57d7a3a86"
+  },
+  "production_cutover_eligible": false,
+  "real_footage_accessed": false,
+  "real_training_run_performed": false,
+  "recorded_at": "2026-07-26",
+  "repository_base_revision": "7af71e45cba64bd48598246d3b689723e637c5b7",
+  "result": {
+    "amp_training_port": "not-attempted",
+    "checkpoint_resume_save_port": "not-attempted",
+    "cpu": {
+      "amp_enabled": false,
+      "device": "cpu",
+      "distributed": false,
+      "elapsed_seconds_observed": 0.217463,
+      "epoch_count": 1,
+      "finite_losses_and_gradients": true,
+      "gradient_l2_norm": 1549.7715935026517,
+      "gradient_parameter_count": 240,
+      "initial_learning_rate": 0.00015625,
+      "initial_parameter_sha256": "32206600758b08e80628b0f4cdccb90a975e8ded6690a6ca964ac51e107c180b",
+      "input_shape": [
+        1,
+        3,
+        416,
+        416
+      ],
+      "iteration_count": 1,
+      "losses": {
+        "cls_loss": 1.572715401649475,
+        "conf_loss": 25.48491668701172,
+        "iou_loss": 4.465432643890381,
+        "num_fg": 1.0,
+        "total_loss": 31.5230655670166
+      },
+      "nonzero_gradient_parameter_count": 220,
+      "optimizer": "torch.optim.SGD",
+      "optimizer_group_count": 3,
+      "optimizer_step_call_count": 1,
+      "optimizer_step_learning_rates": [
+        0.00015625,
+        0.00015625,
+        0.00015625
+      ],
+      "output_attempt_count": 0,
+      "output_path_created": false,
+      "parameter_update_observed": true,
+      "post_step_parameter_sha256": "999eeef82fee2f74485d61be28c8b66ece9e009bf1fb4aab5f474c6298cf4604",
+      "pre_step_parameter_sha256": "32206600758b08e80628b0f4cdccb90a975e8ded6690a6ca964ac51e107c180b",
+      "prefetcher_mode": "synchronous-device-neutral",
+      "source_cpu_assignment_fallback_attempt_count": 0,
+      "status": "supported",
+      "target_shape": [
+        1,
+        2,
+        5
+      ],
+      "trainer_entry_point": "yolox.core.Trainer.train"
+    },
+    "decoded_mps_inference_port": "not-attempted",
+    "distributed_training_port": "not-attempted",
+    "evaluation_ema_port": "not-attempted",
+    "mps": {
+      "amp_enabled": false,
+      "device": "mps",
+      "distributed": false,
+      "elapsed_seconds_observed": 2.668934,
+      "epoch_count": 1,
+      "finite_losses_and_gradients": true,
+      "gradient_l2_norm": 1549.8196448293363,
+      "gradient_parameter_count": 240,
+      "initial_learning_rate": 0.00015625,
+      "initial_parameter_sha256": "32206600758b08e80628b0f4cdccb90a975e8ded6690a6ca964ac51e107c180b",
+      "input_shape": [
+        1,
+        3,
+        416,
+        416
+      ],
+      "iteration_count": 1,
+      "losses": {
+        "cls_loss": 1.572747826576233,
+        "conf_loss": 25.484901428222656,
+        "iou_loss": 4.465407848358154,
+        "num_fg": 1.0,
+        "total_loss": 31.52305793762207
+      },
+      "nonzero_gradient_parameter_count": 220,
+      "optimizer": "torch.optim.SGD",
+      "optimizer_group_count": 3,
+      "optimizer_step_call_count": 1,
+      "optimizer_step_learning_rates": [
+        0.00015625,
+        0.00015625,
+        0.00015625
+      ],
+      "output_attempt_count": 0,
+      "output_path_created": false,
+      "parameter_update_observed": true,
+      "post_step_parameter_sha256": "6e46d0a749b2c6bfea4004ee500524871df3cd993df86879bbca169654bddec2",
+      "pre_step_parameter_sha256": "32206600758b08e80628b0f4cdccb90a975e8ded6690a6ca964ac51e107c180b",
+      "prefetcher_mode": "synchronous-device-neutral",
+      "source_cpu_assignment_fallback_attempt_count": 0,
+      "status": "supported",
+      "target_shape": [
+        1,
+        2,
+        5
+      ],
+      "trainer_entry_point": "yolox.core.Trainer.train"
+    },
+    "mps_single_device_trainer_loop_boundary": "supported",
+    "multi_iteration_epoch_stability": "not-attempted",
+    "oom_fallback_port": "not-attempted",
+    "production_trainer_port": "open",
+    "random_resize_runtime_port": "patched-not-executed",
+    "stable_cpu_oracle_fields_match_assignment_loss_receipt": true
+  },
+  "schema_version": 1,
+  "source_archive_sha256": "103b59b2d679f2ab829e7f7bf348242c400efa925a4adb262cbf3dd375c4ec0c",
+  "source_file_content_map_sha256": "3692b6e72bcd24d1f2751369919d1a7b8e140d57157c0d25085c29c8f27c1931",
+  "source_revision": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+  "synthetic_trainer_iteration_performed": true,
+  "trained_weights_retained": false
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Cutting Board",
+  "version": "0.1.0",
+  "identifier": "com.filmroom.shell",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": true,
+    "security": {
+      "csp": "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns"
+    ],
+    "resources": {
+      "../vendor/python-runtime": "vendor/python-runtime",
+      "../vendor/ffmpeg-bin": "vendor/ffmpeg-bin",
+      "../build/pipeline-release": "pipeline",
+      "../build/RELEASE-BUILD-MANIFEST.sha256": "RELEASE-BUILD-MANIFEST.sha256",
+      "../legal": "legal",
+      "../../../packages/design-tokens/css": "packages/design-tokens/css",
+      "../../../research/platform-publishing/policy-ledger.yml": "research/platform-publishing/policy-ledger.yml",
+      "../../../docs/terminology.md": "docs/terminology.md"
+    },
+    "macOS": {
+      "minimumSystemVersion": "12.0"
+    }
+  }
+}

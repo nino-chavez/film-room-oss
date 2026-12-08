@@ -1,0 +1,220 @@
+# Blueprint Configuration — stamped by template/tools/blueprint-init on 2026-07-16
+
+project:
+  name: "film-room"
+  description: "Local, independent sports-video analysis for owned volleyball content"
+  product: ""
+  audience:
+    leadership: []
+    engineering: []
+    broader: []
+
+# Pipeline shape — see Blueprint docs/variant-selection.md (methodology source)
+# Re-declared greenfield -> midstream 2026-07-21 (decisions/0007): the greenfield
+# arc completed (console P0-P6 shipped 2026-07-20, portal deployed); the
+# commercialization/portability effort is prescription-against-a-working-product.
+variant: midstream
+
+# Deliverable sophistication — see Blueprint docs/portal-and-tier-ladder.md (methodology source)
+# Variant × Tier matrix codified in that doc; do not deviate without an ADR.
+tier: 1
+
+# ──────────────────────────────────────────────────────────────────
+# Pilot profile — REQUIRED before Stage 0 → 1. `blueprint stage advance`
+# and pilot-profile-lock-reviewer BOTH block until every field below is
+# filled and walkthrough_citation resolves to a real file.
+# Reference: template/docs/methodology/pilot-profile-template.md
+# pilot_profile_policy: required is stamped on every new initiative;
+# initiatives stamped before the field existed lack it and get legacy
+# tolerance (the reviewer still audits their substance).
+# ──────────────────────────────────────────────────────────────────
+pilot_profile_policy: required
+pilot_profile:
+  slug: "solo-media-operator"
+  display_name: "Solo sports-media operator (volleyball club subcontractor)"
+  pain_point: "Owned volleyball footage sits unanalyzed because Hudl/BallerTV-class tooling is team-priced, hosted, and platform-locked — so highlight reels, content assets, and copy get made by hand or not at all."
+  monetization_side: "operator"     # operator's own production time/budget; deliverables flow to Club One + owned channels
+  walkthrough_citation: "research/current-state/operator-intent.md"
+  competitors_in_scope: ["Hudl", "BallerTV", "Balltime", "Veo", "Trace"]
+  out_of_scope_pilots:
+    - "Coach doing tactical/opponent scouting for a team"
+    - "Club selling live streams to parents (BallerTV's actual model)"
+    - "Player building recruiting profiles"
+
+# Portal type — which portal harness this initiative uses
+# initiative = Initiative Portal (Astro + @blueprint/ui, multi-audience platform front-door)
+# review     = Review Portal (static HTML + drawers, brownfield audit/redesign)
+# bespoke    = custom portal with mandatory divergence ADR in decisions/
+portal_type: initiative   # DEPRECATED, mid-migration (Blueprint decisions/05): the live
+                          # contract is actor-output.yml at the root — `npm run manifest:gate`.
+                          # Removed when migration completes upstream.
+migration: actor-output   # explicit mid-migration mode (decisions/05) — sanctions the pair
+launch_contract: launch-contract.yml
+launch_trigger: distributable-second-person
+artifact_profile:
+  kind: local-first-desktop-media-tool
+  release_level: assisted-design-partner-beta
+  distribution: direct-notarized-macos-dmg
+  first_value: install-sample-review-one-clip-generate-local-output
+  activation_asset:
+    purpose: teach-review-pause-decide-handoff-without-real-footage
+    source: videos/film-room-sample-motion
+    approval_contract: videos/film-room-sample-motion/approval-candidate.yml
+    approval_packet: docs/launch/receipts/sample/2026-07-22-pre-render-approval.md
+    source_gate: scripts/release-check.sh sample-source
+    asset_gate: scripts/release-check.sh sample
+    state: rendered-verified-and-observed-in-exact-unsigned-package
+  support_model: scheduled-assisted-beta-with-visible-human-contact
+  backup_promise: checksummed-database-config-readable-export-no-source-media
+  restore_promise: validate-before-replace-and-keep-pre-restore-rollback
+  migration_promise: pre-migration-copy-atomic-versioned-upgrade-and-reverse-restore
+  current_store_version: 1
+  compatibility_required_before: second-distributed-release
+  exit_promise: verify-external-exit-package-before-scoped-local-data-deletion
+  executable_supply_chain:
+    ffmpeg_provider: owned-pinned-source-build
+    technical_source_gate: scripts/release-check.sh license
+    bundled_evidence: apps/shell/legal/dist/ffmpeg-source
+    legal_scope: technical-evidence-not-territory-or-patent-clearance
+  rendered_data_boundary:
+    trust_model: local-files-restores-database-and-operator-text-are-untrusted
+    sink_policy: contextual-text-attribute-class-and-same-origin-url-guards
+    script_policy: exact-shipped-script-hashes-no-inline-event-handlers
+    adversarial_seed: tests/seed_visual_stress.py
+    browser_receipt: tests/visual/receipts/library-large-adversarial.json
+  launch_information:
+    compatibility: docs/launch/beta-compatibility.md
+    privacy: docs/launch/privacy-and-data.md
+    known_issues: docs/launch/known-issues-0.1.md
+    release_notes: docs/launch/release-notes-0.1.0-beta.md
+    support: docs/launch/support-policy.md
+experience_profile:
+  primary_window: 1440x900
+  minimum_window: 800x600
+  rendered_state_audit: docs/launch/visual-system-audit-plan.md
+  component_contract: docs/design-system/component-state-catalog.md
+  interaction_contract: docs/design-system/interaction-contract.md
+  comparable_workflow_audit: docs/launch/comparable-workflow-audit.md
+  long_content_and_adversarial_state: tests/seed_visual_stress.py
+  activation_encounter: tests/visual/receipts/first-run-sample.json
+  release_gate: scripts/release-check.sh visual-system
+  in_app_release_information: pipeline/release-info.html
+
+# ──────────────────────────────────────────────────────────────────
+# Portal harness config (Initiative Portal). Read by apps/portal/src/lib/portal-config.ts.
+# Tier-0 default: ZERO data sources wired. The portal builds green and shows the
+# decisions catalog + strategy excerpts; every optional substrate section hides.
+# Wire a source = set its path to a repo-relative file that exists, then rebuild.
+# A typo'd path simply keeps the section hidden — it never crashes the build.
+# ──────────────────────────────────────────────────────────────────
+portal:
+  repo_url: ""                     # local-only initiative — no remote yet (ADR-0001 local-first)
+  decisions:
+    dir: "decisions"               # folder of NNNN-slug.md decision records (ADRs)
+  # Live surfaces (Try) + integration cards (Build). The product is local-first:
+  # the queue embeds only when pipeline/serve.py is running on this machine.
+  surfaces:
+    - id: console
+      label: "The console (live)"
+      title: "film-room console — Ingest · Review · Publish · Handoff (P0–P6 shipped 2026-07-20)"
+      src: "http://127.0.0.1:8765/"
+      href: "http://127.0.0.1:8765/"
+      description: "The console moves an event through four steps: Ingest the card, Review the strongest clips, Publish approved work, then Handoff files, caption drafts, and a clip map the editor can import. Library is for lookup. Open Jobs from the activity rail when you need progress, logs, cancel, or rerun."
+      note: "The console starts at login and restarts after a crash. Each page launches its own jobs; no terminal is required. The older /classic view remains available until one complete event runs without it. See docs/event-day-runbook.md § Operating the console."
+      meta: "local only · starts at login · SQLite · 10 smoke tests"
+      status: ready
+    - id: ux-mock
+      label: "North-star mock (design record)"
+      title: "Console mock — the IA the operator pass adjudicated (2026-07-20)"
+      src: "http://127.0.0.1:8765/mock"
+      href: "http://127.0.0.1:8765/mock"
+      description: "A read-only design record for the current console. It preserves the choices made about page order, where Jobs and Segmentation QA live, grade controls, and when the older /classic view can be retired."
+      note: "This is no longer the working console. It remains available to show why the current layout was chosen."
+      meta: "localhost · read-only · design record"
+      status: ready
+  operate:
+    items:
+      - title: "Run an event end to end (no terminal)"
+        description: "Choose the card dump and name the event. The console shows progress while it prepares clips, scores them, creates thumbnails, and adds detection hints. Continue to Review, then Publish. If a step stops, the reason and recent log appear on the page. Full path: docs/event-day-runbook.md."
+        status: "Available"
+      - title: "Publish an event (supervised chain)"
+        description: "Create the graded album, archive originals to Drive, upload the gallery, make the album visible, prepare the handoff, then release local files. The console shows what each step still needs and runs transfers one at a time. Local files cannot be released until the safety check passes."
+        status: "Available"
+      - title: "Grade without leaving the app"
+        description: "Choose a reference clip and adjust exposure, warmth, saturation, and contrast. While you move a slider, the page shows a quick preview. When playback pauses, it replaces that preview with a frame rendered by the same grading process used for the final batch."
+        status: "Available"
+      - title: "Caption drafts (R6)"
+        description: "Draft Instagram, TikTok, YouTube Shorts, and X copy from facts the operator confirmed about the event, venue, teams, and selected clip. Detection guesses remain labeled as hints and never enter a draft automatically. Nothing posts automatically."
+        status: "Available"
+      - title: "Hand the editor a clip map"
+        description: "Export the reviewed event as a spreadsheet an editor imports: every clip kept, the trims set on it, and the reason it was kept. Available from Handoff in the console, or from the command line. Names of people are only ever there if the operator typed them — never guessed by the tool."
+        status: "Available"
+      - title: "Delivery report (client-facing)"
+        description: "One page for the club: what was covered, how much a person reviewed by hand, which highlights were selected, and how long shoot-to-delivery took — every number read from the event record, none typed by hand. Run it with python3 pipeline/report.py --event <e> --title \"<name the club uses>\". It shows player faces, so it is a private handoff and is never posted."
+        status: "Available"
+      - title: "Operate as a service"
+        description: "launchd agent (ops/com.nino.film-room.plist) keeps the console up at login and resurrects it on crash. Restart with launchctl kickstart -k; stop with bootout, never kill — KeepAlive wins that fight. Logs at data/serve.log."
+        status: "Available"
+      - title: "Storage discipline"
+        description: "High-frame-rate footage can use about 40 GB per hour. Work from proxies, then archive the originals. The cleanup step releases local originals only after every file is verified on Drive. Derived files can be rebuilt from pipeline/filmroom.py."
+        status: "Available"
+    planned:
+      - title: "Set up the app without a technical helper"
+        description: "A first-run screen that checks the machine can do the work — video tools present and correct, storage reachable, brand files found — and then asks for the handful of settings that differ from person to person. Today those are edited in a settings file by hand."
+      - title: "Mark what a clip is for, and who shot it"
+        description: "Two one-keystroke additions to the review pass: what the clip is for in an edit, and whose camera it came from with what permission. Both travel into the clip map and the delivery report. If they slow the review pass down, they move to the shorter pick pass instead."
+      - title: "Check caption drafts before they go out"
+        description: "Run caption drafts against a list of phrases we do not want appearing under a club's name. A flagged draft goes back to draft; nothing is rewritten automatically and nothing posts."
+      - title: "Season summary report"
+        description: "One report across a whole season instead of one event: events covered, clips reviewed, highlights delivered, and how fast. Every number comes from the event record, not typed by hand."
+      - title: "Flag work that has gone stale"
+        description: "Approved clips and captions that have sat too long resurface as a short list: keep, retire, or send back for rework, with the reason recorded. A flag and a list, never a score."
+      - title: "Team identity resolution"
+        description: "Group sightings by jersey color, then let the operator assign each group to a team. Detection can suggest a group but never names the team. The confirmed team can then improve match handoff and caption context."
+      - title: "Editing-timeline export (trigger-gated)"
+        description: "A timeline file an editor opens directly in Final Cut, Resolve, or Premiere, with markers at the peak of the play. Specified and not being built: it starts once the clip map has been used on a real event. Formats stay ones any editor can open."
+      - title: "Consent model (trigger-gated)"
+        description: "Track consent per player, default it to unknown, and keep excluded players out of Publish even if their clips passed Review. Build this only when a club reports an opt-out or someone besides the operator can publish."
+    # filename_pattern: "^(?:ADR-)?(\\d{4})-(.+)\\.md$"  # override the matcher if your ADRs are named differently
+  # Optional derived-data sources. Each is a repo-relative path to a JSON file
+  # produced by a consumer-side derive tool. null = section hidden (Tier 0).
+  sources:
+    state: null                    # capability state-derive   → enables Inspect/coverage
+    board: null                    # work-board derive         → enables Roadmap
+    epic_footprints: null          # per-epic footprint derive → enriches Roadmap epic progress
+    attestations: null             # gate attestations derive  → enables Inspect/attestations
+    proposals: null                # proposal/issue derive     → enables Inspect/dependencies
+    dep_graph: null                # dependency-graph derive   → enables the dep-graph view
+    scenarios: null                # demo scenarios json       → enables Try/scenarios
+    build_order: null              # build-order plan          → enables Roadmap build order
+  # 10-gate Epic-DoD compliance grid. Off by default; needs an epics model + a
+  # state-derive tool. enabled:false keeps @blueprint/gate-derive yielding empty.
+  gates:
+    enabled: false
+    epics_source: null             # repo-relative module/json supplying the EPICS list
+    gate_labels: []                # 10 labels for the gate columns; empty = generic
+  # board:    bucket labels, phase order, epic-tracker issue range (see portal-config.ts)
+  # excerpts: strategy-doc excerpts to surface on the home/strategy pages
+  # home / operate / inspect / surfaces / archaeology: navigation + content (Phase B)
+
+execution:
+  depth: standard
+  continuation: until-plan-complete-or-material-stop-condition
+
+research:
+  competitors: ["Hudl", "BallerTV", "Balltime", "Veo", "Trace"]
+  analogous_industries:
+    - "creator-economy clipping (podcast/stream → short-form repurposing)"
+    - "esports auto-highlights"
+    - "local-first video analytics (security NVR, e.g. Frigate)"
+  practitioner_tools:
+    - "Lightroom Classic"
+    - "Adobe Premiere"
+    - "DaVinci Resolve"
+    - "CapCut"
+    - "Serato DJ"
+    - "djay Pro"
+    - "Traktor Pro"
+  codebase_path: ""                 # no production repo yet — greenfield investigation
+  screenshots_path: ""
+methodology_version: "0.8.4"

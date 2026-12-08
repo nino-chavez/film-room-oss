@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film Room Vision Lab prototype</title>
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <span class="mark">FR</span>
+      <span>Film Room Vision Lab</span>
+      <span class="prototype">interaction prototype</span>
+    </div>
+    <div class="dataset">
+      <span class="split split-train" id="roleBadge">local</span>
+      <strong id="datasetName">owned-court-v1</strong>
+      <span id="datasetProgress">loading private manifest…</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="queue">
+      <div class="panel-title">
+        <div>
+          <span class="eyebrow">Frame queue</span>
+          <h1>Verify, don’t rubber-stamp</h1>
+        </div>
+        <button class="icon-button" aria-label="Queue options">•••</button>
+      </div>
+      <p class="explainer">Each frame stays with its event. Adjacent footage never crosses train, validation, and test splits.</p>
+
+      <div class="queue-filter" role="group" aria-label="Queue filters">
+        <button class="active" id="workFilter">Needs review <span id="workCount">—</span></button>
+        <button id="verifiedFilter">Verified <span id="verifiedCount">—</span></button>
+      </div>
+
+      <ol class="frames" id="frameQueue" aria-label="Frames awaiting human review"></ol>
+      <div class="queue-pager" aria-label="Frame queue pages">
+        <button id="previousQueuePage" aria-label="Previous queue page">←</button>
+        <span id="queuePageLabel">—</span>
+        <button id="nextQueuePage" aria-label="Next queue page">→</button>
+      </div>
+
+      <div class="split-card">
+        <span class="eyebrow">Event-separated split</span>
+        <div><span>Train</span><strong id="trainCount">432</strong></div>
+        <div><span>Validation · locked</span><strong id="validationCount">216</strong></div>
+        <div><span>Test · locked</span><strong id="testCount">216</strong></div>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="stagebar">
+        <div>
+          <span class="eyebrow" id="frameIdentity">Select a frame</span>
+          <strong>Confirm every person and the volleyball</strong>
+        </div>
+        <div class="privacy">loopback-only · source authorized · originals unchanged</div>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="frame-surface" id="frameSurface">
+          <img id="frameImage" alt="Current frame for annotation">
+          <div class="box-layer" id="boxLayer"></div>
+        </div>
+        <div class="draw-hint" id="drawHint">Drag to add a person box · press B for volleyball</div>
+      </div>
+
+      <div class="transport">
+        <button id="previousFrame" aria-label="Previous frame">←</button>
+        <button id="nextFrame" aria-label="Next frame">→</button>
+        <span id="timecode">—</span>
+        <div class="zoom" id="phaseLabel">fixed sampled frame</div>
+      </div>
+
+      <div class="instruction">
+        <strong>What counts</strong>
+        <span>Box every visible player or official as <b>person</b>. Box only the game ball as <b>volleyball</b>. Leave lights, clothing, bottles, and printed balls unboxed.</span>
+      </div>
+    </section>
+
+    <aside class="inspector">
+      <div class="panel-title">
+        <div>
+          <span class="eyebrow">Annotations</span>
+          <h2 id="annotationTitle">Human labels</h2>
+        </div>
+        <span class="unverified" id="reviewState">unreviewed</span>
+      </div>
+      <p class="explainer" id="roleExplainer">Every saved box is a human label. The production model will not train on unreviewed suggestions.</p>
+
+      <div class="tool-row" role="group" aria-label="Drawing label">
+        <button class="active" data-label="person"><kbd>P</kbd> Person</button>
+        <button data-label="volleyball"><kbd>B</kbd> Volleyball</button>
+      </div>
+
+      <ol class="labels" id="labels"></ol>
+
+      <div class="negative">
+        <input id="noBall" type="checkbox">
+        <label for="noBall"><strong>No volleyball visible</strong><small>Useful negative frame; removes ball suggestions.</small></label>
+      </div>
+
+      <div class="review-checks">
+        <label><input id="sourceAuthorized" type="checkbox" checked disabled> Source use authorized</label>
+        <label><input id="peopleChecked" type="checkbox"> I checked small/background people</label>
+        <label><input id="lookalikesChecked" type="checkbox"> I checked ball lookalikes</label>
+      </div>
+
+      <div class="approval">
+        <button id="skip">Needs adjudication</button>
+        <button id="verify" class="primary" disabled>Save annotation <kbd>↵</kbd></button>
+      </div>
+      <p class="status" id="status" role="status">Loading local dataset…</p>
+    </aside>
+  </main>
+
+  <footer>
+    <span><kbd>J</kbd>/<kbd>K</kbd> previous/next · <kbd>P</kbd> person · <kbd>B</kbd> volleyball · <kbd>Delete</kbd> remove · <kbd>Enter</kbd> verify</span>
+    <span id="writeBoundary">Local annotations only · no product database writes</span>
+  </footer>
+  <script src="prototype.js"></script>
+</body>
+</html>

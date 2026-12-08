@@ -1,0 +1,118 @@
+uploaded: C1870
+uploaded: C1893
+uploaded: C1898
+uploaded: C1911
+uploaded: C1913
+uploaded: C1918
+uploaded: C1921
+uploaded: C1927
+uploaded: C1935
+uploaded: C1943
+uploaded: C1955
+uploaded: C1964
+uploaded: C1973
+uploaded: C1979
+fold_holdout_C1870 C1870: 3
+fold_holdout_C1870 C1893: 2
+fold_holdout_C1870 C1898: 2
+fold_holdout_C1870 C1911: 3
+fold_holdout_C1870 C1913: 2
+fold_holdout_C1870 C1918: 3
+fold_holdout_C1870 C1921: 3
+fold_holdout_C1870 C1927: 9
+fold_holdout_C1870 C1935: 9
+fold_holdout_C1870 C1943: 9
+fold_holdout_C1870 C1973: 3
+fold_holdout_C1870 C1979: 9
+fold_holdout_C1964 C1893: 3
+fold_holdout_C1964 C1898: 4
+fold_holdout_C1964 C1911: 4
+fold_holdout_C1964 C1913: 4
+fold_holdout_C1964 C1918: 7
+fold_holdout_C1964 C1921: 4
+fold_holdout_C1964 C1927: 4
+fold_holdout_C1964 C1935: 7
+fold_holdout_C1964 C1943: 6
+fold_holdout_C1964 C1964: 6
+fold_holdout_C1964 C1973: 4
+fold_holdout_C1964 C1979: 6
+fold_holdout_C1955 C1893: 3
+fold_holdout_C1955 C1898: 4
+fold_holdout_C1955 C1911: 7
+fold_holdout_C1955 C1913: 3
+fold_holdout_C1955 C1918: 4
+fold_holdout_C1955 C1921: 4
+fold_holdout_C1955 C1927: 6
+fold_holdout_C1955 C1935: 4
+fold_holdout_C1955 C1943: 4
+fold_holdout_C1955 C1955: 4
+fold_holdout_C1955 C1973: 4
+fold_holdout_C1955 C1979: 7
+{
+  "C1870": {
+    "rank_of_12": 5,
+    "held_out_score": 3,
+    "top4": [
+      [
+        "C1927",
+        9
+      ],
+      [
+        "C1935",
+        9
+      ],
+      [
+        "C1943",
+        9
+      ],
+      [
+        "C1979",
+        9
+      ]
+    ]
+  },
+  "C1964": {
+    "rank_of_12": 4,
+    "held_out_score": 6,
+    "top4": [
+      [
+        "C1918",
+        7
+      ],
+      [
+        "C1935",
+        7
+      ],
+      [
+        "C1943",
+        6
+      ],
+      [
+        "C1964",
+        6
+      ]
+    ]
+  },
+  "C1955": {
+    "rank_of_12": 9,
+    "held_out_score": 4,
+    "top4": [
+      [
+        "C1911",
+        7
+      ],
+      [
+        "C1979",
+        7
+      ],
+      [
+        "C1927",
+        6
+      ],
+      [
+        "C1898",
+        4
+      ]
+    ]
+  }
+}

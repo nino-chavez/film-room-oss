@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Hardened-runtime entitlements for the shell and the vendored CPython.
+     Exactly two, both forced by the embedded Python stack (ADR-0003 shape b):
+     - allow-unsigned-executable-memory: ctypes/cffi trampolines in the
+       torch/numpy wheels allocate executable pages.
+     - disable-library-validation: python3 dlopens wheel-built .so/.dylib
+       files; PyPI publishers sign with their own (or no) team, and library
+       validation would reject every one of them.
+     No JIT, no dyld-environment, no get-task-allow — add nothing here
+     without a named loader that fails without it. -->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+</dict>
+</plist>

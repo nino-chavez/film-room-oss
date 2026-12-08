@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "evidence_boundary": "test-root-only native window dimensions; not a visual, zoom, assistive-technology, or human-comprehension receipt",
+  "declared_minimum_logical": [800.0, 600.0],
+  "observed_physical": [3600, 2128],
+  "observed_logical": [1800.000, 1064.000],
+  "scale_factor": 2.000
+}

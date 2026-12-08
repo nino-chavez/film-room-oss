@@ -1,0 +1,3 @@
+# Preserve the exact hash-pinned upstream probe patch as evidence. Its added
+# blank lines include source-preserving spaces that must not be normalized.
+research/vision-models/patches/yolox-synthetic-coco-trainer-observers-v2.patch -whitespace

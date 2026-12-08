@@ -1,0 +1,180 @@
+# Platform-policy freshness ledger (F16)
+#
+# One entry per operative claim the product leans on — publishing policy,
+# platform gates, and the competitor watch ADR-0008 trigger 6 arms. The console's
+# Deliver surface reads this file and flags any claim past its re-check window.
+#
+# NOTHING HERE AUTO-UPDATES. Re-checking is a human act: fetch the source again,
+# and if it still says what this file says it says, change `fetched:` to today.
+# If it changed, change the claim too — and say so in whatever decision leans on
+# it. A stale date is the honest state; a fresh date on an unfetched source is a
+# lie the rest of the system will believe.
+#
+# Evidence this is needed: the 2026-07-21 refresh found a claim ~2 years old
+# being carried as current (Trial Reels, entry `instagram-trial-reels`).
+#
+# Fields:
+#   id              stable slug — what the console shows, what a decision cites
+#   claim           what we believe, in one sentence
+#   bears_on        what breaks or changes if the claim stops being true
+#   source          the URL a human re-fetches (not a search result — the page)
+#   source_type     primary (the vendor's own newsroom/docs)
+#                 | secondary (press coverage of a vendor statement)
+#                 | unverified (no sourced confirmation found — see `claim`)
+#   fetched         the date a human last read that URL
+#   recheck_months  how long the claim is trusted before it wants another look
+#   recheck_for     what to look for on the re-fetch
+#
+# Re-check windows: vendor developer docs and press-sourced guidance get 6
+# months (they move and they move quietly); vendor newsroom posts about shipped
+# features get 12; the competitor watch gets 3, because trigger 6 reopens the
+# whole north-star and a quarter-late notice is most of a season.
+
+version: 1
+
+entries:
+  - id: instagram-hashtag-guidance
+    claim: >-
+      Instagram's head of product is on record that a few specific hashtags
+      outperform long generic lists; press reports a five-tag cap rolling out.
+      No primary Meta post confirms a hard limit — only Mosseri's in-app remarks
+      as relayed by the press.
+    bears_on: caption drafts suggest at most five hashtags per platform
+    source: https://www.digitaltrends.com/social-media/instagram-now-limits-you-to-five-hashtags-per-post/
+    source_type: secondary
+    fetched: 2026-07-21
+    recheck_months: 6
+    recheck_for: a primary Meta/Instagram post confirming or contradicting a hard cap
+
+  - id: instagram-trial-reels
+    claim: >-
+      Trial Reels shows a reel to non-followers first, returns performance data
+      in about a day, and lets the creator push it to followers with one tap —
+      a two-stage publish that lives entirely inside Instagram.
+    bears_on: nothing to integrate; film-room stops before any posting step (ADR-0005)
+    source: https://about.fb.com/news/2024/12/trial-reels-try-content-non-followers-first-see-what-perfoms-best/
+    source_type: primary
+    fetched: 2026-07-21
+    recheck_months: 12
+    recheck_for: whether Trial Reels grows a draft/API surface a local tool could feed
+
+  - id: meta-original-content-ranking
+    claim: >-
+      Meta reports 75% of Instagram recommendations now come from original posts
+      and frames 2026 around rewarding original content in distribution.
+    bears_on: editorial judgment — favor original game footage over recuts; not a rule to enforce
+    source: https://about.fb.com/news/2026/01/2026-ai-drives-performance/amp/
+    source_type: primary
+    fetched: 2026-07-21
+    recheck_months: 12
+    recheck_for: whether the ranking signal hardens into a stated publishing rule
+
+  - id: tiktok-hashtag-cap
+    claim: >-
+      Secondary posts claim TikTok warns users of a five-hashtag cap. TikTok's
+      own newsroom carried no such post when checked. TREAT AS UNCONFIRMED — the
+      five-tag default for TikTok drafts is a precaution borrowed from
+      Instagram's confirmed guidance, not a TikTok policy we can cite.
+    bears_on: the same five-hashtag draft default, and how we describe why
+    source: https://newsroom.tiktok.com/en-us
+    source_type: unverified
+    fetched: 2026-07-21
+    recheck_months: 6
+    recheck_for: any first-party TikTok statement about hashtag limits
+
+  - id: youtube-ai-disclosure
+    claim: >-
+      YouTube requires disclosure of realistic altered or synthetic content and
+      is running spam reduction against AI-generated filler. No hashtag or
+      posting cap is stated.
+    bears_on: >-
+      if the pipeline ever produces synthetic or AI-altered video, publish
+      metadata needs a disclosure flag. Grading and stabilization are not
+      synthetic in the platform's sense, so nothing is owed today.
+    source: https://blog.youtube/inside-youtube/the-future-of-youtube-2026/
+    source_type: primary
+    fetched: 2026-07-21
+    recheck_months: 12
+    recheck_for: whether the disclosure requirement widens to cover edited sports footage
+
+  - id: meta-reels-api-gate
+    claim: >-
+      Instagram and Facebook Page Reels are reachable by API but gated on a
+      permissions question Meta's own docs do not answer: whether content
+      publishing succeeds under auto-approved Standard Access for a CLIENT's
+      account. Three vendor pages were fetched; all three are silent.
+    bears_on: ADR-0005 row 1 — the half-day test that would settle auto-posting to Meta
+    source: https://developers.facebook.com/docs/graph-api/overview/access-levels
+    source_type: primary
+    fetched: 2026-07-20
+    recheck_months: 6
+    recheck_for: an access-levels or content-publishing doc that answers the client-account case
+
+  - id: youtube-shorts-audit
+    claim: >-
+      Videos uploaded through an unverified API service are locked as private,
+      the lock cannot be appealed, and the only remedy is re-uploading through a
+      verified channel or applying for an API audit. No audit timeline is
+      published. (api-feasibility.md recorded this on 2026-07-20 without an
+      inline URL; the source below was fetched to ground it on 2026-07-21.)
+    bears_on: ADR-0005 row 2 — Shorts stays "not yet" until the audit question is answered
+    source: https://support.google.com/youtube/answer/7300965
+    source_type: primary
+    fetched: 2026-07-21
+    recheck_months: 6
+    recheck_for: a published audit SLA, or a change to the private-until-audited default
+
+  - id: tiktok-public-blocked
+    claim: >-
+      TikTok caps unaudited clients at SELF_ONLY privacy, and the audit requires
+      a client "intended for a wide audience, not limited to internal
+      groups/private use" — which a single-club tool is not, by TikTok's own
+      definition. Public auto-posting is unavailable, not merely slow.
+    bears_on: ADR-0005 row 3 — the one destination recorded as permanently blocked
+    source: https://developers.tiktok.com/doc/content-sharing-guidelines
+    source_type: primary
+    fetched: 2026-07-20
+    recheck_months: 6
+    recheck_for: whether the wide-audience clause softens for single-client tools
+
+  - id: tiktok-draft-to-inbox
+    claim: >-
+      video.upload puts a video in the creator's TikTok inbox as a draft with no
+      audit, capped at five pending shares per 24 hours; a human finishes the
+      post in-app.
+    bears_on: >-
+      ADR-0005 row 4 and ADR-0008 trigger 5 — the only sanctioned amendment
+      path, and only if the club asks and the minors-consent question is answered
+    source: https://developers.tiktok.com/doc/content-sharing-guidelines
+    source_type: primary
+    fetched: 2026-07-20
+    recheck_months: 6
+    recheck_for: changes to the pending-share cap or the no-audit status of video.upload
+
+  - id: watch-wideframe
+    claim: >-
+      Wideframe ships a local-first Mac assistant editor at $100/month that
+      indexes footage and assembles Premiere projects — and is NOT sport-specific.
+    bears_on: >-
+      ADR-0008 trigger 6 — if Wideframe ships sport detection, film-room's
+      differentiation collapses to rights plus queue-worth and the north-star
+      gets re-run immediately.
+    source: https://try.wideframe.com/
+    source_type: primary
+    fetched: 2026-07-16
+    recheck_months: 3
+    recheck_for: any sport-aware detection, rally segmentation, or volleyball language
+
+  - id: watch-hylytr
+    claim: >-
+      Hylytr takes any camera's MP4 and returns reels with captions and hashtags,
+      cloud-only and athlete-oriented — the closest commercial overlap with the
+      job film-room does.
+    bears_on: >-
+      ADR-0008 trigger 6's other half — a move toward the solo-creator or
+      per-client white-label lane is the signal worth a re-run.
+    source: https://hylytr.com/
+    source_type: primary
+    fetched: 2026-07-21
+    recheck_months: 3
+    recheck_for: white-label, per-client, or local-processing positioning

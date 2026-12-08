@@ -1,0 +1,85 @@
+# Golden interchange baseline — diff rules (I-1 doc half, W1; test half W2).
+# ADR-0009 §6: a full-event clip-map export snapshot lives beside this file
+# once the test half lands; no exporter change ships without the baseline
+# passing. This file is the contract-vs-informational classification the
+# checker will consume — written while the v1.1 column semantics were fresh
+# (v1.2 added the F17 capture fields to the edit plan; CSV columns unchanged),
+# so the test half is a harness build, not an archaeology dig.
+#
+# Semantics (mirrors the render baseline's split):
+#   contract:      byte-exact against the baseline; any diff FAILS the gate.
+#   informational: diffs are reported, never fail — these change when a human
+#                  edits words (caption text, rationales, credits) and a
+#                  deliberate baseline refresh is the response, not a failure.
+# The export is deterministic from the DB (no timestamps, no machine deps),
+# so against the frozen fixture EVERYTHING should be byte-identical; the
+# split exists for baseline refreshes after real operator edits.
+
+contract_version: "1.2"
+
+csv:
+  # Structural facts + enum-typed columns (consumer-gated vocabularies:
+  # play_type PLAY_OPTIONS, rights_status RIGHTS_OPTIONS via
+  # RIGHTS_STATUS_EXPORT, copy_status COPY_OPTIONS, asset_cue = taxonomy
+  # EDITORIAL_ROLES). Timecodes are m:ss.ss (parseTimecode contract).
+  contract:
+    - clip_id
+    - file
+    - event
+    - event_date
+    - team_a                # identity: operator-resolved names only (ADR-0002)
+    - team_b
+    - players               # identity: operator-typed only — blank until typed
+    - participant_handles   # same invariant; a non-blank value here without
+                            # operator entry is a contract VIOLATION, not drift
+    - play_type
+    - clip_in
+    - moment_time
+    - clip_out
+    - rights_status
+    - copy_status
+    - asset_cue
+    # Desk-side human facts film-room deliberately never fills — contract
+    # that they stay blank; an accidental fill is an exporter regression:
+    - court
+    - round
+    - score
+    - outcome
+    - footage_tone
+    - ball_visibility
+  informational:
+    - caption_action        # operator prose (approved words)
+    - footage_credit        # config-sourced text
+    - editor_credit
+    - notes                 # decision — rationale · tags · rights prose
+
+edit_plan:
+  contract:
+    - contract_version
+    - kind
+    - event
+    - counts
+    - clips[].clip_id
+    - clips[].file
+    - clips[].decision
+    - clips[].clip_in_s
+    - clips[].clip_out_s
+    - clips[].apex_s
+    - clips[].tags          # mined/confirmed vocabulary, deterministic
+    - clips[].teams         # operator-resolved
+    - clips[].role
+    - clips[].rights_status # substrate vocabulary verbatim (NOT the CSV's
+                            # mapped clearance enum — that difference is the
+                            # RIGHTS_STATUS_EXPORT contract itself)
+    - clips[].copy_status
+  informational:
+    - clips[].rationale
+    - clips[].caption_draft
+    - clips[].footage_credit
+    # F17 capture provenance, read from the camera's own sidecar. Informational
+    # because it is descriptive rather than instructive — an editor reads it,
+    # nothing downstream gates on it — and because it legitimately changes when
+    # an event is backfilled from a card dump that was not available before.
+    - clips[].captured_at
+    - clips[].camera_body
+    - clips[].lens

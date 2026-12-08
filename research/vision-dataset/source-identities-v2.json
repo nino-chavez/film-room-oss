@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "dataset_id": "film-room-owned-court-pilot-v2",
+  "registry_kind": "redacted-private-source-bindings-v2",
+  "identities": [
+    {
+      "event_alias": "event-train-01",
+      "split": "train",
+      "normalized_local_event_name": "event-03",
+      "receipt_sha256": "47fe885e956cf9fe1a2a47cad144a72c6cf16ee06e32fbdfbfb922d5e11bd121",
+      "portable_content_map_sha256": "5600592726bc6785ae981ed61dcb5075600a792a49660d6b8315fee6f8e65631",
+      "status": "bound-private-receipt"
+    },
+    {
+      "event_alias": "event-train-02",
+      "split": "train",
+      "normalized_local_event_name": "event-05",
+      "receipt_sha256": "cc8d09dc5adae6106c4e9edf70148bb73e4395adb1539cd63a7d6aa60c676e08",
+      "portable_content_map_sha256": "e6fa43484e2c9d6cd90ff114322edea08333aa621bd3201826982b6a85417d01",
+      "status": "bound-private-receipt"
+    },
+    {
+      "event_alias": "event-train-03",
+      "split": "train",
+      "normalized_local_event_name": "event-04",
+      "receipt_sha256": "f0b7b2505432ea04bbc42cc18f6cf364c5af30dad818ac1389934253d0990916",
+      "portable_content_map_sha256": "73f4f92cd41097a1d473a7dc3651647889adfec7df98016280257726bc291fa7",
+      "status": "bound-private-receipt"
+    },
+    {
+      "event_alias": "event-validation-01",
+      "split": "validation",
+      "normalized_local_event_name": "mens-grass-tournament",
+      "receipt_sha256": "457ab1aa48657fec9347e369ba787d2294c959a7d9200d2952ab1d823485668c",
+      "portable_content_map_sha256": "5f679189b65ddd1db6540b4d6124f9ce4ee62a044cdb1eefb4649d9b78889828",
+      "status": "bound-private-receipt"
+    },
+    {
+      "event_alias": "event-test-01",
+      "split": "test",
+      "normalized_local_event_name": "jpo",
+      "receipt_sha256": "a318f98c27b1dc75ec46795ea596aee18012df9e69b7e414a2b61dc938c1250a",
+      "portable_content_map_sha256": "6addf8b826a8897035b66cfbefe31023847a0f9111c41f30967d36532b01d208",
+      "status": "bound-private-receipt"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@film-room/vision-review-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/core.mjs && node --check src/pages.mjs && node --check src/worker.mjs && node --check scripts/prepare-campaign.mjs && node --check scripts/create-reviewer-seats.mjs && node --check scripts/create-next-reviewer-seat.mjs && node --check scripts/recover-campaign-invites.mjs && node --check scripts/export-campaign-results.mjs && node --check scripts/verify-remote-campaign.mjs && node --check scripts/probe-local-campaign.mjs && node --check scripts/probe-browser.mjs",
+    "create:next-reviewer": "node scripts/create-next-reviewer-seat.mjs",
+    "recover:invites": "node scripts/recover-campaign-invites.mjs",
+    "export:results": "node scripts/export-campaign-results.mjs",
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.114.0"
+  },
+  "license": "AGPL-3.0-only"
+}

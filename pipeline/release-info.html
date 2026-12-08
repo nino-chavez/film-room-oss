@@ -1,0 +1,107 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{APP_NAME}} — compatibility, privacy, and beta limits</title>
+<link rel="stylesheet" href="/ui.css">
+<style>
+  :root { color-scheme:dark; --panel:var(--surface); --warn:var(--story); }
+  body { min-width:0; padding:0; }
+  .release-window-header {
+    position:sticky; z-index:10; top:0; display:flex; min-height:58px;
+    align-items:center; justify-content:space-between; gap:18px; padding:10px 16px;
+    border-bottom:1px solid var(--line); background:var(--surface);
+  }
+  .release-window-title h1 { margin:0; font-size:var(--fs-title); font-weight:650; }
+  .release-window-title p { margin:2px 0 0; color:var(--dim); font-size:var(--fs-micro); }
+  #release-back { min-height:32px; padding:6px 12px; border:1px solid var(--line);
+    border-radius:var(--r-sm); background:var(--raised); color:var(--text); cursor:pointer; }
+  .doc-lead { border-color:var(--warn); }
+  .doc-page { margin-top:28px; }
+  .doc-page .back { display:none; }
+</style>
+<header class="release-window-header">
+  <div class="release-window-title">
+    <h1>Compatibility and privacy</h1>
+    <p>{{APP_NAME}} Help · product and local-data boundaries</p>
+  </div>
+  <button type="button" id="release-back">Operator Guide</button>
+</header>
+<main class="doc-page">
+  <h1>Compatibility, privacy, and beta limits</h1>
+  <p class="doc-lead"><strong>{{APP_NAME}} 0.1 is an assisted beta for one local operator on an
+    Apple-silicon Mac running macOS 12 or later.</strong> MP4 camera clips are the first
+    supported input. The exact build's known-issues sheet and support contact arrive with the
+    private beta invitation.</p>
+
+  <h2>What runs where</h2>
+  <p>Preparation, Review, and rendering run on this Mac. {{APP_NAME}}'s working service listens only on
+    loopback. There is no account, hosted footage library, analytics SDK, crash upload, automatic
+    updater, automatic upload, or automatic social posting in 0.1.</p>
+  <p>If you choose a cloud-synced, NAS, or other mounted folder, that provider may move files
+    under its own settings. {{APP_NAME}} does not manage that transfer.</p>
+
+  <h2>Preparation boundary</h2>
+  <p>Preparation creates review copies and posters and keeps clips in the order they were
+    shot. It does not score, rank, or tag clips, identify athletes, know who won a play, or
+    make Keep, Highlight, or Reject decisions. The moment a highlight reel uses is the one the
+    operator marks; the operator's saved decisions control Deliver and Handoff.</p>
+
+  <h2>Local data</h2>
+  <div class="doc-card">
+    <p><strong>{{APP_NAME}} app data:</strong> the SQLite library, decisions, rationales, captions,
+      settings, proxies, thumbnails, analysis records from earlier builds, renders, logs,
+      recovery backups, and startup
+      diagnostic.</p>
+    <p><strong>Your folders:</strong> source/archive footage, referenced brand PNGs, generated
+      finished work, and exit packages stay at paths you chose.</p>
+    <p>A readable export and restorable backup can contain local paths, rationales, captions, and
+      event details. Inspect them before sharing; {{APP_NAME}} never sends them itself.</p>
+  </div>
+
+  <h2>0.1 limits</h2>
+  <ul>
+    <li>Apple silicon only; Intel, Windows, Linux, iPhone, and iPad are unsupported.</li>
+    <li>One local user and one preparation job at a time; no shared or hosted library.</li>
+    <li>MP4 is the first supported container. Other codecs/containers remain unproven.</li>
+    <li>No live capture, public/gallery publishing, source deletion during Review/Deliver, or
+      automatic updates.</li>
+    <li>Backup preserves state and configuration, not source footage, brand PNGs, or rebuildable
+      media. Use your normal media backup practice for those files.</li>
+  </ul>
+
+  <h2>Support and diagnostics</h2>
+  <p>Open Activity for job state/logs and Settings for the Machine check. A startup failure writes
+    <code>~/Library/Application Support/com.filmroom.shell/startup-error.txt</code>. Logs and
+    diagnostics can include local paths, so inspect them before sharing. Do not send source
+    footage unless you explicitly choose to and receive a stated retention/deletion plan.</p>
+
+  <h2>Licence</h2>
+  <p>{{APP_NAME}} is free software under the GNU Affero General Public License, version 3.
+    You may use, study, modify, and share it. If you distribute a modified version, or run one
+    as a network service, you must offer its complete source under the same licence.
+    The complete source for this exact build is published, and the page you downloaded
+    {{APP_NAME}} from links to it. The licence text ships with the application at
+    <code>{{APP_NAME}}.app/Contents/Resources/legal/LICENSE</code>.</p>
+
+  <h2>Third-party software</h2>
+  <p>{{APP_NAME}} runs on a bundled CPython 3.12 with Pillow and PyYAML. It no longer includes
+    Ultralytics, the <code>yolo11n</code> weights, or PyTorch. Builds made before that change did
+    include Ultralytics 8.4.102, which is AGPL-3.0 and is why {{APP_NAME}} was released under
+    AGPL-3.0; that obligation continues for every build already distributed.</p>
+  <p>{{APP_NAME}} invokes separate FFmpeg 8.0.1 command-line executables built with GPL components,
+    including x264 and vid.stab. The exact compressed source inputs, license texts, build recipe,
+    hash manifest, and unsigned-binary receipt are included inside the installed application at
+    <code>{{APP_NAME}}.app/Contents/Resources/legal/dist/ffmpeg-source</code>. {{APP_NAME}} does not
+    rename or hide the executables.</p>
+  <p>A component-by-component list with versions and licences is in <code>NOTICE.md</code> in
+    the published source.</p>
+</main>
+<script>
+document.getElementById('release-back').addEventListener('click', () => {
+  if (document.referrer && new URL(document.referrer).origin === location.origin) {
+    history.back();
+  } else {
+    location.assign('/help?mode=window&topic=compatibility');
+  }
+});
+</script>

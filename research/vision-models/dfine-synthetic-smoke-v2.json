@@ -1,0 +1,102 @@
+{
+  "candidate": "d-fine-n",
+  "candidate_selected": false,
+  "checkpoint_loaded": false,
+  "configuration": {
+    "backbone_pretrained": false,
+    "checkpoint": null,
+    "class_order": [
+      "person",
+      "volleyball"
+    ],
+    "input_shape": [
+      1,
+      3,
+      64,
+      64
+    ],
+    "num_classes": 2,
+    "query_count_reduced_for_mechanism_smoke": 10,
+    "random_initialization": true,
+    "seed": 1103,
+    "trainer_invoked": false,
+    "training_performed": false
+  },
+  "coreml_conversion_performed": false,
+  "dataset_created": false,
+  "environment": {
+    "all_locked_distribution_versions_matched": true,
+    "device_used": "cpu",
+    "locked_distribution_count": 49,
+    "machine": "arm64",
+    "mps_reported_available_but_not_used": false,
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.11",
+    "target_machine_enforced": "arm64",
+    "target_system_enforced": "Darwin",
+    "torch": "2.7.1",
+    "torchvision": "0.22.1"
+  },
+  "environment_input_sha256": "e082d0e9b8b1409496c870807814a7e7f943c24ca9809deff973b74de4d875bf",
+  "environment_lock_sha256": "162a7fa711090e749c5ed303da8c58024b1fb902afa191e4f3ac4402a0e0c1db",
+  "evidence_kind": "synthetic-random-init-d-fine-n-cpu-forward-compatibility-not-model-quality",
+  "guards": {
+    "audited_source_hashes_passed": true,
+    "checkpoint_load_attempt_count": 0,
+    "full_source_tree_hash_passed": true,
+    "guarded_checkpoint_loaders": [
+      "pickle.load",
+      "pickle.loads",
+      "safetensors.safe_open",
+      "safetensors.torch.load",
+      "safetensors.torch.load_file",
+      "torch.jit.load",
+      "torch.load",
+      "torch.serialization.load"
+    ],
+    "network_attempt_count": 0,
+    "offline_environment_flags_set": true,
+    "source_archive_safe_extraction_passed": true
+  },
+  "harness_revision": "661e380f602607b9f5c08133db10ab7f28d5af5a",
+  "model_quality_measured": false,
+  "product_revision": "c264a83ca6c3516d55c1711e5ef0cd175f9c4919",
+  "production_cutover_eligible": false,
+  "real_footage_accessed": false,
+  "recorded_at": "2026-07-25",
+  "result": {
+    "elapsed_seconds_observed": 10.654275,
+    "finite_output": true,
+    "model_parameter_count": 3732077,
+    "postprocessed_boxes_shape": [
+      10,
+      4
+    ],
+    "postprocessed_labels_shape": [
+      10
+    ],
+    "postprocessed_scores_shape": [
+      10
+    ],
+    "pred_boxes_sha256": "73834806d706b54edf36c9ace7f1c55c8af8e23b3add6956be6c3c7d112992f6",
+    "pred_boxes_shape": [
+      1,
+      10,
+      4
+    ],
+    "pred_logits_sha256": "62be388bcfc6f32e3dbe388f4098ec897ede567ee95e4c860c04ccf62447403c",
+    "pred_logits_shape": [
+      1,
+      10,
+      2
+    ]
+  },
+  "schema_version": 1,
+  "source_archive_sha256": "4b34b579e0318fa92e36195af57058f823017d08695862db758365b965697d61",
+  "source_file_content_map_sha256": "9a5bd279fb6afedddbb1f5935f0b8835cac67a538bed3ea650182c93efaf93eb",
+  "source_file_count": 150,
+  "source_git_tree_sha1": "bbe955d3b73f7d8e4e0875571c0040788bd0a869",
+  "source_provenance_sha256": "8277403654c47b5feae042846ac2e33613b4c7f0fc70f9ec0d5de10fa2489fa2",
+  "source_revision": "7fe2f8889f0b7b817f20c315b40fc15a4fb64ae6",
+  "trainer_manifest_sha256": "7316f5174cdc2c30fc6f1e9545d0556d01770c65a695db5c25475ef50f92ab86"
+}

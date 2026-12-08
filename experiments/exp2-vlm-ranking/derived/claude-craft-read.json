@@ -1,0 +1,145 @@
+{
+  "_meta": {
+    "experiment": "Exp 2c — photographic-craft re-rank",
+    "date": "2026-07-16",
+    "reader": "Claude (Opus 4.8), frame-read only, no audio/video",
+    "objective": "Score each clip as a sports photographer choosing reel-openers, judging photographic craft of the peak moment, NOT gameplay drama.",
+    "rubric": {
+      "subject_proximity": "1-5, how large/close the key player is at the peak moment",
+      "isolation": "1-5, subject separation from background (shallow DOF, clean sky/single-color backdrop vs multi-court clutter)",
+      "frozen_action": "1-5, is there a frame with the ball visible and action at apex (serve toss, contact point, mid-air)",
+      "background": "1-5, visual cleanliness of the setting in the best frames",
+      "craft_score": "1-10, overall 'open a reel with this?'; gameplay drama contributes nothing",
+      "craft_peak_frame": "integer 1-12, the money frame (apex-action frame where one exists, not a static pre-serve hold)"
+    },
+    "known_confound": "subject_proximity is confounded with pre-serve staging: the server stands closest to camera precisely when doing the least interesting thing (holding the ball). This inflates the static server-portrait clips (C1943/C1927/C1973/C1979), which is exactly the frame-type the operator rejected. Down-weight raw proximity when tuning.",
+    "consumer_note": "Object is keyed by clip name; skip keys starting with '_' when iterating (e.g. {k:v for k,v in d.items() if not k.startswith('_')}).",
+    "scored_blind_to": "excitement scores from claude-frame-read.json were deliberately not referenced while scoring craft"
+  },
+  "C1870": {
+    "subject_proximity": 2,
+    "isolation": 2,
+    "frozen_action": 3,
+    "background": 2,
+    "craft_score": 3,
+    "craft_peak_frame": 4,
+    "craft_note": "Wide establishing shot throughout; small subjects, cluttered multi-court/tent/house background. 120fps freezes the ball crisply but nothing is tight or isolated."
+  },
+  "C1893": {
+    "subject_proximity": 3,
+    "isolation": 3,
+    "frozen_action": 4,
+    "background": 3,
+    "craft_score": 5,
+    "craft_peak_frame": 7,
+    "craft_note": "A clean jump-attack-and-block at the net (frame 7) against soft trees, but houses/tents/seated spectators clutter most other frames."
+  },
+  "C1898": {
+    "subject_proximity": 4,
+    "isolation": 4,
+    "frozen_action": 4,
+    "background": 3,
+    "craft_score": 6,
+    "craft_peak_frame": 4,
+    "craft_note": "Frame 4 is a tight jump-set against clean sky with the ball at apex, but the surrounding frames are heavy with tents, cars and spectators."
+  },
+  "C1911": {
+    "subject_proximity": 3,
+    "isolation": 3,
+    "frozen_action": 3,
+    "background": 3,
+    "craft_score": 4,
+    "craft_peak_frame": 8,
+    "craft_note": "Medium-distance net action; backgrounds carry apartment buildings and adjacent courts, limiting isolation."
+  },
+  "C1913": {
+    "subject_proximity": 4,
+    "isolation": 2,
+    "frozen_action": 3,
+    "background": 2,
+    "craft_score": 4,
+    "craft_peak_frame": 9,
+    "craft_note": "A close diving dig (frame 9) is the one strong frame, but large tan houses and red/blue tents sit directly behind the court and wreck isolation."
+  },
+  "C1918": {
+    "subject_proximity": 4,
+    "isolation": 4,
+    "frozen_action": 5,
+    "background": 3,
+    "craft_score": 6,
+    "craft_peak_frame": 7,
+    "craft_note": "Excellent frozen apex frames (elevated spiker in frame 7, mid-fall diver in frame 4) against soft trees, dragged down by tent/car clutter in the first row."
+  },
+  "C1921": {
+    "subject_proximity": 3,
+    "isolation": 4,
+    "frozen_action": 4,
+    "background": 4,
+    "craft_score": 6,
+    "craft_peak_frame": 4,
+    "craft_note": "Clean lush-green tree backdrop across most frames with a frozen jump serve at apex (frame 4); subject proximity only medium."
+  },
+  "C1927": {
+    "subject_proximity": 5,
+    "isolation": 4,
+    "frozen_action": 4,
+    "background": 4,
+    "craft_score": 7,
+    "craft_peak_frame": 10,
+    "craft_note": "Tack-sharp tight server portrait with bokeh (frames 1-4) plus a frozen spike-and-block at the net (frame 10, the declared money frame over the static hold). High proximity is partly the pre-serve-staging confound."
+  },
+  "C1935": {
+    "subject_proximity": 3,
+    "isolation": 4,
+    "frozen_action": 4,
+    "background": 3,
+    "craft_score": 5,
+    "craft_peak_frame": 3,
+    "craft_note": "Two frozen diving digs against fairly clean trees/gazebo, but the divers are low and medium-sized in frame and some spectators sit in the backdrop."
+  },
+  "C1943": {
+    "subject_proximity": 5,
+    "isolation": 4,
+    "frozen_action": 5,
+    "background": 5,
+    "craft_score": 8,
+    "craft_peak_frame": 3,
+    "craft_note": "Textbook reel frame: tight sharp server mid-jump with the ball at apex above his hands (frame 3) against the cleanest green tree-wall of the set. Note the proximity here is a real serve apex, not a static hold."
+  },
+  "C1955": {
+    "subject_proximity": 3,
+    "isolation": 4,
+    "frozen_action": 4,
+    "background": 4,
+    "craft_score": 6,
+    "craft_peak_frame": 4,
+    "craft_note": "Players elevated at the net silhouetted against clean overcast sky with the ball at apex (frame 4); clean negative space but only medium proximity."
+  },
+  "C1964": {
+    "subject_proximity": 5,
+    "isolation": 5,
+    "frozen_action": 5,
+    "background": 5,
+    "craft_score": 8,
+    "craft_peak_frame": 1,
+    "craft_note": "The strongest single frame in the corpus: a tight leaping player with the ball frozen directly above him against pure overcast sky (frame 1). Clean tree-and-sky backgrounds throughout, no tent/house clutter. This is live action at apex, not a staged hold."
+  },
+  "C1973": {
+    "subject_proximity": 5,
+    "isolation": 4,
+    "frozen_action": 3,
+    "background": 3,
+    "craft_score": 6,
+    "craft_peak_frame": 8,
+    "craft_note": "Tight sharp server portrait (proximity confound) plus an elevated set at the net (frame 8), but a blurred foreground net post cuts across the lower rows."
+  },
+  "C1979": {
+    "subject_proximity": 5,
+    "isolation": 4,
+    "frozen_action": 4,
+    "background": 3,
+    "craft_score": 6,
+    "craft_peak_frame": 5,
+    "craft_note": "Tight server (proximity confound) leading into an elevated jump serve against clean sky (frame 5), but a prominent blurred red/green foreground post intrudes on the lower rows."
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "_meta": {
+    "model": "models/gemini-3.5-flash",
+    "protocol": "RERUN on aspect-correct proxies-2e (orig proxies were SAR-squashed); leave-one-out, 2 exemplars w/ rationales, per-candidate scoring",
+    "picks": [
+      "C1870",
+      "C1964",
+      "C1955"
+    ],
+    "date": "2026-07-16",
+    "provenance": "C1870 rationale operator-verbatim; C1964/C1955 observed characteristics"
+  },
+  "fold_holdout_C1870": {
+    "C1870": {
+      "score": 3,
+      "reason": "Neither craft nor story; the camera is too far from the action, resulting in small subjects and a cluttered background of tents and spectators.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 3.5
+    },
+    "C1893": {
+      "score": 2,
+      "reason": "neither: loose framing, distant subjects, and a cluttered background with distracting net lines and tents.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.3
+    },
+    "C1898": {
+      "score": 2,
+      "reason": "Neither: The clip features a wide perspective with a cluttered background of tents and cars, lacking both close-up action and an emotional payoff.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.3
+    },
+    "C1911": {
+      "score": 3,
+      "reason": "neither: loose framing with an overexposed sky background, lacking the tight subject isolation of the craft exemplars and the emotional payoff of the story exemplars.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 7.7
+    },
+    "C1913": {
+      "score": 2,
+      "reason": "neither: the main action is distant and blocked by out-of-focus players in the foreground, with no peak moment or celebration captured.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.7
+    },
+    "C1918": {
+      "score": 3,
+      "reason": "neither: the action is captured from too far away with a cluttered background, lacking the tight framing and isolated subjects of the exemplars.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 4.9
+    },
+    "C1921": {
+      "score": 3,
+      "reason": "neither: the framing is too wide with a cluttered background, and the rapid panning fails to capture a clean, isolated moment of high-action craft.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.8
+    },
+    "C1927": {
+      "score": 9,
+      "reason": "craft: features a highly cinematic, close-up of the server's preparation and jump-serve action with superb subject isolation and shallow depth of field.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 6.8
+    },
+    "C1935": {
+      "score": 9,
+      "reason": "Craft: The explosive spike at 0:12 captures a massive vertical jump at its absolute apex, perfectly filling the frame with crisp, high-action detail.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 4.6
+    },
+    "C1943": {
+      "score": 9,
+      "reason": "craft: a perfectly frozen, high-flying battle at the net with both players captured at the apex of their jump against a clean background",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.6
+    },
+    "C1973": {
+      "score": 3,
+      "reason": "neither: the close-up framing at the start is lost during a distant, low-impact rally with no strong photographic payoff or celebration",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.1
+    },
+    "C1979": {
+      "score": 9,
+      "reason": "Photographic craft: The opening jump-serve sequence features an exceptionally tight, beautifully tracked shot of the athlete suspended at the apex of motion against a clean sky background.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.5
+    }
+  },
+  "fold_holdout_C1964": {
+    "C1893": {
+      "score": 3,
+      "reason": "Neither; the distant framing and erratic camera panning fail to capture a clean, close-up action or an emotional payoff.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 6.5
+    },
+    "C1898": {
+      "score": 4,
+      "reason": "Neither; the play lacks a high-value climax, clean close-up action, or an emotional celebration.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 6.1
+    },
+    "C1911": {
+      "score": 4,
+      "reason": "Neither arm: the clip lacks a clean, close action shot or an intense emotional celebration.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 4.8
+    },
+    "C1913": {
+      "score": 4,
+      "reason": "Neither arm: The clip features a standard serve and a low-angle dig from behind, lacking a high-value play, clean framing, or celebration.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.5
+    },
+    "C1918": {
+      "score": 7,
+      "reason": "Story/Craft: Features a high-flying spike shot close-up followed by a lively post-play celebration.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 6.1
+    },
+    "C1921": {
+      "score": 4,
+      "reason": "neither: disjointed sequence of multiple plays rather than a single, continuous action with a clear craft or story focus.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 6.8
+    },
+    "C1927": {
+      "score": 4,
+      "reason": "neither: the key action is filmed from a distance and the resulting celebration is too low-key to match the high-impact story or close-up craft of the exemplars.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 6.5
+    },
+    "C1935": {
+      "score": 7,
+      "reason": "Craft: captures a dynamic, high-flying net attack with the subject framed closely and filling the screen.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.7
+    },
+    "C1943": {
+      "score": 6,
+      "reason": "Neither: features a block but lacks both the tight action framing of the craft exemplar and the intense celebration of the story exemplar.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 7.2
+    },
+    "C1964": {
+      "score": 6,
+      "reason": "Story; captures a strong net attack followed by a team celebration, though the framing is somewhat distant.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 4.9
+    },
+    "C1973": {
+      "score": 4,
+      "reason": "neither: the play lacks a high-value action shot or an intense celebratory payoff.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 4.9
+    },
+    "C1979": {
+      "score": 6,
+      "reason": "Craft arm; features a clean, close-up jump serve with excellent action framing, although the play's finish is relatively standard.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.5
+    }
+  },
+  "fold_holdout_C1955": {
+    "C1893": {
+      "score": 3,
+      "reason": "Neither; chaotic composition with distracting foreground straps and no clear highlight play or celebration.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.6
+    },
+    "C1898": {
+      "score": 4,
+      "reason": "Neither: lacks the clean background and close action of craft, and the play ends with a low-intensity reaction.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 4.6
+    },
+    "C1911": {
+      "score": 7,
+      "reason": "Craft and story; features high-quality close-up action, frozen ball frames, and a spectacular kick-save play.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 6.4
+    },
+    "C1913": {
+      "score": 3,
+      "reason": "neither: features distracting foreground subjects, a cluttered background, and lacks an exceptional play or high-energy celebration.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 4.9
+    },
+    "C1918": {
+      "score": 4,
+      "reason": "Neither arm; the clip contains fragmented plays with cluttered backgrounds rather than a singular high-value action or intense celebration.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 6.3
+    },
+    "C1921": {
+      "score": 4,
+      "reason": "Neither; loose framing with tracking pans lacks clean isolation (craft) and the standard play lacks an intense celebration (story).",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.8
+    },
+    "C1927": {
+      "score": 6,
+      "reason": "Craft: Excellent close-up framing and subject isolation during the serve, though the resulting play and celebration are captured from a distance with moderate action.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.1
+    },
+    "C1935": {
+      "score": 4,
+      "reason": "neither: the clip lacks the clean visual isolation required for craft and has no intense celebration for story.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.3
+    },
+    "C1943": {
+      "score": 4,
+      "reason": "neither; lacks the close-up action freeze of the craft exemplar and the intense celebration of the story exemplar.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 5.3
+    },
+    "C1955": {
+      "score": 4,
+      "reason": "Neither; the clip features a routine rally lacking an exceptional athletic peak, clean isolation, or post-play celebration.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 4.7
+    },
+    "C1973": {
+      "score": 4,
+      "reason": "Neither arm; lacks a high-value story payoff or a cleanly isolated, high-craft action moment.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 6.9
+    },
+    "C1979": {
+      "score": 7,
+      "reason": "Story: contains a high-value solo block with an intense celebration, matching his preference for emotional payoffs.",
+      "model": "models/gemini-3.5-flash",
+      "wall_s": 15.2
+    }
+  },
+  "_summary": {
+    "C1870": {
+      "rank_of_12": 5,
+      "held_out_score": 3,
+      "top4": [
+        [
+          "C1927",
+          9
+        ],
+        [
+          "C1935",
+          9
+        ],
+        [
+          "C1943",
+          9
+        ],
+        [
+          "C1979",
+          9
+        ]
+      ]
+    },
+    "C1964": {
+      "rank_of_12": 4,
+      "held_out_score": 6,
+      "top4": [
+        [
+          "C1918",
+          7
+        ],
+        [
+          "C1935",
+          7
+        ],
+        [
+          "C1943",
+          6
+        ],
+        [
+          "C1964",
+          6
+        ]
+      ]
+    },
+    "C1955": {
+      "rank_of_12": 9,
+      "held_out_score": 4,
+      "top4": [
+        [
+          "C1911",
+          7
+        ],
+        [
+          "C1979",
+          7
+        ],
+        [
+          "C1927",
+          6
+        ],
+        [
+          "C1898",
+          4
+        ]
+      ]
+    }
+  }
+}

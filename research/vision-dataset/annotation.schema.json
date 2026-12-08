@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://filmroom.local/schemas/vision-annotation-v1.json",
+  "title": "Film Room Vision frame annotation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "frame_id",
+    "revision",
+    "split",
+    "event_alias",
+    "source",
+    "objects",
+    "no_volleyball_visible",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_id": {
+      "type": "string",
+      "pattern": "^frv-[a-f0-9]{20}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "event_alias": {
+      "type": "string",
+      "pattern": "^event-(train|validation|test)-[0-9]{2}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clip_id",
+        "phase",
+        "time_s",
+        "frame_sha256",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "clip_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "enum": [
+            "apex",
+            "play-end",
+            "post"
+          ]
+        },
+        "time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frame_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "bbox",
+          "provenance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "enum": [
+              "person",
+              "volleyball"
+            ]
+          },
+          "bbox": {
+            "type": "object",
+            "description": "Normalized top-left-origin coordinates.",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "provenance": {
+            "enum": [
+              "human",
+              "machine-suggestion"
+            ]
+          },
+          "suggestion_provider": {
+            "type": "string"
+          },
+          "suggestion_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "no_volleyball_visible": {
+      "type": "boolean"
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source_use_authorized",
+        "small_background_people_checked",
+        "ball_lookalikes_checked"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unreviewed",
+            "annotated",
+            "verified",
+            "needs-adjudication"
+          ]
+        },
+        "source_use_authorized": {
+          "type": "boolean"
+        },
+        "small_background_people_checked": {
+          "type": "boolean"
+        },
+        "ball_lookalikes_checked": {
+          "type": "boolean"
+        },
+        "annotator": {
+          "type": "string"
+        },
+        "annotated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verifier": {
+          "type": "string"
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

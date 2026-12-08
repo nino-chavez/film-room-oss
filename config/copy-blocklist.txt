@@ -1,0 +1,36 @@
+# Caption copy blocklist (F13) — one "phrase | reason" per line, # comments.
+# Matched case-insensitively on word-ish boundaries by pipeline/copy_gate.py
+# at caption save, approve, and export. The gate flags; the operator fixes or
+# approves with a recorded override rationale. Nothing auto-rewrites.
+#
+# Seeded 2026-07-21 from the letspepper copy audit (COPY-AUDIT.md judgments +
+# lint-copy.mjs hard blocks) — values judgments a human made once, carried
+# here because film-room captions run on a club's channels and the subjects
+# are mostly minors. letspepper-brand-internal phrases were not carried.
+# Extend from real audit judgments, not speculation.
+
+# -- values: never make a kid the joke, never reward risk --------------------
+you got destroyed | Humiliation framing creates a loser as content.
+choke | Targets a player or team rather than describing the play.
+menace to society | Turns the participant into the joke.
+unhinged energy | Mental-health-coded slang used as a personality label.
+queens of the court | Patronizing gender shorthand; use the competitive register.
+no warm-up needed | Rewards an avoidable injury risk.
+skip food | Rewards skipping recovery in order to appear committed.
+
+# -- trend imitation / vague language: name the actual play instead ----------
+she ate | Trend imitation; dates quickly in brand-authored copy.
+no cap | Trend imitation; not a club's natural voice.
+it's giving | Trend imitation; not a club's natural voice.
+absolute cinema | Trend imitation; dates quickly.
+main character | Trend imitation; dates quickly.
+understood the assignment | Trend imitation; dates quickly.
+vibes are immaculate | Trend imitation; dates quickly.
+built different | Overused sports cliché without useful context.
+maximum vibes | Generic slang that describes neither the team nor the moment.
+good vibes only | Dated lifestyle cliché that erases the competitive identity.
+pure chaos | Vague highlight language; name the actual play instead.
+unapologetically competitive | Brand-manifesto filler; show it, don't claim it.
+
+# -- platform hygiene --------------------------------------------------------
+link in bio | Platform-hostile CTA; say where the thing actually is.

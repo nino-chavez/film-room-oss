@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{APP_NAME}} — Operator Guide</title>
+<link rel="stylesheet" href="/ui.css">
+<style>
+  :root { color-scheme:dark; --panel:var(--surface); --ok:var(--pick); }
+  body { min-width:0; padding:0; }
+  .help-window-header {
+    position:sticky; z-index:10; top:0; display:grid; min-height:64px;
+    grid-template-columns:minmax(160px,auto) minmax(220px,520px) auto;
+    align-items:center; gap:18px; padding:10px 16px;
+    border-bottom:1px solid var(--line);
+    background:var(--shell-toolbar,var(--surface));
+  }
+  .help-window-title h1 { margin:0; font-size:var(--fs-title); font-weight:650; }
+  .help-window-title p { margin:2px 0 0; color:var(--dim); font-size:var(--fs-micro); }
+  .help-search { position:relative; display:block; }
+  .help-search span { position:absolute; width:1px; height:1px; overflow:hidden;
+    clip:rect(0 0 0 0); }
+  .help-search input { margin:0; padding-right:44px; background:var(--raised); }
+  .help-search kbd { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
+  #help-done { min-height:32px; padding:6px 12px; border:1px solid var(--line);
+    border-radius:var(--r-sm); background:var(--raised); color:var(--text); cursor:pointer; }
+  .help-window-layout {
+    display:grid; min-height:calc(100vh - 64px);
+    grid-template-columns:230px minmax(0,1fr);
+  }
+  .help-topics {
+    position:sticky; top:64px; height:calc(100vh - 64px); overflow-y:auto;
+    padding:14px 10px; border-right:1px solid var(--line); background:var(--surface);
+  }
+  .help-topics-header { display:flex; align-items:center; justify-content:space-between;
+    gap:6px; padding:4px 10px 10px; color:var(--dim); font-size:var(--fs-micro);
+    letter-spacing:.06em; text-transform:uppercase; }
+  .help-topics a { display:block; padding:8px 10px; border-radius:var(--r-sm);
+    color:var(--dim); text-decoration:none; font-size:var(--fs-ctrl); }
+  #help-topic-links { display:contents; }
+  .help-topics a[hidden] { display:none; }
+  .help-topics a:hover,.help-topics a:focus-visible {
+    color:var(--text); background:var(--raised);
+  }
+  .help-topics a[aria-current="page"] {
+    color:var(--text); background:var(--raised);
+    box-shadow:inset 2px 0 0 var(--accent);
+  }
+  #help-no-results { padding:10px; color:var(--dim); font-size:var(--fs-ctrl); }
+  .doc-page { width:min(var(--layout-document-max),calc(100% - 40px));
+    margin:28px auto 0; padding-bottom:calc(100vh - 120px); }
+  #help-content > h2 { scroll-margin-top:82px; }
+  .doc-page .back { display:none; }
+  .doc-lead { border-color:var(--ok); }
+  ol { padding-left:24px; }
+  #help-status { position:fixed; z-index:12; right:16px; bottom:12px; max-width:520px;
+    margin:0; padding:5px 9px; border:1px solid var(--line); border-radius:var(--r-sm);
+    background:var(--surface); color:var(--dim); font-size:var(--fs-micro); }
+  @media (max-width:760px) {
+    .help-window-header { grid-template-columns:minmax(0,1fr) auto; }
+    .help-search { grid-column:1/-1; grid-row:2; }
+    .help-window-layout { grid-template-columns:minmax(0,1fr); }
+    .help-topics { position:sticky; top:104px; z-index:8; display:flex; height:auto;
+      gap:4px; overflow-x:auto; padding:8px; border-right:0; border-bottom:1px solid var(--line); }
+    .help-topics-header { flex:0 0 auto; }
+    .help-topics a { flex:0 0 auto; white-space:nowrap; }
+    #help-no-results { flex:0 0 auto; }
+    .doc-page { width:calc(100% - 28px); margin-top:20px; }
+    #help-content { padding-bottom:calc(100vh - 180px); }
+    #help-content > h2 { scroll-margin-top:170px; }
+  }
+</style>
+</head>
+<body>
+<header class="help-window-header" aria-label="{{APP_NAME}} Help">
+  <div class="help-window-title">
+    <h1>Operator guide</h1>
+    <p id="help-context">{{APP_NAME}} Help · local guidance</p>
+  </div>
+  <label class="help-search" for="help-search">
+    <span>Search Help topics</span>
+    <input id="help-search" type="search"
+      placeholder="Search review, trim, backup, missing files…" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+  <button type="button" id="help-done">Done</button>
+</header>
+
+<div class="help-window-layout">
+  <nav class="help-topics" id="help-topics" aria-label="Operator Guide topics">
+    <div class="help-topics-header"><span>Topics</span><span id="help-topic-count"></span></div>
+    <div id="help-topic-links"></div>
+    <p id="help-no-results" hidden>No matching topics.</p>
+  </nav>
+
+<main class="doc-page">
+<div id="help-content">
+  <p class="doc-lead"><strong>{{APP_NAME}} turns a camera card or local footage folder into an organized review queue so
+    you spend less time preparing, scrubbing, and re-entering editorial work.</strong>
+    It prepares the footage and keeps it in capture order; you make every Keep, Highlight, or Reject
+    decision. Your footage stays on this machine. Nothing uploads or posts automatically.</p>
+  <p><a href="/release-info?mode=window">Compatibility, privacy, and beta limits</a></p>
+
+  <h2 id="start">The four-step job</h2>
+  <ol>
+    <li><strong>Ingest:</strong> choose a local footage folder and name the event. {{APP_NAME}}
+      creates proxies and posters and keeps the clips in capture order.</li>
+    <li><strong>Review:</strong> play each clip and choose Keep, Highlight, or Reject. Your
+      choice saves immediately. In Inspect, press <kbd>A</kbd> to mark the moment the reel and
+      poster use; it makes the clip a Highlight if it is not one.</li>
+    <li><strong>Deliver:</strong> turn reviewed selections into local clips, highlight reels,
+      private reports, and reviewed caption drafts. Every long-running operation appears in
+      Activity.</li>
+    <li><strong>Handoff:</strong> continue on this Mac with source references or build a verified
+      portable package for another editor. Both choices preserve your saved decisions and
+      organization; neither creates a timeline or sends files.</li>
+  </ol>
+
+  <h2 id="analysis">What preparing footage actually does</h2>
+  <div class="doc-card">
+    <h3>1. Prepares review media</h3>
+    <p>Creates lightweight local playback copies and a poster for each clip. Your
+      original camera files stay where you put them.</p>
+    <h3>2. Keeps capture order</h3>
+    <p>Review opens in the order you shot. Nothing scores, ranks, or tags your clips
+      for you.</p>
+    <h3>3. Leaves the moment to you</h3>
+    <p>Press <kbd>A</kbd> in Inspect to mark the moment. It makes the clip a Highlight if it is
+      not one. The highlight reel's slow-motion window and the clip's poster use that instant.</p>
+  </div>
+  <p><strong>{{APP_NAME}} does not identify athletes, know who won a play, or judge
+    what is good.</strong> Playback is the evidence; your saved decision is what
+    Deliver and Handoff use.</p>
+
+  <h2 id="library">Working event and Library</h2>
+  <p><strong>Review, Deliver, and Handoff always share one working event.</strong>
+    Change it once in the app header and all three stages follow. Ingest is the
+    exceptional new-event draft; Library is the exceptional all-events reference
+    view. Only <strong>Open in Review</strong> changes the working event; browsing Library does not.</p>
+
+  <h2 id="deliver-handoff">Deliver or Handoff?</h2>
+  <div class="doc-card">
+    <h3>Deliver is for the recipient</h3>
+    <p>Create reviewed video files, a highlight reel, a private event report, and
+      caption drafts. {{APP_NAME}} never uploads or posts them automatically.</p>
+    <h3>Handoff is for the next editor</h3>
+    <p>Choose <strong>Continue on this Mac</strong> for lightweight source references or
+      <strong>Another editor</strong> for a verified portable package. Both include decision
+      maps and saved organization so editing can continue without re-entering review work.</p>
+  </div>
+
+  <h2 id="decisions">What the decisions mean</h2>
+  <div class="doc-card">
+    <h3>Keep</h3><p>Usable footage worth retaining in the reviewed pool.</p>
+    <h3>Highlight</h3><p>A keep that should advance to the social or delivery shortlist.</p>
+    <h3>Reject</h3><p>Not useful for this event. {{APP_NAME}} records the decision; it does not
+      silently delete the original.</p>
+  </div>
+
+  <h2 id="first-run">First run</h2>
+  <p>Use the synthetic practice clip if you want to learn the loop without pointing {{APP_NAME}}
+    at real footage. When you are ready, open <strong>Ingest</strong>, choose a camera card,
+    copied card, or any local footage folder, fill in the event name, date, and optional venue, then select
+    <strong>Prepare footage</strong>.</p>
+  <p>If you installed the practice clip before this version, it is still in your Library under
+    its old event name, and it now behaves like any other event — the practice guide no longer
+    appears alongside it. Nothing was moved or deleted. Install the practice clip again to get
+    the guided version back under the current name.</p>
+
+  <h2 id="glossary">Glossary</h2>
+  <div class="doc-card">
+    <h3>Event</h3><p>One named production that may contain one or more source folders or camera cards.</p>
+    <h3>Moment</h3><p>The instant you mark with <kbd>A</kbd> in Inspect. That key makes the clip
+      a Highlight if it is not one. The reel's slow-motion window and the poster use it.</p>
+    <h3>Review copy</h3><p>A lightweight local playback file. The original stays where
+      you put it.</p>
+    <h3>Clip map</h3><p>A CSV carrying decisions, trims, corrections, tags, and source
+      references into another editing workflow.</p>
+  </div>
+
+  <h2 id="recovery">Recovery and trust</h2>
+  <p>Open <strong>Activity</strong> at the bottom of the app to inspect progress, logs, failures,
+    or rerun a safe job. {{APP_NAME}} stores its database, configuration, proxies, and outputs in
+    the app-data folder—not inside the signed application. Source footage is never removed by
+    ordinary review or publishing actions.</p>
+  <h2 id="compatibility">Compatibility, privacy, and beta limits</h2>
+  <p>{{APP_NAME}} 0.1 is an assisted, local beta for one operator on an
+    Apple-silicon Mac. Preparation and rendering run locally; there is no hosted
+    footage library, analytics upload, automatic updater, or automatic posting.</p>
+  <p><a href="/release-info?mode=window">Read the complete compatibility, privacy,
+    local-data, and third-party software details</a>.</p>
+  <h2 id="data-recovery">Data &amp; recovery</h2>
+  <div class="doc-card">
+    <p>Readable export, restorable backup, Restore, completed-event Library cleanup,
+      and local-data removal live together in <strong>Settings → Data &amp; recovery</strong>.
+      Restore and removal remain collapsed until requested and require explicit
+      confirmation.</p>
+    <p>Those actions affect {{APP_NAME}}-owned state only. They do not move or delete
+      source footage or finished work.</p>
+    <p>To remove one completed event, choose it, type the exact phrase shown, and let
+      {{APP_NAME}} write its recovery backup first. It removes Library records only;
+      proxies, thumbnails, renders, handoff links, and logs remain. Use
+      <strong>Help → Refresh {{APP_NAME}}</strong> after success to redraw the current
+      Library. Refresh does not replace one local app-data store with another.</p>
+    <a class="button" id="open-data-recovery"
+      href="/setup?mode=window&amp;section=recovery">Open Data &amp; recovery</a>
+  </div>
+
+  <h2 id="review">Fast review keys</h2>
+  <p><kbd>p</kbd> Keep · <kbd>h</kbd> Highlight · <kbd>x</kbd> Reject ·
+    <kbd>u</kbd> return to Undecided · <kbd>n</kbd> next undecided ·
+    <kbd>⌘Z</kbd>/<kbd>Ctrl Z</kbd> undo · <kbd>Enter</kbd> open Inspect ·
+    <kbd>Escape</kbd> return to Review</p>
+  <p><kbd>Space</kbd> play/pause · <kbd>j</kbd>/<kbd>k</kbd>/<kbd>l</kbd>
+    reverse/stop/forward · arrows move clips or step frames ·
+    <kbd>i</kbd>/<kbd>o</kbd> set trim · <kbd>f</kbd> viewer-only fullscreen ·
+    <kbd>a</kbd> mark the moment; makes the clip a Highlight if it is not one · <kbd>m</kbd> mute ·
+    <kbd>?</kbd> complete reference</p>
+
+  <h2 id="delivery-identity">Before branded delivery</h2>
+  <p>Brand artwork is optional for learning and reviewing, but branded delivery waits until both
+    a vertical watermark and horizontal wordmark are configured. {{APP_NAME}} shows this as a
+    recoverable setup item rather than failing after a long render.</p>
+</div>
+</main>
+</div>
+<p id="help-status" role="status" aria-live="polite">Help loaded. Search or choose a topic.</p>
+<script>
+const params = new URLSearchParams(location.search);
+const helpWindow = params.get('mode') === 'window';
+const returnContext = params.get('from');
+const requestedTopic = params.get('topic');
+const status = document.getElementById('help-status');
+const topicLinks = document.getElementById('help-topic-links');
+const search = document.getElementById('help-search');
+
+if (helpWindow) document.body.classList.add('native-help-window');
+if (returnContext) {
+  const label = returnContext === 'deliver' ? 'Deliver'
+    : returnContext[0].toUpperCase() + returnContext.slice(1);
+  document.getElementById('help-context').textContent =
+    `{{APP_NAME}} Help · ${label} remains open`;
+}
+
+async function closeHelp() {
+  if (helpWindow && window.__TAURI__?.core?.invoke) {
+    try {
+      await window.__TAURI__.core.invoke('close_utility_window', {
+        utility: 'help',
+      });
+      return;
+    } catch (error) {
+      status.textContent = 'Help could not close. The {{APP_NAME}} workspace is unchanged.';
+      console.error(error);
+      return;
+    }
+  }
+  location.assign('/');
+}
+document.getElementById('help-done').addEventListener('click', closeHelp);
+
+const topicAliases = {
+  start: 'start',
+  review: 'review',
+  keys: 'review',
+  'deliver-handoff': 'deliver-handoff',
+  library: 'library',
+  recovery: 'recovery',
+  privacy: 'compatibility',
+  compatibility: 'compatibility',
+  'data-recovery': 'data-recovery',
+};
+const topicHeadings = [...document.querySelectorAll('#help-content > h2')];
+topicHeadings.forEach(heading => {
+  const link = document.createElement('a');
+  link.href = `#${heading.id}`;
+  link.dataset.topic = heading.id;
+  link.textContent = heading.textContent;
+  link.addEventListener('click', () => {
+    markActiveTopic(heading.id);
+    status.textContent = `${heading.textContent} opened.`;
+  });
+  topicLinks.append(link);
+});
+document.getElementById('help-topic-count').textContent = String(topicHeadings.length);
+
+function markActiveTopic(topicId) {
+  [...topicLinks.querySelectorAll('a')].forEach(link => {
+    if (link.dataset.topic === topicId) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+const visibleTopics = new Map();
+const topicObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) visibleTopics.set(entry.target.id, entry.boundingClientRect.top);
+    else visibleTopics.delete(entry.target.id);
+  });
+  const current = [...visibleTopics.entries()].sort((a, b) => a[1] - b[1])[0]?.[0];
+  if (current) markActiveTopic(current);
+}, {
+  rootMargin: '-80px 0px -65% 0px',
+  threshold: 0,
+});
+topicHeadings.forEach(heading => topicObserver.observe(heading));
+
+search.addEventListener('input', () => {
+  const query = search.value.trim().toLocaleLowerCase();
+  let matches = 0;
+  [...topicLinks.querySelectorAll('a')].forEach((link, index) => {
+    const heading = topicHeadings[index];
+    const next = heading.nextElementSibling;
+    const searchable = `${heading.textContent} ${next?.textContent || ''}`.toLocaleLowerCase();
+    const visible = !query || searchable.includes(query);
+    link.hidden = !visible;
+    if (visible) matches += 1;
+  });
+  document.getElementById('help-no-results').hidden = matches !== 0;
+  document.getElementById('help-topic-count').textContent = String(matches);
+  status.textContent = query
+    ? `${matches} ${matches === 1 ? 'topic' : 'topics'} match “${search.value.trim()}”.`
+    : 'Help loaded. Search or choose a topic.';
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === '/' && !event.metaKey && !event.ctrlKey &&
+      !event.altKey && !event.target.matches('input, textarea')) {
+    event.preventDefault();
+    search.focus();
+  } else if (event.key === 'Escape' && document.activeElement === search) {
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+    search.blur();
+  }
+});
+
+document.getElementById('open-data-recovery').addEventListener('click', event => {
+  if (!window.__TAURI__?.core?.invoke) return;
+  event.preventDefault();
+  window.__TAURI__.core.invoke('open_utility_window', {
+    utility: 'settings',
+    returnContext: returnContext || null,
+    section: 'recovery',
+    topic: null,
+  }).catch(error => {
+    status.textContent = 'Data & recovery could not open. Help remains available.';
+    console.error(error);
+  });
+});
+
+const target = topicAliases[requestedTopic];
+if (target) requestAnimationFrame(() => {
+  markActiveTopic(target);
+  document.getElementById(target)?.scrollIntoView({ block: 'start' });
+  status.textContent = `${document.getElementById(target)?.textContent || 'Help topic'} opened.`;
+});
+</script>
+</body>
+</html>

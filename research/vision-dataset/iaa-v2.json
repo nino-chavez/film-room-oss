@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "policy_id": "frv-iaa/2",
+  "status": "provisional-until-human-calibration",
+  "blind_subset": {
+    "included_splits": ["train", "validation"],
+    "target_frames": 120,
+    "frames_per_split": 60,
+    "frames_per_phase_per_split": 20,
+    "labels_hidden_until_both_attempts_sealed": true,
+    "locked_test_blind_frames_excluded_until_reserved": true
+  },
+  "matching": {
+    "person_iou": 0.5,
+    "volleyball_iou": 0.5,
+    "volleyball_center_distance_px": 8,
+    "ignore_prediction_overlap_fraction": 0.5,
+    "non_target_iou": 0.5,
+    "ignore_region_iou": 0.5
+  },
+  "provisional_agreement_gates": {
+    "scene_state_raw_agreement": 0.95,
+    "ball_state_raw_agreement": 0.95,
+    "ball_state_gwet_ac1": 0.9,
+    "person_box_f1": 0.9,
+    "volleyball_box_f1": 0.85,
+    "person_median_matched_iou": 0.8,
+    "volleyball_median_matched_iou": 0.7,
+    "person_context_gwet_ac1": 0.8,
+    "ignore_region_raw_agreement": 0.9,
+    "pose_evaluable_gwet_ac1": 0.8,
+    "joint_pose_evaluable_coverage": 0.7,
+    "raised_wrist_signal_agreement": 0.85
+  },
+  "rule": "Calibration may revise these values once, before campaign labels exist. Model results may never revise them."
+}

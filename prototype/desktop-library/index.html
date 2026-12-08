@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Film Room — Desktop Library Prototype</title>
+    <link rel="stylesheet" href="../../packages/design-tokens/css/desktop.css">
+    <link rel="stylesheet" href="./styles.css?rev=20260727-library-v1">
+  </head>
+  <body>
+    <a class="skip-link" href="#library-search">Skip to Library search</a>
+
+    <div class="app-shell">
+      <header class="titlebar" aria-label="Film Room application toolbar">
+        <div class="titlebar-leading">
+          <span class="product-mark" aria-hidden="true">CB</span>
+          <span class="section-name">Library</span>
+          <span class="titlebar-divider" aria-hidden="true"></span>
+          <span class="scope-name">All events</span>
+        </div>
+
+        <div class="titlebar-status" aria-label="Library status">
+          <span id="catalog-count">486 clips indexed locally</span>
+        </div>
+
+        <div class="titlebar-actions">
+          <span class="local-context">Reference workspace</span>
+          <button class="quiet-button" id="open-keys" type="button">
+            <kbd>?</kbd> Keys
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace" id="library-workspace">
+        <section class="search-strip" aria-labelledby="library-job">
+          <div class="job-label">
+            <p class="eyebrow">Library · All events</p>
+            <h1 id="library-job">Find clips across events</h1>
+          </div>
+          <label class="search-field" for="library-search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="library-search"
+              type="search"
+              aria-label="Search labels, confirmed tags, or your rationale"
+              autocomplete="off"
+              placeholder="Search labels, confirmed tags, or your rationale"
+            >
+            <kbd>⌘F</kbd>
+          </label>
+          <button class="clear-search text-button" id="clear-search" type="button" hidden>
+            Clear
+          </button>
+        </section>
+
+        <section class="library-layout" aria-label="Cross-event clip Library">
+          <nav class="source-rail" aria-labelledby="source-title">
+            <header class="rail-header">
+              <h2 id="source-title">Browse</h2>
+              <span>Read-only scope</span>
+            </header>
+            <div class="source-groups" id="source-groups"></div>
+            <p class="rail-boundary">
+              Browse and preview only. Review remains the place for editorial
+              decisions and clip adjustments.
+            </p>
+          </nav>
+
+          <section class="results-panel" aria-labelledby="results-title">
+            <header class="results-header">
+              <div>
+                <p class="eyebrow" id="results-eyebrow">All clips</p>
+                <h2 id="results-title" tabindex="-1">Library results</h2>
+              </div>
+              <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
+            </header>
+
+            <div class="filter-bar" id="filter-bar">
+              <label>
+                <span>Decision</span>
+                <select id="decision-filter">
+                  <option value="">Any decision</option>
+                  <option value="keep">Keep</option>
+                  <option value="highlight">Highlight</option>
+                  <option value="reject">Reject</option>
+                  <option value="undecided">Undecided</option>
+                </select>
+              </label>
+              <label>
+                <span>Tag</span>
+                <select id="tag-filter">
+                  <option value="">Any confirmed tag</option>
+                  <option value="rally">Rally</option>
+                  <option value="ace serve">Ace serve</option>
+                  <option value="bounce kill">Bounce kill</option>
+                  <option value="camera issue">Camera issue</option>
+                  <option value="celebration">Celebration</option>
+                </select>
+              </label>
+              <label>
+                <span>Date</span>
+                <select id="date-filter">
+                  <option value="">Any date</option>
+                  <option value="2026-07-18">Jul 18, 2026</option>
+                  <option value="2026-06-07">Jun 7, 2026</option>
+                  <option value="2025-07-12">Jul 12, 2025</option>
+                  <option value="undated">Undated</option>
+                </select>
+              </label>
+              <details class="more-filters" id="more-filters">
+                <summary>More filters</summary>
+                <div class="more-filter-panel">
+                  <label>
+                    <span>Media</span>
+                    <select id="media-filter">
+                      <option value="">Available or missing</option>
+                      <option value="available">Available on this Mac</option>
+                      <option value="missing">Media unavailable</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Capture block</span>
+                    <select id="block-filter">
+                      <option value="">Any capture block</option>
+                      <option value="morning">Morning</option>
+                      <option value="afternoon">Afternoon</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Lens</span>
+                    <select id="lens-filter">
+                      <option value="">Any lens</option>
+                      <option value="24 mm">24 mm</option>
+                      <option value="28 mm">28 mm</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Team</span>
+                    <select disabled title="Team names require operator resolution first">
+                      <option>Awaiting operator resolution</option>
+                    </select>
+                  </label>
+                </div>
+              </details>
+              <button class="save-search-button" id="save-search" type="button" disabled>
+                Save search…
+              </button>
+            </div>
+
+            <div class="active-filters" id="active-filters" aria-label="Active filters"></div>
+
+            <div
+              class="clip-grid"
+              id="clip-grid"
+              role="listbox"
+              aria-label="Library clip results"
+            ></div>
+
+            <div class="results-empty" id="results-empty" hidden></div>
+          </section>
+
+          <aside class="inspect-panel" id="inspect-panel" aria-labelledby="inspect-title">
+            <header class="inspect-header">
+              <div>
+                <p class="eyebrow">Selected clip</p>
+                <h2 id="inspect-title" tabindex="-1">Choose a result</h2>
+              </div>
+              <span class="availability" id="availability"></span>
+            </header>
+
+            <div class="preview-frame" id="preview-frame">
+              <video id="preview-video" muted playsinline preload="metadata"></video>
+              <div class="missing-preview" id="missing-preview" hidden></div>
+              <button class="preview-toggle" id="preview-toggle" type="button"
+                aria-label="Play selected clip">
+                <span aria-hidden="true">▶</span>
+              </button>
+            </div>
+
+            <div class="clip-facts" id="clip-facts"></div>
+            <div class="clip-rationale" id="clip-rationale"></div>
+
+            <div class="review-boundary">
+              <a class="primary-button" id="open-review" href="../desktop-review-direct-grid/">
+                Open in Review <kbd>↵</kbd>
+              </a>
+              <p id="open-consequence">
+                The clip's event becomes current. No decision changes until you
+                make one in Review.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="trust-line" aria-label="Library ownership boundaries">
+          <span><span aria-hidden="true">⌕</span> Searches labels, confirmed tags, and your words</span>
+          <span><span aria-hidden="true">◇</span> Selecting is read-only</span>
+          <span><span aria-hidden="true">○</span> Missing media keeps editorial records</span>
+          <span><span aria-hidden="true">↗</span> Only Open in Review changes event context</span>
+        </section>
+      </main>
+
+      <footer class="status-bar">
+        <p id="status-message" role="status" aria-live="polite">
+          Ready. Search, choose a scope, or move through results with the arrow keys.
+        </p>
+        <label class="prototype-switcher">
+          <span>Prototype state</span>
+          <select id="scenario-select" aria-label="Choose prototype state">
+            <option value="ready">Populated</option>
+            <option value="missing">Missing media selected</option>
+            <option value="no-results">No results</option>
+            <option value="empty">Empty Library</option>
+          </select>
+        </label>
+      </footer>
+    </div>
+
+    <dialog class="keys-dialog" id="keys-dialog" aria-labelledby="keys-title">
+      <div class="dialog-panel">
+        <header class="dialog-header">
+          <div>
+            <p class="eyebrow">Keyboard reference</p>
+            <h2 id="keys-title">Library controls</h2>
+          </div>
+          <button class="icon-button" id="close-keys" type="button"
+            aria-label="Close keyboard reference">×</button>
+        </header>
+        <dl class="key-list">
+          <div><dt><kbd>⌘F</kbd></dt><dd>Focus Library search</dd></div>
+          <div><dt>Arrow keys</dt><dd>Move spatially through results</dd></div>
+          <div><dt><kbd>Space</kbd></dt><dd>Play or pause the selected preview</dd></div>
+          <div><dt><kbd>Return</kbd></dt><dd>Open the selected clip in Review</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Clear search or close a disclosure</dd></div>
+          <div><dt><kbd>Tab</kbd></dt><dd>Move through controls normally</dd></div>
+        </dl>
+        <p class="keys-note">
+          Keep, Highlight, Reject, rationale, trim, and correction stay in
+          Review. Library selection never performs an editorial action.
+        </p>
+      </div>
+    </dialog>
+
+    <dialog class="save-dialog" id="save-dialog" aria-labelledby="save-title">
+      <form class="dialog-panel save-panel" id="save-form">
+        <header class="dialog-header">
+          <div>
+            <p class="eyebrow">Operator-saved query</p>
+            <h2 id="save-title">Save this search</h2>
+          </div>
+          <button class="icon-button" id="close-save" type="button"
+            aria-label="Cancel saving search">×</button>
+        </header>
+        <label class="save-name-field">
+          <span>Name</span>
+          <input id="save-name" autocomplete="off"
+            placeholder="e.g. Saturday highlights">
+        </label>
+        <div class="saved-query-preview" id="saved-query-preview"></div>
+        <p class="save-boundary">
+          Saves only this query and its filters. It does not select clips,
+          change decisions, or create an output.
+        </p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-save" type="button">Cancel</button>
+          <button class="primary-button" id="confirm-save" type="submit">Save search</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js?rev=20260727-library-v1"></script>
+  </body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Film Room · Calibration campaign prototype</title>
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <header class="appbar">
+    <a class="brand" href="#owner" data-route="owner">
+      <span class="mark">FR</span>
+      <span>
+        <strong>Vision Lab</strong>
+        <small>Calibration campaign</small>
+      </span>
+    </a>
+    <div class="prototype-label">
+      <span></span>
+      Click-through prototype · no real submissions
+    </div>
+    <button class="owner-return" data-route="owner">Owner dashboard</button>
+  </header>
+
+  <main>
+    <section class="screen owner-screen" data-screen="owner">
+      <div class="owner-rail">
+        <div>
+          <span class="eyebrow">Campaign owner</span>
+          <h1>Independent eyes on the same 30 frames.</h1>
+          <p>
+            Invite a small review panel. Everyone works privately. You see
+            progress now and labels only after the blind gate closes.
+          </p>
+        </div>
+        <nav aria-label="Campaign sections">
+          <button class="rail-link active"><span>⌁</span> Overview</button>
+          <button class="rail-link"><span>◫</span> Reviewers <b>3</b></button>
+          <button class="rail-link"><span>✓</span> Agreement</button>
+          <button class="rail-link"><span>✦</span> Feedback</button>
+        </nav>
+        <div class="rail-boundary">
+          <strong>Blind by design</strong>
+          <p>Names and progress are visible. Labels, counts, and notes remain sealed.</p>
+        </div>
+      </div>
+
+      <div class="owner-content">
+        <div class="campaign-header">
+          <div>
+            <span class="eyebrow">Owned court calibration · round 1</span>
+            <h2>Human review panel</h2>
+            <p>30 frozen frames · Film Room ontology v2 · exact source set</p>
+          </div>
+          <div class="campaign-actions">
+            <button id="copyCampaignBrief">Copy reviewer brief</button>
+            <button class="primary" id="addReviewer">+ Add reviewer</button>
+          </div>
+        </div>
+
+        <section class="stat-grid" aria-label="Campaign progress">
+          <article>
+            <span>Panel progress</span>
+            <strong id="panelProgress">29%</strong>
+            <progress id="panelProgressBar" max="100" value="29">29%</progress>
+            <small id="panelProgressCopy">26 of 90 independent reviews sealed</small>
+          </article>
+          <article>
+            <span>Active seats</span>
+            <strong id="seatCount">3</strong>
+            <small>2 opened · 1 invitation waiting</small>
+          </article>
+          <article>
+            <span>Blind gate</span>
+            <strong class="locked" id="gateSummary">Locked</strong>
+            <small id="gateCopy">Labels hidden until all active seats finish</small>
+          </article>
+          <article>
+            <span>Workstation notes</span>
+            <strong id="feedbackCount">0</strong>
+            <small>Available after reviewers finish</small>
+          </article>
+        </section>
+
+        <section class="reviewer-panel">
+          <div class="section-heading">
+            <div>
+              <h3>Reviewer seats</h3>
+              <p>Each link opens one isolated, resumable workspace.</p>
+            </div>
+            <span class="sealed-note">Label content sealed</span>
+          </div>
+          <div class="reviewer-table" id="reviewerTable"></div>
+        </section>
+
+        <section class="gate-panel" id="gatePanel">
+          <div class="gate-icon">⌁</div>
+          <div>
+            <span class="eyebrow">Blind comparison gate</span>
+            <h3 id="gateTitle">Waiting for every active reviewer</h3>
+            <p id="gateDescription">
+              When all three seats reach 30 of 30, you can close the panel and
+              compute agreement. No one sees another person's work before then.
+            </p>
+          </div>
+          <button class="primary" id="revealResults" disabled>Close panel and compare</button>
+        </section>
+
+        <section class="prototype-controls">
+          <div>
+            <strong>Prototype controls</strong>
+            <span>These change only this browser demonstration.</span>
+          </div>
+          <button id="simulateComplete">Simulate all reviewers complete</button>
+          <button id="resetPrototype">Reset prototype</button>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen reviewer-screen" data-screen="reviewer" hidden>
+      <div class="reviewer-shell">
+        <div class="invite-context">
+          <span class="eyebrow">Private review invitation</span>
+          <span class="seat-chip" id="reviewerSeat">Reviewer A</span>
+        </div>
+        <div class="reviewer-hero">
+          <div>
+            <span class="eyebrow">Film Room Vision calibration</span>
+            <h1>Help Film Room learn what a clean volleyball frame contains.</h1>
+            <p>
+              You’ll review 30 still frames. Mark every qualifying person, the
+              game ball, lookalikes, and anything that cannot be judged. Most
+              people finish in 20–30 minutes.
+            </p>
+          </div>
+          <div class="privacy-card">
+            <span class="privacy-icon">◒</span>
+            <strong>Your review stays private</strong>
+            <p>
+              You cannot see anyone else’s answers, and they cannot see yours.
+              The campaign owner sees only your completion count until every
+              reviewer has finished.
+            </p>
+          </div>
+        </div>
+
+        <div class="reviewer-grid">
+          <section class="resume-card">
+            <span class="eyebrow" id="reviewerStatusLabel">Ready to begin</span>
+            <h2 id="reviewerGreeting">Your private workspace</h2>
+            <div class="review-progress">
+              <span id="reviewerProgressCopy">0 of 30 sealed</span>
+              <progress id="reviewerProgressBar" max="100" value="0">0%</progress>
+            </div>
+            <label>
+              Your display name
+              <input id="reviewerName" autocomplete="name" placeholder="Shown only to the campaign owner">
+            </label>
+            <button class="primary large" id="enterWorkspace">Start review</button>
+            <small>Your progress is saved to this invite so you can return later.</small>
+          </section>
+
+          <section class="expect-card">
+            <h3>What you’ll do</h3>
+            <ol>
+              <li><b>Read the frame.</b> Choose active play, post-play, or uncertain.</li>
+              <li><b>Mark visible evidence.</b> Draw boxes around people, balls, and lookalikes.</li>
+              <li><b>Check and seal.</b> Confirm the whole frame, then move to the next one.</li>
+            </ol>
+            <div class="scope-note">
+              <strong>Judge only the pixels.</strong>
+              <span>No model suggestions. No other reviewer’s work. Originals are unchanged.</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen workspace-screen" data-screen="workspace" hidden>
+      <div class="labbar">
+        <div>
+          <span class="eyebrow" id="workspaceSeat">Reviewer A · private workspace</span>
+          <strong>Frame C2472 · 00:05.00</strong>
+        </div>
+        <div class="lab-progress">
+          <span id="labProgressCopy">0 of 30 sealed</span>
+          <progress id="labProgressBar" max="100" value="0">0%</progress>
+          <button id="saveAndLeave">Save and leave</button>
+        </div>
+      </div>
+      <div class="lab-layout">
+        <aside class="mock-queue">
+          <span class="eyebrow">Your queue</span>
+          <h2>30 assigned frames</h2>
+          <div id="mockFrames"></div>
+        </aside>
+        <section class="mock-stage">
+          <div class="mock-photo" aria-label="Synthetic placeholder for a volleyball review frame">
+            <span class="sky"></span>
+            <span class="net"></span>
+            <span class="player one"></span>
+            <span class="player two"></span>
+            <span class="ball"></span>
+            <span class="prototype-watermark">Prototype frame</span>
+          </div>
+          <div class="mock-transport">Fit · 2× · 1:1 <span>Judge source pixels only</span></div>
+        </section>
+        <aside class="mock-inspector">
+          <span class="eyebrow">Three steps</span>
+          <div class="mock-step">
+            <b>1</b><strong>Read the frame</strong>
+            <div class="choice-row"><button class="selected">Active play</button><button>Post-play</button><button>Uncertain</button></div>
+          </div>
+          <div class="mock-step">
+            <b>2</b><strong>Mark visible evidence</strong>
+            <div class="tool-row"><button class="selected">Person</button><button>Ball</button><button>Lookalike</button></div>
+          </div>
+          <div class="mock-step">
+            <b>3</b><strong>Check and seal</strong>
+            <p>Five whole-frame checks remain.</p>
+          </div>
+          <button class="primary large" id="sealPrototypeFrame">Seal prototype frame</button>
+          <small>This prototype never writes a calibration attempt.</small>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen feedback-screen" data-screen="feedback" hidden>
+      <div class="feedback-shell">
+        <span class="success-mark">✓</span>
+        <span class="eyebrow">30 of 30 sealed</span>
+        <h1>Your review is complete.</h1>
+        <p>
+          Your labels remain private until the panel closes. One optional note
+          helps us improve the review experience for the next person.
+        </p>
+        <label>
+          What felt confusing, slow, or missing?
+          <textarea id="reviewerFeedback" placeholder="For example: I wanted a faster way to mark background people…"></textarea>
+        </label>
+        <div class="feedback-actions">
+          <button id="skipFeedback">Skip</button>
+          <button class="primary" id="sendFeedback">Send note and finish</button>
+        </div>
+        <small>Feedback is stored separately from your frame labels.</small>
+      </div>
+    </section>
+
+    <section class="screen results-screen" data-screen="results" hidden>
+      <div class="results-shell">
+        <div class="campaign-header">
+          <div>
+            <span class="eyebrow">Blind gate closed</span>
+            <h1>Agreement is ready to inspect.</h1>
+            <p>All active reviewers finished before any label content was revealed.</p>
+          </div>
+          <button data-route="owner">Back to campaign</button>
+        </div>
+        <section class="result-cards">
+          <article><span>Whole-panel agreement</span><strong>86%</strong><small>Across 30 frames and 3 reviewers</small></article>
+          <article><span>Frames in consensus</span><strong>24</strong><small>Ready for canonical review</small></article>
+          <article><span>Needs adjudication</span><strong class="warning">6</strong><small>Separate human decision required</small></article>
+        </section>
+        <section class="disagreement-list">
+          <div class="section-heading"><div><h2>Disagreement queue</h2><p>Review all attempts together only after the blind gate.</p></div><button class="primary">Assign adjudicator</button></div>
+          <div class="disagreement-row"><span>C2472 · 00:05.00</span><b>Ball present · 2 vs 1</b><i>Needs decision</i></div>
+          <div class="disagreement-row"><span>C2518 · 00:05.25</span><b>Small person count · 4 / 5 / 5</b><i>Needs decision</i></div>
+          <div class="disagreement-row"><span>C3497 · 00:22.77</span><b>Scene state · active / post / active</b><i>Needs decision</i></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="prototype.js"></script>
+</body>
+</html>

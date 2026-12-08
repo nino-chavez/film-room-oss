@@ -1,0 +1,79 @@
+profile: release
+source: pipeline
+staging: apps/shell/build/pipeline-release
+
+files:
+  - analysis_feedback.py
+  - analyze.sh
+  - analyze.py
+  - app.html
+  - captions.py
+  - club.py
+  - copy_gate.py
+  - copy_verify.py
+  - deliver-v2.css
+  - deliver-v2.js
+  - deliver_album.py
+  - doc_style.py
+  - export_clipmap.py
+  - filmroom.py
+  - handoff-v2.css
+  - handoff-v2.js
+  - handoff_package.py
+  - help.html
+  - ingest-v2.css
+  - jobs.py
+  - lifecycle.py
+  - make_thumbs.py
+  - policy_ledger.py
+  - queue_worth.py
+  - report.py
+  - release-info.html
+  - schema.sql
+  - serve.py
+  - setup.html
+  - shell-v2.css
+  - sony_sidecar.py
+  - taxonomy.py
+  - ui.css
+  - review-v2.css
+  - workbench.py
+
+support_files:
+  packages/design-tokens/css/desktop.css: tokens/desktop.css
+
+directories:
+  sample: ["film-room-sample.mp4"]
+
+job_allowlist:
+  - analyze
+  - copy_analyze
+  - deliver_album
+  - delivery_report
+  - render_reel
+  - workbench
+  - handoff_package
+
+forbidden_paths:
+  - mock.html
+  - queue.html
+  - picks-2026-06-07.json
+  - filmroom.db
+  - clean_local.py
+  - drive_copy.py
+  - decision_aid.py
+  - mine_rationales.py
+  - operator_index.py
+
+forbidden_text:
+  - /Users/
+  - nino
+  - chavez
+  - letspepper
+  - flickday
+  - Workspace/create
+  - gallery_scope
+  - ingest-video-local
+  - Google Drive
+  - Adobe Premiere
+  - photography

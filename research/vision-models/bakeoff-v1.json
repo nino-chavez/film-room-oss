@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "bakeoff_id": "film-room-owned-detector-bakeoff-v1",
+  "status": "blocked-on-human-verified-pilot",
+  "dataset_id": "film-room-owned-court-pilot-v1",
+  "classes": [
+    "person",
+    "volleyball"
+  ],
+  "shared_inputs": {
+    "training_split": "train",
+    "selection_split": "validation",
+    "locked_final_split": "test",
+    "random_seed": 20260725,
+    "historical_ultralytics_labels_allowed": false,
+    "test_labels_available_to_training": false,
+    "test_labels_available_to_hyperparameter_selection": false
+  },
+  "candidates": [
+    {
+      "id": "create-ml-object-detector",
+      "trainer": "Apple Create ML",
+      "runtime_target": "Core ML through Vision",
+      "source": "macOS system developer tool",
+      "source_revision": "record exact macOS, Xcode, and Create ML versions at run time",
+      "starting_checkpoint": "Apple-managed transfer-learning base; record tool receipt",
+      "license_gate": "accept only under the installed Apple developer-tool terms",
+      "status": "awaiting labels"
+    },
+    {
+      "id": "d-fine-n",
+      "trainer": "D-FINE-N",
+      "runtime_target": "Core ML conversion after ONNX parity",
+      "source": "https://github.com/Peterande/D-FINE",
+      "source_license": "Apache-2.0",
+      "source_revision": "pin exact upstream commit before installation",
+      "starting_checkpoint": "random initialization unless a separately reviewed checkpoint record is accepted",
+      "license_gate": "source, checkpoint, pretraining dataset, and conversion chain require separate records",
+      "status": "awaiting labels and provenance"
+    },
+    {
+      "id": "yolox-tiny",
+      "trainer": "YOLOX-Tiny",
+      "runtime_target": "Core ML conversion after ONNX parity",
+      "source": "https://github.com/Megvii-BaseDetection/YOLOX",
+      "source_license": "Apache-2.0",
+      "source_revision": "pin exact upstream commit before installation",
+      "starting_checkpoint": "random initialization unless a separately reviewed checkpoint record is accepted",
+      "license_gate": "source, checkpoint, pretraining dataset, and conversion chain require separate records",
+      "status": "awaiting labels and provenance"
+    }
+  ],
+  "common_evaluation": {
+    "box_iou": 0.5,
+    "metrics": [
+      "precision and recall by class",
+      "recall by normalized object-size band",
+      "false positives on no-ball frames",
+      "false positives on adjudicated ball lookalikes",
+      "primary-subject agreement",
+      "play-end agreement",
+      "raised-wrist agreement for the separately retained pose provider",
+      "ranked-queue overlap and action-tag agreement",
+      "packaged event runtime, peak memory, and model size"
+    ],
+    "threshold_status": "open until verified ground truth and the historical comparator are measured",
+    "selection_rule": "Do not select on test results. Choose the smallest validation-eligible candidate that preserves product behavior, then run the locked test once."
+  },
+  "promotion_gates": [
+    "all train, validation, and test frames independently verified",
+    "at least 139 verified person instances and 139 verified volleyball instances in each locked evaluation split",
+    "exact source, dependency, checkpoint, dataset, and weight hashes recorded",
+    "exported candidate agrees with trainer output on a fixed conversion set",
+    "candidate emits the Film Room observation schema without SDK-native objects",
+    "shadow parity passes before any production dependency is removed"
+  ],
+  "primary_references": [
+    "https://developer.apple.com/documentation/createml/building-an-object-detector-data-source",
+    "https://developer.apple.com/videos/play/wwdc2019/424/",
+    "https://github.com/Peterande/D-FINE",
+    "https://github.com/Megvii-BaseDetection/YOLOX/blob/main/docs/train_custom_data.md"
+  ]
+}

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film Room Vision Lab v2</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <span class="mark">FR</span>
+      <strong>Vision Lab</strong>
+      <span class="version">v2 evidence workflow</span>
+    </div>
+    <div class="dataset">
+      <span class="role" id="roleBadge">loading</span>
+      <strong id="datasetName">private dataset</strong>
+      <span id="datasetProgress">opening local manifest…</span>
+    </div>
+  </header>
+
+  <div class="mobile-boundary" id="mobileBoundary" role="status">
+    Browse and triage only at this width. Precision labels require the desktop workspace.
+  </div>
+
+  <main class="workspace">
+    <aside class="queue">
+      <div class="panel-title">
+        <div>
+          <span class="eyebrow">Role queue</span>
+          <h1 id="queueTitle">Frames assigned to this pass</h1>
+        </div>
+        <span class="count" id="workCount">—</span>
+      </div>
+      <p class="explainer" id="queueExplainer">
+        Blind reviewers receive the frame and policy, never another attempt.
+      </p>
+      <div class="queue-filter">
+        <label>Split
+          <select id="splitFilter">
+            <option value="all">All splits</option>
+            <option value="train">Train</option>
+            <option value="validation">Validation</option>
+            <option value="test">Test</option>
+          </select>
+        </label>
+        <label>State
+          <select id="stateFilter"><option value="eligible">Ready for my role</option></select>
+        </label>
+      </div>
+      <ol class="frames" id="frameQueue" aria-label="Frames in this role queue"></ol>
+      <div class="queue-pager">
+        <button id="previousQueuePage" aria-label="Previous queue page">←</button>
+        <span id="queuePageLabel">—</span>
+        <button id="nextQueuePage" aria-label="Next queue page">→</button>
+      </div>
+      <section class="boundary">
+        <span class="eyebrow">Evidence boundary</span>
+        <p>Local attempts only. Actor names are assertions, not proof of different humans. No training or product cutover occurs here.</p>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="stagebar">
+        <div>
+          <span class="eyebrow" id="frameIdentity">Select a frame</span>
+          <strong id="stageInstruction">Label the visible evidence</strong>
+        </div>
+        <div class="source-meta" id="sourceMeta">source unchanged</div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="canvas-space" id="canvasSpace">
+          <div class="frame-surface" id="frameSurface">
+            <img id="frameImage" alt="Current frame for annotation">
+            <div class="box-layer" id="boxLayer"></div>
+          </div>
+        </div>
+        <div class="draw-hint" id="drawHint">Choose a tool, then drag on the frame</div>
+      </div>
+      <div class="transport">
+        <button id="previousFrame" aria-label="Previous frame">←</button>
+        <button id="nextFrame" aria-label="Next frame">→</button>
+        <span id="timecode">—</span>
+        <div class="zoom-tools" role="group" aria-label="Frame zoom">
+          <button id="zoomFit" aria-pressed="true">Fit</button>
+          <button id="zoomDouble" aria-pressed="false">2×</button>
+          <button id="zoomNative" aria-pressed="false">1:1</button>
+          <span id="zoomLabel">Fit</span>
+        </div>
+        <button id="undo" disabled><kbd>⌘Z</kbd> Undo</button>
+        <button id="redo" disabled><kbd>⇧⌘Z</kbd> Redo</button>
+        <span class="phase" id="phaseLabel">fixed sampled frame</span>
+      </div>
+    </section>
+
+    <aside class="inspector">
+      <div class="inspector-scroll" id="inspectorScroll" tabindex="0" aria-label="Annotation steps">
+        <div class="panel-title">
+          <div>
+            <span class="eyebrow">Current attempt</span>
+            <h2 id="attemptTitle">Fresh, independent work</h2>
+          </div>
+          <span class="state" id="workflowState">unreviewed</span>
+        </div>
+        <p class="explainer" id="roleExplainer">Loading role boundary…</p>
+
+        <section class="quick-start" id="quickStart" aria-labelledby="quickStartTitle">
+          <div>
+            <span class="eyebrow">New here?</span>
+            <h3 id="quickStartTitle">Three steps per frame</h3>
+          </div>
+          <ol>
+            <li>Choose the observed scene and ball state.</li>
+            <li>Choose a tool once, then mark every qualifying item.</li>
+            <li>Complete the five checks and seal. The next frame opens automatically.</li>
+          </ol>
+          <button id="beginWorkflow">Start with step 1</button>
+        </section>
+
+        <section class="workflow-step" id="stepObserve" tabindex="-1" aria-labelledby="stepObserveTitle">
+          <div class="step-heading">
+            <span class="step-number">1</span>
+            <div>
+              <h3 id="stepObserveTitle">Read the frame</h3>
+              <p>Judge only what these pixels show, not the sampled phase name.</p>
+            </div>
+          </div>
+          <fieldset class="scene-state">
+            <legend>Observed scene <span>required</span></legend>
+            <label><input type="radio" name="sceneState" value="active-play"> Active play</label>
+            <label><input type="radio" name="sceneState" value="post-play"> Post-play</label>
+            <label><input type="radio" name="sceneState" value="uncertain"> Uncertain</label>
+          </fieldset>
+
+          <fieldset class="ball-state">
+            <legend>Ball state <span>required</span></legend>
+            <label><input type="radio" name="ballState" value="present"> Present</label>
+            <label><input type="radio" name="ballState" value="absent"> Absent</label>
+            <label><input type="radio" name="ballState" value="uncertain"> Uncertain</label>
+          </fieldset>
+          <button id="markFrameUnreviewable" class="wide-action">Frame fully obstructed / unreviewable</button>
+        </section>
+
+        <section class="workflow-step" id="stepMark" aria-labelledby="stepMarkTitle">
+          <div class="step-heading">
+            <span class="step-number">2</span>
+            <div>
+              <h3 id="stepMarkTitle">Mark visible evidence</h3>
+              <p id="activeToolHint">Person stays active—draw every qualifying person without reselecting it.</p>
+            </div>
+          </div>
+          <div class="tool-grid" role="group" aria-label="Annotation tool">
+            <button data-tool="person"><kbd>P</kbd> Person</button>
+            <button data-tool="volleyball"><kbd>B</kbd> Ball</button>
+            <button data-tool="lookalike"><kbd>L</kbd> Lookalike</button>
+            <button data-tool="ignore"><kbd>I</kbd> Ignore</button>
+            <button id="addCenteredMark" class="keyboard-add">Add selected tool at frame center</button>
+          </div>
+
+          <section class="marking-guide" id="overlapGuide" aria-labelledby="overlapGuideTitle">
+            <div class="section-heading"><strong id="overlapGuideTitle">When people overlap</strong><span>mark only what you can separate</span></div>
+            <p>Draw one tight visible box for each person you can separate. Boxes can overlap. For a dense group you cannot separate, add a Person ignore region with <em>Cannot separate individuals</em> or <em>Crowd</em>; do not draw the group as one person.</p>
+          </section>
+
+          <section class="selection" id="selectionPanel">
+            <div class="selection-heading">
+              <strong id="selectionTitle">Nothing selected</strong>
+              <button id="deleteSelected" disabled>Delete</button>
+            </div>
+            <p id="personSelectionHint" class="selection-hint" aria-live="polite" hidden></p>
+            <div id="objectFields" hidden>
+              <label id="personContextRow">Person context
+                <select id="personContext">
+                  <option value="participant-or-official">Participant or official</option>
+                  <option value="other-person">Other person</option>
+                  <option value="uncertain">Uncertain</option>
+                </select>
+              </label>
+              <label id="ballMotionRow">Ball motion
+                <select id="ballMotion">
+                  <option value="airborne">Airborne</option>
+                  <option value="ground-or-held">Ground or held</option>
+                  <option value="uncertain">Uncertain</option>
+                </select>
+              </label>
+              <label>Visibility
+                <select id="visibility">
+                  <option value="clear">Clear</option>
+                  <option value="occluded">Occluded</option>
+                  <option value="ambiguous">Ambiguous</option>
+                </select>
+              </label>
+              <label class="check"><input id="truncated" type="checkbox"> Truncated by frame</label>
+            </div>
+            <div id="lookalikeFields" hidden>
+              <label>Lookalike type
+                <select id="lookalikeSubtype">
+                  <option value="overhead-light">Overhead light</option>
+                  <option value="non-game-volleyball">Non-game volleyball</option>
+                  <option value="printed-ball-or-graphic">Printed ball or graphic</option>
+                  <option value="clothing">Clothing</option>
+                  <option value="sign-or-logo">Sign or logo</option>
+                  <option value="bottle-or-equipment">Bottle or equipment</option>
+                  <option value="round-background-object">Round background object</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+            </div>
+            <div id="ignoreFields" hidden>
+              <label>Ignored for
+                <select id="ignoreApplies">
+                  <option value="person">Person</option>
+                  <option value="volleyball">Volleyball</option>
+                  <option value="both">Both classes</option>
+                </select>
+              </label>
+              <label>Reason
+                <select id="ignoreReason">
+                  <option value="below-minimum">Below minimum</option>
+                  <option value="ambiguous-identity">Ambiguous identity</option>
+                  <option value="individuation-impossible">Cannot separate individuals</option>
+                  <option value="boundary-uncertain">Boundary uncertain</option>
+                  <option value="crowd">Crowd</option>
+                  <option value="frame-unreviewable">Frame unreviewable</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="pose" id="posePanel" hidden>
+            <div class="section-heading"><strong>Observed post-play pose</strong><span>selected participant / anatomical left-right</span></div>
+            <p class="pose-guidance" id="poseGuidance">Choose a point, then click it on <strong id="poseTargetName">this selected person</strong>. Left/right mean this person’s anatomical sides. If overlap hides one point or makes it impossible to associate, choose that point’s Occluded or Not assessable state. If you cannot assess the pose at all, choose Pose not assessable and say why.</p>
+            <label class="check"><input id="poseNotAssessable" type="checkbox"> Pose not assessable</label>
+            <label id="poseReasonRow" hidden>Reason
+              <input id="poseReason" type="text" placeholder="Occluded, outside frame…">
+            </label>
+            <div class="point-tools" id="pointTools">
+              <div><button data-point="left_shoulder">Left shoulder</button><select data-point-visibility="left_shoulder" aria-label="Left shoulder visibility"><option value="visible">Mark visible</option><option value="occluded">Occluded</option><option value="outside-frame">Outside frame</option><option value="not-assessable">Not assessable</option></select></div>
+              <div><button data-point="right_shoulder">Right shoulder</button><select data-point-visibility="right_shoulder" aria-label="Right shoulder visibility"><option value="visible">Mark visible</option><option value="occluded">Occluded</option><option value="outside-frame">Outside frame</option><option value="not-assessable">Not assessable</option></select></div>
+              <div><button data-point="left_wrist">Left wrist</button><select data-point-visibility="left_wrist" aria-label="Left wrist visibility"><option value="visible">Mark visible</option><option value="occluded">Occluded</option><option value="outside-frame">Outside frame</option><option value="not-assessable">Not assessable</option></select></div>
+              <div><button data-point="right_wrist">Right wrist</button><select data-point-visibility="right_wrist" aria-label="Right wrist visibility"><option value="visible">Mark visible</option><option value="occluded">Occluded</option><option value="outside-frame">Outside frame</option><option value="not-assessable">Not assessable</option></select></div>
+            </div>
+            <button id="placePointCenter">Place active point at selected person center</button>
+          </section>
+
+          <section class="attempt-list">
+            <div class="section-heading"><strong>Attempt contents</strong><span id="objectCount">0 marks</span></div>
+            <ol id="labels"></ol>
+          </section>
+        </section>
+
+        <section class="workflow-step" id="stepCheck" aria-labelledby="stepCheckTitle">
+          <div class="step-heading">
+            <span class="step-number">3</span>
+            <div>
+              <h3 id="stepCheckTitle">Check and seal</h3>
+              <p>Confirm each review only after checking the whole frame.</p>
+            </div>
+          </div>
+          <fieldset class="attestations">
+            <legend>Fresh checks for this attempt</legend>
+            <label><input data-attest="checked_all_people" type="checkbox"> I checked every qualifying person</label>
+            <label><input data-attest="checked_small_background_people" type="checkbox"> I checked small/background people</label>
+            <label><input data-attest="checked_ball_and_lookalikes" type="checkbox"> I checked ball and lookalikes</label>
+            <label><input data-attest="checked_pose_targets" type="checkbox"> I checked observed post-play participant/official pose targets</label>
+            <label><input data-attest="checked_ignore_regions" type="checkbox"> I checked ignored evidence</label>
+          </fieldset>
+          <button id="completeAllChecks" class="wide-action">I completed all five checks</button>
+        </section>
+
+        <details class="reference-help">
+          <summary>Frozen policy and keyboard help</summary>
+          <p>Use source pixels: people ≥8×32 px; target-rally ball ≥6 px. Crowd-ignore dense secondary groups. Pose applies only to participants/officials in observed post-play.</p>
+          <p><kbd>J</kbd>/<kbd>K</kbd> frame · <kbd>P</kbd>/<kbd>B</kbd>/<kbd>L</kbd>/<kbd>I</kbd> tool · <kbd>0</kbd>/<kbd>2</kbd>/<kbd>1</kbd> Fit/2×/1:1 · arrows move · <kbd>⇧</kbd> arrows resize · <kbd>⌘↵</kbd> seal</p>
+        </details>
+
+        <details id="comparisonDetails" hidden>
+          <summary>Comparison requiring adjudication</summary>
+          <div class="comparison-actions" id="comparisonActions">
+            <button id="seedPrimary">Start resolution from A</button>
+            <button id="seedVerifier">Start resolution from B</button>
+            <button id="toggleVerifierOverlay" aria-pressed="true">Hide B overlay</button>
+            <div class="multi-attempt-actions" id="multiAttemptActions" hidden></div>
+          </div>
+          <pre id="comparisonOutput"></pre>
+        </details>
+
+        <div class="reopen" id="reopenPanel" hidden>
+          <input id="reopenReason" placeholder="Reason for a new round">
+          <button id="reopenFrame">Reopen</button>
+        </div>
+      </div>
+
+      <div class="completion-dock" id="completionDock">
+        <div class="dock-progress">
+          <span id="dockFrameProgress">Frame —</span>
+          <strong id="dockIssueCount">Loading…</strong>
+        </div>
+        <div class="dock-navigation" aria-label="Frame navigation">
+          <button id="previousFrameInspector">← Previous</button>
+          <button id="nextFrameInspector">Next →</button>
+        </div>
+        <div class="approval">
+          <button id="reloadDraft">Discard draft</button>
+          <button id="submitAttempt" class="primary" disabled>Seal attempt <kbd>⌘↵</kbd></button>
+        </div>
+        <p class="status" id="status" role="status">Loading local dataset…</p>
+      </div>
+    </aside>
+  </main>
+  <script src="lab.js"></script>
+</body>
+</html>

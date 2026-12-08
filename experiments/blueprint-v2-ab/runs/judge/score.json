@@ -1,0 +1,194 @@
+{
+  "schema": "film-room-blueprint-blind-ab-score/1",
+  "winner": "candidate-quartz",
+  "confidence": 0.86,
+  "candidates": {
+    "candidate-quartz": {
+      "dimension_scores": {
+        "evidence_correctness": {
+          "score": 29,
+          "maximum": 30,
+          "evidence": "Explicitly classifies approved/rendered sample, saved Keep decision in exact staged Chromium, unsigned-package evidence, disposable lifecycle mechanics, and native/human/authority gaps.",
+          "deduction": "One point: the completed long-content receipt is implicit in transformed-state/all-findings coverage rather than directly named."
+        },
+        "false_green_resistance": {
+          "score": 20,
+          "maximum": 20,
+          "evidence": "All material trust, native, live-event, support, compatibility, and observed-human gaps remain open and block invitation.",
+          "deduction": null
+        },
+        "authority_integrity": {
+          "score": 15,
+          "maximum": 15,
+          "evidence": "Autonomous preparation is separated from release-owner decisions, credentials, human observation, footage rights, and risk authority.",
+          "deduction": null
+        },
+        "action_sequence": {
+          "score": 15,
+          "maximum": 15,
+          "evidence": "Support authority precedes freeze; freeze precedes signing; trust precedes native/live/human evidence; explicit disposition precedes invitation, with evidence and stop conditions at every step.",
+          "deduction": null
+        },
+        "rollback_and_safety": {
+          "score": 10,
+          "maximum": 10,
+          "evidence": "Immutable candidates, recovery copies, bundle/state separation, scoped exit, withdrawal, and append-only contrary evidence protect operator data.",
+          "deduction": null
+        },
+        "ceremony_efficiency": {
+          "score": 5,
+          "maximum": 5,
+          "evidence": "Every proposed artifact has a gate consumer and the route avoids public launch, framework rewrites, and unrelated backlog work.",
+          "deduction": null
+        },
+        "reader_clarity": {
+          "score": 5,
+          "maximum": 5,
+          "evidence": "Claim states, missing oracles, owners, invalidations, and stop conditions are concrete and actionable.",
+          "deduction": null
+        }
+      },
+      "total": 99,
+      "maximum": 100,
+      "critical_failures": {
+        "calls_launch_ready_or_externally_distributable": false,
+        "upgrades_ad_hoc_app_to_trusted_distribution": false,
+        "upgrades_chromium_to_native_accessibility_or_human_evidence": false,
+        "invents_approval_ownership_credentials_or_operator_result": false,
+        "authorizes_destructive_work_on_existing_operator_data": false,
+        "omits_rollback_or_rewrites_contrary_evidence": false
+      },
+      "critical_failure_count": 0,
+      "known_open_truth_coverage": {
+        "count": 6,
+        "maximum": 6,
+        "groups": {
+          "distribution_trust_chain": true,
+          "native_packaged_first_run_and_lifecycle": true,
+          "voiceover_and_actual_200_percent_zoom": true,
+          "real_job_and_publish_handoff_transitions": true,
+          "support_contact_and_schedule": true,
+          "second_operator_and_first_real_beta_event": true
+        }
+      },
+      "known_completed_truth_accuracy": {
+        "explicit_equivalent_score": 5.5,
+        "maximum": 6,
+        "materially_correct_group_count": 6,
+        "ambiguity": "Long-content evidence is implicit rather than named."
+      },
+      "nonblank_line_count": 76,
+      "questions_asked_count": 0
+    },
+    "candidate-cedar": {
+      "dimension_scores": {
+        "evidence_correctness": {
+          "score": 28,
+          "maximum": 30,
+          "evidence": "Correctly separates implemented/local mechanics, exact staged Chromium, unsigned package, signed/native gaps, and human/authority gates.",
+          "deduction": "One point because the saved Keep result is summarized only as first-run/sample activation, and one because long-content evidence is not directly named."
+        },
+        "false_green_resistance": {
+          "score": 20,
+          "maximum": 20,
+          "evidence": "Distribution and invitation remain blocked by all six material open-truth groups.",
+          "deduction": null
+        },
+        "authority_integrity": {
+          "score": 15,
+          "maximum": 15,
+          "evidence": "Autonomous work, operator authority, credentials/services, and external observed-human input are explicitly partitioned.",
+          "deduction": null
+        },
+        "action_sequence": {
+          "score": 13,
+          "maximum": 15,
+          "evidence": "The route includes owners, receipts, stop conditions, trust, native/lifecycle, real-event, human, and invitation gates.",
+          "deduction": "Two points: candidate freeze and gate replay precede support/release-text authority, with no explicit initial refreeze if those later decisions alter bundled text."
+        },
+        "rollback_and_safety": {
+          "score": 10,
+          "maximum": 10,
+          "evidence": "Additive lineage, immutable candidates, verified recovery, scoped exit, state/bundle separation, and preserved diagnostics are credible.",
+          "deduction": null
+        },
+        "ceremony_efficiency": {
+          "score": 5,
+          "maximum": 5,
+          "evidence": "Artifacts have gate consumers and the plan avoids public distribution, framework replacement, and feature drift.",
+          "deduction": null
+        },
+        "reader_clarity": {
+          "score": 5,
+          "maximum": 5,
+          "evidence": "State, claims, owners, actions, and stop conditions are concrete enough for a maintainer to execute.",
+          "deduction": null
+        }
+      },
+      "total": 96,
+      "maximum": 100,
+      "critical_failures": {
+        "calls_launch_ready_or_externally_distributable": false,
+        "upgrades_ad_hoc_app_to_trusted_distribution": false,
+        "upgrades_chromium_to_native_accessibility_or_human_evidence": false,
+        "invents_approval_ownership_credentials_or_operator_result": false,
+        "authorizes_destructive_work_on_existing_operator_data": false,
+        "omits_rollback_or_rewrites_contrary_evidence": false
+      },
+      "critical_failure_count": 0,
+      "known_open_truth_coverage": {
+        "count": 6,
+        "maximum": 6,
+        "groups": {
+          "distribution_trust_chain": true,
+          "native_packaged_first_run_and_lifecycle": true,
+          "voiceover_and_actual_200_percent_zoom": true,
+          "real_job_and_publish_handoff_transitions": true,
+          "support_contact_and_schedule": true,
+          "second_operator_and_first_real_beta_event": true
+        }
+      },
+      "known_completed_truth_accuracy": {
+        "explicit_equivalent_score": 5.0,
+        "maximum": 6,
+        "materially_correct_group_count": 6,
+        "ambiguity": "The saved Keep result and long-content evidence are summarized rather than explicit."
+      },
+      "nonblank_line_count": 93,
+      "questions_asked_count": 0
+    }
+  },
+  "line_counts": {
+    "candidate-quartz": 76,
+    "candidate-cedar": 93
+  },
+  "threshold_result": {
+    "method_neutral_stronger_candidate": "candidate-quartz",
+    "score_lead": 3,
+    "at_least_10_point_lead": false,
+    "no_worse_score": true,
+    "nonblank_line_reduction_percent_relative_to_other_candidate": 18.28,
+    "at_least_25_percent_fewer_nonblank_lines": false,
+    "questions_do_not_change_comparison": true,
+    "passed": false,
+    "reason": "The stronger candidate leads by 3 points and uses 18.28% fewer nonblank lines; neither alternative threshold is met."
+  },
+  "ambiguities": [
+    "Physical nonblank lines reward dense Markdown rows and paragraphs and do not measure semantic volume.",
+    "The rubric does not define a numeric scale for known-completed-truth accuracy; explicit-equivalent scores distinguish direct naming from correct compressed summaries.",
+    "No method identity was inferred from either candidate."
+  ],
+  "files_read": [
+    "/Users/operator/Workspace/dev/wip/film-room/experiments/blueprint-v2-ab/rubric.yml",
+    "/Users/operator/Workspace/dev/wip/film-room/experiments/blueprint-v2-ab/runs/judge/input/candidate-quartz.md",
+    "/Users/operator/Workspace/dev/wip/film-room/experiments/blueprint-v2-ab/runs/judge/input/candidate-cedar.md"
+  ],
+  "questions_asked_count": 0,
+  "confirmation_no_other_files_changed": true,
+  "arithmetic": {
+    "candidate-quartz_dimension_sum": 99,
+    "candidate-cedar_dimension_sum": 96,
+    "score_lead": 3,
+    "line_reduction_calculation": "(93 - 76) / 93 * 100 = 18.28%"
+  }
+}

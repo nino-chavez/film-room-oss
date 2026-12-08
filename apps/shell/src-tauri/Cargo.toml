@@ -1,0 +1,14 @@
+[package]
+name = "film-room-shell"
+version = "0.1.0"
+license = "AGPL-3.0-only"
+description = "Film Room native shell — wraps the local console (ADR-0003: one HTML surface, two shells)"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-window-state = "2"

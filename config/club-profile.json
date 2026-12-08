@@ -1,0 +1,19 @@
+{
+  "club_name": "Club One",
+  "handle": "@clubone",
+  "hashtags": [
+    "clubone",
+    "clubvolleyball",
+    "volleyball"
+  ],
+  "tone": "plain",
+  "gallery_url_base": "https://letspepper.com/gallery",
+  "rights_defaults": {
+    "footage_credit": "Nino Chavez",
+    "rights_status": "own"
+  },
+  "freshness_windows": {
+    "social": 30,
+    "album": 45
+  }
+}

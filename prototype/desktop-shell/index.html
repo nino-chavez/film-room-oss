@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Film Room — Desktop Shell Prototype</title>
+    <link rel="stylesheet" href="./styles.css?rev=20260727-shell-v1">
+  </head>
+  <body>
+    <a class="skip-link" id="skip-link" href="#workspace-fixture">
+      Skip to current task
+    </a>
+
+    <div class="app-shell">
+      <header class="app-toolbar" id="app-toolbar" aria-label="Film Room application toolbar">
+        <div class="product-identity" aria-label="Film Room">
+          <span class="product-mark" aria-hidden="true">CB</span>
+          <span class="product-name">Film Room</span>
+        </div>
+
+        <nav class="workflow-nav" id="workflow-nav" aria-label="Event workflow">
+          <button type="button" data-destination="ingest" data-step="01">Ingest</button>
+          <button type="button" data-destination="review" data-step="02">Review</button>
+          <button type="button" data-destination="deliver" data-step="03">Deliver</button>
+          <button type="button" data-destination="handoff" data-step="04">Handoff</button>
+        </nav>
+
+        <button class="library-button" id="library-button" type="button">
+          Library
+        </button>
+
+        <div class="scope-control" id="scope-control" aria-label="Current scope">
+          <span class="scope-kicker" id="scope-kicker">Scope</span>
+          <strong id="fixed-scope">New event · draft</strong>
+          <label class="event-field" id="event-field" hidden>
+            <span>Event</span>
+            <select id="event-select" aria-label="Working event">
+              <option value="jpo">Jalapeño Open 2026</option>
+              <option value="sunday">Sunday Grass Tournament</option>
+              <option value="audit">Audit Event</option>
+            </select>
+          </label>
+        </div>
+
+        <nav class="utility-nav" aria-label="Film Room utilities">
+          <button type="button" id="keys-button"><kbd>?</kbd> Keys</button>
+          <button type="button" id="settings-button">Settings</button>
+          <button type="button" id="help-button">Help</button>
+        </nav>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <section class="task-strip" aria-labelledby="task-title">
+          <div class="task-copy">
+            <p class="eyebrow" id="task-eyebrow">Ingest · New event</p>
+            <h1 id="task-title" tabindex="-1">Add footage</h1>
+            <p id="task-consequence">
+              Choose a local source, name its event, and intentionally prepare it for Review.
+            </p>
+          </div>
+          <button class="return-context" id="return-context" type="button" hidden>
+            Return to Ingest · New event draft
+          </button>
+        </section>
+
+        <section
+          class="workspace-fixture"
+          id="workspace-fixture"
+          tabindex="-1"
+          aria-labelledby="fixture-title"
+          data-destination="ingest"
+        >
+          <header class="fixture-header">
+            <div>
+              <p class="eyebrow">Shell fixture · interior unchanged</p>
+              <h2 id="fixture-title">Ingest interior placeholder</h2>
+            </div>
+            <span class="fixture-boundary">Not an interior approval</span>
+          </header>
+
+          <div class="fixture-layout" id="fixture-layout">
+            <aside class="fixture-pane fixture-rail">
+              <span class="pane-label">Context</span>
+              <strong id="fixture-rail-title">Source</strong>
+              <div class="placeholder-lines" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </aside>
+
+            <section class="fixture-pane fixture-primary">
+              <span class="pane-label">Current job</span>
+              <strong id="fixture-primary-title">Choose footage</strong>
+              <div class="placeholder-work" aria-hidden="true">
+                <span class="work-line work-line-long"></span>
+                <span class="work-line"></span>
+                <span class="work-action"></span>
+              </div>
+              <p id="fixture-note">
+                The approved or working screen interior is deliberately absent.
+                This candidate tests only the shell around it.
+              </p>
+            </section>
+
+            <aside class="fixture-pane fixture-utility">
+              <span class="pane-label">Next</span>
+              <strong id="fixture-utility-title">Prepare locally</strong>
+              <dl class="fixture-facts">
+                <div><dt>Scope</dt><dd id="fixture-scope">New event · draft</dd></div>
+                <div><dt>Ownership</dt><dd>Operator controlled</dd></div>
+                <div><dt>Network</dt><dd>Nothing sent</dd></div>
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <section class="shell-boundaries" aria-label="Shell boundaries">
+          <span>One shared event authority</span>
+          <span>Utilities preserve return context</span>
+          <span>Activity never becomes a workflow step</span>
+          <span>Screen interiors remain separately governed</span>
+        </section>
+      </main>
+
+      <section class="activity-panel" id="activity-panel" aria-labelledby="activity-title" hidden>
+        <header class="activity-header">
+          <div>
+            <p class="eyebrow">Recent local work</p>
+            <h2 id="activity-title" tabindex="-1">Activity</h2>
+          </div>
+          <button type="button" id="activity-close">Close <kbd>Esc</kbd></button>
+        </header>
+        <div class="activity-layout">
+          <div class="activity-records" role="listbox" aria-label="Recent Activity records">
+            <button type="button" role="option" aria-selected="true">
+              <span><strong>Prepare footage</strong><small>Jalapeño Open 2026</small></span>
+              <span class="state-word state-running">Running</span>
+            </button>
+            <button type="button" role="option">
+              <span><strong>Editor package</strong><small>Sunday Grass Tournament</small></span>
+              <span class="state-word state-attention">Needs attention</span>
+            </button>
+            <button type="button" role="option">
+              <span><strong>Event report</strong><small>Audit Event</small></span>
+              <span class="state-word state-positive">Done</span>
+            </button>
+          </div>
+          <article class="activity-detail">
+            <p class="eyebrow">Selected record · <span class="mono">#1012</span></p>
+            <h3>Prepare footage</h3>
+            <p>
+              Review copies are being created locally. Source footage and saved
+              decisions remain unchanged.
+            </p>
+            <div class="progress-row">
+              <span>Create review copies · <span class="mono">C2382.MP4</span></span>
+              <strong class="mono">63 / 138</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <button
+        class="activity-toggle"
+        id="activity-toggle"
+        type="button"
+        aria-controls="activity-panel"
+        aria-expanded="false"
+        data-state="running"
+      >
+        <span class="activity-label">Activity</span>
+        <span id="activity-summary">Prepare footage · Running · 63 / 138</span>
+        <span aria-hidden="true">▴</span>
+      </button>
+
+      <footer class="prototype-harness" aria-label="Prototype controls">
+        <span>Prototype controls · not product UI</span>
+        <label>
+          <span>Destination</span>
+          <select id="prototype-destination">
+            <option value="ingest">Ingest</option>
+            <option value="review">Review</option>
+            <option value="deliver">Deliver</option>
+            <option value="handoff">Handoff</option>
+            <option value="library">Library</option>
+            <option value="settings">Settings</option>
+            <option value="help">Help</option>
+          </select>
+        </label>
+        <label>
+          <span>Activity</span>
+          <select id="prototype-activity">
+            <option value="running">Running</option>
+            <option value="attention">Needs attention</option>
+            <option value="idle">Idle</option>
+            <option value="expanded">Expanded</option>
+          </select>
+        </label>
+      </footer>
+    </div>
+
+    <dialog class="keys-dialog" id="keys-dialog" aria-labelledby="keys-title">
+      <form method="dialog">
+        <header>
+          <div>
+            <p class="eyebrow">Desktop shell</p>
+            <h2 id="keys-title">Keyboard reference</h2>
+          </div>
+          <button type="submit">Close <kbd>Esc</kbd></button>
+        </header>
+        <dl>
+          <div><dt><kbd>⌘1–4</kbd></dt><dd>Ingest, Review, Deliver, Handoff</dd></div>
+          <div><dt><kbd>⌘5</kbd></dt><dd>Library</dd></div>
+          <div><dt><kbd>⌘,</kbd></dt><dd>Settings</dd></div>
+          <div><dt><kbd>⌘?</kbd></dt><dd>Help</dd></div>
+          <div><dt><kbd>?</kbd></dt><dd>Current keyboard reference</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Close Activity or this reference</dd></div>
+        </dl>
+        <p>Use Control instead of Command in the browser test fixture.</p>
+      </form>
+    </dialog>
+
+    <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
+    <script src="./app.js?rev=20260727-shell-v1"></script>
+  </body>
+</html>

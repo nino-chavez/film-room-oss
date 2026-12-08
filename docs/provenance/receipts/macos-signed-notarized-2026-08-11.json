@@ -1,0 +1,98 @@
+{
+ "schema": "film-room-macos-signed-notarized-candidate-v1",
+ "captured_at_utc": "2026-08-11T02:45:00Z",
+ "evidence_class": "signed-and-notarized-macos-artifact-evidence",
+ "authority": {
+  "decision": "decisions/0065-no-buyer-posture-and-agpl-publication-path.md",
+  "scope": "first AGPL-correct macOS candidate \u2014 bundles LICENSE and NOTICE and names Ultralytics in the in-app notice"
+ },
+ "source": {
+  "branch": "main",
+  "revision": "188b017ab7d3e073c267007d8a0689de851db9eb",
+  "tree": "858dc485168a86cd4b350a2fad8253570fed0236",
+  "clean": true
+ },
+ "host": {
+  "os": "macOS",
+  "os_version": "26.5.2",
+  "build_version": "25F84",
+  "architecture": "arm64"
+ },
+ "toolchain": {
+  "node": "v22.21.1",
+  "tauri_cli": "tauri-cli 2.11.2",
+  "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+  "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)"
+ },
+ "application": {
+  "product_name": "Film Room",
+  "note": "The bundle still ships under the codename; Decision 0067 renames it in a later phase.",
+  "team_id": "34VZ63G58M",
+  "gatekeeper": "accepted \u2014 source=Notarized Developer ID",
+  "stapled": true
+ },
+ "developer_id_signature": {
+  "identity": "Developer ID Application: Abelino Chavez (34VZ63G58M)",
+  "deep_strict_verify": "OK",
+  "team_identifier": "34VZ63G58M"
+ },
+ "notarization": {
+  "app": {
+   "submission_id": "54c12e20-f7c3-434c-b069-8f39ebc3dee7",
+   "status": "Accepted"
+  },
+  "dmg": {
+   "submission_id": "c1c273a9-97f9-4bb5-93c1-db9a7b216f5a",
+   "status": "Accepted"
+  },
+  "stapled": true
+ },
+ "dmg": {
+  "build_path": "apps/shell/src-tauri/target/release/bundle/macos/Film-Room.dmg",
+  "distribution_filename": "Film-Room-0.1.0-arm64-signed-notarized.dmg",
+  "byte_count": 559705065,
+  "sha256": "8468210c8a525543b04324bd7108bbe1463666814cefa31cfdb1a703a8a3e012",
+  "layout_verification": "PASS \u2014 app plus drag-to-Applications link"
+ },
+ "verification": {
+  "signed_release_verification": "PASS",
+  "dmg_layout": "PASS \u2014 app plus drag-to-Applications link",
+  "bundle_verify": "PASS \u2014 45 pipeline files",
+  "ffmpeg_corresponding_source": "PASS \u2014 4 pinned inputs"
+ },
+ "licensing": {
+  "project_license": "AGPL-3.0-only",
+  "bundled_license_path": "Contents/Resources/legal/LICENSE",
+  "bundled_notice_path": "Contents/Resources/legal/NOTICE.md",
+  "in_app_notice_names_ultralytics": true
+ },
+ "publication": {
+  "state": "published",
+  "published_at_utc": "2026-08-11T06:38:00Z",
+  "bucket": "film-room-beta-kit",
+  "key": "releases/0.1.0/8468210c/Film-Room-0.1.0-arm64-signed-notarized.dmg",
+  "public_url": "https://pub-d00a690361b94f6593ee777b13773ba2.r2.dev/releases/0.1.0/8468210c/Film-Room-0.1.0-arm64-signed-notarized.dmg",
+  "exact_key_absent_before_upload": true,
+  "older_objects_overwritten": false,
+  "transport": "rclone copyto, S3-compatible endpoint, 64 MiB multipart cutoff and chunk size",
+  "credential_handling": "R2 S3 keys derived in-process from the 1Password item per Cloudflare's token contract; no value printed, persisted to rclone config, or written to the repository",
+  "multipart_etag": "6d842bfe92e6e3f1d14f973dbef8d518-9",
+  "readback": {
+   "public_http": 200,
+   "content_length": 559705065,
+   "content_type": "application/x-apple-diskimage",
+   "accept_ranges": "bytes",
+   "streamed_sha256": "8468210c8a525543b04324bd7108bbe1463666814cefa31cfdb1a703a8a3e012",
+   "byte_identical_to_local": true
+  },
+  "page": {
+   "stable_alias": "https://private-beta-kit.film-room-portal.pages.dev",
+   "exact_deployment": "https://b052b1c3.film-room-portal.pages.dev",
+   "serves_new_hash": true,
+   "stale_hash_refs": 0,
+   "x_robots_tag": "noindex, nofollow",
+   "note": "the stable alias served the prior hash for roughly a minute after deploy; CDN propagation, confirmed resolved by cache-busted readback"
+  }
+ },
+ "scope_note": "This receipt proves the named macOS artifact's signing, notarization, stapling, Gatekeeper assessment, and local mechanical verification. Public transport is recorded separately in the internal-alpha publication receipt."
+}

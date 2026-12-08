@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Film Room — Local Analysis Feedback</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#selected-frame">Skip to selected frame</a>
+
+    <div class="app-shell">
+      <header class="titlebar" aria-label="Inspect toolbar">
+        <div class="titlebar-leading">
+          <button class="back-button" type="button" aria-label="Return to Review">
+            <span aria-hidden="true">‹</span> Review
+          </button>
+          <span class="divider" aria-hidden="true"></span>
+          <span class="section-name">Inspect</span>
+        </div>
+        <div class="titlebar-context">
+          <span class="generated-badge">Generated example</span>
+          <strong id="clip-title">SAMPLE-014</strong>
+        </div>
+        <div class="review-progress">
+          <span>18 of 24 reviewed</span>
+          <span class="event-name">Sample session</span>
+        </div>
+      </header>
+
+      <main class="inspect-workspace">
+        <aside class="nearby-panel" aria-label="Nearby generated clips">
+          <header>
+            <strong>Nearby</strong>
+            <span>Suggested order</span>
+          </header>
+          <div class="nearby-list">
+            <button class="nearby-card" type="button" data-clip="SAMPLE-011">
+              <span class="mini-frame mini-one" aria-hidden="true"></span>
+              <span><strong>SAMPLE-011</strong><small>Keep</small></span>
+            </button>
+            <button class="nearby-card is-selected" type="button" data-clip="SAMPLE-014" aria-current="true">
+              <span class="mini-frame mini-two" aria-hidden="true"></span>
+              <span><strong>SAMPLE-014</strong><small>Undecided</small></span>
+            </button>
+            <button class="nearby-card" type="button" data-clip="SAMPLE-018">
+              <span class="mini-frame mini-three" aria-hidden="true"></span>
+              <span><strong>SAMPLE-018</strong><small>Undecided</small></span>
+            </button>
+          </div>
+        </aside>
+
+        <section class="media-column" aria-labelledby="frame-heading">
+          <div class="frame-heading">
+            <div>
+              <span class="eyebrow">Selected clip</span>
+              <h1 id="frame-heading">Inspect SAMPLE-014</h1>
+            </div>
+            <span>00:08.40</span>
+          </div>
+
+          <div class="synthetic-frame" id="selected-frame" tabindex="-1">
+            <svg viewBox="0 0 960 540" role="img" aria-label="Generated volleyball court frame with illustrated players">
+              <defs>
+                <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#26303a"></stop>
+                  <stop offset="1" stop-color="#172028"></stop>
+                </linearGradient>
+                <linearGradient id="court" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#b17543"></stop>
+                  <stop offset="1" stop-color="#70422e"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="960" height="540" fill="url(#wall)"></rect>
+              <rect y="105" width="960" height="18" fill="#41515c" opacity=".72"></rect>
+              <path d="M0 250 L960 205 L960 540 L0 540 Z" fill="url(#court)"></path>
+              <path d="M0 400 L960 350" stroke="#e8d4b1" stroke-width="5" opacity=".9"></path>
+              <path d="M300 236 L365 540 M675 218 L720 540" stroke="#e8d4b1" stroke-width="4" opacity=".78"></path>
+              <path d="M480 225 L480 520" stroke="#ebdfc7" stroke-width="4" opacity=".82"></path>
+              <path d="M65 252 L900 214" stroke="#e3e7df" stroke-width="5"></path>
+              <path d="M66 260 L900 222" stroke="#aab6b3" stroke-width="2"></path>
+              <path d="M70 252 L70 450 M895 214 L895 410" stroke="#d5d8d1" stroke-width="7"></path>
+              <g class="illustrated-person person-left">
+                <circle cx="322" cy="286" r="19" fill="#d7a275"></circle>
+                <path d="M294 315 Q322 297 351 316 L360 406 L287 406 Z" fill="#7d2434"></path>
+                <path d="M299 331 L250 282 M346 329 L394 270" stroke="#d7a275" stroke-width="15" stroke-linecap="round"></path>
+                <path d="M307 404 L286 494 M341 404 L364 492" stroke="#24252a" stroke-width="18" stroke-linecap="round"></path>
+              </g>
+              <g class="illustrated-person person-right">
+                <circle cx="708" cy="309" r="17" fill="#a96d4f"></circle>
+                <path d="M683 336 Q708 322 735 338 L744 424 L676 424 Z" fill="#d4b13f"></path>
+                <path d="M686 352 L647 314 M731 350 L768 307" stroke="#a96d4f" stroke-width="14" stroke-linecap="round"></path>
+                <path d="M695 422 L675 500 M728 422 L749 497" stroke="#272a31" stroke-width="17" stroke-linecap="round"></path>
+              </g>
+              <g class="illustrated-person person-back" opacity=".88">
+                <circle cx="541" cy="275" r="13" fill="#c18a65"></circle>
+                <path d="M522 295 L561 295 L566 359 L517 359 Z" fill="#5a7ca6"></path>
+                <path d="M528 357 L519 415 M555 357 L566 414" stroke="#22262b" stroke-width="12" stroke-linecap="round"></path>
+              </g>
+              <circle cx="597" cy="169" r="13" fill="#f1e5a3" stroke="#3c4850" stroke-width="3"></circle>
+            </svg>
+            <div class="frame-shade" aria-hidden="true"></div>
+            <div class="frame-caption">
+              <span>Generated still · no private footage</span>
+              <span>00:08.40</span>
+            </div>
+          </div>
+
+          <div class="timeline" aria-label="Clip timeline">
+            <span class="timeline-fill" aria-hidden="true"></span>
+            <span class="playhead" aria-hidden="true"></span>
+          </div>
+          <div class="transport" role="group" aria-label="Playback controls">
+            <button type="button"><kbd>J</kbd> Reverse</button>
+            <button type="button"><kbd>K</kbd> Stop</button>
+            <button type="button"><kbd>Space</kbd> Play</button>
+            <button type="button">Forward <kbd>L</kbd></button>
+            <output>00:08.40 / 00:12.16</output>
+          </div>
+
+          <section class="source-boundary" aria-label="Generated prototype boundary">
+            <strong>Prototype boundary</strong>
+            <span>This frame, its observations, hashes, and saved records are generated. No file is written.</span>
+          </section>
+        </section>
+
+        <aside class="clip-work" aria-label="Clip work">
+          <section class="clip-summary">
+            <span class="eyebrow">Current clip</span>
+            <div><strong>SAMPLE-014</strong><span>12.16 seconds</span></div>
+            <p id="decision-state">Undecided</p>
+            <small>Suggested order · Sample session</small>
+          </section>
+
+          <section class="decision-section" aria-labelledby="decision-title">
+            <div class="section-heading">
+              <h2 id="decision-title">Your decision</h2>
+              <span>Stays separate</span>
+            </div>
+            <div class="decision-buttons" role="group" aria-label="Clip decision">
+              <button type="button" data-decision="keep">Keep</button>
+              <button type="button" data-decision="highlight">Highlight</button>
+              <button type="button" data-decision="reject">Reject</button>
+            </div>
+            <p>Your decision and rationale never become frame corrections or training labels.</p>
+          </section>
+
+          <details class="why-panel" open>
+            <summary>
+              <span><strong>Why this clip is here</strong><small>Suggested-order explanation</small></span>
+              <span aria-hidden="true">›</span>
+            </summary>
+            <p>Visible court action and a clear ball path placed this clip earlier in the suggested order.</p>
+            <small>Attention guidance only. You decide whether the clip is useful.</small>
+          </details>
+
+          <section class="feedback-entry" aria-labelledby="feedback-title">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Optional</span>
+                <h2 id="feedback-title">Analysis feedback</h2>
+              </div>
+              <span>Local only</span>
+            </div>
+            <p>Order feedback and frame corrections stay separate from your Review decision.</p>
+            <div class="feedback-actions">
+              <button type="button" id="open-order-feedback">Order wasn’t useful</button>
+              <button type="button" class="primary" id="open-correction">Correct what Film Room saw</button>
+            </div>
+          </section>
+
+          <section class="local-queue" aria-labelledby="queue-title">
+            <div>
+              <span class="eyebrow">On this Mac</span>
+              <h2 id="queue-title"><span id="queue-count">1</span> correction ready</h2>
+              <p id="queue-note">Saved corrections need a separate local review before training.</p>
+            </div>
+            <button type="button" id="open-package">Review local package</button>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="status-bar">
+        <p id="status-message" role="status" aria-live="polite">Ready. Nothing is shared automatically.</p>
+        <label class="prototype-state">
+          <span>Prototype state</span>
+          <select id="prototype-state" aria-label="Prototype state">
+            <option value="default">Default</option>
+            <option value="save-failure">Next correction save fails</option>
+            <option value="empty-queue">No saved corrections</option>
+          </select>
+        </label>
+      </footer>
+    </div>
+
+    <dialog id="order-dialog" aria-labelledby="order-dialog-title">
+      <form class="dialog-shell" method="dialog" id="order-form">
+        <header>
+          <div>
+            <span class="eyebrow">Order feedback</span>
+            <h1 id="order-dialog-title">What was wrong with the suggested order?</h1>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close order feedback">×</button>
+        </header>
+        <div class="dialog-body" id="order-form-body">
+          <p class="boundary-message"><strong>This is order feedback.</strong> It describes the suggested order, not people, the volleyball, pose, or your Review decision.</p>
+          <fieldset>
+            <legend>Choose the closest reason</legend>
+            <label><input type="radio" name="order-reason" value="too-early"> This clip appeared too early</label>
+            <label><input type="radio" name="order-reason" value="too-late"> This clip appeared too late</label>
+            <label><input type="radio" name="order-reason" value="explanation"> The explanation did not match the clip</label>
+          </fieldset>
+          <label class="notes-field">
+            <span>Optional note</span>
+            <textarea id="order-note" rows="3" maxlength="240" placeholder="What would have made the order more useful?"></textarea>
+          </label>
+          <p class="save-consequence">Saved with Sample session on this Mac. Nothing is uploaded.</p>
+        </div>
+        <section class="dialog-complete" id="order-complete" hidden>
+          <span class="complete-mark" aria-hidden="true">Saved</span>
+          <h2>Order feedback saved locally</h2>
+          <p>It remains separate from frame corrections and cannot become a training label.</p>
+        </section>
+        <footer>
+          <button type="button" data-close-dialog>Cancel</button>
+          <button class="primary" type="submit" id="save-order-feedback" disabled>Save order feedback</button>
+          <button class="primary" type="button" id="done-order-feedback" data-close-dialog hidden>Done</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="correction-dialog" id="correction-dialog" aria-labelledby="correction-dialog-title">
+      <div class="dialog-shell correction-shell">
+        <header>
+          <div>
+            <span class="eyebrow">Observation correction</span>
+            <h1 id="correction-dialog-title">Correct what Film Room saw</h1>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close correction">×</button>
+        </header>
+
+        <div class="correction-body" id="correction-form-body">
+          <section class="correction-frame-column" aria-label="Exact generated frame">
+            <div class="correction-stage" id="correction-stage">
+              <div class="stage-court" aria-hidden="true">
+                <span class="net"></span>
+                <span class="stage-person stage-person-one"></span>
+                <span class="stage-person stage-person-two"></span>
+                <span class="stage-person stage-person-three"></span>
+                <span class="stage-ball"></span>
+              </div>
+              <span class="observation-box person-box-one">Person</span>
+              <span class="observation-box person-box-two">Person</span>
+              <span class="observation-box missed-person-box">Added person</span>
+              <span class="observation-box ball-box">Volleyball</span>
+            </div>
+            <dl class="frame-identity">
+              <div><dt>Frame</dt><dd>SAMPLE-014 · 00:08.40</dd></div>
+              <div><dt>Frame hash</dt><dd>sha256:6e0a…4bc1</dd></div>
+              <div><dt>Analysis version</dt><dd>generated-observer-0.3</dd></div>
+              <div><dt>Record format</dt><dd>correction-candidate-v1</dd></div>
+            </dl>
+          </section>
+
+          <section class="correction-controls" aria-label="Correction choices">
+            <p class="boundary-message"><strong>Not ready for training.</strong> Source footage stays unchanged. A separate local review must check this record before it can enter training data.</p>
+            <div class="correction-choice">
+              <div><span class="choice-number">1</span><span><strong>Person</strong><small>Visible extent on this frame</small></span></div>
+              <button type="button" data-correction="person" aria-pressed="false">Add missed person</button>
+            </div>
+            <div class="correction-choice">
+              <div><span class="choice-number">2</span><span><strong>Volleyball</strong><small>Move the existing marker</small></span></div>
+              <button type="button" data-correction="volleyball" aria-pressed="false">Move volleyball marker</button>
+            </div>
+            <div class="correction-choice">
+              <div><span class="choice-number">3</span><span><strong>Pose</strong><small>Current frame cannot support a reliable pose</small></span></div>
+              <button type="button" data-correction="pose" aria-pressed="false">Mark pose not usable</button>
+            </div>
+            <label class="notes-field">
+              <span>Optional reviewer note</span>
+              <textarea id="correction-note" rows="3" maxlength="240" placeholder="Describe anything the markers do not show."></textarea>
+            </label>
+            <div class="error-message" id="correction-error" role="alert" hidden>
+              <strong>Couldn’t save this correction.</strong>
+              <span>Nothing changed. Your selections are still here.</span>
+              <button type="button" id="retry-correction">Try again</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="dialog-complete" id="correction-complete" hidden>
+          <span class="complete-mark" aria-hidden="true">Saved</span>
+          <h2>Correction saved locally</h2>
+          <p>The exact frame, corrected observations, hash, and analysis version are now one correction record. It was not uploaded and is not training-ready.</p>
+        </section>
+
+        <footer>
+          <span id="correction-selection-count">Choose at least one correction</span>
+          <button type="button" data-close-dialog>Cancel</button>
+          <button class="primary" type="button" id="save-correction" disabled>Save correction locally</button>
+          <button class="primary" type="button" id="done-correction" data-close-dialog hidden>Done</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="package-dialog" aria-labelledby="package-dialog-title">
+      <div class="dialog-shell package-shell">
+        <header>
+          <div>
+            <span class="eyebrow">Local correction package</span>
+            <h1 id="package-dialog-title">Review what the package would contain</h1>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close package review">×</button>
+        </header>
+        <div class="dialog-body" id="package-body">
+          <p class="boundary-message"><strong>Creating this package does not share it.</strong> It stays in Finished work on this Mac. Any later transfer needs separate permission.</p>
+          <div class="package-columns">
+            <section aria-labelledby="included-title">
+              <h2 id="included-title">Included</h2>
+              <ul>
+                <li><span id="package-frame-count">1</span> selected generated still</li>
+                <li><span id="package-record-count">1</span> correction record</li>
+                <li>Frame hashes and exact times</li>
+                <li>Analysis and record-format versions</li>
+              </ul>
+            </section>
+            <section aria-labelledby="excluded-title">
+              <h2 id="excluded-title">Not included</h2>
+              <ul>
+                <li>Full video clips</li>
+                <li>Review decisions or rationale</li>
+                <li>Order feedback</li>
+                <li>Unrelated media</li>
+                <li>Validation or locked-test material</li>
+              </ul>
+            </section>
+          </div>
+          <section class="package-records" aria-labelledby="records-title">
+            <div class="section-heading"><h2 id="records-title">Correction records</h2><span>Earlier records are kept</span></div>
+            <ol id="package-record-list"></ol>
+          </section>
+        </div>
+        <section class="dialog-complete" id="package-complete" hidden>
+          <span class="complete-mark" aria-hidden="true">Ready</span>
+          <h2>Package prepared in Finished work</h2>
+          <p>Analysis feedback › Sample session › Package 0002</p>
+          <small>Prototype only: no folder was created. In the proposed product, the package stays local and the saved records remain unchanged.</small>
+        </section>
+        <footer>
+          <button type="button" data-close-dialog>Cancel</button>
+          <button class="primary" type="button" id="create-package">Create package in Finished work</button>
+          <button class="primary" type="button" id="done-package" data-close-dialog hidden>Done</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

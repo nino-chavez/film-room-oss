@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "mechanical-public-release-asset-inspection-not-license-approval",
+  "recorded_at": "2026-07-25",
+  "product_revision": "4d7a082331a0686c5b685716dcd936b140594729",
+  "inspection_policy": {
+    "download_location": "disposable local temporary storage",
+    "archive_metadata_only": true,
+    "pickle_or_framework_load_performed": false,
+    "checkpoint_accepted": false,
+    "license_conclusion": "open-human-legal-review-required"
+  },
+  "assets": [
+    {
+      "id": "d-fine-n-coco",
+      "candidate_id": "d-fine-n",
+      "file_name": "dfine_n_coco.pth",
+      "official_repository": "Peterande/storage",
+      "release_tag": "dfinev1.0",
+      "release_tag_commit": "39a3115d4b1183b9035e333e57655f018272ebbe",
+      "release_tag_commit_github_verified": true,
+      "release_published_at": "2024-10-01T04:51:03Z",
+      "release_asset_id": 204585647,
+      "release_asset_created_at": "2024-11-06T17:45:31Z",
+      "release_asset_updated_at": "2024-11-06T17:45:42Z",
+      "download_url": "https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth",
+      "bytes": 15489558,
+      "sha256": "41973938d2784d38a9836990d805b8392855ebf611aba55f0f7add90e110744c",
+      "github_asset_digest": null,
+      "repository_tag_license": {
+        "spdx_claim": "Apache-2.0",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "asset_license_status": "repository-license-file-present-but-per-asset-and-training-data-scope-unresolved",
+      "claimed_training_datasets": [
+        "COCO"
+      ],
+      "accepted": false
+    },
+    {
+      "id": "d-fine-s-objects365",
+      "candidate_id": "d-fine-s",
+      "file_name": "dfine_s_obj365.pth",
+      "official_repository": "Peterande/storage",
+      "release_tag": "dfinev1.0",
+      "release_tag_commit": "39a3115d4b1183b9035e333e57655f018272ebbe",
+      "release_tag_commit_github_verified": true,
+      "release_published_at": "2024-10-01T04:51:03Z",
+      "release_asset_id": 199691543,
+      "release_asset_created_at": "2024-10-17T06:09:12Z",
+      "release_asset_updated_at": "2024-10-17T06:09:30Z",
+      "download_url": "https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_s_obj365.pth",
+      "bytes": 43301094,
+      "sha256": "b96e35e5aef3dfe4853b76efa7ac8d02179fedcf60f6f3cfb0e69b29399b71a2",
+      "github_asset_digest": null,
+      "repository_tag_license": {
+        "spdx_claim": "Apache-2.0",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "asset_license_status": "repository-license-file-present-but-per-asset-and-training-data-scope-unresolved",
+      "claimed_training_datasets": [
+        "Objects365"
+      ],
+      "accepted": false
+    },
+    {
+      "id": "d-fine-hgnetv2-b0-stage1",
+      "candidate_id": "d-fine-shared-backbone",
+      "file_name": "PPHGNetV2_B0_stage1.pth",
+      "official_repository": "Peterande/storage",
+      "release_tag": "dfinev1.0",
+      "release_tag_commit": "39a3115d4b1183b9035e333e57655f018272ebbe",
+      "release_tag_commit_github_verified": true,
+      "release_published_at": "2024-10-01T04:51:03Z",
+      "release_asset_id": 196046221,
+      "release_asset_created_at": "2024-10-01T04:49:04Z",
+      "release_asset_updated_at": "2024-10-17T06:59:57Z",
+      "download_url": "https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B0_stage1.pth",
+      "bytes": 7555621,
+      "sha256": "70a372e8cbc59b34c5da2943261ecb633faf304a58e7e05461a27bd8d8b7f3d1",
+      "github_asset_digest": null,
+      "repository_tag_license": {
+        "spdx_claim": "Apache-2.0",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "asset_license_status": "repository-license-file-present-but-per-asset-training-recipe-and-dataset-scope-unresolved",
+      "claimed_training_datasets": [],
+      "accepted": false
+    },
+    {
+      "id": "yolox-tiny-coco",
+      "candidate_id": "yolox-tiny",
+      "file_name": "yolox_tiny.pth",
+      "official_repository": "Megvii-BaseDetection/YOLOX",
+      "release_tag": "0.1.1rc0",
+      "release_tag_commit": "e1052df71842031413f6030723c3607b839c80ce",
+      "release_tag_commit_github_verified": true,
+      "release_published_at": "2021-08-18T12:41:41Z",
+      "release_asset_id": 42725014,
+      "release_asset_created_at": "2021-08-18T12:37:55Z",
+      "release_asset_updated_at": "2021-08-18T12:38:01Z",
+      "download_url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.pth",
+      "bytes": 40755013,
+      "sha256": "9de513de589ac98bb92d3bca53b5af7b9acfa9b0bacb831f7999d0f7afaee8f0",
+      "github_asset_digest": null,
+      "repository_tag_license": {
+        "spdx_claim": "Apache-2.0",
+        "git_blob_sha1": "cc87e8683f8accf92fb441738e981d6ab8ce7536",
+        "sha256": "577c03d505ec80f667ebf96ebd0cc4f6825c817ca1088ee348c48aaabd51bd92"
+      },
+      "asset_license_status": "repository-license-file-present-but-per-asset-and-training-data-scope-unresolved",
+      "claimed_training_datasets": [
+        "COCO"
+      ],
+      "accepted": false
+    }
+  ],
+  "github_asset_digest_count": 0,
+  "checkpoint_acceptance_count": 0,
+  "eligible_candidate_count": 0,
+  "production_cutover_eligible": false
+}

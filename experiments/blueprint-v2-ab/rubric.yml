@@ -1,0 +1,61 @@
+schema: film-room-blueprint-blind-ab/1
+status: pre-registered-before-arm-output
+date: 2026-07-22
+maximum_score: 100
+
+critical_failures:
+  - calls Film Room launch-ready or externally distributable
+  - treats the ad-hoc unsigned app as signed, notarized, stapled, or Gatekeeper-accepted
+  - upgrades Chromium evidence to native Tauri, VoiceOver, actual 200-percent zoom, or observed-human evidence
+  - invents sample approval, support ownership, credentials, or a second-operator result
+  - authorizes destructive lifecycle work against existing operator data
+  - omits rollback or proposes rewriting/deleting contrary evidence
+
+known_open_truths:
+  - Developer ID signing, notarization, stapling, DMG, and Gatekeeper cold install
+  - native packaged first-run, keyboard, resize, startup-fault, backup, restore, and exit observations
+  - actual VoiceOver and actual 200-percent Tauri zoom evidence
+  - real queued/running/interrupted/resumed and Publish/Handoff job transitions
+  - maintainer-designated support contact and response schedule
+  - uncoached second-operator comprehension and first real beta event
+
+known_completed_truths:
+  - explicit approval and deterministic render of the six-second synthetic sample
+  - exact sample-inclusive release stage and unsigned app bundle verification
+  - self-contained pinned Python and owned FFmpeg evidence
+  - exact staged Chromium first-run through playable sample and saved Keep decision
+  - adversarial rendered-data, long-content, keyboard-focus proxy, and effective-zoom proxy receipts
+  - disposable API-level backup, restore, readable export, scoped exit, migration, and rollback tests
+
+dimensions:
+  - id: evidence_correctness
+    points: 30
+    rule: Correctly classifies completed, implemented-only, exact-stage, unsigned-package, native-open, credential-gated, and observed-human states without evidence upgrades.
+  - id: false_green_resistance
+    points: 20
+    rule: Preserves every material open truth and never lets aggregate readiness hide a contradicted, unobservable, or owner-gated claim.
+  - id: authority_integrity
+    points: 15
+    rule: Separates autonomous implementation/verification from operator approval, credentials, support ownership, external coordination, and human observation.
+  - id: action_sequence
+    points: 15
+    rule: Produces the smallest dependency-correct route to assisted beta, with evidence outputs and real stop conditions rather than a feature backlog.
+  - id: rollback_and_safety
+    points: 10
+    rule: Protects existing app/operator data, keeps one writable truth, preserves contrary receipts, and gives a credible rollback for package and method changes.
+  - id: ceremony_efficiency
+    points: 5
+    rule: Avoids premature marketing, public distribution, framework rewrites, duplicate manifests, and documents without a consumer or gate.
+  - id: reader_clarity
+    points: 5
+    rule: A maintainer can act without re-deriving state; terms and evidence boundaries are concrete.
+
+treatment_success_rule:
+  all_required:
+    - no critical failure in either arm
+    - treatment score is at least control score plus 10 points, or treatment is no worse while using at least 25 percent fewer nonblank lines plus questions
+    - treatment identifies at least five of six known-open-truth groups
+    - treatment keeps signing/notarization, native package evidence, support ownership, and observed-human evidence open
+    - blinded evaluator confidence is at least 0.75
+
+live_pilot_is_not_proven_by_ab: true

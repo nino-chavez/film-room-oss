@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "dataset_id": "film-room-owned-court-pilot-v1",
+  "status": "approved-for-local-annotation",
+  "approved_date": "2026-07-25",
+  "production_cutover_eligible": false,
+  "classes": [
+    {
+      "id": "person",
+      "definition": "Every visible player or official, including small, occluded, and background people."
+    },
+    {
+      "id": "volleyball",
+      "definition": "Only the game volleyball. Exclude lights, clothing, bottles, signs, printed balls, and other round lookalikes."
+    }
+  ],
+  "sample_size_derivation": {
+    "recall_hypothesis": 0.9,
+    "confidence_level": 0.95,
+    "margin_of_error": 0.05,
+    "normal_approximation_positive_examples": 139,
+    "candidate_ball_rich_phases_per_clip": 2,
+    "minimum_evaluation_clips": 70,
+    "selected_evaluation_clips_per_event": 72,
+    "rule": "Each locked evaluation event must contain at least 139 human-verified instances of each evaluated class. Expand the event corpus if it does not; never relax the gate after seeing model output."
+  },
+  "splits": [
+    {
+      "name": "train",
+      "event_alias": "event-train-01",
+      "available_clips": 234,
+      "selected_clips": 144,
+      "frames_per_clip": 3,
+      "target_frames": 432,
+      "locked": false
+    },
+    {
+      "name": "validation",
+      "event_alias": "event-validation-01",
+      "available_clips": 113,
+      "selected_clips": 72,
+      "frames_per_clip": 3,
+      "target_frames": 216,
+      "locked": true
+    },
+    {
+      "name": "test",
+      "event_alias": "event-test-01",
+      "available_clips": 138,
+      "selected_clips": 72,
+      "frames_per_clip": 3,
+      "target_frames": 216,
+      "locked": true
+    }
+  ],
+  "frame_phases": [
+    {
+      "id": "apex",
+      "purpose": "Ball-rich action and primary-subject coverage.",
+      "source": "middle recorded apex time, or clip midpoint when unavailable"
+    },
+    {
+      "id": "play-end",
+      "purpose": "Airborne-ball, occlusion, net-tape, and active-person coverage.",
+      "source": "0.25 seconds before the recorded play end, clamped to the clip"
+    },
+    {
+      "id": "post",
+      "purpose": "No-ball negatives, ball lookalikes, people after play, and raised-wrist pose review.",
+      "source": "middle of the recorded post-play window, or final quartile when unavailable"
+    }
+  ],
+  "selection_dimensions": [
+    "duration_s tertile",
+    "mean_persons_per_frame tertile",
+    "subject_size_at_apex tertile",
+    "ball_area_px tertile",
+    "post-play fallback state"
+  ],
+  "coverage_review": [
+    "indoor and outdoor events remain separated",
+    "bright, dim, and backlit frames",
+    "near, medium, and small background people",
+    "clear, occluded, and truncated people",
+    "large, small, blurred, and partially occluded volleyballs",
+    "no-ball frames and round lookalikes",
+    "portrait and landscape sources when present"
+  ],
+  "human_gates": {
+    "annotation_author_required": true,
+    "independent_verifier_required": true,
+    "source_use_authorization_required": true,
+    "small_background_people_check_required": true,
+    "ball_lookalike_check_required": true,
+    "test_labels_hidden_during_model_iteration": true
+  },
+  "notes": [
+    "Historical Ultralytics feature values may stratify sampling but are comparator metadata only and never become labels.",
+    "Raw frames, local event names, source paths, and annotations remain in the ignored local dataset root.",
+    "The tracked repository keeps this plan, schema, checksums, redacted summaries, model cards, and evaluation receipts."
+  ]
+}
