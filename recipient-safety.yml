@@ -22,9 +22,9 @@ forbidden_patterns:
     - 'per[- ]event rate'
     - 'economics'
   club-identity:                             # the portal (provenance-portal output) never names the club;
-    - '[Cc]lub[ -]?[Oo]ne'                   #   the delivery report is the only club-facing artifact.
+    - '630[ -]?[Vv]olleyball'                #   the delivery report is the only club-facing artifact.
     - '\b630[ -]?[Vv]\b'                     # NOT bare \b630\b — minified JS bundles in dist contain
-                                             #   these patterns match the alias, not the real name.
+    - 'club[ -]630'                          #   arbitrary numbers and would false-positive.
   negotiation:
     - 'negotiat'
     - 'walk[- ]away'
