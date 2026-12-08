@@ -1,22 +1,22 @@
 {
   "schema": "actor-output-boot/1",
   "initiative": "film-room",
-  "generated_at": "2026-09-25T14:05:04.662Z",
-  "as_of": "db86fadc",
+  "generated_at": "2026-12-08T22:29:12.835Z",
+  "as_of": "87ac8d35",
   "refresh": "npm run derive",
   "recent": [
-    "Merge pull request #23 from nino-chavez/fix/macos27-rust-toolchain",
-    "docs(decisions): accept 0072 by explicit operator direction",
-    "Merge pull request #22 from nino-chavez/fix/provenance-unindexed-receipts",
-    "docs(decisions): 0072 notes the local path the pin puts in W2 receipts",
-    "release: pin Rust 1.98.1 so macOS 27 builds produce apps that load"
+    "Merge pull request #28 from nino-chavez/chore/blueprint-0.8.4",
+    "chore(blueprint): upgrade methodology pin to 0.8.4",
+    "Merge pull request #27 from nino-chavez/chore/untrack-exp3-derived-crops",
+    "chore: take the exp3 derived crops out of the tree",
+    "Merge pull request #26 from nino-chavez/maintenance/dependencies-20261119"
   ],
   "account": {
     "decisions": [
       {
         "path": "decisions/",
         "exists": true,
-        "entries": 71
+        "entries": 72
       }
     ],
     "research": [
@@ -34,8 +34,8 @@
     ],
     "demand": [
       {
-        "path": "research/current-state/club-one-director-interest.md",
-        "exists": false
+        "path": "research/current-state/630-director-interest.md",
+        "exists": true
       }
     ]
   },
@@ -435,6 +435,10 @@
       "title": "Decision 0069 — retire the hash-bound visual evidence bundle"
     },
     {
+      "file": "decisions/0070-retire-local-vision-analysis.md",
+      "title": "Decision 0070 — retire local vision analysis and the Vision program"
+    },
+    {
       "file": "decisions/0072-pin-rust-for-macos-27-builds.md",
       "title": "Decision 0072 — pin Rust 1.98.1 so macOS 27 builds produce apps that load"
     }
@@ -443,16 +447,20 @@
     "state": "BLOCKED",
     "route": "actor-output",
     "errors": [
-      "[R7-paths] actor club-director evidence source does not resolve: research/current-state/club-one-director-interest.md",
       "[R7-paths] output scope-decision-aid (status issued) artifact does not resolve: data/reports/decision-aid.html",
       "[R7-paths] output event-delivery-report (status issued) artifact does not resolve: data/reports",
-      "[R7-paths] account.state does not resolve: data/filmroom.db",
-      "[R7-paths] account.demand does not resolve: research/current-state/club-one-director-interest.md"
+      "[R7-paths] account.state does not resolve: data/filmroom.db"
     ],
     "pendings": [
       "[R4-receipts] output provenance-portal human_validation is pending — outcome success unproven",
       "[R4-receipts] output scope-decision-aid human_validation is pending — outcome success unproven",
-      "[R4-receipts] output event-delivery-report human_validation is pending — outcome success unproven"
+      "[R4-receipts] output event-delivery-report human_validation is pending — outcome success unproven",
+      "[R4-receipts] outcome maintainer.recover-context has no observed-human pass receipt on a ready/issued serving output — outcome success unproven",
+      "[R4-receipts] outcome maintainer.run-next-event has no observed-human pass receipt on a ready/issued serving output — outcome success unproven",
+      "[R4-receipts] outcome maintainer.explain-initiative has no observed-human pass receipt on a ready/issued serving output — outcome success unproven",
+      "[R4-receipts] outcome next-agent.bootstrap has no cold-agent pass receipt on a ready/issued serving output — outcome success unproven",
+      "[R4-receipts] outcome club-director.verify-event-value has no observed-human pass receipt on a ready/issued serving output — outcome success unproven",
+      "[R4-receipts] outcome club-director.decide-scope has no observed-human pass receipt on a ready/issued serving output — outcome success unproven"
     ],
     "warns": []
   }

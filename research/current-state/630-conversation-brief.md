@@ -1,4 +1,4 @@
-# Club One conversation brief — what to propose, what to ask, what not to claim
+# 630 conversation brief — what to propose, what to ask, what not to claim
 
 **2026-07-20** · Operator brief for the second director conversation. Synthesizes `club-pricing-notes.md` (8 findings), `api-feasibility.md`, and `bipa-and-minors.md`. Every number here traces to a fetched source in those files; nothing is estimated for effect.
 
@@ -63,7 +63,7 @@ The evidence supports two honest positions, and they lead to different conversat
 5. Do you pay anyone for media today, or does the free-photographer arrangement cover it?
 
 **On rights — do not skip these**
-6. **Which release did families actually sign** — Club One's own form, or only the USAV/AAU membership agreement? They are different instruments with different grantees.
+6. **Which release did families actually sign** — 630's own form, or only the USAV/AAU membership agreement? They are different instruments with different grantees.
 7. **Does that form name agents or contractors?** On the evidence, almost certainly not.
 8. **Has any family opted out**, and does a list exist in any form?
 9. May names be published with images, and at what granularity?
@@ -82,7 +82,7 @@ The evidence supports two honest positions, and they lead to different conversat
 
 No American form reviewed names a contractor, and no US opt-out mechanism exists in any of them — grants are bundled into registration, perpetual and irrevocable. JVA is the exception worth emulating: it caps a media partner's rights to enumerated uses inside its own platform and requires the partner to obtain its own release for anything beyond. JVA also credentials "content creators working on behalf of a volleyball club," requiring an annual application **and a background screen** — worth having in hand before a JVA-sanctioned event.
 
-Product consequence already named: the console has **no consent model**. If Club One says any family has opted out, that becomes a build item immediately — a per-player flag defaulting to unknown, and an exclusion that reaches the publish step rather than just the roster. Flag the difficulty honestly: a rally has twelve players on court, so excluding one may mean suppressing the clip.
+Product consequence already named: the console has **no consent model**. If 630 says any family has opted out, that becomes a build item immediately — a per-player flag defaulting to unknown, and an exclusion that reaches the publish step rather than just the roster. Flag the difficulty honestly: a rally has twelve players on court, so excluding one may mean suppressing the clip.
 
 ## The honest position on the whole thing
 

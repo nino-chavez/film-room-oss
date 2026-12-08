@@ -120,6 +120,6 @@ category-bearing replacement is evaluated in
 
 That replacement was also eliminated. Generative rounds are now closed by
 [Decision 0066](../../../decisions/0066-naming-hold-and-buyer-evidence-route.md),
-which holds the codename and routes the next naming evidence to the Club One buyer
+which holds the codename and routes the next naming evidence to the 630 buyer
 conversation. The professional-engagement route recorded above remains live, and
 is one of the conditions that reopens the search.

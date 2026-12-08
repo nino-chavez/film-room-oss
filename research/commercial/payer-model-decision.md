@@ -17,7 +17,7 @@
 
 Commercialize as **contractor-services-with-tooling**: the club pays a **per-event fee** for the work and a **modest annual platform fee** for continuity, while the operator keeps running the tool. **Per-family / per-athlete subscription is rejected**, despite being the only model with verified willingness-to-pay at scale.
 
-This fires ADR-0003's second-person trigger (film-room was shown to the Club One director as a product, `research/current-state/club-one-director-interest.md`). It does **not** yet satisfy ADR-0001's revisit trigger, whose second half — a concrete party asking to pay — remains open.
+This fires ADR-0003's second-person trigger (film-room was shown to the 630 Volleyball director as a product, `research/current-state/630-director-interest.md`). It does **not** yet satisfy ADR-0001's revisit trigger, whose second half — a concrete party asking to pay — remains open.
 
 ## Why
 
@@ -40,5 +40,5 @@ The counter is that those are cold vendors selling into a club with no relations
 
 - **No revenue share.** Club sponsorship inventory is venue-based — murals, banners, decals, livestream ads — with social media not a named benefit at any tier of the two real sponsorship pages fetched.
 - **Scope honesty is required in the pitch.** Footage-derived content is ~15–20% of a club's annual content volume and close to 0% of revenue-driving content; the association's own guidance to clubs does not list game footage as a content type. "Fully automate our media" is not a supportable claim.
-- **An unresolved fork remains** (`research/current-state/club-one-conversation-brief.md`): position as the tournament-recap component plugging into a club's existing Canva/Gipper workflow, or build the graphics-and-calendar layer and compete with Gipper directly. The evidence favors the former; the director's answers decide.
+- **An unresolved fork remains** (`research/current-state/630-conversation-brief.md`): position as the tournament-recap component plugging into a club's existing Canva/Gipper workflow, or build the graphics-and-calendar layer and compete with Gipper directly. The evidence favors the former; the director's answers decide.
 - Commercialization proceeds as a **new midstream initiative with its own pilot profile**, never as a mutation of this repo's `blueprint.yml`.

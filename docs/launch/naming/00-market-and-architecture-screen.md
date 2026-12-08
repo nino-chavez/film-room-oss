@@ -175,7 +175,7 @@ is not curable by descriptor, domain, or human testing:
   club as the customer ("the club stays a customer, never a user"). Clubs hire
   media vendors. Software sold to a club under its media vendor's name makes the
   transaction ambiguous — software licence or services retainer — which corrupts
-  the willingness-to-pay signal the Club One demo is supposed to produce.
+  the willingness-to-pay signal the 630 demo is supposed to produce.
 - **Self-serve tier.** The memo's $59–79/mo tier sells to media operators who
   compete with Flickday Media for the same club work. A rival operator does not
   license a tool carrying a competitor's mark.

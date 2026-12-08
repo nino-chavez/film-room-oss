@@ -3,7 +3,7 @@
 Date: 2026-08-10
 
 Status: accepted for bounded implementation after the operator requested that
-the Library retain only the current `Club One` event once prior local work has been
+the Library retain only the current `630` event once prior local work has been
 edited and published. This decision changes retention behavior only through an
 explicit operator action. It does not authorize automatic deletion, source
 media deletion, output deletion, migration between local app-data roots, or a
@@ -17,7 +17,7 @@ noise when a completed event should no longer be part of the active local
 library.
 
 The operator also found a separate native-app database still showing `jpo`
-after the source-development database was cleaned to `Club One`. A screen refresh
+after the source-development database was cleaned to `630`. A screen refresh
 can reload a page from its current local database. It cannot merge or replace a
 different app-data store. Treating Refresh as cleanup would hide a destructive
 state change behind a visual command.
@@ -52,7 +52,7 @@ or accidentally deleting footage. A completed event's local generated files
 may remain on disk after its Library rows are removed. That is intentional:
 this action changes Library retention, not media retention.
 
-The native `jpo` library and the cleaned `Club One` development database remain
+The native `jpo` library and the cleaned `630` development database remain
 separate until an operator explicitly restores or migrates a chosen backup.
 The cleanup action should first be installed in a new native candidate before
 it can operate on that app's data.

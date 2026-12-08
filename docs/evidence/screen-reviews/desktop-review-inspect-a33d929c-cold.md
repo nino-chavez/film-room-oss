@@ -22,7 +22,7 @@ production adoption.
   operator chose on 2026-09-25 after round one
   ([`desktop-review-inspect-ffc5b0ea-cold.md`](desktop-review-inspect-ffc5b0ea-cold.md)):
   A marks the moment and makes the clip a Highlight without advancing.
-- **Footage:** none of the operator's. The Club One event is youth volleyball, and
+- **Footage:** none of the operator's. The 630 event is youth volleyball, and
   `recipient-safety.yml` treats player frames as images of minors. As in round
   one, every clip in a throwaway copy of the event's library was replaced with
   the app's synthetic sample, keeping 32 vertical clips and real labels. The

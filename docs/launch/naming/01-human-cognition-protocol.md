@@ -225,7 +225,7 @@ constraint. Two cheaper substitutes cover most of the value, in this order:
 
 **1. The buyer conversation (n=1, highest value).** The one naming question with
 commercial consequence is whether the mark helps or hinders a purchase.
-`research/commercial/2026-07-21-north-star/memo.md` already schedules the Club One
+`research/commercial/2026-07-21-north-star/memo.md` already schedules the 630
 demo as the willingness-to-pay trigger; add the naming question to that
 conversation rather than staging a separate study. Ask what they would call the
 tool when describing it to another club, and whether the name reads as a product

@@ -50,7 +50,7 @@ The deployed source passed:
 The current Review image is a 1440 by 900 capture made from 99 disposable
 synthetic portrait clips. Its SHA-256 is
 `3eed9121cf228afb69011e8e97134cce09de90dbe6a780fbdb915254702f89d0`.
-No imported `Club One` footage, path, frame, or thumbnail appears in it.
+No imported `630` footage, path, frame, or thumbnail appears in it.
 
 ## Live readback
 

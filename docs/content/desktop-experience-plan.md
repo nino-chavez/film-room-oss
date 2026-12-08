@@ -12,7 +12,7 @@
 
 **What this is:** the build plan for ADR-0010 (the desktop design pass). Five phases D0–D4, each ending in a human gate G0–G4. Parallel to and independent of the F-series feature plan (`north-star-feature-plan.md`); same sequencing ground rule — nothing here preempts the signing chain, and everything ships in the NEXT build, never the in-flight artifact.
 
-**Why now:** the design-pass promotion trigger fired 2026-07-20 (`research/current-state/club-one-director-interest.md` — the first second-person product showing). ADR-0010 records the decision and the G0 adjudications. The audience rule sets the bar: a non-engineer deciding whether to pay judges this surface.
+**Why now:** the design-pass promotion trigger fired 2026-07-20 (`research/current-state/630-director-interest.md` — the first second-person product showing). ADR-0010 records the decision and the G0 adjudications. The audience rule sets the bar: a non-engineer deciding whether to pay judges this surface.
 
 | Phase | What | Gate |
 |---|---|---|

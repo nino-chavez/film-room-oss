@@ -77,11 +77,11 @@ decision and stays out of Weaknesses. What stays in (Weakness 6) is what ADR-000
 cover: no second-operator-readiness artifacts beyond the packaging wizard, and a go-to-market
 channel that scales only with Nino's personal trust-building bandwidth.
 
-**C7 — The Club One relationship: strength and weakness at once?** Market S1/S2 (warm buyer, payer
+**C7 — The 630 relationship: strength and weakness at once?** Market S1/S2 (warm buyer, payer
 model built on incumbency) versus market W1 (the whole plan rests on one anecdote; the operator
 chose to skip WTP validation before building). **Ruling: both, split cleanly.** The relationship
 and the adjudicated payer model are real assets (Strength 4). The evidence that anyone will pay
-is one conversation (`research/current-state/club-one-director-interest.md`), and the fork decision
+is one conversation (`research/current-state/630-director-interest.md`), and the fork decision
 explicitly skipped validating it — that stays a top-ranked weakness (Weakness 3). This is the
 single largest evidence gap in the north-star decision (Claim 2, below).
 
@@ -121,11 +121,11 @@ single largest evidence gap in the north-star decision (Claim 2, below).
    locally (Threat 2).
 
 4. **A warm, already-trusting first buyer exists, and the payer model was built to exploit that
-   incumbency.** [M] The Club One director saw the running console and expressed heavy interest
+   incumbency.** [M] The 630 club director saw the running console and expressed heavy interest
    in a full media/content/social package; the adjudicated payer model (flat annual platform fee
    plus per-event fee, "contractor-services-with-tooling") rests on Nino already being an
    incumbent vendor, not a cold seller. *(project memory `commercialization-sequencing.md`;
-   `research/current-state/club-one-director-interest.md`)* So what: launch revenue depends on
+   `research/current-state/630-director-interest.md`)* So what: launch revenue depends on
    converting an existing relationship, the cheapest acquisition channel available — but see
    Weakness 3 and adjudication C7 for the evidence gap underneath it.
 
@@ -188,9 +188,9 @@ single largest evidence gap in the north-star decision (Claim 2, below).
    supersedes the wait-on-triggers plan; the only demand evidence is one captured conversation.
    No packaging, pricing page, or self-serve funnel exists; all nine `prescription.yml` items are
    install/runtime/interchange work. *(project memory `commercialization-sequencing.md` "FORK
-   DECIDED BY OPERATOR"; `research/current-state/club-one-director-interest.md`;
+   DECIDED BY OPERATOR"; `research/current-state/630-director-interest.md`;
    `prescription.yml`)* So what: film-room is building a distributable product against a single
-   club's expressed interest, with no mechanism to find buyer #2 even if Club One converts.
+   club's expressed interest, with no mechanism to find buyer #2 even if 630 converts.
 
 4. **The substrate's value leaked on a real event: the review pass got duplicated, and the
    interchange export that fixes it is scoped but unbuilt.** [O][T] The letspepper Footage Desk
@@ -281,7 +281,7 @@ single largest evidence gap in the north-star decision (Claim 2, below).
    adopt/reject table)* So what: Weakness 1 (generic YOLO) and the business model that pays to
    fix it are the same finding — the roadmap item and its revenue are one move.
 
-5. **A converted Club One deal is a repeatable template, not a one-off.** [M] The
+5. **A converted 630 deal is a repeatable template, not a one-off.** [M] The
    annual-fee-plus-per-event shape is designed as a repeatable contractor-services package; a
    successful first conversion becomes the reference story that lowers trust cost at the next
    club. *(project memory `commercialization-sequencing.md` "PAYER MODEL ADJUDICATED")* So what:
@@ -357,7 +357,7 @@ single largest evidence gap in the north-star decision (Claim 2, below).
    depends on. Meanwhile the only channel not dependent on Nino's personal relationships (MAS
    self-serve) is deferred with no trigger date. *(`research/competitive/2026-07-21-analogous-shapes.md`
    "Where automation stops, judgment starts"; `prescription.yml` "MAS stabilizer swap," deferred)*
-   So what: a failed first trial costs more than a delayed one; and if Club One underperforms, nothing
+   So what: a failed first trial costs more than a delayed one; and if 630 underperforms, nothing
    is ready to activate behind it.
 
 6. **The human-judgment floor is permanent — film-room cannot out-automate its way past it.**
@@ -383,7 +383,7 @@ Ranked by how much of the decision falls over if the claim is wrong.
    model. If film-room cannot demonstrably out-judge a footage-agnostic tool on volleyball, the
    positioning collapses to "cheaper Wideframe." *(Threat 1, Weakness 1)*
 
-2. **Club One converts from expressed interest to a paid annual+per-event commitment.** The entire
+2. **630 converts from expressed interest to a paid annual+per-event commitment.** The entire
    launch revenue model rests on one conversation; WTP validation was deliberately skipped in
    favor of building. If this claim fails, there is no buyer #2 mechanism, no fallback channel,
    and the standalone-app investment has no revenue thesis behind it. *(Strength 4, Weakness 3,

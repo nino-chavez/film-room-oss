@@ -250,7 +250,7 @@ All prices below are proposals anchored to comps fetched in the cited research s
 are validated willingness-to-pay. That gap is Weakness 3 in the SWOT and kill criterion 3 here.
 
 **Launch motion — contractor-with-tooling, per the adjudicated payer model** (annual platform
-fee + per-event fee, resting on incumbent trust at Club One; project memory
+fee + per-event fee, resting on incumbent trust at 630; project memory
 `commercialization-sequencing.md`, carried):
 
 - **Annual platform fee: $1,800/club/yr.** Anchors: Wideframe at $100/mo = $1,200/yr for local
@@ -271,7 +271,7 @@ fee + per-event fee, resting on incumbent trust at Club One; project memory
   per-minute meter to defend, unlike Opus Clip's 1 credit/source-minute (analogous-shapes
   Domain 1, carried) — so per-event pricing is a value price, not a cost-plus price.
 
-**Later, self-serve tier (only after the Club One template proves repeatable —
+**Later, self-serve tier (only after the 630 template proves repeatable —
 swot-synthesis Opportunity 5): $59–79/mo direct-download.** Deliberately under Wideframe's
 $100/mo: film-room wins that comparison on sports semantics and bundled last-mile byproducts,
 not on architecture, which Wideframe already matches (swot-synthesis Threat 1).
@@ -297,14 +297,14 @@ directional).
 Evidence that would prove this shape wrong. Each is checkable, most within two or three events.
 
 1. **The export ships and the next real event still rebuilds the desk.** If letspepper's next
-   tournament (or Club One's first) hand-builds another Footage-Desk-class tool or re-reviews from
+   tournament (or 630's first) hand-builds another Footage-Desk-class tool or re-reviews from
    scratch despite a working clip-map export, decisions don't transfer through files in
    practice, and the hub's core mechanism is disproven. The founding failure (encounter §3)
    would then be a tooling-awareness problem, not an interchange problem — different product.
 2. **Exports generated but never consumed.** Instrument nothing remotely (ADR-0001); just ask,
    per event: did a human open the kit in an editor? Three consecutive hand-edit events with
    unconsumed exports kills delta 2 and demotes the hub to renders-plus-reports.
-3. **Club One pays for deliverables and shrugs at the decision record.** If the WTP conversation
+3. **630 pays for deliverables and shrugs at the decision record.** If the WTP conversation
    (currently one anecdote, validation deliberately skipped — swot-synthesis Weakness 3,
    Claim 2) reveals price attaches only to finished renders and the report, and the interchange
    kit, rights ledger, and queue-worth surface move no money, the hub is an engineering
@@ -328,7 +328,7 @@ Evidence that would prove this shape wrong. Each is checkable, most within two o
 ## Steel-man: the strongest objection
 
 **"The hub cedes the demo, and buyers buy demos."** The finished reel is what a club director
-reacts to — the Club One interest was expressed at the sight of the running console and a full
+reacts to — the 630 interest was expressed at the sight of the running console and a full
 media/content/social package (swot-synthesis Strength 4), not at the sight of a CSV. Under the
 hub stance, the most emotionally legible artifacts — the hero cut with the mascot sting, the
 speed-ramped rally, the graphics — are made in CapCut, by a human, and CapCut's brand is on
@@ -358,5 +358,5 @@ strictly smaller. Third, on fragmentation: this persona already lives fragmented
 reduces tool-hopping by making one substrate feed every desk, rather than pretending one tool
 can absorb the whole pipeline. But the fragmentation cost is real and permanent under this
 stance, and criterion 3 — a buyer who shrugs at everything except the finished reel — is the
-observation that would prove the objection right. It is the first thing the Club One conversation
+observation that would prove the objection right. It is the first thing the 630 conversation
 should test.

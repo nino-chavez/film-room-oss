@@ -21,7 +21,7 @@ production adoption.
 
 - **Build:** `candidate-0070` at `ffc5b0ea`. Fixes made after this review are
   listed under Dispositions; the reviewed frames predate them.
-- **Footage:** none of the operator's. The Club One event is youth volleyball, and
+- **Footage:** none of the operator's. The 630 event is youth volleyball, and
   `recipient-safety.yml` treats player frames as images of minors. Every clip
   in the throwaway capture library was replaced with a portrait crop of the
   app's own synthetic sample (`pipeline/sample/film-room-sample.mp4`), so the
@@ -94,15 +94,15 @@ trip, and it should recapture Settings the way the app opens it.
 
 ### S01 — Review grid, initial state (C2557, 0 of 32 reviewed)
 
-1. **Job questions.** Current clip is clear: C2557 has a gold border, an "Inspect ⏎" pill, and the subheader names it "Capture 1 of 32 · Undecided." What's next is weak — nothing marks which card is "next undecided" other than reading grid order. Which event/position: "Club One" top right, "0 of 32 reviewed," "32 left" — answered. What can I do: Keep/Highlight/Reject buttons with letter shortcuts on every card, "Enter opens Inspect" hint — answered. Did it work: n/a, nothing decided yet.
+1. **Job questions.** Current clip is clear: C2557 has a gold border, an "Inspect ⏎" pill, and the subheader names it "Capture 1 of 32 · Undecided." What's next is weak — nothing marks which card is "next undecided" other than reading grid order. Which event/position: "630" top right, "0 of 32 reviewed," "32 left" — answered. What can I do: Keep/Highlight/Reject buttons with letter shortcuts on every card, "Enter opens Inspect" hint — answered. Did it work: n/a, nothing decided yet.
 2. **Eye order.** First: the gold-bordered focus card with its "Inspect" pill. Second: the orange ball-and-dashed-line graphic repeating inside every thumbnail. Third: "0 of 32 reviewed / 32 left" top right.
 3. **Competes.** The gold focus border on card 1 and the gold "02 Review" tab underline share the same color for two different facts. The repeating orange footage graphic (ball, pennant, dashed trajectory, partial text "…ou"/"…atters.") competes with real state indicators for attention even though it's identical on every card and carries no information yet.
 4. **Remove/combine/disclose.** "Optional rationale — press T to type" repeats as dead grey text on all 32 cards; the mini transport (J/K/Space/L) appears only under the focused card, inconsistent with the other four visible cards.
-5. **Classify.** Gold focus border + Inspect pill: correct. Decide buttons w/ shortcuts on every card: correct. "0 of 32 reviewed" + bar + "32 left": correct but paired redundantly. Per-card empty rationale placeholder: usable but weak. "⌘Z / Ctrl Z" together in the footer: defect (Windows modifier on what the rest of the packet implies is a Mac app). Bottom "Activity — Idle · last: preparation · Club One → done": unnecessary — static text occupying the primary feedback position.
+5. **Classify.** Gold focus border + Inspect pill: correct. Decide buttons w/ shortcuts on every card: correct. "0 of 32 reviewed" + bar + "32 left": correct but paired redundantly. Per-card empty rationale placeholder: usable but weak. "⌘Z / Ctrl Z" together in the footer: defect (Windows modifier on what the rest of the packet implies is a Mac app). Bottom "Activity — Idle · last: preparation · 630 → done": unnecessary — static text occupying the primary feedback position.
 
 ### S02 — Inspect, C2557, Highlight decided, moment not yet marked
 
-1. **Job questions.** Current clip answered four times over (breadcrumb, Nearby tile, "Current Clip" label, "1 of 32"). What's next: a "↓ Next" control exists but never names the next clip. Which event/position: "Club One" in the top bar, "1 of 32"/"30 left" — but "30 left" means two clips are already decided (32−30=2), and the only two decided anywhere in this packet are C2557 and C2558 — so this frame is a *return visit* to C2557 after the editor had already moved on. What can I do: Decide buttons, rationale field, Group/Trim rows — all present, most inert. Did it work: the Highlight button is filled gold, but nothing else says "already decided."
+1. **Job questions.** Current clip answered four times over (breadcrumb, Nearby tile, "Current Clip" label, "1 of 32"). What's next: a "↓ Next" control exists but never names the next clip. Which event/position: "630" in the top bar, "1 of 32"/"30 left" — but "30 left" means two clips are already decided (32−30=2), and the only two decided anywhere in this packet are C2557 and C2558 — so this frame is a *return visit* to C2557 after the editor had already moved on. What can I do: Decide buttons, rationale field, Group/Trim rows — all present, most inert. Did it work: the Highlight button is filled gold, but nothing else says "already decided."
 2. **Eye order.** First: the gold video-frame border (largest, most central). Second: the gold "Highlight" button. Third: the gold Nearby-list tile. Same color, three different facts.
 3. **Competes.** Amber/gold is doing four jobs at once on this screen: active app tab, active sidebar tile, video focus frame, selected decision. Nothing besides position distinguishes them.
 4. **Remove/combine/disclose.** "AFTER A DECISION" explanatory paragraph and "Group context: No saved match context" / "Trim & Color: No adjustments" are static, empty-state rows repeated on every clip — candidates for one-time disclosure, not permanent panel space.
@@ -134,7 +134,7 @@ trip, and it should recapture Settings the way the app opens it.
 
 ### S06 — Ingest, new event
 
-1. **Job questions.** Current state: clear, appropriately different from Review. What's next: "Prepare footage" is the obvious primary action, reinforced by "Next: prepare locally." Which event: reads "New event · draft," not "Club One" — correct for this state in isolation, but see cross-capture finding. What can I do: choose folder, name event, prepare — clear. Did it work: n/a.
+1. **Job questions.** Current state: clear, appropriately different from Review. What's next: "Prepare footage" is the obvious primary action, reinforced by "Next: prepare locally." Which event: reads "New event · draft," not "630" — correct for this state in isolation, but see cross-capture finding. What can I do: choose folder, name event, prepare — clear. Did it work: n/a.
 2. **Eye order.** First: gold "Prepare footage" button, bottom right. Second: the large dashed footage-source drop zone, top left. Third: "Preparation setup · Ready" status card.
 3. **Competes.** The visually dominant drop-zone (size) and the visually dominant CTA (color) sit far apart, splitting a mostly empty layout.
 4. **Remove/combine/disclose.** Bottom ~50% of the screen is empty; "What Cutting Board prepares" is correctly collapsed by default.
@@ -150,7 +150,7 @@ trip, and it should recapture Settings the way the app opens it.
 
 ### S08 — Settings, First launch · Step 1 of 4
 
-1. **Job questions.** Reached via a breadcrumb reading "Cutting Board — settings and machine check," but the visible content is "FIRST LAUNCH · STEP 1 OF 4 — Start with a rehearsal or your footage," offering a sample-clip rehearsal to what the rest of the packet shows is an editor already mid-event on Club One with 32 real clips. No settings or machine-check content is visible in this frame. Unclear on sight whether Settings and first-run onboarding are deliberately the same route or this is the wrong screen.
+1. **Job questions.** Reached via a breadcrumb reading "Cutting Board — settings and machine check," but the visible content is "FIRST LAUNCH · STEP 1 OF 4 — Start with a rehearsal or your footage," offering a sample-clip rehearsal to what the rest of the packet shows is an editor already mid-event on 630 with 32 real clips. No settings or machine-check content is visible in this frame. Unclear on sight whether Settings and first-run onboarding are deliberately the same route or this is the wrong screen.
 2. **Eye order.** First: the gold-bordered "RECOMMENDED" card. Second: the page heading. Third: the 1–4 step tracker.
 3. **Competes.** The two option cards are near-equal in weight aside from the badge; neither reads as "what an existing user came here for."
 4. **Remove/combine/disclose.** If reachable from Settings by a returning user, default to an actual settings/machine-check view and demote the rehearsal to a secondary link. Same empty lower-page pattern as S06.
@@ -166,7 +166,7 @@ trip, and it should recapture Settings the way the app opens it.
 
 ### S10 — Review grid, 720×450 (200% zoom equivalent)
 
-1. **Job questions.** Current clip: header text still says C2560, but neither of the two visible thumbnails carries an ID or a focus border — the actual current card is off-screen. What's next / what can I do: unanswerable, zero buttons visible. Which event: "Club One" still visible, small.
+1. **Job questions.** Current clip: header text still says C2560, but neither of the two visible thumbnails carries an ID or a focus border — the actual current card is off-screen. What's next / what can I do: unanswerable, zero buttons visible. Which event: "630" still visible, small.
 2. **Eye order.** First: the top nav text (only crisp, full-width element). Second: "C2560 · Capture 3 of 32." Third: two mostly-dark partial thumbnails.
 3. **Competes.** Absence again, not competition.
 4. **Remove/combine/disclose.** At minimum, the focused card's identity should be the last thing to disappear, not among the first — right now job question 1 ("which clip is current") fails outright at this size.
@@ -184,12 +184,12 @@ trip, and it should recapture Settings the way the app opens it.
 - **Footage, not chrome.** The orange ball, dashed trajectory line, cyan corner-bracket box, orange pennant, and partial text fragments ("…ou," "…atters.") are part of the synthetic sample clip, not the interface — confirmed by the bracket box moving with the scrubber in S03 and appearing on an untouched, undecided card in S01/S09. Noted once here; not scored per element per capture.
 - **The Highlight-then-mark workflow requires an un-cued round trip.** S02's own copy says "Choice advances" and "the next undecided clip opens here." S02 shows C2557 back in focus with Highlight already set and "30 left" — meaning two clips (C2557, C2558) were already decided before this return visit, so the editor had to navigate back specifically to mark the moment. Nothing on the grid (S01, S09, S10) or in the Decide panel flags a Highlight clip as "still needs its moment."
 - **Confirmation of the marked moment lives in one place, and it's the least durable one.** The Current Clip panel text is identical before (S02) and after (S03) marking. The only proof is a small bottom-left status sentence, which also carries an unrelated rejection (S04) and a routine navigation note (S05) — three message types, one undifferentiated channel. The scrubber's own marker glyph is legible only in S11, where it happens to sit apart from the playhead; in S03 the two overlap.
-- **The Activity bar never moves.** "Activity — Idle · last: preparation · Club One → done" is identical in all eleven captures, including ones where a decision, a mark, and an error just happened. It occupies the same bottom strip as the one line that does change, and contributes nothing at the moment it would matter.
+- **The Activity bar never moves.** "Activity — Idle · last: preparation · 630 → done" is identical in all eleven captures, including ones where a decision, a mark, and an error just happened. It occupies the same bottom strip as the one line that does change, and contributes nothing at the moment it would matter.
 - **Shrinking the window loses the job before the chrome.** Top navigation and the event selector survive at every size tested. The actual work disappears in stages: card footers/decision buttons first (S09, 800px), the focused card's identity next (S10, 720px), then the entire Decide panel and Nearby list (S11, 720px Inspect) — with no scroll cue or affordance at the smallest size suggesting any of it still exists.
 - **One fact, four labels.** A clip's position in capture order reads "C01" on the grid card, "Capture 1" in the Inspect sidebar, and "1 of 32" in the Inspect header — plus the separate, adjacent "0 of 32 reviewed" progress count. None cross-reference.
 - **ID gaps with no explanation.** Visible IDs across the packet: 2557, 2558, 2560, 2561, 2562, 2564, 2566. 2559, 2563, and 2565 never appear, and nothing on any screen accounts for the gap.
 - **Same key, two names.** The persistent footer calls "U" "clear"; the full shortcut modal (S05) calls it "Return to Undecided."
-- **Event identity is thin and inconsistent.** "Club One" is the only value ever shown for "which event," with no descriptive name. The Ingest header (S06) instead reads "New event · draft" in the same slot — the Help panel (S07) explains this is intentional, but that explanation is three clicks from the screen where the question actually arises.
+- **Event identity is thin and inconsistent.** "630" is the only value ever shown for "which event," with no descriptive name. The Ingest header (S06) instead reads "New event · draft" in the same slot — the Help panel (S07) explains this is intentional, but that explanation is three clicks from the screen where the question actually arises.
 - **Amber/gold carries four meanings at once** in Inspect (S02–S04): active app tab, active sidebar tile, video focus frame, selected decision. Only position distinguishes them.
 - **Trust copy repeats near-verbatim** across Review ("decisions remain yours"), Ingest ("You make every Review decision," "Originals unchanged," "Nothing uploaded"), and Settings ("Cutting Board works locally and leaves every editorial decision to you") — established once, then re-stated on every screen at the expense of other information.
 

@@ -38,7 +38,7 @@ Blueprint says pick the variant before Stage 0 runs. This effort's Stage 0/1 ran
 
 Held here so they stop arriving as unrecorded chat context; each gets adjudicated by its own trigger, not this ADR:
 
-- **Second-person trigger fired** (2026-07-20, `research/current-state/club-one-director-interest.md`): heavy interest, content/social/marketing automation ask. The WTP conversation was deliberately skipped by operator direction — interest ≠ willingness-to-pay; the second persona ("media producers with the same shape", per the personas doc) stays un-instantiated until a pay-ask lands.
+- **Second-person trigger fired** (2026-07-20, `research/current-state/630-director-interest.md`): heavy interest, content/social/marketing automation ask. The WTP conversation was deliberately skipped by operator direction — interest ≠ willingness-to-pay; the second persona ("media producers with the same shape", per the personas doc) stays un-instantiated until a pay-ask lands.
 - **Clip Desk convergence** (2026-07-21, letspepper `clip-mapper/`): second instance of review→facts→destination-output. Prescription item (deferred, `J3-deliver`): the interchange is the clip-map record format, not a shared UI.
 - **Rights/credits gap**: Clip Desk's VERIFY step vs film-room's operator-owns-footage assumption. Deferred with reason in `prescription.yml`; wakes with ADR-0005's consent trigger.
 - **Licensing wall** (verified at source 2026-07-21: vid.stab README requires `--enable-gpl`; ffmpeg legal page): GPL build → Mac App Store blocked → v1 is Developer ID + notarized DMG with the GPL ffmpeg as an arms-length exec'd sidecar + source offer; MAS waits on a Vision/VideoToolbox stabilizer swap (deferred prescription item).

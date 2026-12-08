@@ -10,7 +10,7 @@ Naming research: `docs/launch/naming/00-market-and-architecture-screen.md`,
 ## Decision
 
 Keep **Film Room** as the internal codename. Stop generating naming candidates.
-Attach the naming question to the Club One buyer conversation that the commercial
+Attach the naming question to the 630 buyer conversation that the commercial
 memo already schedules, and reopen the search only on the conditions below.
 
 ## Why stop generating
@@ -49,7 +49,7 @@ chosen mark could not be adopted today even if one existed.
 
 [Decision 0065](0065-no-buyer-posture-and-agpl-publication-path.md) records that
 Film Room has no buyer. **The buyer-conversation route below is therefore void** —
-there is no Club One demo conversation to attach a naming question to.
+there is no 630 demo conversation to attach a naming question to.
 
 The reasoning in this decision stands: the two kill classes, the positive
 requirement, and the finding that the transparent-compound namespace is
@@ -67,7 +67,7 @@ one naming question with commercial consequence is whether the mark helps or
 hinders a purchase, and one binding answer from the actual buyer outranks eight
 cognition results from non-buyers.
 
-Add these to the Club One demo conversation. Do not stage a separate study:
+Add these to the 630 demo conversation. Do not stage a separate study:
 
 1. What would you call this tool when describing it to another club?
 2. Does the name read as a product you license, or as retaining an operator?
@@ -80,7 +80,7 @@ loop cannot produce.
 
 Any one of these:
 
-- a Club One buyer conversation result that supplies vocabulary or rejects the
+- a 630 buyer conversation result that supplies vocabulary or rejects the
   codename in the buyer's own words;
 - a decision to fund a professional naming engagement, which `02` already named
   as a live route; or

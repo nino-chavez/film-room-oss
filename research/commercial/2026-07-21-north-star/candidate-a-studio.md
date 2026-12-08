@@ -187,7 +187,7 @@ swot-synthesis ranking rule (encounter > in-repo > vendor > secondary).
   policy-freshness ledger. The clip-map interchange item stands unchanged (already correct).
 - **BRD/commercial commitments**: the pitch changes from "sports-native local pipeline" to "the
   whole workflow in one local app" — which commits marketing to demonstrating roles, rights, and
-  queue on demo day, not just detection. It also commits the Club One package to including queue and
+  queue on demo day, not just detection. It also commits the 630 package to including queue and
   rights governance as named line items (they justify the flat annual fee — see Monetization).
 - **Golden harness (`tests/golden/`)**: contract surface grows — recipe renders and package
   exports need baselines, and the known brand-asset seam gap (swot-synthesis Weakness 7) must be
@@ -279,7 +279,7 @@ events.
 1. **The hand-edit exit dominates.** If, after recipe renders ship, more than ~half of a real
    event's deliverables still exit to CapCut/Resolve, the edit — not the workflow — is the
    product, and the studio collapses back to a feeder (candidate-composition shape). Measure on
-   the next two Club One events: count renders-in-app vs. interchange exports.
+   the next two 630 events: count renders-in-app vs. interchange exports.
 2. **The governance features go unjudged.** If rights fields sit at placeholder or queue
    resurfacing prompts get dismissed without decisions across two consecutive events, the
    operator is telling us worth-judgment doesn't want a tool — it wants to stay ambient. The 74
@@ -291,7 +291,7 @@ events.
    weeks) deepens into a real vendor/white-label path, breadth killed the whitespace the
    candidate needs. Checkpoint: if signing hasn't shipped within one Hylytr re-check cycle,
    cut the studio scope to deltas 3, 4, 6 and re-plan.
-4. **WTP fails at the studio price.** If Club One converts only below ~$500/yr — tool-replacement
+4. **WTP fails at the studio price.** If 630 converts only below ~$500/yr — tool-replacement
    money, not workflow money — the market is pricing film-room as a Wideframe-alternative, and
    the studio's extra surface has no revenue behind it (Claim 2, swot-synthesis).
 5. **The demo question is detection, not workflow.** If prospect conversations repeatedly open

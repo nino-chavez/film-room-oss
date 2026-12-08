@@ -27,10 +27,10 @@ The frozen v1 manifest corrects an earlier planning assumption:
 - `event-test-01` is the locked `jpo` holdout, 138 available clips and 216
   prepared frames.
 
-The operator additionally identified `event-05` and other Club One tournament
+The operator additionally identified `event-05` and other 630 tournament
 footage for local use. A private assignment manifest, SHA-256
 `2639da070b2e2c43f9fe62cc6ff2308423c45490762c582f2fdcf1f37dc7e93f`,
-assigns `event-05` to `event-train-02` and the separate second Club One source to
+assigns `event-05` to `event-train-02` and the separate second 630 source to
 `event-train-03`. Their portable source identities are distinct from each
 other and from the locked sources. The independence basis is the
 operator-designated separate tournament folders plus those distinct byte

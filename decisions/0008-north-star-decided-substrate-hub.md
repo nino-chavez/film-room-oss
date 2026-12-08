@@ -26,7 +26,7 @@ Film-room's commercial shape is **the Decided-Substrate Hub**: the tool owns *de
 Four grafts from the losing candidates are adopted as part of the decision:
 
 - **g1 — cheap-gate pre-filter before YOLO** (from C): deterministic whistle-audio / scoreboard-OCR / motion-boundary gate so full inference runs only on candidate windows. Closes the inference-cost threat B left unanswered — the shape that killed Athenascope and Powder. Volume-gated (W3).
-- **g2 — season-value / renewal report** (from C): the renewal artifact for the annual platform fee. Must exist before the Club One WTP conversation.
+- **g2 — season-value / renewal report** (from C): the renewal artifact for the annual platform fee. Must exist before the 630 WTP conversation.
 - **g3 — caption copy gate + platform-policy freshness ledger** (from A): both tiny, deterministic, closing named weaknesses (publish-time copy risk; silent policy decay — one claim found ~2 years stale).
 - **g4 — rights scoped to two review-time fields** (from C): `footage_credit` + `rights_status` captured at review; the full rights ledger (proof attachments, permission workflows) stays trigger-gated.
 
@@ -58,12 +58,12 @@ The business is the operator running events as a service; the app is internal to
 
 ## Pricing direction (proposal, not validated)
 
-Annual platform fee $1,500–1,800/club + per-event $350–500; self-serve tier ($59–79/mo, under Wideframe's $100/mo) only after club #2 converts; club-tuned detector (~$99–150/yr, Frigate+ shape) as a later accuracy layer. Exact numbers are open question 4 in the memo and must be set before the Club One conversation, bounded by Gipper's tiers and the day-rate ladder. Willingness-to-pay is still one anecdote — this is a proposal, and the memo says so.
+Annual platform fee $1,500–1,800/club + per-event $350–500; self-serve tier ($59–79/mo, under Wideframe's $100/mo) only after club #2 converts; club-tuned detector (~$99–150/yr, Frigate+ shape) as a later accuracy layer. Exact numbers are open question 4 in the memo and must be set before the 630 conversation, bounded by Gipper's tiers and the day-rate ladder. Willingness-to-pay is still one anecdote — this is a proposal, and the memo says so.
 
 ## Triggers armed (each reopens a specific decision)
 
 1. **Reopen A's recipe renders:** two real events with the interchange kit shipped where >~half of deliverables still exit to a hand editor → recipes compile to the existing ffmpeg chain (still no timeline).
-2. **Reopen C as primary sequencing:** Club One signs annual+per-event and no second tool buyer appears within 12 months → re-run the memo with C's demotions on the table.
+2. **Reopen C as primary sequencing:** 630 signs annual+per-event and no second tool buyer appears within 12 months → re-run the memo with C's demotions on the table.
 3. **Demote the hub to renders-plus-reports:** three consecutive hand-edit events with unconsumed exports.
 4. **Full rights ledger:** a second operator installs, or a club contract requires proof-of-permission attachments.
 4b. **Club registry (added at the I-2 build, 2026-07-21):** club #2 converts, or a second operator installs. Until then film-room serves one implicit club: the two brand marks are named by role (club co-brand vs operator wordmark, `pipeline/club.py`), which is the whole generalization a second club needs, and no `clubs.json` / event-to-club column is built — a one-entry registry whose club column is NULL on every row is a record that lies. Same reasoning the queue-worth build used to derive its queue instead of storing it.
@@ -75,7 +75,7 @@ Annual platform fee $1,500–1,800/club + per-event $350–500; self-serve tier 
 
 ## Adjudications — operator interview, 2026-07-21 (closes memo §5)
 
-1. **Club One WTP conversation: next natural touchpoint — no artifact gate.** The conversation is not preconditioned on the season report (F15) or the DMG; it happens when the calendar offers it, with whatever exists then (the per-event jpo report is the fallback artifact). F15 keeps its W2 priority so it likely exists by then — it's just not a blocker. The first conversation *gathers the six answers* (`club-one-director-interest.md`); it does not present numbers.
+1. **630 WTP conversation: next natural touchpoint — no artifact gate.** The conversation is not preconditioned on the season report (F15) or the DMG; it happens when the calendar offers it, with whatever exists then (the per-event jpo report is the fallback artifact). F15 keeps its W2 priority so it likely exists by then — it's just not a blocker. The first conversation *gathers the six answers* (`630-director-interest.md`); it does not present numbers.
 2. **Rate card: held until after the WTP answers.** Numbers land in the follow-up conversation, not the first. The researched bands ($1,500–1,800/yr, $350–500/event) stand as the working proposal, bounded by Gipper's tiers and the day-rate ladder.
 3. **Interchange consumers: all three.** The operator's CapCut desk flow, the letspepper clip-mapper import, AND a second editor in an NLE — whose tool is not yet settled. Consequence: F18 specs against FCPXML + EDL dual (vendor-agnostic both, covering Final Cut/Resolve either way and Premiere via EDL); its start trigger (CSV consumed on one real event) is expected to fire at the next tournament. The unconsumed-export kill test (trigger 3) is armed with three named consumers to check against.
 4. **Role + rights keystrokes: start in the full review pass, measured.** The next event's review pass runs with both fields live, measured against the 234-clips-in-a-sitting baseline; demotion to pick-pass-only is the fallback if the rate drops. Instrumented, not debated — as specced.
@@ -87,4 +87,4 @@ Annual platform fee $1,500–1,800/club + per-event $350–500; self-serve tier 
 - `prescription.yml` gains the north-star items (roles, rights fields, queue-worth, season report, copy gate, policy ledger, FCPXML/EDL, cheap-gate, interchange baseline); Sony XML ingest un-defers; the clip-map export is the first feature build after signing.
 - ADR-0009 (interchange contract) is written alongside this decision — deltas 1, 3, and 9 all build against it.
 - The persona file gains J7/J8/J9 with encounter citations; the PRD gains the positioning, honest-scope, treadmill-budget, bundling, and pricing addendum.
-- The five open questions in memo §5 are the operator's queue; questions 1 (Club One WTP timing), 2 (keystroke cost at review pace), and 5 (a dated signing checkpoint) gate the most.
+- The five open questions in memo §5 are the operator's queue; questions 1 (630 WTP timing), 2 (keystroke cost at review pace), and 5 (a dated signing checkpoint) gate the most.

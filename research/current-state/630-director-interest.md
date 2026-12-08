@@ -1,8 +1,8 @@
-# Club One director conversation — the ADR-0003 trigger event
+# 630 Volleyball director conversation — the ADR-0003 trigger event
 
 **2026-07-20** · Current-state capture, written the day of. This is the "first time film-room is shown to a second person as a product" that ADR-0003 §5 names as the promotion trigger (full PRD + midstream Blueprint run). Operator's report, verbatim:
 
-> "i spoke to the Club One director and showed the current browser app solution. there is heavy interst in expanding the solution to see if we can fully automate media and content generation and social media an dmarketing automation for the club"
+> "i spoke to the 630 director and showed the current browser app solution. there is heavy interst in expanding the solution to see if we can fully automate media and content generation and social media an dmarketing automation for the club"
 
 ## What this fires and what it doesn't
 

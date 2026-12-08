@@ -13,7 +13,7 @@
 #     plus "Encountered evidence — cold walk #1" (issue #1: 19 min clone-to-pass,
 #     3 interventions, all install-time)
 #   tests/golden/                                  — same-outcome contract
-#   research/current-state/club-one-director-interest.md — second-person trigger record
+#   research/current-state/630-director-interest.md — second-person trigger record
 
 items:
   - what: "Self-contained app bundle: Tauri shell supervising serve.py with vendored CPython 3.12 + pinned pip stack + static GPL ffmpeg/ffprobe (libvidstab) + torch/ultralytics + YOLO weights"
@@ -101,7 +101,7 @@ items:
     monetization_side: operator
     serves_jtbd: [solo-media-operator/deliver/is-this-queued-item-still]
 
-  - what: "Season rollup report extending pipeline/report.py: events covered, clips reviewed, highlights delivered, median turnaround, queue hygiene, album links — the renewal artifact (W2, must exist before the Club One WTP conversation)"
+  - what: "Season rollup report extending pipeline/report.py: events covered, clips reviewed, highlights delivered, median turnaround, queue hygiene, album links — the renewal artifact (W2, must exist before the 630 WTP conversation)"
     why: "The annual platform fee needs visible value at renewal; the substrate already holds every number, so this is the cheapest delta on the board; also the reference story for club #2"
     impact: medium
     evidence: "club-pricing-notes.md Findings 6/9 (carried); pipeline/report.py per-event report shipped; turnaround metric verified fixed (memory turnaround-metric-bug.md, both call sites). LANDED 2026-07-21: report.py --season all|YYYY|YYYY-YYYY — per-event rollup reusing gather()'s queries (median turnaround over real deliveries only, dry runs excluded so no album link for the dry-run publish; club-facing event titles from the recorded delivery_report --title; album links from album_publish album_key + club-profile gallery_url_base, grammar verified at source in the letspepper [album] route which resolves a bare key); rights aggregate rides rights_line; undated events excluded from year filters with a CLI note, never silently; shared _page_css so the two club pages cannot drift; render eyeballed via browse-tool. Queue-hygiene section landed with F14 the same night: a 'Still to publish' line aggregated across the season's events, naming the unreviewed footage the queue deliberately cannot speak for (event-03's 234) rather than omitting it"
@@ -162,9 +162,9 @@ items:
   # ── D-series (ADR-0010, docs/content/desktop-experience-plan.md) ──────────
 
   - what: "D0 — desktop design pass recorded and adjudicated: ADR-0010 (trigger fired 2026-07-20), G0 decision sheet (QA into Review as third mode, native titlebar, selections wired), honest-state fixes (loud decision-POST failure + no advance on loss, library rows no longer fabricate 'analyze · done' history, boot failure named instead of blank, var(--fg) defined, NUL byte de-literalized)"
-    why: "The design-pass promotion trigger (second-person use, tool-ux-design.md:110) fired at the Club One demo with neither a recorded run nor a recorded skip; the state fixes are U5/delta-4 violations whose correct behavior the recorded contracts already specify"
+    why: "The design-pass promotion trigger (second-person use, tool-ux-design.md:110) fired at the 630 demo with neither a recorded run nor a recorded skip; the state fixes are U5/delta-4 violations whose correct behavior the recorded contracts already specify"
     impact: medium
-    evidence: "research/current-state/club-one-director-interest.md (trigger event, 2026-07-20); decisions/0010-desktop-design-pass.md. LANDED 2026-07-21: ADR + desktop-experience-plan.md + four state fixes in app.html; smoke 10/10 green"
+    evidence: "research/current-state/630-director-interest.md (trigger event, 2026-07-20); decisions/0010-desktop-design-pass.md. LANDED 2026-07-21: ADR + desktop-experience-plan.md + four state fixes in app.html; smoke 10/10 green"
     monetization_side: operator
     serves_jtbd: [solo-media-operator/review/decide-the-corpus-fast-with]
 
@@ -174,7 +174,7 @@ items:
     evidence: "app.html component sprawl inventory (desktop-gap workflow, 2026-07-21); packages/design-tokens README's promised-but-unbuilt codegen; DESIGN.md rule 1 binds candidates to the existing dark idiom"
     monetization_side: operator
     serves_jtbd: none-deferred
-    serves_jtbd_reason: "Visual-system infrastructure serving every surface at once; no single persona job owns 'the buttons agree with each other'. Justified by the audience rule (Club One demo) — inventing a job would be vanity traceability."
+    serves_jtbd_reason: "Visual-system infrastructure serving every surface at once; no single persona job owns 'the buttons agree with each other'. Justified by the audience rule (630 demo) — inventing a job would be vanity traceability."
 
   - what: "D2 — apply the system to app.html/setup.html; screen-state contract per destination (empty/loading/error/partial + narrow-window); QA refiled into Review as third mode; selections table + save-as-selection wired; keyboard cheat-sheet promoted from mock; onkeydown property -> guarded listener; terminology-linter pass"
     why: "The restyle is the demo-critical surface; the state contract kills the blank-page class; QA refile and selections execute G0 adjudications 1 and 3"

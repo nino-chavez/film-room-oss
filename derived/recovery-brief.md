@@ -1,27 +1,31 @@
 # film-room — recovery brief
 
-Derived 2026-09-25T14:05:04.662Z at commit `db86fadc` — rerun `npm run derive` to refresh; never hand-edit.
+Derived 2026-12-08T22:29:12.835Z at commit `87ac8d35` — rerun `npm run derive` to refresh; never hand-edit.
 
 ## Where things stand — manifest verdict: BLOCKED
 
 Blocked:
-- [R7-paths] actor club-director evidence source does not resolve: research/current-state/club-one-director-interest.md
 - [R7-paths] output scope-decision-aid (status issued) artifact does not resolve: data/reports/decision-aid.html
 - [R7-paths] output event-delivery-report (status issued) artifact does not resolve: data/reports
 - [R7-paths] account.state does not resolve: data/filmroom.db
-- [R7-paths] account.demand does not resolve: research/current-state/club-one-director-interest.md
 Open (PENDING is not green):
 - [R4-receipts] output provenance-portal human_validation is pending — outcome success unproven
 - [R4-receipts] output scope-decision-aid human_validation is pending — outcome success unproven
 - [R4-receipts] output event-delivery-report human_validation is pending — outcome success unproven
+- [R4-receipts] outcome maintainer.recover-context has no observed-human pass receipt on a ready/issued serving output — outcome success unproven
+- [R4-receipts] outcome maintainer.run-next-event has no observed-human pass receipt on a ready/issued serving output — outcome success unproven
+- [R4-receipts] outcome maintainer.explain-initiative has no observed-human pass receipt on a ready/issued serving output — outcome success unproven
+- [R4-receipts] outcome next-agent.bootstrap has no cold-agent pass receipt on a ready/issued serving output — outcome success unproven
+- [R4-receipts] outcome club-director.verify-event-value has no observed-human pass receipt on a ready/issued serving output — outcome success unproven
+- [R4-receipts] outcome club-director.decide-scope has no observed-human pass receipt on a ready/issued serving output — outcome success unproven
 
 ## Recent movement (git)
 
-- Merge pull request #23 from nino-chavez/fix/macos27-rust-toolchain
-- docs(decisions): accept 0072 by explicit operator direction
-- Merge pull request #22 from nino-chavez/fix/provenance-unindexed-receipts
-- docs(decisions): 0072 notes the local path the pin puts in W2 receipts
-- release: pin Rust 1.98.1 so macOS 27 builds produce apps that load
+- Merge pull request #28 from nino-chavez/chore/blueprint-0.8.4
+- chore(blueprint): upgrade methodology pin to 0.8.4
+- Merge pull request #27 from nino-chavez/chore/untrack-exp3-derived-crops
+- chore: take the exp3 derived crops out of the tree
+- Merge pull request #26 from nino-chavez/maintenance/dependencies-20261119
 
 ## Outputs
 
@@ -38,10 +42,10 @@ Open (PENDING is not green):
 
 ## The account (canonical truth)
 
-- decisions: `decisions/` (71 entries)
+- decisions: `decisions/` (72 entries)
 - research: `research/` (12 entries)
 - state: `data/filmroom.db` — MISSING
-- demand: `research/current-state/club-one-director-interest.md` — MISSING
+- demand: `research/current-state/630-director-interest.md`
 
 ## Decisions
 
@@ -115,4 +119,5 @@ Open (PENDING is not green):
 - `decisions/0067-adopt-cutting-board.md` — Decision 0067 — adopt Cutting Board as the product name
 - `decisions/0068-public-alpha-distribution.md` — Decision 0068 — drop the invite gate; distribute the alpha publicly
 - `decisions/0069-retire-the-hash-bound-visual-evidence-bundle.md` — Decision 0069 — retire the hash-bound visual evidence bundle
+- `decisions/0070-retire-local-vision-analysis.md` — Decision 0070 — retire local vision analysis and the Vision program
 - `decisions/0072-pin-rust-for-macos-27-builds.md` — Decision 0072 — pin Rust 1.98.1 so macOS 27 builds produce apps that load

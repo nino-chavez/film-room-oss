@@ -23,7 +23,7 @@ forbidden_patterns:
     - 'economics'
   club-identity:                             # the portal (provenance-portal output) never names the club;
     - '[Cc]lub[ -]?[Oo]ne'                   #   the delivery report is the only club-facing artifact.
-    - 'club-one'                             # Public mirror: the client is aliased (Decision 0065), so
+    - '\b630[ -]?[Vv]\b'                     # NOT bare \b630\b — minified JS bundles in dist contain
                                              #   these patterns match the alias, not the real name.
   negotiation:
     - 'negotiat'

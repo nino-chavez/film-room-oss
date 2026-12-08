@@ -1,6 +1,6 @@
 # Social publishing APIs — what "fully automate" can actually mean
 
-**2026-07-20** · Research for the club-automation ask (`research/current-state/club-one-director-interest.md`). Every platform claim below was fetched in-session from the vendor's own developer docs, URLs inline. Scheduler behavior is mixed-confidence and labeled per source — Buffer verified, Later/Hootsuite/Sprout snippet-only (403 to fetch), per the research-provenance rule.
+**2026-07-20** · Research for the club-automation ask (`research/current-state/630-director-interest.md`). Every platform claim below was fetched in-session from the vendor's own developer docs, URLs inline. Scheduler behavior is mixed-confidence and labeled per source — Buffer verified, Later/Hootsuite/Sprout snippet-only (403 to fetch), per the research-provenance rule.
 
 ## The headline: one platform is structurally closed to us
 

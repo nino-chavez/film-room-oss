@@ -5,7 +5,7 @@
 
 ## Who
 
-Nino Chavez — solo sports-media producer; shoots volleyball as a subcontractor for Club One. Owns the footage, owns the hardware, owns the deliverable obligations (highlight reels, content assets, online copy). Not a coach, not a club admin, not a parent. Technical enough to run a terminal, but the tool exists so the work *stops* living in the terminal.
+Nino Chavez — solo sports-media producer; shoots volleyball as a subcontractor for 630 Volleyball. Owns the footage, owns the hardware, owns the deliverable obligations (highlight reels, content assets, online copy). Not a coach, not a club admin, not a parent. Technical enough to run a terminal, but the tool exists so the work *stops* living in the terminal.
 
 **Pain (verbatim shape)**: owned volleyball footage sits unanalyzed because Hudl/BallerTV-class tooling is team-priced, hosted, and platform-locked — so reels, content assets, and copy get made by hand or not at all.
 
@@ -60,7 +60,7 @@ jtbd:
     surface: deliver
     job: "Show the season's value at renewal — what did the club actually get?"
     time_budget: "minutes to generate; every number already in the substrate"
-    acceptance: "A season rollup extending pipeline/report.py — events covered, clips reviewed, highlights delivered, median turnaround, queue hygiene, album links — exists before the Club One WTP conversation. Added 2026-07-21 (decisions/0008, graft g2) — evidence: the adjudicated payer model's annual platform fee 'must be earned into existence' (club-pricing-notes.md Finding 6); the substrate already holds every figure, making this the cheapest delta on the board."
+    acceptance: "A season rollup extending pipeline/report.py — events covered, clips reviewed, highlights delivered, median turnaround, queue hygiene, album links — exists before the 630 WTP conversation. Added 2026-07-21 (decisions/0008, graft g2) — evidence: the adjudicated payer model's annual platform fee 'must be earned into existence' (club-pricing-notes.md Finding 6); the substrate already holds every figure, making this the cheapest delta on the board."
 
 ## Personas that do not exist (deliberate, not an omission)
 

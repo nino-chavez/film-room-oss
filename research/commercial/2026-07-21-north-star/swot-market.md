@@ -9,7 +9,7 @@ Entries are ranked most-important-first within each quadrant. All paths relative
 
 ## Strengths
 
-1. **A warm, already-trusting first buyer exists before any marketing spend.** The Club One
+1. **A warm, already-trusting first buyer exists before any marketing spend.** The 630 club
    director saw the running console and expressed "heavy interest" in a full media/content/
    social/marketing package — ADR-0003's second-person trigger fired in person, not through
    outreach. *(`~/.claude/projects/.../memory/commercialization-sequencing.md`, "reality
@@ -65,11 +65,11 @@ Entries are ranked most-important-first within each quadrant. All paths relative
    interest, not a validated willingness-to-pay, before a second design partner exists.
 
 2. **No go-to-market motion exists beyond that one relationship — no packaging, pricing page,
-   or self-serve trial funnel.** `research/current-state/club-one-director-interest.md` is a
+   or self-serve trial funnel.** `research/current-state/630-director-interest.md` is a
    verbatim capture of one conversation; nothing in `prescription.yml`'s nine items addresses
    marketing, a landing page, or a discovery mechanism for a buyer who isn't already a Nino
    client. *(prescription.yml, all nine items are install/runtime/interchange work)* So what:
-   even if Club One converts, there is currently no repeatable mechanism to find buyer #2.
+   even if 630 converts, there is currently no repeatable mechanism to find buyer #2.
 
 3. **MAS is blocked at v1, cutting off the single largest built-in discovery channel for a paid
    Mac utility.** vid.stab requires `--enable-gpl`; GPL builds cannot ship via Mac App Store
@@ -109,10 +109,10 @@ Entries are ranked most-important-first within each quadrant. All paths relative
 
 ## Opportunities
 
-1. **The Club One relationship, if it converts, is a template for other clubs, not a one-off.**
+1. **The 630 relationship, if it converts, is a template for other clubs, not a one-off.**
    The payer model (annual platform fee + per-event) is designed as a repeatable
-   contractor-services shape, not bespoke to Club One. *(commercialization-sequencing.md, "PAYER
-   MODEL ADJUDICATED")* So what: a successful Club One conversion becomes the reference story
+   contractor-services shape, not bespoke to 630. *(commercialization-sequencing.md, "PAYER
+   MODEL ADJUDICATED")* So what: a successful 630 conversion becomes the reference story
    ("here's what I already do for another club") that lowers the trust barrier at the next
    club — the warm-lead motion can chain if the first deal closes well.
 
@@ -229,5 +229,5 @@ Entries are ranked most-important-first within each quadrant. All paths relative
 - `research/competitive/2026-07-21-analogous-shapes.md`
 - `prescription.yml`
 - `~/.claude/projects/-Users-operator-Workspace-dev-wip-film-room/memory/commercialization-sequencing.md`
-  (project memory, cited for the Club One-channel and payer-model decisions that the six input files
+  (project memory, cited for the 630-channel and payer-model decisions that the six input files
   reference but don't themselves restate in full)

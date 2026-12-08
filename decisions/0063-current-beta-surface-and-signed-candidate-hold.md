@@ -41,7 +41,7 @@ not exist yet.
 2. Refresh the private-beta page with the current Review composition and
    current product copy.
 3. Use only disposable synthetic media in public page imagery. Do not publish
-   the imported `Club One` footage, its paths, frames, or thumbnails.
+   the imported `630` footage, its paths, frames, or thumbnails.
 4. Show the current signed candidate as locally verified and not yet
    downloadable. Keep its exact source, byte count, checksum, signature,
    notarization, and publication state visible.

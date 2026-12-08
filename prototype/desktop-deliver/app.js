@@ -189,7 +189,7 @@
     captions: Object.fromEntries(
       HIGHLIGHT_CLIPS.map((clip) => [
         clip.label,
-        `Jalapeño Open · ${clip.rationale}. @clubone #clubone #clubvolleyball`,
+        `Jalapeño Open · ${clip.rationale}. @630volleyball #630volleyball #clubvolleyball`,
       ]),
     ),
     approvedCaptions: new Set(),

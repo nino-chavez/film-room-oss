@@ -12,7 +12,7 @@ account:
   decisions: decisions/                      # current authority is indexed by docs/product-baseline.md
   research: research/                        # competitive, current-state, platform-publishing
   state: data/filmroom.db                    # the substrate; derived, rebuildable
-  demand: research/current-state/club-one-director-interest.md
+  demand: research/current-state/630-director-interest.md
 
 actors:
   - id: maintainer                           # operator wearing both hats; one actor, two outcomes
@@ -57,9 +57,9 @@ actors:
   # he walks through personally (present and prompted — the opposite of provenance-only).
   # No one is pursuing an anonymous evaluator, so its outcome could never have gone green.
   # ADR-0006 is its disposition-record; re-add it only if chasing public reviewers becomes real.
-  - id: club-director                        # Club One — commercial counterparty
+  - id: club-director                        # 630 Volleyball — commercial counterparty
     kind: human
-    evidence: { status: observed, source: research/current-state/club-one-director-interest.md }
+    evidence: { status: observed, source: research/current-state/630-director-interest.md }
     outcomes:
       - id: verify-event-value
         success:

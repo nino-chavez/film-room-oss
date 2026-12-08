@@ -45,7 +45,7 @@ day across PRs #11–#16; the list below is the release arc.
 | `https://apps.ninochavez.co/cutting-board/` | canonical; serves `585bcfd8` |
 | macOS DMG | `Cutting-Board-0.1.0-arm64-signed-notarized.dmg`, 568,348,301 bytes, signed + notarized + stapled |
 | Windows EXE | **unchanged** — `Film-Room-0.1.0-x64-setup.exe`, unsigned, old name, labelled unsigned on the page |
-| Public source mirror | `github.com/nino-chavez/film-room-oss`, synced through PR #16 |
+| Public source mirror | `github.com/nino-chavez/film-room-oss`, synced through PR #28 (one squashed commit, 2026-12-08). Sync with `scripts/oss-sync.sh export <mirror-checkout>`; it never pushes. |
 
 **The public page is not served by the Pages project's production environment.**
 `apps.ninochavez.co/*` runs through a Worker, `apps-ninochavez-router`, which

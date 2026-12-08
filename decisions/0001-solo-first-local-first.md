@@ -35,5 +35,5 @@ Everything else — detection cascade, ranking queue, renderers, copy generation
 
 ## Consequences
 
-- Sharing deliverables with clients (e.g., Club One) is **distribution of rendered outputs** (a gallery link, a file drop), not multi-tenancy. If a client ever wants to run analysis themselves, that is a new initiative with a new pilot profile, not a feature.
+- Sharing deliverables with clients (e.g., 630 Volleyball) is **distribution of rendered outputs** (a gallery link, a file drop), not multi-tenancy. If a client ever wants to run analysis themselves, that is a new initiative with a new pilot profile, not a feature.
 - Revisit trigger: the pipeline proves out on real footage AND a concrete second operator asks to pay. Until both are true, any SaaS work is scope creep against this ADR.

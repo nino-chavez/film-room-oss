@@ -35,7 +35,7 @@ def main():
                     help="folder name under the mount base on the Drive mount")
     ap.add_argument("--mount-base", type=Path,
                     help="archive mount dir containing the folder (default: operator "
-                         "config archive_mount_base; e.g. Photography/Clients/club-one "
+                         "config archive_mount_base; e.g. Photography/Clients/630 "
                          "for client events)")
     ap.add_argument("--stream-map", type=Path,
                     help="stream-map JSON from ingest-video-local.ts (gallery gate)")
@@ -73,7 +73,7 @@ def main():
         return
 
     # Gate 1 — every local raw present on the mount, sizes matching.
-    # Drive copies may carry variant names (Club One delivery: '<stem>.MP4_compressed.mp4').
+    # Drive copies may carry variant names (630 delivery: '<stem>.MP4_compressed.mp4').
     def on_mount(name):
         stem = Path(name).stem
         for cand in (name, f"{stem}.MP4_compressed.mp4", f"{stem}.MP4", f"{stem}.mp4"):

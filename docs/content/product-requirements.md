@@ -13,7 +13,7 @@
 
 ## 1. Business context (BRD-class)
 
-- **Problem.** The operator (solo media producer; shoots volleyball for Club One/letspepper as a subcontractor) owns his footage but not his tooling: every sports-capable analysis product is hosted, takes a content license, and serves coach/recruiting jobs — not content production. Manual culling and cutting is hours per event.
+- **Problem.** The operator (solo media producer; shoots volleyball for 630/letspepper as a subcontractor) owns his footage but not his tooling: every sports-capable analysis product is hosted, takes a content license, and serves coach/recruiting jobs — not content production. Manual culling and cutting is hours per event.
 - **Audience.** Pilot: the operator himself (`operator-intent.md`, verbatim). Future: video creators and media producers with the same shape. No coach, parent, or recruiting persona — ever (non-goal).
 - **Whitespace (verified twice).** "Every sports-capable option is hosted; every local option is sports-blind." The intersection — local + owned + sports semantics + producer framing + branded deliverables — is unoccupied (`2026-07-16-gap-sweep.md`).
 - **Economics.** **Historical — superseded by Decision 0070:** local analysis ≈ $0/event compute; hosted VLM spend to date measured in single dollars per experiment. Storage is the real cost line.

@@ -33,7 +33,7 @@ pilot_profile:
   slug: "solo-media-operator"
   display_name: "Solo sports-media operator (volleyball club subcontractor)"
   pain_point: "Owned volleyball footage sits unanalyzed because Hudl/BallerTV-class tooling is team-priced, hosted, and platform-locked — so highlight reels, content assets, and copy get made by hand or not at all."
-  monetization_side: "operator"     # operator's own production time/budget; deliverables flow to Club One + owned channels
+  monetization_side: "operator"     # operator's own production time/budget; deliverables flow to 630 Volleyball + owned channels
   walkthrough_citation: "research/current-state/operator-intent.md"
   competitors_in_scope: ["Hudl", "BallerTV", "Balltime", "Veo", "Trace"]
   out_of_scope_pilots:

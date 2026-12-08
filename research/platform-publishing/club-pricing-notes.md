@@ -6,9 +6,9 @@
 
 Verified by direct fetch: **LeagueApps** ([pricing](https://www.leagueapps.com/pricing/)) publishes no dollar figures — the model is "a small % of your online transactions," no cost for offline payments, one-time setup fee, no subscription or contract. **Hudl** ([products](https://www.hudl.com/products/hudl)) shows no pricing at all and routes to Contact Sales. **SportsRecruits** redirects its pricing path to a login portal. **SportsEngine** and **TeamSnap** returned 403/404.
 
-So public research cannot answer "what would Club One pay" — the category prices per account. That number comes from the director conversation, not the web. It moves pricing from a research task to a sales-discovery task, which is where the six open questions already point (`research/current-state/club-one-director-interest.md`).
+So public research cannot answer "what would 630 pay" — the category prices per account. That number comes from the director conversation, not the web. It moves pricing from a research task to a sales-discovery task, which is where the six open questions already point (`research/current-state/630-director-interest.md`).
 
-**The structural signal**: LeagueApps taking a percentage of registration transactions rather than a subscription means the club never writes a check against an operating-budget line — the money rides a flow it already collects. A flat annual SaaS fee asks Club One to do exactly what its incumbent vendors avoid asking.
+**The structural signal**: LeagueApps taking a percentage of registration transactions rather than a subscription means the club never writes a check against an operating-budget line — the money rides a flow it already collects. A flat annual SaaS fee asks 630 to do exactly what its incumbent vendors avoid asking.
 
 ## Finding 2 — the closest comparable monetizes the FAMILY, not the club
 
@@ -44,17 +44,17 @@ This is contractor-services-with-tooling, not a SaaS product with a services arm
 - **The consent surface stays small.** Per-family would have required per-player identity — exactly what ADR-0002 refuses and what `bipa-and-minors.md` identifies as the risk boundary. Declining that revenue declines the hardest legal problem with it.
 - **Zero blocking engineering** (portability audit): the operator-runs-it shape needs none of the CONFIG/SEAM/PLATFORM remediation that a distributed product would.
 
-**The honest objection to carry into the conversation.** This is the shape with the *weakest* external evidence — both incumbents deliberately avoid asking a club to write a budget-line check (LeagueApps rides transactions; Trace bills families). The counter is that those are cold software vendors selling into a club with no relationship. Nino is already an incumbent service provider delivering work Club One pays for; the annual fee attaches to an existing relationship rather than opening a new procurement conversation. That's a real difference, but it's an argument to *make*, not an assumption to hold — and it's why the per-event component matters: it keeps revenue tied to work the club already values while the recurring fee is being earned.
+**The honest objection to carry into the conversation.** This is the shape with the *weakest* external evidence — both incumbents deliberately avoid asking a club to write a budget-line check (LeagueApps rides transactions; Trace bills families). The counter is that those are cold software vendors selling into a club with no relationship. Nino is already an incumbent service provider delivering work 630 pays for; the annual fee attaches to an existing relationship rather than opening a new procurement conversation. That's a real difference, but it's an argument to *make*, not an assumption to hold — and it's why the per-event component matters: it keeps revenue tied to work the club already values while the recurring fee is being earned.
 
 **Pricing has to clear the Opus Clip floor.** A club can buy generic AI clipping for $29/month. The annual fee is defensible only as the whole media operation — volleyball-specific selection, operator curation, club branding, delivered assets — never as "software that makes clips."
 
 **Build implication, named here so it isn't lost**: a flat annual fee needs *visible* value at renewal time. The substrate already knows everything a season-value report would contain (events covered, clips reviewed, highlights delivered, albums published, captions drafted). A per-event delivery summary is cheap to render and is the artifact that justifies renewal — the one genuinely new surface this payer model implies.
 
-## Finding 4 — the demand-side numbers, including Club One's own
+## Finding 4 — the demand-side numbers, including 630's own
 
 Fetched and verified:
 
-**Club One's published girls full-season pricing** ([source](https://clubone.com/girls/full-season-pricing-2/)): $3,400 season fees + $400 apparel + $70 practice ball + $80 AAU/USAV memberships ≈ **$3,950 base**, with travel tournaments invoiced separately ($255–510 each). A national-track player lands **$4,900–5,500 all-in per season**. No tier differentiation — all teams pay the same base.
+**630 Volleyball's published girls full-season pricing** ([source](https://630volleyball.com/girls/full-season-pricing-2/)): $3,400 season fees + $400 apparel + $70 practice ball + $80 AAU/USAV memberships ≈ **$3,950 base**, with travel tournaments invoiced separately ($255–510 each). A national-track player lands **$4,900–5,500 all-in per season**. No tier differentiation — all teams pay the same base.
 
 **Volleyball recruiting video, per athlete** ([VolleyVideo](https://www.volleyvideo.com/plans-pricing)): $450 single video, $600 starter, $1,000 advanced, $1,350 premium. One-time purchases with validity windows, not subscriptions. No club/bulk rate published.
 
@@ -68,7 +68,7 @@ A 20-team club moves roughly **$680K/year in dues** — but that is coaching, gy
 2. **It's one-time, not recurring** — VolleyVideo sells validity windows, not subscriptions.
 3. **The willingness-to-pay signal points at families**, who demonstrably absorb $4–5.5K/season and then pay another $450–1,350 for a reel.
 
-Caveat on the pool estimate: it rests on an assumed 25–50% recruiting-video attach rate among 15–18U athletes. **No public attach-rate figure was found**, and that number breaks the tie — at 10% attach the pool is ~$4K/club and dead; at 60% it's ~$30K/club. Ask Club One directly rather than researching further.
+Caveat on the pool estimate: it rests on an assumed 25–50% recruiting-video attach rate among 15–18U athletes. **No public attach-rate figure was found**, and that number breaks the tie — at 10% attach the pool is ~$4K/club and dead; at 60% it's ~$30K/club. Ask 630 directly rather than researching further.
 
 ## Finding 5 — there IS an incumbent, and it caps the software price at ~$3,000/yr
 
@@ -174,7 +174,7 @@ The largest single club advertising budget in the entire dataset is **$26,197**.
 
 **The line that matters most**: a media contractor is paid from "fees for services — other," which means **it competes with coaches**, not with a marketing budget.
 
-Limits, stated: 139 clubs is the visible slice. Another 119 filed 990-EZ (no advertising field in that schema); roughly 1,000 more file 990-N postcards or are for-profit LLCs with no public financials — **including Club One itself**, which returns zero results in the IRS nonprofit database. The EIN list only catches orgs with "volleyball" in the legal name, so clubs like Munciana are missed. None of this rules out an individual club choosing to pay; it rules out an established practice with a discoverable rate.
+Limits, stated: 139 clubs is the visible slice. Another 119 filed 990-EZ (no advertising field in that schema); roughly 1,000 more file 990-N postcards or are for-profit LLCs with no public financials — **including 630 Volleyball itself**, which returns zero results in the IRS nonprofit database. The EIN list only catches orgs with "volleyball" in the legal name, so clubs like Munciana are missed. None of this rules out an individual club choosing to pay; it rules out an established practice with a discoverable rate.
 
 ### The finding that cuts hardest at the premise
 

@@ -1,14 +1,14 @@
 # ADR-0010 — The desktop design pass runs now: its trigger fired
 
 **Status:** accepted · 2026-07-21 · operator-adjudicated (G0 decision sheet, this date)
-**Context:** `docs/content/tool-ux-design.md` §Still-missing deferred the full design pass (signal-frontend-designer Triad + a real design system) behind "the same second-person trigger as ADR-0003's PRD promotion." That trigger fired 2026-07-20 — the Club One director demo is, verbatim, "the first time film-room is shown to a second person as a product" (`research/current-state/club-one-director-interest.md`). The PRD half of the trigger was honored (ADR-0007 midstream redeclaration); the design-pass half had neither a recorded run nor a recorded skip. This ADR closes that gap: the pass runs, as the D-series (`docs/content/desktop-experience-plan.md`).
+**Context:** `docs/content/tool-ux-design.md` §Still-missing deferred the full design pass (signal-frontend-designer Triad + a real design system) behind "the same second-person trigger as ADR-0003's PRD promotion." That trigger fired 2026-07-20 — the 630 director demo is, verbatim, "the first time film-room is shown to a second person as a product" (`research/current-state/630-director-interest.md`). The PRD half of the trigger was honored (ADR-0007 midstream redeclaration); the design-pass half had neither a recorded run nor a recorded skip. This ADR closes that gap: the pass runs, as the D-series (`docs/content/desktop-experience-plan.md`).
 
 ## In plain words
 
 **The app now gets the design work we deliberately postponed, because a buyer is about to see it**
 When only its builder used this app, spending effort on visual polish was waste,
 and we wrote down exactly what would change that: someone else using it. That
-happened — the Club One director was shown the app as a product. So the
+happened — the 630 club director was shown the app as a product. So the
 postponed work is now owed: one visual language instead of sixteen hand-copied
 button styles, screens that say something when they are empty or broken instead
 of going blank, real Mac behaviors (a menu, folder pickers, drag-and-drop), and

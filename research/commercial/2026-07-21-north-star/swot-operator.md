@@ -229,7 +229,7 @@ six input files plus `prescription.yml`.
    one operator's backlog across a handful of events; more events per month means more
    unjudged, gate-passed-but-stale deliverables piling up with no tool support to catch them.
    *So what:* the weakness costs little today at low event volume, but doesn't stay
-   proportionally cheap if the operator (or Club One demand) scales up — the fix is
+   proportionally cheap if the operator (or 630 Volleyball demand) scales up — the fix is
    cheaper to build now, before the backlog that exposes its absence gets large.
    *(`research/current-state/2026-07-21-letspepper-workflow-encounter.md` §3 "The
    74-past-due-reel queue"; `research/current-state/2026-07-21-film-room-coverage-map.md`

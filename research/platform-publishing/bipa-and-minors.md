@@ -1,6 +1,6 @@
 # Illinois BIPA and pose data — does our CV pipeline implicate it?
 
-**2026-07-20** · Research, not legal advice. Statutory text below was fetched in-session directly from the Illinois General Assembly (`ilga.gov`, HTTP 200) and is quoted verbatim — not paraphrased from commentary, and not recalled from memory. Relevant because Club One is Chicago-area and our pipeline runs person detection plus **pose estimation** on video of minors.
+**2026-07-20** · Research, not legal advice. Statutory text below was fetched in-session directly from the Illinois General Assembly (`ilga.gov`, HTTP 200) and is quoted verbatim — not paraphrased from commentary, and not recalled from memory. Relevant because 630 Volleyball is Chicago-area and our pipeline runs person detection plus **pose estimation** on video of minors.
 
 ## The definition is a closed list, and we are not on it
 
@@ -32,7 +32,7 @@ Not gates — risk-reduction that costs nearly nothing and is mostly already tru
 
 1. **Keep identity out of the CV layer.** Already architectural (ADR-0002, the sightings/resolution split). Do not add face recognition or player-naming to the detector layer; if player naming ever lands, it arrives consent-gated as the photography repo does it.
 2. **Don't persist raw keypoints.** Track sidecars (`.npz`) already live in gitignored `data/analysis/`; features reduce to aggregate numbers in the DB. Worth an explicit retention practice now that a client is involved.
-3. **The publishing side is the bigger question, and it is not BIPA.** BIPA governs biometric collection; publishing minors' images to public channels is governed by the club's media releases. Confirm that Club One's release covers (a) a third-party contractor and (b) social publication — that's a document to read, not a law to research.
+3. **The publishing side is the bigger question, and it is not BIPA.** BIPA governs biometric collection; publishing minors' images to public channels is governed by the club's media releases. Confirm that 630's release covers (a) a third-party contractor and (b) social publication — that's a document to read, not a law to research.
 4. **Attorney review before commercial deployment**, not before continuing to build. The statutory reading above is clean on its face, but a solo operator taking money to process minors' footage in Illinois should have a real attorney confirm it once — cheap relative to $5,000-per-violation exposure.
 
 ## Bottom line

@@ -236,7 +236,7 @@ clear the operator gate.** Not adopted, not legally cleared, nothing renamed.
 
 The working-surface expressions this section previously called for were
 developed and eliminated above. Do not develop another slate. Decision 0066
-routes the next naming evidence to the Club One buyer conversation and records the
+routes the next naming evidence to the 630 buyer conversation and records the
 conditions that reopen the search.
 
 When it does reopen, a candidate must clear the positive requirement first, then

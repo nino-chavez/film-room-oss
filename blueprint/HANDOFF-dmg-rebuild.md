@@ -163,7 +163,7 @@ directory that isn't there is a second failure mode, and the grep cannot see it.
 
 - **Bundle identifier `com.filmroom.shell`** and executable `film-room-shell`.
   Decision 0067 holds the identifier as persisted identity — changing it orphans
-  every installed library, including the imported `Club One` event.
+  every installed library, including the imported `630` event.
 - **The Windows installer.** Still `Film-Room-0.1.0-x64-setup.exe`, unsigned,
   named for the old product. Deferred by operator direction 2026-08-11; needs a
   Windows machine. Leave its entry in `beta-release.ts` alone.

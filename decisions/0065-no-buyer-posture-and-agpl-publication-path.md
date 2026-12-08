@@ -12,7 +12,7 @@ Supersedes the commercial premises named in §"What this invalidates".
 Every commercial premise in this repository assumed a paying customer. The
 willingness-to-pay memo fixed the club as the buyer and set a $59–79/mo
 self-serve tier for competing media operators. Decision 0066 routed the naming
-question to a Club One buyer conversation. Decision 0063 held the signed DMG because
+question to a 630 buyer conversation. Decision 0063 held the signed DMG because
 choosing a license regime was "material and effectively irreversible" — an
 objection whose force came entirely from foreclosing a commercial product.
 
@@ -174,6 +174,28 @@ editing, the sha256 chain never needed recomputing, and no re-attestation pass
 is required. The section that follows is retained because its lesson stands on
 its own.
 
+## Amendment: the club is named, 2026-12-08
+
+The operator said on 2026-12-08 that the club may be named, publicly as well as
+here: he officially advises 630 Volleyball, and `Club One` is not the right
+organization. The alias is retired. Both this repository and the public mirror
+say `630` again, and the two `research/current-state/630-*` files keep their
+names. The lines above that say "now `Club One`" describe the August pass and
+stay as history.
+
+This changes only the club's name. Unchanged:
+
+- The client's event names stay aliased (`event-01` through `event-05`; the
+  fifth was missed in August and aliased on 2026-12-08).
+- Footage, and screenshots of footage that show real people, stay out of the
+  public copy.
+- `recipient-safety.yml` still keeps the club's name out of the provenance
+  portal, which is a separate rule about a different audience.
+
+The public copy is made by `scripts/oss-sync.sh`, a plain copy that leaves out
+the paths in `scripts/oss-sync/private-only.txt` and fails on the terms in
+`scripts/oss-sync/forbidden.txt`.
+
 ## The vision provenance chain resists anonymization, 2026-08-10
 
 Gate 2 is complete except for one bounded region, and the exception is worth
@@ -254,7 +276,7 @@ destroys the recovery path if the redaction pass has to be revised.
 Named explicitly so no future session rediscovers a dead premise as live:
 
 - **The $59–79/mo self-serve tier** in `research/commercial/2026-07-21-north-star/memo.md` §2. There is no tier.
-- **Decision 0066's evidence route.** Its naming logic stands, but "attach the naming question to the Club One buyer conversation" is void — there is no buyer conversation. It is replaced by the operator's own use of the tool and community reaction on release.
+- **Decision 0066's evidence route.** Its naming logic stands, but "attach the naming question to the 630 buyer conversation" is void — there is no buyer conversation. It is replaced by the operator's own use of the tool and community reaction on release.
 - **The pricing finding** in `research/competitive/2026-08-10-local-pre-edit-lane.md` §4. The $159–199 one-time anchor no longer constrains anything. The lane analysis itself stands unchanged, and Splayed's "free forever" row becomes the relevant comparison rather than Kyno's price.
 - **The commercial basis of the Flickday rejection.** Its stated reason was channel conflict across two buyer segments, and with no buyer that reason is void. **Flickday does not thereby return as a candidate.** `00` carries an independent argument that survives: the render pipeline already assigns Flickday the vendor-signature role, and the software mark needs a third slot neither existing mark can be promoted into.
 

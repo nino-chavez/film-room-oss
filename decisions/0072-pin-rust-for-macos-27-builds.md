@@ -159,7 +159,7 @@ Host: macOS 27.0 (26A428), Xcode SDK 27.0, `ld-27037.1`. All builds unsigned.
 
 The launch ran with `FILMROOM_NATIVE_TEST_ROOT`, the shell's own test hook, so
 all app data went to a temporary directory. The audit identity's data folder is
-currently a link to the operator's kept Club One encounter copy. That copy's database
+currently a link to the operator's kept 630 encounter copy. That copy's database
 hash and modification time were the same before and after. Two things the
 launch showed also appear, identically, in a copy of the 1.94.0 flag-built
 `candidate-0070` audit app, so neither comes from this change: a WebKit

@@ -17,7 +17,7 @@
 | W2 | F14 queue-worth, F15 season report, F16 policy ledger, F17 XML ingest, I-1 test half, I-2 brand seam | signing shipped, or W1 done |
 | W3 | F18 FCPXML/EDL, F19 cheap-gate | trigger/volume-gated (ADR-0008 triggers 7–8; F18 needs F10 consumed on one real event) |
 
-Memo §5's five open questions were adjudicated in the 2026-07-21 operator interview — answers recorded in ADR-0008 § Adjudications. The ones that bind this plan: role/rights start in the full review pass measured at the next tournament (the next real event — not imminently scheduled, so W1 has runway); the signing checkpoint is **T+7 days from Apple Developer approval** (miss → cut W2/W3, re-plan); F18 specs FCPXML + EDL dual because a second editor is a confirmed consumer with an unsettled NLE; the Club One WTP conversation takes the next natural touchpoint ungated, so F15 is priority, not precondition.
+Memo §5's five open questions were adjudicated in the 2026-07-21 operator interview — answers recorded in ADR-0008 § Adjudications. The ones that bind this plan: role/rights start in the full review pass measured at the next tournament (the next real event — not imminently scheduled, so W1 has runway); the signing checkpoint is **T+7 days from Apple Developer approval** (miss → cut W2/W3, re-plan); F18 specs FCPXML + EDL dual because a second editor is a confirmed consumer with an unsettled NLE; the 630 WTP conversation takes the next natural touchpoint ungated, so F15 is priority, not precondition.
 
 ---
 
@@ -77,11 +77,11 @@ Memo §5's five open questions were adjudicated in the 2026-07-21 operator inter
 **Acceptance:** on a backfilled jpo queue, lapsed items surface and a full keep/retire pass is a per-item single keystroke; every retire has a recorded rationale.
 **Implementation sketch:** migration (`worth_reviews`, freshness column on the deliverable manifest), console list view, report section. The exact "deliverable" join deserves a design note in the PR — it spans captions, renders, and handoff folders.
 
-## F15 — Season-value / renewal report (W2, before the Club One WTP conversation)
+## F15 — Season-value / renewal report (W2, before the 630 WTP conversation)
 
 **JTBD:** **J9 renewal proof** (new). The renewal artifact for the annual platform fee.
 **Spec.** `pipeline/report.py` gains a season mode (`--season <year-range>` or `--club <slug>`): events covered, clips ingested/reviewed, highlights delivered, median turnaround to first real delivery (the fixed metric — MIN over real delivery jobs, per `turnaround-metric-bug.md`), queue hygiene (F14's numbers once present), album links. Same HTML shape as the per-event report; one page, club-facing plain language.
-**Acceptance:** generated for the pilot club's real season in minutes; every number traces to a substrate query (no hand-typed figures); readable by the Club One director without a translator — this document sits on the table at the WTP conversation.
+**Acceptance:** generated for the pilot club's real season in minutes; every number traces to a substrate query (no hand-typed figures); readable by the 630 director without a translator — this document sits on the table at the WTP conversation.
 **Implementation sketch:** aggregation queries over existing tables + one template; the cheapest feature on the board because the substrate already holds every figure.
 
 ## F16 — Platform-policy freshness ledger (W2, tiny)

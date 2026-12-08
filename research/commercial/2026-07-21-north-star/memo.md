@@ -147,7 +147,7 @@ volume-gated.
   - impact: medium
   - evidence: "club-pricing-notes.md Findings 6/9; pipeline/report.py per-event report shipped;
     turnaround metric verified fixed (memory turnaround-metric-bug.md, both call sites)"
-- **Sequencing:** W2, but must exist before the Club One renewal/WTP conversation (open question 1).
+- **Sequencing:** W2, but must exist before the 630 renewal/WTP conversation (open question 1).
 
 ### Delta 6 — Copy/brand gate on caption drafts (W1, tiny) [graft g3]
 - **JTBD:** J3 deliver. Deterministic blocked-phrase lint + approved/draft status per caption,
@@ -242,7 +242,7 @@ volume-gated.
   GameChanger's 2024 AI video-analysis tool for youth basketball and volleyball, verified at
   source. (2) *Flickday* is rejected as the software mark on channel conflict derived from this
   memo's own buyer model: clubs hire media vendors, so software sold to a club under its
-  vendor's mark makes the transaction ambiguous and corrupts the WTP signal the Club One demo exists
+  vendor's mark makes the transaction ambiguous and corrupts the WTP signal the 630 demo exists
   to produce; and the $59–79/mo self-serve tier sells to operators competing with Flickday
   Media for the same club work. Naming the software after the services company is also a weaker
   form of the service-as-identity shape §1 rejected in candidate C. A standalone mark is
@@ -256,7 +256,7 @@ volume-gated.
 - **Honest-scope line (graft from C):** footage-derived recap is ~15–20% of a club's content
   volume; "fully automate your media" is not a claim this product currently supports
   (`club-pricing-notes.md` Finding 9, carried). Protects B's steel-man concession from being
-  oversold in the actual Club One pitch.
+  oversold in the actual 630 pitch.
 - **Interchange treadmill budget (B's BRD commitment):** format maintenance is recurring cost;
   cap at vendor-agnostic formats; vendor-specific requires a paying customer's contract.
 - **Bundling line:** captions, graded renders, and reports — what Submagic ($19–69/mo) and
@@ -307,7 +307,7 @@ volume-gated.
 1. **Reopen A's recipe renders:** if, across two real events with the interchange kit shipped,
    more than ~half of deliverables still exit to a hand editor, the automated path is too thin —
    adopt A delta 2 (recipes compile to the existing ffmpeg chain; still no timeline).
-2. **Reopen C as primary sequencing:** if Club One signs annual+per-event and no second *tool* buyer
+2. **Reopen C as primary sequencing:** if 630 signs annual+per-event and no second *tool* buyer
    appears within 12 months, the service is the business — re-run this memo with C's demotions
    on the table.
 3. **Demote the hub to renders-plus-reports:** three consecutive hand-edit events with
@@ -316,7 +316,7 @@ volume-gated.
 4. **Full rights ledger:** a second operator installs, or a club contract requires
    proof-of-permission attachments — un-defer the remainder of the prescription item.
 5. **ADR-0005 bounded amendment (TikTok draft-to-inbox):** only if the pilot club asks for
-   scheduled delivery, and only after the minors-consent question (club-one-director-interest.md
+   scheduled delivery, and only after the minors-consent question (630-director-interest.md
    question 5) is answered by the club's media release. Drafts to the operator's own inbox;
    the tool still never publishes.
 6. **Wideframe ships sport detection (B kill criterion 5):** differentiation collapses to
@@ -335,11 +335,11 @@ volume-gated.
 
 ## 5. Open questions for the operator (each gates something)
 
-1. **When does the structured Club One WTP conversation happen, and is the season report (delta 5)
+1. **When does the structured 630 WTP conversation happen, and is the season report (delta 5)
    a precondition?** Gates Claim 2 — the whole revenue model rests on one anecdote and
    validation was deliberately skipped. B's kill criterion 3 (pays for renders, shrugs at the
    decision record) can only be tested in this conversation. The six questions in
-   `club-one-director-interest.md` are the agenda.
+   `630-director-interest.md` are the agenda.
 2. **Do role + rights keystrokes survive a real review pass at the 234-clips-in-a-sitting
    rate?** Gates deltas 2–3's placement (review pass vs pick pass only). Measure on the next
    event, not in theory — this is the PRD F2 acceptance criterion.
@@ -347,7 +347,7 @@ volume-gated.
    (FCPXML/EDL priority vs CSV-only) and arms triggers 3 and 9. If the operator is the only
    editor and CapCut is the only NLE, the CSV desk path may be enough for a season.
 4. **Rate card numbers.** The candidates propose $1,500 (A) vs $1,800 (B) annual and
-   $250 (A) / $350–500 (B) / $500–900 (C) per event. The card must be set before the Club One
+   $250 (A) / $350–500 (B) / $500–900 (C) per event. The card must be set before the 630
    conversation; Gipper's $625/$1,500/$3,000 tiers and the day-rate ladder
    (`club-pricing-notes.md` Findings 4–5, carried) bound it.
 5. **Does the signing→DMG track have a date?** Everything in §2 sequences around it, and A's

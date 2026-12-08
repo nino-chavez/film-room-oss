@@ -10,7 +10,7 @@ seriously as the *whole* commercial identity, not a stepping stone to a boxed ap
 **Provenance:** every claim cites a file read in this session (2026-07-21) unless labeled
 otherwise. Key sources: `research/commercial/2026-07-21-north-star/swot-synthesis.md`,
 `research/platform-publishing/club-pricing-notes.md`,
-`research/current-state/club-one-director-interest.md`,
+`research/current-state/630-director-interest.md`,
 `research/current-state/2026-07-21-letspepper-workflow-encounter.md`,
 `research/current-state/2026-07-21-film-room-coverage-map.md`,
 `research/competitive/2026-07-21-creator-editor-lane.md`,
@@ -43,8 +43,8 @@ Concrete season, club volleyball calendar, one operator, starting from what alre
 Precedents cited per step; nothing below assumes a feature this candidate doesn't name in the
 deltas section.
 
-**August — the sale.** Nino walks into the Club One renewal/expansion conversation armed with the six
-gating questions already written (`club-one-director-interest.md` §Open questions) and a rate card
+**August — the sale.** Nino walks into the 630 renewal/expansion conversation armed with the six
+gating questions already written (`630-director-interest.md` §Open questions) and a rate card
 (below). The pitch is honest per `club-pricing-notes.md` Finding 9: not "fully automate your
 media" — footage-derived content is ~15–20% of a club's content volume and none of its
 revenue-driving categories — but "your tournament footage becomes branded, rights-clean,
@@ -56,7 +56,7 @@ annual platform fee + per-event fee. The annual fee attaches to an existing vend
 **November–December — tryouts and setup.** Low footage volume. Operator loads the club's brand
 kit into the per-club config seam (delta 4), sets the club profile that already drives caption
 tone (`config/club-profile.json`, cited in coverage map "Captions/copy" row). If a second club
-signed off the Club One reference story, its kit goes in beside the first — same substrate, separate
+signed off the 630 reference story, its kit goes in beside the first — same substrate, separate
 brand/profile config.
 
 **January–May — the tournament loop, repeated 8–12 times.** This is the business. One weekend
@@ -181,7 +181,7 @@ served for the only installer who exists: the operator's own machines and the co
 - Add an honest-scope requirement: the product claims the footage-derived recap component of a
   club's media operation, ~15–20% of content volume, and says so — "fully automate our media is
   not a claim this product can currently support" (`club-pricing-notes.md` Finding 9). The
-  director's wider ask (social/marketing automation, `club-one-director-interest.md`) is recorded as
+  director's wider ask (social/marketing automation, `630-director-interest.md`) is recorded as
   out-of-scope-with-trigger, not silently absorbed.
 - Deliverable contract enters the PRD: per-event delivery report within a stated turnaround,
   season report at renewal. The substrate already measures turnaround correctly (memory
@@ -191,12 +191,12 @@ served for the only installer who exists: the operator's own machines and the co
 - A rate card becomes a governed artifact (prices below), replacing "pricing page" work.
 - The WTP conversation is re-armed and REQUIRED: the fork decision skipped it
   (memory `commercialization-sequencing.md` "FORK DECIDED"); this candidate cannot proceed past
-  one quarter without the signed Club One commitment. The six questions in
-  `club-one-director-interest.md` are the agenda.
+  one quarter without the signed 630 commitment. The six questions in
+  `630-director-interest.md` are the agenda.
 - `prescription.yml` gets re-ordered, not rewritten: items 7 (clip-map export) and 8 (sidecars)
   promote; item 9 (rights) partially un-defers as the two-field version; item 3 (signing/DMG)
   and 10 (MAS swap) demote. The golden harness and config seams stay mandatory — they are what
-  keeps service-driven features product-shaped instead of Club One-hardcoded (the standing risk of
+  keeps service-driven features product-shaped instead of 630-hardcoded (the standing risk of
   this stance).
 
 ---
@@ -208,9 +208,9 @@ served for the only installer who exists: the operator's own machines and the co
 | **ADR-0001 solo/local-first** | **Stands, strengthened.** The service shape is the zero-blocking-engineering shape (`club-pricing-notes.md` §Adjudicated: "the club is a customer of *outcomes*, not an operator of software"). No multi-tenancy, auth, or billing needed — the club never touches the tool. |
 | **ADR-0002 no player identity** | **Stands.** Pressure named honestly: clubs want player spotlights and commitment posts (`club-pricing-notes.md` Finding 9), which the two-layer model already permits — detectors sight, the human operator names. No detector-side revision. If a club contract ever demands automated per-player features, that is a decline-the-scope conversation, not an ADR revision. |
 | **ADR-0003 one surface, two shells** | **Stands.** The console is the operator's tool either way. The Tauri shell keeps its value on the operator's own machines; nothing forks. |
-| **ADR-0005 nothing auto-posts** | **Stands for the service's v1 — operator posts manually.** Trigger-gated revision named: if a signed club contract requires scheduled multi-channel posting, revisit against `research/platform-publishing/api-feasibility.md` (Meta/YouTube "not yet," TikTok public permanently blocked) and the consent gap ADR-0005 itself names — automated publishing of minors' footage is question 5 in `club-one-director-interest.md` and must be answered by the club's media release before any revision drafts. Until then, contract language says "drafts plus operator-executed posting." |
+| **ADR-0005 nothing auto-posts** | **Stands for the service's v1 — operator posts manually.** Trigger-gated revision named: if a signed club contract requires scheduled multi-channel posting, revisit against `research/platform-publishing/api-feasibility.md` (Meta/YouTube "not yet," TikTok public permanently blocked) and the consent gap ADR-0005 itself names — automated publishing of minors' footage is question 5 in `630-director-interest.md` and must be answered by the club's media release before any revision drafts. Until then, contract language says "drafts plus operator-executed posting." |
 | **ADR-0006 portal disposition** | **Ratify retire.** Under this stance the build-evaluator actor is even deader; the client-facing surfaces are the delivery and season reports, not a provenance portal. |
-| **ADR-0007 midstream stamp** | **Re-adjudicate two of the four floating inputs:** the Club One trigger resolves into the WTP ask (required, above); the rights/credits input fires in scoped-down form (delta 7). The GPL wall becomes moot for v1 (no MAS ambition); Clip Desk input already resolved into delta 2. |
+| **ADR-0007 midstream stamp** | **Re-adjudicate two of the four floating inputs:** the 630 trigger resolves into the WTP ask (required, above); the rights/credits input fires in scoped-down form (delta 7). The GPL wall becomes moot for v1 (no MAS ambition); Clip Desk input already resolved into delta 2. |
 
 ---
 
@@ -255,15 +255,15 @@ provenance labels of the files that fetched them (`club-pricing-notes.md` unless
 
 Evidence that would prove this shape wrong. Each maps to a claim the shape depends on.
 
-1. **Club One does not convert.** Two structured WTP asks (armed with the six questions) fail to
+1. **630 does not convert.** Two structured WTP asks (armed with the six questions) fail to
    produce a signed annual+per-event commitment within one quarter → the model's only warm
    channel is dead, Weakness 3 is confirmed as fatal, and the candidate falls back to
    product-first shapes. The whole stance rests on swot-synthesis Claim 2.
-2. **Per-event converts but the annual fee never does.** Club One (and any club #2) happily pays per
+2. **Per-event converts but the annual fee never does.** 630 (and any club #2) happily pays per
    event and declines the platform fee twice at renewal → this is a freelance day-rate business
    with nice tooling, not a platform; the incumbent evidence (LeagueApps rides transactions,
    Trace bills families — Findings 1–2) was right and the incumbency counter-argument was wrong.
-3. **No club #2 within 12 months of a Club One conversion,** despite the season-report reference
+3. **No club #2 within 12 months of a 630 conversion,** despite the season-report reference
    story → the model is not repeatable; Opportunity 5's chain never starts and Weakness 6's
    bandwidth-bound channel is the binding constraint, not a manageable cost.
 4. **Calendar saturation below a living wage-fraction.** If at full weekend booking the service
@@ -296,7 +296,7 @@ set — both incumbents deliberately route around the club's checkbook (`club-pr
 Findings 1–2), club media labor is volunteer or barter where it isn't a free-to-club vendor
 (Finding 8), and there is no budget line to displace, only one to create. Meanwhile the
 whitespace has a clock measured in weeks (swot-synthesis Threat 3), Wideframe already ships the
-architectural half of the moat (Threat 1), and every weekend spent shooting for Club One is a
+architectural half of the moat (Threat 1), and every weekend spent shooting for 630 is a
 weekend not spent closing the sport-model gap or the distribution gap. Worse, service work
 gravitationally hardcodes the one client: the letspepper brand-asset restructure already broke
 film-room's watermark once. In five years this path is a tired operator with one or two club
@@ -314,7 +314,7 @@ accounts and a beautifully instrumented tool nobody else can install.
    (`2026-07-21-creator-editor-lane.md` §3–4). Building them under contract revenue, against
    real events, with the golden harness and config seams enforcing product shape, is
    encounter-driven development with a payroll. The hedge is real but requires the discipline
-   the PRD delta names: no Club One hardcoding, ever.
+   the PRD delta names: no 630 hardcoding, ever.
 3. *The ceiling is a fact, not a refutation.* The objection is right that this shape alone
    never exceeds the calendar. The stance's honest claim is sequencing, not destiny: it is the
    highest-evidence next move, it keeps the Wideframe-lane option open at the cost of delay

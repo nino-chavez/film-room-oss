@@ -69,7 +69,7 @@ The rename seam already exists in the code, and its hazards were found by a
 
 - **Bundle identifier `com.filmroom.shell`.** Persisted identity. The installed
   app keeps its library, config, and jobs under that path, so changing it
-  orphans every existing install — including the imported `Club One` event. Identity
+  orphans every existing install — including the imported `630` event. Identity
   migration is a separate decision with a data-migration plan attached.
 - **`decisions/` and `docs/provenance/` — 93 files.** These are the historical
   record. They say `Film Room` because that is what the product was called when
